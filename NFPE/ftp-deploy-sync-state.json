@@ -1,0 +1,1699 @@
+{
+    "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
+    "version": "1.0.0",
+    "generatedTime": 1772874854480,
+    "data": [
+        {
+            "type": "file",
+            "name": "Background.png",
+            "size": 706817,
+            "hash": "3d700eb4c61b960343ee94abae2b844d45fb9b5a6411b59e25c73726468e9eb7"
+        },
+        {
+            "type": "file",
+            "name": "README.md",
+            "size": 506,
+            "hash": "9a720e3232ea569553408915c351cca9433e323c99689e8c2b504eda890d2798"
+        },
+        {
+            "type": "folder",
+            "name": "app"
+        },
+        {
+            "type": "file",
+            "name": "artisan",
+            "size": 350,
+            "hash": "e313db8b935d646e728aef4402df1dd5345760268139449f13e98d9a294a9d97"
+        },
+        {
+            "type": "file",
+            "name": "backup.sql",
+            "size": 133475,
+            "hash": "76b7546c42d140a202c52d472ddff9c54b2210b6762cdb455e92dd524baa592e"
+        },
+        {
+            "type": "folder",
+            "name": "bootstrap"
+        },
+        {
+            "type": "file",
+            "name": "composer.json",
+            "size": 2178,
+            "hash": "9ba4586e0d2ee878d49cfb0a4b8c2f7615e334b5600dcef22d604d5fe5d33ce7"
+        },
+        {
+            "type": "file",
+            "name": "composer.lock",
+            "size": 324179,
+            "hash": "ae627c3a61e80a46749924689ccfd4cca71c3b1aad82a4684e3a1c6ad3dbfd55"
+        },
+        {
+            "type": "folder",
+            "name": "config"
+        },
+        {
+            "type": "folder",
+            "name": "lang"
+        },
+        {
+            "type": "file",
+            "name": "mysql_privilege_fix_steps.pdf",
+            "size": 3288,
+            "hash": "4fd943df96e4a3c16410c422c407eb011310e09d901333fad0d5240e5b729cc5"
+        },
+        {
+            "type": "file",
+            "name": "package-lock.json",
+            "size": 58990,
+            "hash": "79fcfcdc81d74e7bf4aa6617dba2d72f6199721d45d5bb8f4f50ca3b7a6eb143"
+        },
+        {
+            "type": "file",
+            "name": "package.json",
+            "size": 220,
+            "hash": "59b58bbe615b66b645bb3f4006945fbd5e35351863feeaa91fab2394f572bd43"
+        },
+        {
+            "type": "file",
+            "name": "phpunit.xml",
+            "size": 1191,
+            "hash": "e232db04f03301e1a45a4d7e2ef8309e61d116965a7babaa4a952ceac8dd4fce"
+        },
+        {
+            "type": "folder",
+            "name": "public"
+        },
+        {
+            "type": "folder",
+            "name": "resources"
+        },
+        {
+            "type": "folder",
+            "name": "routes"
+        },
+        {
+            "type": "file",
+            "name": "sms-architecture-desing.plantuml",
+            "size": 1593,
+            "hash": "24b81af5c385addb64f19826eb5f02241531cc1be29ad26335b85a6cfb1623a9"
+        },
+        {
+            "type": "file",
+            "name": "sms-componemt-diagram.plantuml",
+            "size": 1769,
+            "hash": "3344ab885f992f4a1bd20df12d45d563af3368963ce18cb76c2977da82782065"
+        },
+        {
+            "type": "file",
+            "name": "sms-detail.plantuml",
+            "size": 2803,
+            "hash": "18257f92dddde520cff341883cf68e1a5fbe6ede71360a645a8f6cfefc0a0478"
+        },
+        {
+            "type": "file",
+            "name": "sms-general-architecture.plantuml",
+            "size": 1477,
+            "hash": "56694ded7fc7a48b064e7e186716c182c7606683aa00378632192b2b90c677f3"
+        },
+        {
+            "type": "folder",
+            "name": "app/Helper"
+        },
+        {
+            "type": "folder",
+            "name": "app/Http"
+        },
+        {
+            "type": "folder",
+            "name": "app/Imports"
+        },
+        {
+            "type": "folder",
+            "name": "app/Interfaces"
+        },
+        {
+            "type": "folder",
+            "name": "app/Models"
+        },
+        {
+            "type": "folder",
+            "name": "app/Providers"
+        },
+        {
+            "type": "folder",
+            "name": "app/Repositories"
+        },
+        {
+            "type": "folder",
+            "name": "app/Traits"
+        },
+        {
+            "type": "folder",
+            "name": "bootstrap/cache"
+        },
+        {
+            "type": "file",
+            "name": "bootstrap/app.php",
+            "size": 695,
+            "hash": "9939829d3c44d0b11fed01e25a1e9d52612dd7f90305f24cd8b3cb2430032f02"
+        },
+        {
+            "type": "file",
+            "name": "bootstrap/providers.php",
+            "size": 479,
+            "hash": "04ed032db141059cf969831a30aa277a33c2b854de7968f24f141856050927d6"
+        },
+        {
+            "type": "file",
+            "name": "config/app.php",
+            "size": 4330,
+            "hash": "76a092f397d10d1a3a8f0b4eca4e16386a0f39464e41d8760252510990628371"
+        },
+        {
+            "type": "file",
+            "name": "config/auth.php",
+            "size": 4029,
+            "hash": "d5bd78db15ec31df30248bb56dff53d385d7826d9ab0cfb2846dc6ce06d531c0"
+        },
+        {
+            "type": "file",
+            "name": "config/cache.php",
+            "size": 3427,
+            "hash": "09eb508c8e2451ce9f2184a586517eb7fc0967bbc32fa9a5997ee7c87bebab98"
+        },
+        {
+            "type": "file",
+            "name": "config/database.php",
+            "size": 6091,
+            "hash": "4f3274dc6a385e9eada24cb22e8f6febc9dacb6b79457422d65c9799161bc5dd"
+        },
+        {
+            "type": "file",
+            "name": "config/filesystems.php",
+            "size": 2370,
+            "hash": "bff539c1be02173e537c2dd417522c0e530ecbfb7242b1e0df45bfaf7bd701aa"
+        },
+        {
+            "type": "file",
+            "name": "config/logging.php",
+            "size": 4310,
+            "hash": "d9929062d3dca43f2c9fed73baf107136a4a3f1b5c92c19ecd1c096cb922ffe4"
+        },
+        {
+            "type": "file",
+            "name": "config/mail.php",
+            "size": 3395,
+            "hash": "d9ee44b165a1c208fbe404b9d7f35e636d6b4c414bca1c9f490a7f8849868cea"
+        },
+        {
+            "type": "file",
+            "name": "config/permission.php",
+            "size": 6511,
+            "hash": "b3c525c5bd8a9c1bb3065060eb5a9091f9f54799d08c00595221050cb9f05e98"
+        },
+        {
+            "type": "file",
+            "name": "config/purifier.php",
+            "size": 4406,
+            "hash": "ac266c5d03d6057f55d1cf82802601ef9ed28767b8488538410529565a2611c3"
+        },
+        {
+            "type": "file",
+            "name": "config/queue.php",
+            "size": 3824,
+            "hash": "a185a3e86b65db26938204f4f50cf0c0ca99974e9926b9cdcef6b7743feea482"
+        },
+        {
+            "type": "file",
+            "name": "config/services.php",
+            "size": 973,
+            "hash": "5c9ec9251e2396f1fad681d8dbb39e447ad68c6dbbd0a509473b518b3a38edc6"
+        },
+        {
+            "type": "file",
+            "name": "config/session.php",
+            "size": 7852,
+            "hash": "d96b4c3d215ad3d0e6570c8620d1b4dd603925c2de9036792ca93414c5cc3ab6"
+        },
+        {
+            "type": "folder",
+            "name": "lang/en"
+        },
+        {
+            "type": "folder",
+            "name": "lang/mm"
+        },
+        {
+            "type": "file",
+            "name": "public/.htaccess",
+            "size": 603,
+            "hash": "42493ebc7bad9b95a90363cae9d46ca9934f2d5b4177088d7a08371d5a2623c7"
+        },
+        {
+            "type": "file",
+            "name": "public/Background.png",
+            "size": 706817,
+            "hash": "3d700eb4c61b960343ee94abae2b844d45fb9b5a6411b59e25c73726468e9eb7"
+        },
+        {
+            "type": "file",
+            "name": "public/Login.svg",
+            "size": 2736161,
+            "hash": "959bd50a2ad52a6387e8b0d9c552e1e0ee0bee2fa537fa9a90f057660a179657"
+        },
+        {
+            "type": "file",
+            "name": "public/LoginLogo.png",
+            "size": 20735,
+            "hash": "4b090de103ad8d6425148dca454d29da6804d0f6b440763c37c7a2afd9377e6d"
+        },
+        {
+            "type": "folder",
+            "name": "public/css"
+        },
+        {
+            "type": "folder",
+            "name": "public/dashboardImg"
+        },
+        {
+            "type": "folder",
+            "name": "public/datamigration"
+        },
+        {
+            "type": "file",
+            "name": "public/favicon.ico",
+            "size": 0,
+            "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "type": "folder",
+            "name": "public/homeImg"
+        },
+        {
+            "type": "file",
+            "name": "public/index.php",
+            "size": 468,
+            "hash": "8e8554cc123b541ff4abb247fb40fc93aa42877376c1296f3cf8106350c52e8b"
+        },
+        {
+            "type": "folder",
+            "name": "public/js"
+        },
+        {
+            "type": "file",
+            "name": "public/login.png",
+            "size": 239604,
+            "hash": "ffcbce5133eaaeee049f22ac1dc705169b2babfd918d236d3b315a913ddcf40a"
+        },
+        {
+            "type": "file",
+            "name": "public/logotype-container.svg",
+            "size": 901201,
+            "hash": "015755fa5e470132cc1bd63abec3d22790f6637816895d1df2f442f022c577ea"
+        },
+        {
+            "type": "file",
+            "name": "public/preview.svg",
+            "size": 5166,
+            "hash": "45174c4dee18f39525f10b31297eff434b368b0de72a763990b0efa4321c86be"
+        },
+        {
+            "type": "file",
+            "name": "public/robots.txt",
+            "size": 24,
+            "hash": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+        },
+        {
+            "type": "file",
+            "name": "public/simsLogo.svg",
+            "size": 66039,
+            "hash": "e9547a6d7d2d10839c321f2c96e949d775a92ae96886f5a2724655fdd68cf426"
+        },
+        {
+            "type": "folder",
+            "name": "resources/js"
+        },
+        {
+            "type": "folder",
+            "name": "resources/css"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views"
+        },
+        {
+            "type": "file",
+            "name": "routes/console.php",
+            "size": 220,
+            "hash": "7bff1ca9501485339d5fddb7777e2a5f4144787b9cb1af9cf61c269f38d1752d"
+        },
+        {
+            "type": "file",
+            "name": "routes/web.php",
+            "size": 31870,
+            "hash": "6017eec91ecd920a77f9d96b6e159e5cd161f8c088bd8859b5a8bff04bf73cc9"
+        },
+        {
+            "type": "file",
+            "name": "app/Helper/NumberHelper.php",
+            "size": 528,
+            "hash": "ef7a5ff08add90f18d2331aac5cdaa89403c3005cd98bdca4f4eddc05ee8a290"
+        },
+        {
+            "type": "folder",
+            "name": "app/Http/Controllers"
+        },
+        {
+            "type": "folder",
+            "name": "app/Http/Middleware"
+        },
+        {
+            "type": "folder",
+            "name": "app/Http/Requests"
+        },
+        {
+            "type": "file",
+            "name": "app/Imports/StudentsImport.php",
+            "size": 9473,
+            "hash": "f45a470763e4393f659ddcc3ac1769ec61339f2c942418f152dc02278734a7fe"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/AcademicSettingInterface.php",
+            "size": 236,
+            "hash": "f926df377f53d2b474e0452fcf2048916b19bf8727c2a79e0f6388faf3e994d0"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/CityInterface.php",
+            "size": 338,
+            "hash": "9505cadcc07b28d3c2742b7d4c3b479ba974780d15349f207fd5bc0c1703b246"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/CourseInterface.php",
+            "size": 271,
+            "hash": "09e2052038660993c56d32eb5ef2af56771e10bfefa0fbbee9413ae538f6fca3"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/DistinctInterface.php",
+            "size": 382,
+            "hash": "60b979579c499b0d7630a2b354bbb54a6b74f958b99067bfca310d07996230b7"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/RegionStateInterface.php",
+            "size": 295,
+            "hash": "8a509f7e660d24a757e56abd76ac428f29d656d9c10135055b602137186ccb7e"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SchoolAssetInterface.php",
+            "size": 247,
+            "hash": "d4fcd69ff7ba3fda9fecb6a8777d280c5eebb015934f871cc4925dff5fecbd42"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SchoolClassInterface.php",
+            "size": 504,
+            "hash": "375a0efdafb4ac515cda979e9890bf79e47717fb4fe3a3c9fdc533c950180bcf"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SchoolFeesPaymentInterface.php",
+            "size": 388,
+            "hash": "092c50fcbd13763fde751b369ea2f16246fd56bc9aa6b40b133dffa724722c63"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SchoolInfoInterface.php",
+            "size": 297,
+            "hash": "10d6666cce4e0f4c5aa5b9daf1b7a7c41d8740821026cf2506059491e49b1cf9"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SchoolSessionInterface.php",
+            "size": 308,
+            "hash": "3ecaba61078e1e7fac3d0f00e6f4cf254a0b97be77c55bb052dd2cc69d092513"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SectionInterface.php",
+            "size": 285,
+            "hash": "0c85c9ba82f453d8cb7c20015c72854c890ff597c610f1e0247abce31ea959a9"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/SemesterInterface.php",
+            "size": 145,
+            "hash": "ba8c46d52b7c069bac9f193b58e6c6d8ca0b4f1f022e7438fd9e630a9d159d0b"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/StudentsInterface.php",
+            "size": 438,
+            "hash": "6ff1c75ed03ef1c64e0d2d818ad8d945c77c354d6a313abbc0fbe2d91297bd63"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/TeacherFeesPaymentInterface.php",
+            "size": 295,
+            "hash": "3b9aaf025164ca4a6a43d84b04798e24a19f9aac5a94e866b5130acb00836f9c"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/TownshipInterface.php",
+            "size": 342,
+            "hash": "816a23f6de42579d987d199a1eca8fe9ef8421db058c557b2e55218dd0f12183"
+        },
+        {
+            "type": "file",
+            "name": "app/Interfaces/UserInterface.php",
+            "size": 1087,
+            "hash": "3b6837b94982e3c5e8bc98617a4489886104506ad811edb24edc0375d3a7d189"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/AcademicSetting.php",
+            "size": 186,
+            "hash": "df1d5d1206f4d69f87bce46c537306a61ff600bd7576f82e0093975b13c4a8e5"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/City.php",
+            "size": 548,
+            "hash": "ba393824dabb4bde64bb1aa5d7097c06776ee9b23bbeb1621aed4eb65b0e4a38"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Distinct.php",
+            "size": 482,
+            "hash": "21fc9c23a33a869559483f41164ddba20ddd3b961e2415542758551cf85ba6b0"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Menu.php",
+            "size": 657,
+            "hash": "020dbf677970d3ad0bb8cb571dbb2a8f8a4e01b029f948a51348cd91fb1dafa1"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/MenuPermission.php",
+            "size": 293,
+            "hash": "bf284974357fca575699c16034584f333de067402c584071ae0f874a09f9fac1"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Promotion.php",
+            "size": 907,
+            "hash": "4fa7a67c280f7b1fb04c521ba1b011421d47a6b5c3053f76e8a74bd6e566ed83"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/RegionState.php",
+            "size": 469,
+            "hash": "edab76a6f3faae12304b6d16a3d5938afb199194b122ed93b2a3bb53be5addac"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Role.php",
+            "size": 249,
+            "hash": "3c50e2167045f11281b9758e72dac238ce6b234081ab0484bc833a0b292c024c"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/SchoolClass.php",
+            "size": 1004,
+            "hash": "2a60716a1f0960b21e6832bed0295376872ddb94db71c18c8d339f721e3a9ab7"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/SchoolInfo.php",
+            "size": 1019,
+            "hash": "5956a6bdde9ffae2070d2b0c6b9e789dde32078af343c169556c8be901b54034"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/SchoolSession.php",
+            "size": 247,
+            "hash": "18ddfbaceb7eae84e33d98fb6d2a1eb9eee1d68fd34191d133ddd79bebc6d0c9"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Section.php",
+            "size": 426,
+            "hash": "55c3c4d545d8203a54801591e2d94819d37c81600d1ad94238f6dc8a202de6da"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Semester.php",
+            "size": 265,
+            "hash": "eb0b4bbccd36844679daca80c6c4a67559cc1dc280a2430bda76488919e7be3a"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/StudentAcademicInfo.php",
+            "size": 644,
+            "hash": "dbf3af08b1323f4fce53d29c845159d79e35a86a0844d5546b37b6d44c87de5c"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/StudentParentInfo.php",
+            "size": 797,
+            "hash": "5dacf155f0b23e86f422abf9637c54bf5965d5fcf88bc4b0e4a32cf3512f0f5a"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Students.php",
+            "size": 1380,
+            "hash": "7c9d8e08d1ab98f1b94ebdfd2c3ddccb977f82c912a649bd060865058d977e50"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/Township.php",
+            "size": 453,
+            "hash": "b678503091ce2d2a155e001e181c62dbb21835480c6ea16e229adc50139cdce0"
+        },
+        {
+            "type": "file",
+            "name": "app/Models/User.php",
+            "size": 3547,
+            "hash": "17ecce8131eae27b0647ee0255f33b5533f4fa1cc2e988c6d8789adbe46cc5d8"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/AcademicSettingProvider.php",
+            "size": 508,
+            "hash": "1ea7ec38a061920bf94d9ecad0fa2495c596ec26eb3a1f5ce0e8c43cc29d7218"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/AppServiceProvider.php",
+            "size": 2069,
+            "hash": "03055f1e56988f052bfa333db605859c303fc043ad21d468f1f68244d079f6a5"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/CourseProvider.php",
+            "size": 463,
+            "hash": "5a0c7082252003b0c5cb9eec0869101991de28d116ffd1522703e238ae9d3ecf"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/SchoolClassProvider.php",
+            "size": 488,
+            "hash": "89ab6d526e87be898f0a14d0309bfe5a0d2d7a3a77d5e39b15e517dc1a86e268"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/SchoolSessionProvider.php",
+            "size": 498,
+            "hash": "1df8d65e7ac7d20e4b256faf156f0ece008184b99bbc3f1fc4f986ee79ee2509"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/SectionProvider.php",
+            "size": 477,
+            "hash": "1310efb649363eb792e2ec836bb53855d427e5aef3985f68155941c123714264"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/SemesterProvider.php",
+            "size": 482,
+            "hash": "813625a3d1c6728b0f50fe4a03714a783b4558d4460f8828060f621be25dc1ff"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/UserProvider.php",
+            "size": 462,
+            "hash": "417aff5e2d0efe7624a2792be93af95444bd42a6880cf33841fb571d14171a80"
+        },
+        {
+            "type": "file",
+            "name": "app/Providers/ViewServiceProvider.php",
+            "size": 967,
+            "hash": "75f2f7b14db563a76a8703c347e47eded930bda7dfbec24ba56abd447b575ab5"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/AcademicSettingRepository.php",
+            "size": 990,
+            "hash": "b0b9343922adb949e1d97da49bb802e2dd3a7ae90bb66067e1915a698388f6d1"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/CityRepository.php",
+            "size": 1056,
+            "hash": "4cf12875c7c574029b9b9d16fa4f3f823f0339486d7719cff78da14917d950f9"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/DistinctRepository.php",
+            "size": 1938,
+            "hash": "04025ec662d5d0c17218f0ccb36cce30ddd627b38f23a93747ff5c5ab973916c"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/PromotionRepository.php",
+            "size": 1321,
+            "hash": "682c4517bc29f137999267dd27676d15846fab9ea6ed7c404ad70a1a958bb7ca"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/RegionStateRepository.php",
+            "size": 1110,
+            "hash": "779e407f390c73735bcb75d37ccd6eb905a0c1c60a6edd776863355d01c2445c"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/SchoolClassRepository.php",
+            "size": 2596,
+            "hash": "cc8e04bbd10df5c89fe05ce23b0c9211f8703dfa3a81edc4db2b84da97dc3353"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/SchoolInfoRepository.php",
+            "size": 2106,
+            "hash": "d60c4d041926e154ebc49a5a21d17f3b8c75ad4a87c0b7cf94ba8376520472b6"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/SchoolSessionRepository.php",
+            "size": 2059,
+            "hash": "3bb4fbaa926ed249c86e31cfeb04537b5efb11662e6509b22ccfe5a066d0b349"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/SectionRepository.php",
+            "size": 1096,
+            "hash": "1d427587fea8dccc1f865a813c332437de0233cd003cc1f10305b082e7af93a1"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/SemesterRepository.php",
+            "size": 561,
+            "hash": "d5071d0dc9af495189f30562d30ba3df497303de5c27734add1f069f9ecd15aa"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/StudentAcademicInfoRepository.php",
+            "size": 1958,
+            "hash": "ab5de82c0c21c6638de9b60c4c13d3faccb00593ad8e004712a9c4498aae6a77"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/StudentParentInfoRepository.php",
+            "size": 3562,
+            "hash": "dff77e1ce623cc8dab90b35314fc71af76299c633cf08acd2719ace13e2ac219"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/StudentsRepository.php",
+            "size": 4325,
+            "hash": "571023548e6536bfb28ce72f6f3eb167e66f95ee497f4e61dc29cd39edbcf4ef"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/TownshipRepository.php",
+            "size": 1852,
+            "hash": "25f2e19231072f3bc6bccfd0058a768280cdbec0b564abcad012b70545561ef8"
+        },
+        {
+            "type": "file",
+            "name": "app/Repositories/UserRepository.php",
+            "size": 21341,
+            "hash": "c1ab17e6406272cd91dc656791757200e93b722f4447e5aefa0ef29e7db570af"
+        },
+        {
+            "type": "file",
+            "name": "app/Traits/AssignedTeacherCheck.php",
+            "size": 806,
+            "hash": "66395f641c58444af5360e66ccab0777d7ee503bb63defc3b31948d81b5f8f4d"
+        },
+        {
+            "type": "file",
+            "name": "app/Traits/Base64ToFile.php",
+            "size": 890,
+            "hash": "00bc6ef8245a5862591a521271df8a6f2ac00248cd46580fbc5ba2e0b4524bde"
+        },
+        {
+            "type": "file",
+            "name": "app/Traits/SchoolSession.php",
+            "size": 1542,
+            "hash": "8e9d0455da48708d022538d79881af8f6c85feb855f94ba4971109dffd115157"
+        },
+        {
+            "type": "file",
+            "name": "lang/en/localizationkeys.php",
+            "size": 22161,
+            "hash": "87bd01a9efc8e07358ffec1254c7ea459a841ee72b25a6501f167799e79c1d02"
+        },
+        {
+            "type": "file",
+            "name": "lang/mm/localizationkeys.php",
+            "size": 40409,
+            "hash": "500252ddc2716c98780f0136b7d1e64bbfb228bb637b0c7c1f4f20c1508b2ecc"
+        },
+        {
+            "type": "file",
+            "name": "public/dashboardImg/ActionIcon.svg",
+            "size": 801,
+            "hash": "398f6fc8088e3c02e6c071a0b738b191b5987300c3c9b90e4fc83ec794ea6a36"
+        },
+        {
+            "type": "file",
+            "name": "public/dashboardImg/organiztionIcon.svg",
+            "size": 1449,
+            "hash": "a6885be5e6740121c2d9563ec6410336291142fe621b2ff6a798f869d14d3e44"
+        },
+        {
+            "type": "file",
+            "name": "public/dashboardImg/studentIcon.svg",
+            "size": 1809,
+            "hash": "ad9a1c211a9479f421e1aef2c5f95eef90b471b78ba344484b5b79c9b5c0e48f"
+        },
+        {
+            "type": "file",
+            "name": "public/css/Background.png",
+            "size": 706817,
+            "hash": "3d700eb4c61b960343ee94abae2b844d45fb9b5a6411b59e25c73726468e9eb7"
+        },
+        {
+            "type": "file",
+            "name": "public/css/app.css",
+            "size": 6476,
+            "hash": "e437e39ceec06061bc589643757d8d7f297928a84d9a40521c17133b0596cda0"
+        },
+        {
+            "type": "folder",
+            "name": "public/css/bootstrap-icons-1.7.1"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap.min.css",
+            "size": 155845,
+            "hash": "7633b7c0c97d19e682feee8afa2738523fcb2a14544a550572caeecd2eefe66b"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap.min.css.map",
+            "size": 431289,
+            "hash": "cff735af3cee47a58d8263e0a18457302f712c970c90de216d3231fd1c41b3b2"
+        },
+        {
+            "type": "folder",
+            "name": "public/css/fonts"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fullcalendar5.9.0.min.css",
+            "size": 25291,
+            "hash": "163c8b086deb7b58f82a87d44d041799a589c35dc975becb42f5e5905c530c92"
+        },
+        {
+            "type": "folder",
+            "name": "public/datamigration/student"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/IQtest.png",
+            "size": 69282,
+            "hash": "d6b56fdaa910e3fc3d8e49051423a57cdd5d0fccdb71d5dc7bdba8d18b0b8d44"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/IT.png",
+            "size": 119908,
+            "hash": "ed4c695c7e3293cd27cd56423d393f998439cbb5b13ad3a231e686a0165000cc"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/LearningStep.svg",
+            "size": 255685,
+            "hash": "f05a94bc6a0dd6ba8580ff7bbaddaf18f773c7e7c1d8d727a3db16e46e52246a"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/SpecialLecture.jsx",
+            "size": 8746,
+            "hash": "a288b2dadee73f9c100b83068df7a0f3c4a0009ce684622561daf08a4f979119"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/actionImg.png",
+            "size": 194829,
+            "hash": "c056ea2d2db7e064e453573ec7301da10918f7fbe8031ce14a1262641f714638"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/activities.svg",
+            "size": 270091,
+            "hash": "ff99278f9f609be882e4f924c05e66346bac3f88b3bcf5643516a7b23d064353"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/applySchool.svg",
+            "size": 202061,
+            "hash": "ded8387572ce140018e48c78ee66f1ce7097547e84a210a2d08f2ef31448214d"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/book1.png",
+            "size": 51328,
+            "hash": "ade91c58e46522644c270560c7a0cef919586eabbc4a7946bd0cdf7026fd8e3c"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/book2.png",
+            "size": 50293,
+            "hash": "819e91720b2635f1f081bb6b94d3a11ba0b60909f8e902203abeb8d4b119f92e"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/book3.png",
+            "size": 56411,
+            "hash": "44723742f8d33faf17db82f7f131dd0561a5ee4b70b353f5bf50651ee99649ba"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/categories.svg",
+            "size": 348211,
+            "hash": "90e02dff1ba2bfef8c4f7ef19c29ac7943a1a2f27af35f23d63bf1e370f3097f"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/heroBg.png",
+            "size": 449026,
+            "hash": "451cf9275a62993a79b5ea26088ce5b5ff6a78a1c06591d81f1c36ed6f9c724e"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/hobby.png",
+            "size": 110688,
+            "hash": "35655e905508cbd4ce3199db485d76719eb356ae3dfe6ded4172b35deda5c263"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/knowledge.jpg",
+            "size": 53785,
+            "hash": "8ec0524bb4f5396f6887e95eeb3d2e8587ca478f78f46345855fec5c6bfdc9b9"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/lectures.svg",
+            "size": 602964,
+            "hash": "0808d2f3fa974b8454578d8316bdbf6df736a149ce219e37e3e93a06f9614a8c"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/practice.svg",
+            "size": 434531,
+            "hash": "b2d612ca269713bcbdaf9c652793061cd0cd2af312d9464227fb647c714e0feb"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/processImg.svg",
+            "size": 971796,
+            "hash": "34001a9bc05c44fd1ccb54c6b297f19ec2fa2ecb5d25c42aa13f854e3c58fbb3"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/specialLectures.svg",
+            "size": 2584024,
+            "hash": "c444828d10cddfa0484402989d31767ec9e5967022860c6b00d971c3f0cd3ac4"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/topBar.png",
+            "size": 108033,
+            "hash": "82d6c8120f669080f80378e27dc43be426fcf7039da1e13e08d1be73536f7f61"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/topFooter.svg",
+            "size": 141391,
+            "hash": "42a5d2868d8bcfc801ea504698f83c25978dc5e861c9985310a43f1211533c7e"
+        },
+        {
+            "type": "file",
+            "name": "public/homeImg/vector2.svg",
+            "size": 389453,
+            "hash": "c6c0e3acdfb12df92917f30bb2c26d38ac7cb4de65d529b6ec1e856595158153"
+        },
+        {
+            "type": "file",
+            "name": "public/js/app.js",
+            "size": 3062859,
+            "hash": "8dda48cb340c3f057eb4e5860e4de5dac912dc82fc5e1604098b68670bfe6479"
+        },
+        {
+            "type": "file",
+            "name": "public/js/bootstrap.bundle.min.js",
+            "size": 78743,
+            "hash": "7e1f1503df765cca5e099891b94e318a2ef95081ba2af1eb6d417cc884bfdbfe"
+        },
+        {
+            "type": "file",
+            "name": "public/js/bootstrap.bundle.min.js.map",
+            "size": 325834,
+            "hash": "fa200e5b5efe7d2c97d25b2ab01cf729ecccbbf96b22483b934ee30cac4e9144"
+        },
+        {
+            "type": "file",
+            "name": "public/js/custom.js",
+            "size": 0,
+            "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "type": "file",
+            "name": "public/js/fullcalendar5.9.0.main.min.js",
+            "size": 264214,
+            "hash": "f279763b894c35a848026527c59a6b3312480623eff92ce132e63012e8a754cd"
+        },
+        {
+            "type": "file",
+            "name": "public/js/jquery-3.6.0.min.js",
+            "size": 89500,
+            "hash": "80f04717f32ea0320c5e8618fbacedd1fee3a8775ad8292140a6113551d4b5b0"
+        },
+        {
+            "type": "file",
+            "name": "public/js/masonry.pkgd.min.js",
+            "size": 24103,
+            "hash": "367d6afdfc741fb48d2d9310e47c3924b693459a74c882c0fc545ec5ed7d55d2"
+        },
+        {
+            "type": "file",
+            "name": "resources/js/app.js",
+            "size": 22,
+            "hash": "cf6dab196c721f6911ff99cc4f910897f978599a2d289971a316a5fc33091f94"
+        },
+        {
+            "type": "file",
+            "name": "resources/js/bootstrap.js",
+            "size": 127,
+            "hash": "6fd9fc82e68fa915a882f4e227b9faacbe7bfd66cb953c628840e83bda6b72f4"
+        },
+        {
+            "type": "file",
+            "name": "resources/css/app.css",
+            "size": 43,
+            "hash": "d02017ab104513e84ee4d060ef0592590e401c96d0c16d60b4230e1d8ea021a7"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/academics"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/auth"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/cities"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/classes"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/components"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/courses"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/dashboard.blade.php",
+            "size": 29930,
+            "hash": "3c87ed96e5e42b5701c57866cd9aa7287ab98fc20193292e34070b19b5c2987a"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/distincts"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/homepage.blade.php",
+            "size": 39629,
+            "hash": "4ad90da010495770446139003dccecc4239cbf44cfa47b2f7de8de8cca59bd4c"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/layouts"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/login.blade.php",
+            "size": 4581,
+            "hash": "91cea1f85c2b3b1235e133057a5543d22330d8eaaa6d942de38f0d86b70f7d51"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/menuPermissions"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/promotions"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/regionstates"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/schoolInfo"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/sections"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/session-messages.blade.php",
+            "size": 521,
+            "hash": "64c62de7ea37797f415ff209643caf80d70f52efd3c530aadf243cdcfe2f3e0a"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/studentDataMigration"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/students"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/townships"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/users"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/welcome.blade.php",
+            "size": 19366,
+            "hash": "f1f593b9b568e55c13e605f93284bce61fe7044c44c87c203aad7a918fa9ebef"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/AcademicSettingController.php",
+            "size": 4396,
+            "hash": "32427b337265c734264f156d31e5f1d9092a335c59eeafd980dd4e0ad27e787a"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/AuthController.php",
+            "size": 5237,
+            "hash": "950de14c5b575367febf58f47ada18a1b967f2393d67a5a62e5842976011d1af"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/CityController.php",
+            "size": 2746,
+            "hash": "bfbc1bb9ebc29343a9125fb74ac6f5d086ff91be88c24e9ba38e48f1d205dc24"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/Controller.php",
+            "size": 292,
+            "hash": "56f41e69a5c575c8946a0c184bda353dada56e2e42767d67f56d58930873bae9"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/DashboardController.php",
+            "size": 14906,
+            "hash": "2c2790455b6a87cf29c75859c6c1d192a7057a4e9f9f727750e1ed4ce3197c3c"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/DistinctController.php",
+            "size": 2733,
+            "hash": "56390e01de4287e411417ddbccbf78470aa18c5ba97f7dab5c35acb6509f4865"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/LocaleController.php",
+            "size": 409,
+            "hash": "fb7205883989eea57cc856c3f0719ff51ec4151c88e84ea49e8c1a3711304f3b"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/MenuPermissionController.php",
+            "size": 2406,
+            "hash": "a9f7febd060ee004bcf334b8418d470c89382bac3ada105e66d4cbef766174bd"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/PromotionController.php",
+            "size": 4850,
+            "hash": "7fadb2c2066cac7d73dd57e8517be9c842403c069c220dbc57febb4cd7fc0578"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/RegionStateController.php",
+            "size": 2375,
+            "hash": "83073b278cc520a4bda25e23c01eecd828678be7fa9a044f636fc8c16b7c61fa"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/SchoolClassController.php",
+            "size": 3476,
+            "hash": "fb374f0c5e25e76a28fe2b903ea5c7bd92cde6ce7e0b9b421addeeaedf134f73"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/SchoolInfoController.php",
+            "size": 4620,
+            "hash": "97e6a239c15848551d27a760fabba4f5e77f497b6c4c6f804bab5bd15a1b5ea9"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/SchoolSessionController.php",
+            "size": 1676,
+            "hash": "76caf2cf62cf362af2e0091ac421f558966d6aeaaa16065d5cd79d349a44f647"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/SectionController.php",
+            "size": 4457,
+            "hash": "b1ee243a35613ab476c0834438134a5db0f6a808331006e0f5a782e59fbec1c2"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/StudentAcademicInfoController.php",
+            "size": 1923,
+            "hash": "ea9832ef10a1404dd4311c8a958dc8d3df46bcd71576dfde0022adb4c130ad97"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/StudentParentInfoController.php",
+            "size": 1887,
+            "hash": "0be8ab89ea67b801407987c4513afb1e95eb01c52f9e5d6a0bb33dbb03176509"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/StudentsController.php",
+            "size": 22127,
+            "hash": "6dee7d0d69accf9cba71e2a8d4b558dd9d5701dbad7292581d6ec4c610677540"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/TownshipController.php",
+            "size": 2767,
+            "hash": "e12c5e0661d676bbfe3ae966d30081f6a60d20e27103177c12bea35440a89f45"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Controllers/UserController.php",
+            "size": 18418,
+            "hash": "cdb71683caa7d41c1f0a0e15f52f13f2b32290c33e9d3aa9eeea8701c3600a4a"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Middleware/LocalizationMiddleware.php",
+            "size": 769,
+            "hash": "8c511b2e98cf224041ee656f7533e6d86ea6f5fcc1517e93f6720f6139a3e354"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/CourseStoreRequest.php",
+            "size": 758,
+            "hash": "bea35a7bb354302ea42b617c68fbb7b7c112a1875f0fe8d506a0cad1c6be1800"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/PasswordChangeRequest.php",
+            "size": 942,
+            "hash": "a61da1c52da8764db8cdc598408c186a2838c11ab1071847b811ef31a0d44053"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/SchoolClassStoreRequest.php",
+            "size": 782,
+            "hash": "3faa0edd3341c896098172bbc2f38ecff48663a06535cd47f918c1a1ba6f7be0"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/SchoolSessionBrowseRequest.php",
+            "size": 580,
+            "hash": "f1ca2f9bce9d710f823222863c7c03efe2c0f8ffb519bae3b901ae3ff94b244c"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/SchoolSessionStoreRequest.php",
+            "size": 566,
+            "hash": "93500366348bd9575d84e468a3731028932a59d94abe1d9b798cf1a5bb93cac4"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/SectionStoreRequest.php",
+            "size": 709,
+            "hash": "87cd0b1a564a0be1047252eeb64e0dcb08ecef5903af74f80224d411e409cd3f"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/SemesterStoreRequest.php",
+            "size": 708,
+            "hash": "97a97722618b2761aa95e547ec661dcd69f7d833585cfc4b6e8d0f6735a3db43"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/StoreFileRequest.php",
+            "size": 666,
+            "hash": "1de3523727d1cd68ed464f1e99ed58f50636985e4baeed8d843e6520c6345ae5"
+        },
+        {
+            "type": "file",
+            "name": "app/Http/Requests/StudentStoreRequest.php",
+            "size": 2494,
+            "hash": "51e0fe6107325e0b1df1857e41f12ea4a82aecf3404addd55fa8766cbeb547dd"
+        },
+        {
+            "type": "folder",
+            "name": "public/css/bootstrap-icons-1.7.1/font"
+        },
+        {
+            "type": "folder",
+            "name": "public/css/fonts/Ubuntu"
+        },
+        {
+            "type": "file",
+            "name": "public/datamigration/student/student-data.xlsx",
+            "size": 9907,
+            "hash": "d9f0564a656234720f05ba5df2caeef1352394bb75b7f7acf8e4dbc9699c703d"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/academics/settings.blade.php",
+            "size": 31915,
+            "hash": "90d6b14b9dd74aa98f70797bbed24585f30eadf30f85cd148034b1e134a45bd1"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/login.blade.php",
+            "size": 3421,
+            "hash": "d95e461dd830ac84b05772d67f5d1aa5508ce1987991a65c560b8a0b67b7d359"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/auth/passwords"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/verify.blade.php",
+            "size": 1134,
+            "hash": "7bf2c35e3daed485e87b48262e948f91347ea2897f7b7a79945bbabb57d570c1"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/register.blade.php",
+            "size": 3672,
+            "hash": "2a6716f3525ec232d870dc19300b72afaaa82d71eefb4032b11121045950367e"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/cities/edit.blade.php",
+            "size": 8959,
+            "hash": "674e4cdfe5113e137bf20f1a094265b864d7c361e90478cdd255536794b0d243"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/cities/index.blade.php",
+            "size": 4237,
+            "hash": "fd9861c5c7d38fe589966d523228ca9e795a02cc7dbafe5fe96f10fa3d442ddf"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/cities/create.blade.php",
+            "size": 8217,
+            "hash": "e5e7b4e9dcbf98387ef9754b13cb5c95177a6de3b155aae48aeac028c2a2e33a"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/classes/index.blade.php",
+            "size": 14047,
+            "hash": "2131e9c644f4569cc7b882a367429fd989d0fb0cace14038c88ef7c9e34275c2"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/classes/edit.blade.php",
+            "size": 4019,
+            "hash": "9fbdb802ff80cd2d0b7cf147fc71a2d3d7f8244d87567d8c50e49487d34a9d9f"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/components/ckeditor"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/components/events"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/components/photos"
+        },
+        {
+            "type": "folder",
+            "name": "resources/views/components/timetable"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/courses/edit.blade.php",
+            "size": 2796,
+            "hash": "56474a0817d63e020b7298115eb58dd066c11db1b888984f4f235b59099121dc"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/courses/student.blade.php",
+            "size": 3662,
+            "hash": "48800a5adcbd881229779a83c739dd38bc142ef0cf252c41806eef098c5263b9"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/courses/teacher.blade.php",
+            "size": 13362,
+            "hash": "52a84cf431ed5768a47cc4b73fa454b955c902505c8cbec4f7baa401eaa5caa3"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/distincts/create.blade.php",
+            "size": 4088,
+            "hash": "e81fb4db50ef74b051d3c96ba790bd31b389a58c05294e0d8477b0526d4d3458"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/distincts/edit.blade.php",
+            "size": 4202,
+            "hash": "5f983d506dcc12c0d0d5954efaddb3842c59c38f628a9824f8e70f903703911f"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/distincts/index.blade.php",
+            "size": 6337,
+            "hash": "ccaac2fe6f7c16c7809cc9788e94a5d312cf4338a6dddfcfe3b6be1ad086747a"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/layouts/app.blade.php",
+            "size": 8859,
+            "hash": "fd3fda3ce515144b991b34ab9f8d2cb945781b19b627aa41cc319b13e3022ec7"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/layouts/footer.blade.php",
+            "size": 0,
+            "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/layouts/left-menu.blade.php",
+            "size": 10747,
+            "hash": "66d361d49f3313e4385095a61e21b229192118926527f07d2aff4975ef9336d0"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/menuPermissions/create.blade.php",
+            "size": 5753,
+            "hash": "6d2c6756f168a086028b74e7f92b191b5cbe876233ccb2f0a37c174626431ad7"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/promotions/index.blade.php",
+            "size": 3362,
+            "hash": "771e2fa17a53f1bef3cfef8bbe61254ea36d4b1f2420767c35417dc6e2100e8e"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/promotions/promote.blade.php",
+            "size": 8508,
+            "hash": "8e96bbfcfeffe39623925385ee14301d9a3c2d6d3f4281648ca7ec7d8e2992ab"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/regionstates/create.blade.php",
+            "size": 2756,
+            "hash": "713ca7cea5dba7c847c0b80f4446382913dbfa1de0372ae0a923f688fde4c2c9"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/regionstates/edit.blade.php",
+            "size": 2804,
+            "hash": "b1aebece7402718801e556f7482e6ce7cbe66dac155df1a44085e01da1047157"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/regionstates/index.blade.php",
+            "size": 4015,
+            "hash": "fec95441d8d9cec81ed7541854a4fbed774009ece8e4f31d29a74385f882a06e"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/schoolInfo/create.blade.php",
+            "size": 16031,
+            "hash": "29bb2b14d06e86991111b483983bf45c4d3334cd862d90ede82d52b739def9ae"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/schoolInfo/edit.blade.php",
+            "size": 15292,
+            "hash": "1e629dcc7355b970176e32a6405b5888a2210d4368ae88d75049d289e60a6f8e"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/schoolInfo/index.blade.php",
+            "size": 10095,
+            "hash": "9ef66c91f33fbf6266f48a6e85832f7ce5c8365a429cf3a55f6b52b7b256bf15"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/schoolInfo/print.blade.php",
+            "size": 2365,
+            "hash": "f314056d923ebd0111fd8d056a900231982daf8210d4f23335222178b037e82d"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/sections/edit.blade.php",
+            "size": 1761,
+            "hash": "f56a8554d9f67e74d56b0aec13c970a4bdea494fd969cc33e19a54106e15fcf0"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/studentDataMigration/studentdatamigration.blade.php",
+            "size": 6023,
+            "hash": "8925b2a95181750fefdfcd70292f8fba1764683428cbfc4e191b6fac16aee293"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/students/add.blade.php",
+            "size": 44060,
+            "hash": "7269d4d346baa628621dec20ecf6af95a8559d3097ab1bac67195ec7a4d157dc"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/students/edit.blade.php",
+            "size": 34080,
+            "hash": "267162781a6b5aa86a0789398239dd254a6d5c28f39669b2da152f612a93c13e"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/students/list.blade.php",
+            "size": 27375,
+            "hash": "6fb59de0dab410697b61f780563cb6fe26950cfd02e12f5a29be96f79414130d"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/students/print.blade.php",
+            "size": 6868,
+            "hash": "9c2c0e93342b5f5dc0f3f35ea17ce259e6b914a9b9931a2312be7e1196091520"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/students/profile.blade.php",
+            "size": 10922,
+            "hash": "ac69a297e2918e70af5971bf6c5830b8380c240939f1730696d855a1aaad02b7"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/townships/create.blade.php",
+            "size": 5974,
+            "hash": "89b76269ca52f37d43d21e63777156e4b2a78ca1e136d8aa56a0241c480b876f"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/townships/edit.blade.php",
+            "size": 6577,
+            "hash": "bc37d46f3274139a2a43c1c637da9242d352b9c79c7248f241f9ddb1e6a48565"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/townships/index.blade.php",
+            "size": 7458,
+            "hash": "e3053bd7a5b98cbfd9b986a3ace5b12c97d8f52f7c507baafede256a8fb1a353"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/users/create.blade.php",
+            "size": 12911,
+            "hash": "b19b0affacca8025ba7de95f4b32e12bac31d8a9cf315fa289dda09786a55c2f"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/users/edit.blade.php",
+            "size": 10044,
+            "hash": "ed4095c7985b5ce5ce20ed614776a89d747be4a8bf697f53e9622b77782dc6f6"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/users/list.blade.php",
+            "size": 4379,
+            "hash": "d0313270448ad47d65eb8cd617529ab43673d68b59d6a3bac45a0b70a5b74139"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap-icons-1.7.1/font/bootstrap-icons.css",
+            "size": 73271,
+            "hash": "be31fb55d198f0a2bc969e70857e7ab9388e6dce6f26c2bea85a6cd827eae666"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap-icons-1.7.1/font/bootstrap-icons.json",
+            "size": 38914,
+            "hash": "69bd74d553d3ed5f4e3ab6637093ee1538ea45cb1f1a24f4090e87628b0c5af2"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap-icons-1.7.1/font/bootstrap-icons.scss",
+            "size": 174273,
+            "hash": "0b18438fb99c14064b1f3dae9b6ea1b179d8160a8e5f777594e3297898f54fa4"
+        },
+        {
+            "type": "folder",
+            "name": "public/css/bootstrap-icons-1.7.1/font/fonts"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/UFL.txt",
+            "size": 4673,
+            "hash": "2f0015108d68627bd788d313f529c21ff4da2c2c42a5e1f3883acc83480f9002"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-Bold.ttf",
+            "size": 269584,
+            "hash": "f83793a3c75680a14fc163f7d8c466f5e8693de92b187c07c9ee6307ad9d382b"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-BoldItalic.ttf",
+            "size": 282700,
+            "hash": "09f71d154f90e8073c37daf7f74bd219733713c68e527e44ba4a348a1bc3842f"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-Italic.ttf",
+            "size": 326292,
+            "hash": "053426c27bd66cc911700c560ef7ba2ee8422d1e7b5cd967213b1feb726a6d89"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-Light.ttf",
+            "size": 361676,
+            "hash": "80307b8da7649aa4ee4d484b232140e3ce1ec0ca093073d3c53c8f5a5ced7a70"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-LightItalic.ttf",
+            "size": 349540,
+            "hash": "360cfe1491b761f51fcaa0aceced1e90ea5a03210460465ae9d103b76a21a7e0"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-Medium.ttf",
+            "size": 284424,
+            "hash": "05b46df5f30164c74e96343bfe061276a62a10741b9194f7a734cbcf4d9b1c5b"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-MediumItalic.ttf",
+            "size": 308748,
+            "hash": "61095aadd6ea3d669bfd27026310fc34357cddcc0beee259b723044f173142cc"
+        },
+        {
+            "type": "file",
+            "name": "public/css/fonts/Ubuntu/Ubuntu-Regular.ttf",
+            "size": 298928,
+            "hash": "bac6461feb3488e5d330e7e9434fc8e0c513aa3c1e7b57598eab1654e1055a14"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/passwords/confirm.blade.php",
+            "size": 2075,
+            "hash": "942b86442228be49f35b9fe5447db5d93bcaa2bdcb5bd7fcbf4136bd066a359d"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/passwords/edit.blade.php",
+            "size": 2630,
+            "hash": "eaf1683e02d77aebe9afb3f82d0c5840e2d6bc29f570f5e042d5f9820498258c"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/passwords/email.blade.php",
+            "size": 1914,
+            "hash": "c18fea494a555aed31869be884ae6ab5ff7e23f7ec5579bf3ce00075e39269c6"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/passwords/reset-password.blade.php",
+            "size": 1976,
+            "hash": "ef2a08fa316978a8fe01de997f9040122ac073f6e202194dc98494c8b12cda95"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/auth/passwords/reset.blade.php",
+            "size": 3030,
+            "hash": "aadd25684a8cb609d4c7f51bc59bddc84028453a25c1f83bbbd7016dd9844445"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/components/ckeditor/editor.blade.php",
+            "size": 2075,
+            "hash": "dccb356cf688254bbc13b8f3407ead73cdcec63a9ed264b79b5114dab0fb6907"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/components/events/event-calendar.blade.php",
+            "size": 4608,
+            "hash": "95849dcf23fc918e6e4d6d3fd44a5c6b4c66f7a12544cb8e83d33d66b5e47d3d"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/components/photos/photo-input.blade.php",
+            "size": 1304,
+            "hash": "3e001084792ef317c2be32370ce71898f96f2a4abc24df1ec982fa1718e17d91"
+        },
+        {
+            "type": "file",
+            "name": "resources/views/components/timetable/timetable-calendar.blade.php",
+            "size": 2315,
+            "hash": "210bd3bf164118b2f4e1434f9a8f533949137ae2acbba7bc4a2e734724a48c63"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap-icons-1.7.1/font/fonts/bootstrap-icons.woff",
+            "size": 123408,
+            "hash": "fba9931a14146b8957e361b532b27050235759634825b67d0629f087cc5dce08"
+        },
+        {
+            "type": "file",
+            "name": "public/css/bootstrap-icons-1.7.1/font/fonts/bootstrap-icons.woff2",
+            "size": 92004,
+            "hash": "6e30be95c88e3acf121f68a271f54b13af21cd26e311fe37df694874edfd48c7"
+        }
+    ]
+}

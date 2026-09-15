@@ -1,0 +1,88 @@
+@startuml
+!theme spacelab
+
+package "Web Application" {
+  [Blade Views] 
+  [Controllers]
+}
+
+package "Business Logic" {
+  [MarkController]
+  [SectionController]
+  [RoutineController]
+  [CourseController]
+  [UserController]
+  [ExamController]
+}
+
+package "Repositories" {
+  [MarkRepository]
+  [SectionRepository]
+  [RoutineRepository]
+  [CourseRepository]
+  [UserRepository]
+  [ExamRepository]
+}
+
+package "Interfaces" {
+  [MarkInterface]
+  [SectionInterface]
+  [RoutineInterface]
+  [CourseInterface]
+  [UserInterface]
+  [ExamInterface]
+}
+
+package "Models" {
+  [Mark]
+  [Section]
+  [Routine]
+  [Course]
+  [User]
+  [Exam]
+  [AssignedTeacher]
+  [SchoolClass]
+}
+
+database "MySQL DB" as db
+
+' Dependencies
+[Blade Views] --> [Controllers]
+[Controllers] --> [MarkController]
+[Controllers] --> [SectionController]
+[Controllers] --> [RoutineController]
+[Controllers] --> [CourseController]
+[Controllers] --> [UserController]
+[Controllers] --> [ExamController]
+
+[MarkController] --> [MarkRepository]
+[SectionController] --> [SectionRepository]
+[RoutineController] --> [RoutineRepository]
+[CourseController] --> [CourseRepository]
+[UserController] --> [UserRepository]
+[ExamController] --> [ExamRepository]
+
+[MarkRepository] ..|> [MarkInterface]
+[SectionRepository] ..|> [SectionInterface]
+[RoutineRepository] ..|> [RoutineInterface]
+[CourseRepository] ..|> [CourseInterface]
+[UserRepository] ..|> [UserInterface]
+[ExamRepository] ..|> [ExamInterface]
+
+[MarkRepository] --> [Mark]
+[SectionRepository] --> [Section]
+[RoutineRepository] --> [Routine]
+[CourseRepository] --> [Course]
+[UserRepository] --> [User]
+[ExamRepository] --> [Exam]
+
+[Mark] --> db
+[Section] --> db
+[Routine] --> db
+[Course] --> db
+[User] --> db
+[Exam] --> db
+[AssignedTeacher] --> db
+[SchoolClass] --> db
+
+@enduml

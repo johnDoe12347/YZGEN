@@ -1,0 +1,42 @@
+{
+   "success":true,
+   "data":{
+      "id":9,
+      "parent_id":null,
+      "name":"Digital Marketing",
+      "slug":"digital marketing",
+      "sort_order":1,
+      "is_delete":0,
+      "deleted_at":null,
+      "child":[
+         {
+            "id":13,
+            "parent_id":9,
+            "name":"Facebook Digital Marketing",
+            "slug":"fdm",
+            "sort_order":2,
+            "is_delete":0,
+            "deleted_at":null
+         },
+         {
+            "id":14,
+            "parent_id":9,
+            "name":"Tiktalk Digital Marketing",
+            "slug":"tdm",
+            "sort_order":4,
+            "is_delete":0,
+            "deleted_at":null
+         },
+         {
+            "id":15,
+            "parent_id":9,
+            "name":"Youtube Digital Marketing",
+            "slug":"ydm",
+            "sort_order":5,
+            "is_delete":0,
+            "deleted_at":null
+         }
+      ]
+   },
+   "message":"Category retrieved successfully"
+}

@@ -1,0 +1,30 @@
+export interface BannerType {
+  id: number;
+  title_en: string;
+  title_my: string;
+  title_ch: string;
+  image_desktop_url_en: string;
+  image_mobile_url_en: string;
+  image_desktop_url_my: string;
+  image_mobile_url_my: string;
+  image_desktop_url_ch: string;
+  image_mobile_url_ch: string;
+  image_desktop_size: string;
+  image_mobile_size: string;
+  page_id: number;
+  sort_order: number;
+  content_en: string;
+  content_my: string;
+  content_ch: string;
+  link_uri: string;
+  short_description_en: string;
+  short_description_my: string;
+  short_description_ch: string;
+  status: string;
+  is_show_on_home: boolean;
+  created_at?: string;
+  updated_at?: string;
+  template_no: string;
+  menu_item_id: number;
+  is_replace_preview:boolean;
+}

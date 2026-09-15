@@ -1,0 +1,74 @@
+@startuml
+!theme spacelab
+
+actor "User" as user
+
+user --> "Web UI (Blade Views)"
+
+package "Application Layer" {
+  [MarkController]
+  [SectionController]
+  [RoutineController]
+  [CourseController]
+}
+
+package "Domain Layer" {
+  [User]
+  [Routine]
+  [Course]
+  [Section]
+  [Exam]
+  [Mark]
+  [AssignedTeacher]
+  [SchoolClass]
+}
+
+package "Data Access Layer" {
+  [UserRepository]
+  [RoutineRepository]
+  [CourseRepository]
+  [SectionRepository]
+  [ExamRepository]
+  [MarkRepository]
+  interface "UserInterface"
+  interface "RoutineInterface"
+  interface "CourseInterface"
+  interface "SectionInterface"
+  interface "ExamInterface"
+  interface "MarkInterface"
+}
+
+database "MySQL DB" as db
+
+"Web UI (Blade Views)" --> MarkController
+"Web UI (Blade Views)" --> SectionController
+"Web UI (Blade Views)" --> RoutineController
+"Web UI (Blade Views)" --> CourseController
+
+MarkController --> MarkRepository
+SectionController --> SectionRepository
+RoutineController --> RoutineRepository
+CourseController --> CourseRepository
+
+MarkRepository --> Mark
+SectionRepository --> Section
+RoutineRepository --> Routine
+CourseRepository --> Course
+
+Mark --> db
+Section --> db
+Routine --> db
+Course --> db
+User --> db
+Exam --> db
+AssignedTeacher --> db
+SchoolClass --> db
+
+UserRepository ..|> UserInterface
+RoutineRepository ..|> RoutineInterface
+CourseRepository ..|> CourseInterface
+SectionRepository ..|> SectionInterface
+ExamRepository ..|> ExamInterface
+MarkRepository ..|> MarkInterface
+
+@enduml

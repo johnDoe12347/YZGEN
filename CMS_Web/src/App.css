@@ -1,0 +1,68 @@
+/* @font-face {
+  font-family: "Gabarito";
+  src: url("./assets/fonts/Gabarito-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+} */
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+@import "tailwindcss";
+@theme {
+  --color-red-100: #cd2029;
+  --color-dark-red: #7b0018;
+  --color-yellow-100: #ffd634;
+  --color-nude: #fff8de;
+  --color-orange: #fb9232;
+  --color-blue: #47a2da;
+  --color-dark-blue: #092851;
+  --font-google: "Inter", sans-serif;
+}
+
+@layer utilities {
+  .cusContainer {
+    @apply w-full lg:w-[960px] xl:w-[1200px] 2xl:w-[1500px];
+  }
+
+  /* index.css or App.css */
+  .dynamic-content {
+    display: block;
+  }
+
+  /* Force list styles reset by Tailwind preflight back on */
+  .dynamic-content ol {
+    list-style-type: decimal !important;
+    padding-left: 1.5rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .dynamic-content ul {
+    list-style-type: disc !important;
+    padding-left: 1.5rem !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .dynamic-content li {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .dynamic-content p {
+    margin-bottom: 0.5rem !important;
+  }
+  .dynamic-content table {
+    @apply w-full border-collapse border border-gray-300 my-4;
+  }
+  .dynamic-content th,
+  .dynamic-content td {
+    @apply border border-gray-300 p-3 text-left;
+  }
+  .dynamic-content th {
+    @apply bg-gray-100 font-semibold;
+  }
+
+  /* body {
+    font-family: var(--font-gabarito);
+  } */
+}

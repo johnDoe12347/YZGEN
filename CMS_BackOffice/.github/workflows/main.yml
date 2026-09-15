@@ -1,0 +1,46 @@
+name: 🚀 Deploy cms-backOffice via FTP
+
+on:
+  push:
+    branches:
+      - deploy-svr
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 🚚 Get latest repo codebase
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SERVER }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/public/**
+            **/src/**
+            **/.env
+            **/.plantuml
+            **/.sql
+            **/.md
+            eslint.config
+            index.html
+            package-lock.json
+            package.json
+            README.md
+            tsconfig.app.json
+            tsconfig.json
+            tsconfig.node.json
+            vite.config.ts

@@ -1,0 +1,277 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Exports\CampExport;
+use App\Exports\ReportInactiveCampExcel;
+use App\Helpers\NumberHelper;
+use App\Models\City;
+use App\Models\Township;
+use App\Models\RegionState;
+use Illuminate\Http\Request;
+use App\Interfaces\SchoolInfoInterface;
+use App\Models\Distinct;
+use App\Models\SchoolInfo;
+use App\Models\SchoolSession;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Database\QueryException;
+use App\Traits\SchoolSession as TraitsSchoolSession;
+use Illuminate\Support\Facades\Auth;
+use PhpParser\Node\Stmt\TryCatch;
+
+class SchoolInfoController extends Controller
+{
+    protected $schoolInfos;
+    use TraitsSchoolSession;
+
+    public function __construct(SchoolInfoInterface $schoolInfos)
+    {
+        $this->schoolInfos = $schoolInfos;
+    }
+
+    public function index(Request $request)
+    {
+        $schools = $this->schoolInfos->filterOrganizations($request, true);
+        $regions = RegionState::all();
+        return view('schoolInfo.index', compact('schools', 'regions'));
+    }
+
+    // Form to create new school
+    public function create()
+    {
+        $cities = City::all();
+        $townships = Township::all();
+        $regions = RegionState::all();
+        $distincts = Distinct::all();
+
+        return view('schoolInfo.create', compact('cities', 'townships', 'regions', 'distincts'));
+    }
+
+    public function print(Request $request)
+    {
+        $current_school_session_id = $this->getSchoolCurrentSession();
+        $session_year = $current_school_session_id
+            ? SchoolSession::where('id', $current_school_session_id)->value('session_name') : null;
+        $schools = $this->schoolInfos->filterOrganizations($request, false);
+        $regions = RegionState::all();
+        return view('schoolInfo.print', compact('schools', 'regions', 'session_year'));
+    }
+
+    // Store new school
+    public function store(Request $request)
+    {
+        $request->validate([
+            'school_name'       => 'required|string',
+            'school_level'      => 'nullable|string',
+            'school_organization' => 'required|string',
+            'contact_phone_no'  => 'nullable|string',
+            'contact_email'     => 'nullable|email',
+            'regions_state_id'  => 'required|exists:regions_states,id',
+            'distinct_id'       => 'required|exists:distincts,id',
+            'township_id'       => 'required|exists:townships,id',
+            'city_id'           => 'nullable|exists:cities,id',
+            'address_detail'    => 'required|string',
+        ]);
+        try {
+            $this->schoolInfos->create($request->all());
+            return redirect()->route('school-infos.index')
+                ->with('success', __('localizationkeys.SchoolInfoCreateSuccessfully'));
+        } catch (QueryException $e) {
+            return redirect()->back()->with('error', 'The Camp Name is already existed.Because the data are under orgaization name , regions/states , distincts and townships.');
+        }
+    }
+    public function getDistinctsByRegion(Request $request)
+    {
+        $regionId = $request->region_id;
+        if (!$regionId) {
+            return response()->json([]);
+        }
+        $distincts = Distinct::where('regions_state_id', $regionId)->get();
+        // dd($distincts);
+        return response()->json($distincts);
+    }
+
+    //township by distinct
+    public function townshipByDistinctId(Request $request)
+    {
+        $distinctId = $request->distinct_id;
+
+        $townshipIds = SchoolInfo::where('distinct_id', $distinctId)->pluck('township_id');
+        $townships = Township::whereIn('id', $townshipIds)->get();
+        return response()->json($townships);
+    }
+    public function getCitiesByTownship(Request $request)
+    {
+        $townshipId = $request->township_id;
+        if (!$townshipId) {
+            return response()->json([]);
+        }
+        $cities = City::where('township_id', $townshipId)->get();
+        // dd($cities);
+        return response()->json($cities);
+    }
+
+    // Edit page
+    public function edit($id)
+    {
+        $school = $this->schoolInfos->find($id);
+        $cities = City::all();
+        $townships = Township::all();
+        $regions = RegionState::all();
+
+        return view('schoolInfo.edit', compact('school', 'cities', 'townships', 'regions'));
+    }
+
+    // Update school
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'school_name'       => 'required|string',
+            'school_level'      => 'nullable|string',
+            'school_organization' => 'required|string',
+            'contact_phone_no'  => 'nullable|string',
+            'contact_email'     => 'nullable|email',
+            'regions_state_id'  => 'required|exists:regions_states,id',
+            'city_id'           => 'nullable',
+            'distinct_id'       => 'required|exists:distincts,id',
+            'township_id'       => 'required|exists:townships,id',
+            'address_detail'    => 'required|string',
+        ]);
+        try {
+            $this->schoolInfos->update($id, $request->all());
+            return redirect()->route('school-infos.index')
+                ->with('success',  __('localizationkeys.SchoolInfoUpdatedSuccessfully'));
+        } catch (QueryException $e) {
+            return redirect()->back()->with('error', 'The Camp Name is already existed.Because the data are under orgaization name , regions/states , distincts and townships.');
+        }
+    }
+
+    // Delete school
+    public function destroyAllSchools(Request $request)
+    {
+        try {
+            $ids = $request->input('ids'); // from JS (comma separated or array)
+
+            if (!$ids) {
+                return back()->with('error', 'No records selected.');
+            }
+
+            // convert to array if string
+            if (!is_array($ids)) {
+                $ids = explode(',', $ids);
+            }
+
+            SchoolInfo::whereIn('id', $ids)->delete();
+
+            return back()->with('success', __('localizationkeys.SchoolInfoDeletedSuccessfully'));
+        } catch (\Exception $e) {
+            \Log::error($e->getMessage());
+
+            return back()->with(
+                'error',
+                "We can't delete this record because it is being used by another program."
+            );
+        }
+    }
+    public function inactiveSchools(Request $request)
+    {
+        try {
+            $ids = $request->input('ids');
+
+            if (!$ids) {
+                return back()->with('error', 'No records selected.');
+            }
+
+            if (!is_array($ids)) {
+                $ids = explode(',', $ids);
+            }
+
+            SchoolInfo::whereIn('id', $ids)->update([
+                'is_inactive' => 1,
+                'reason' => $request->reason,
+                'inactive_date' => \Carbon\Carbon::createFromFormat('d/m/Y', $request->inactive_date),
+            ]);
+
+            return back()->with('success', 'School(s) marked as inactive!');
+        } catch (\Exception $e) {
+            \Log::error($e->getMessage());
+            // dd($e->getMessage());
+            return back()->with('error', 'Something went wrong.');
+        }
+    }
+
+    public function campExport(Request $request)
+    {
+        $current_session_id = $this->getSchoolCurrentSession();
+        $session_year = \App\Helpers\NumberHelper::ConvertNoEngToMm(
+            \App\Models\SchoolSession::where('id', $current_session_id)->value('session_name')
+        );
+        $query = SchoolInfo::with([
+            'regionState',
+            'distinct',
+            'township',
+            'city'
+        ])->where('is_inactive', 0);
+        if (Auth::check() && Auth::user()->role === 'DistinctUserRole') {
+            $query->where('distinct_id', Auth::user()->distinct_geo);
+        } else if (Auth::check() && Auth::user()->role === 'TownshipUserRole') {
+            $query->where('township_id', Auth::user()->township_id);
+        }
+        if ($request->filled('school_organization')) {
+            $query->where('school_organization', $request->school_organization);
+        }
+        if ($request->filled('region')) {
+            $query->whereHas('regionState', function ($q) use ($request) {
+                $q->where('id', $request->region);
+            });
+        }
+        if ($request->filled('search')) {
+            $query->where('school_name', 'like', '%' . $request->search . '%');
+        }
+        $camps = $query->get();
+        return Excel::download(
+            new CampExport($camps, $session_year),
+            'camp_students.xlsx'
+        );
+    }
+
+    public function inactiveSchoolList(Request $request)
+    {
+        $query = SchoolInfo::where('is_inactive', 1);
+
+        // filter by organization
+        if ($request->school_organization) {
+            $query->where('school_organization', $request->school_organization);
+        }
+
+        // optional: filter by region
+        if ($request->region) {
+            $query->where('region_state_id', $request->region);
+        }
+
+        $schools = $query->with(['regionState', 'distinct', 'township'])
+            ->latest()
+            ->paginate(10);
+
+        return view('report.inactive-schools', compact('schools'));
+    }
+
+    public function exportInactiveSchoolsExcel(Request $request)
+    {
+        $current_session_id = $this->getSchoolCurrentSession();
+
+        $current_school_session_name = \App\Models\SchoolSession::where('id', $current_session_id)->value('session_name');
+
+        if (app()->getLocale() == 'mm') {
+            $session_year = NumberHelper::ConvertNoEngToMm($current_school_session_name);
+        } else {
+            $session_year = $current_school_session_name;
+        }
+
+        $camps = $this->schoolInfos->getinactiveSchool($request);
+        return Excel::download(
+            new ReportInactiveCampExcel($camps, $session_year),
+            'inactivecamps-report.xlsx'
+        );
+    }
+}

@@ -1,0 +1,79 @@
+@startuml
+!theme spacelab
+
+package "Controllers" {
+  class MarkController
+  class SectionController
+  class RoutineController
+  class CourseController
+}
+
+package "Models" {
+  class User
+  class Routine
+  class Course
+  class Section
+  class Exam
+  class Mark
+  class AssignedTeacher
+  class SchoolClass
+}
+
+package "Repositories" {
+  class UserRepository
+  class RoutineRepository
+  class CourseRepository
+  class SectionRepository
+  class ExamRepository
+  class MarkRepository
+}
+
+package "Interfaces" {
+  interface UserInterface
+  interface RoutineInterface
+  interface CourseInterface
+  interface SectionInterface
+  interface ExamInterface
+  interface MarkInterface
+}
+
+MarkController --> MarkRepository
+MarkRepository ..|> MarkInterface
+MarkRepository --> Mark
+Mark --> User
+Mark --> Exam
+Mark --> Course
+Mark --> Section
+Mark --> SchoolClass
+
+SectionController --> SectionRepository
+SectionRepository ..|> SectionInterface
+SectionRepository --> Section
+Section --> SchoolClass
+
+RoutineController --> RoutineRepository
+RoutineRepository ..|> RoutineInterface
+RoutineRepository --> Routine
+Routine --> Course
+Routine --> Section
+Routine --> SchoolClass
+Routine --> User : teacher_id
+
+CourseController --> CourseRepository
+CourseRepository ..|> CourseInterface
+CourseRepository --> Course
+Course --> SchoolClass
+
+UserRepository ..|> UserInterface
+UserRepository --> User
+User --> AssignedTeacher
+AssignedTeacher --> SchoolClass
+
+ExamRepository ..|> ExamInterface
+ExamRepository --> Exam
+Exam --> Course
+Exam --> SchoolClass
+
+SectionController --> UserRepository : getTeacherByClassId()
+
+@enduml

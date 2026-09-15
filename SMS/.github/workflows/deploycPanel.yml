@@ -1,0 +1,41 @@
+name: 🚀 Deploy SMS via FTP
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 🚚 Get latest repo codebase
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/vendor/**  
+            **/database/**
+            **/storage/**
+            **/out/**
+            **/tests/**
+            **/user_guides/**
+            **/.env
+            **/plantuml/**
+            **/.pdf
+            **/.sql
+            **/.md

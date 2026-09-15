@@ -1,0 +1,68 @@
+name: 🚀 Deploy NFME via FTP
+
+on:
+  push:
+    branches:
+      - main
+      - prd-nfme
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 🚚 Checkout code
+        uses: actions/checkout@v4
+
+      # =========================
+      # 🧪 TESTING DEPLOY (main)
+      # =========================
+      - name: 🚀 Deploy to tst
+        if: github.ref == 'refs/heads/main'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.TST_FTP_SERVER }}
+          username: ${{ secrets.TST_FTP_USERNAME }}
+          password: ${{ secrets.TST_FTP_PASSWORD }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/vendor/**  
+            **/database/TSQL/**
+            **/database/migrations/**
+            **/storage/**
+            **/tests/**
+            **/.env
+            **/.plantuml
+            **/.pdf
+            **/.sql
+            **/.md
+
+      # =========================
+      # 🚀 PRODUCTION DEPLOY
+      # =========================
+      - name: 🚀 Deploy to prd
+        if: github.ref == 'refs/heads/prd-nfme'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PRD_FTP_SERVER }}
+          username: ${{ secrets.PRD_FTP_USERNAME }}
+          password: ${{ secrets.PRD_FTP_PASSWORD }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/vendor/**  
+            **/database/TSQL/**
+            **/database/migrations/**
+            **/storage/**
+            **/tests/**
+            **/.env
+            **/.plantuml
+            **/.pdf
+            **/.sql
+            **/.md

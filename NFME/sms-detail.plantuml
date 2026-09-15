@@ -1,0 +1,122 @@
+@startuml
+!theme spacelab
+
+actor "Admin/Teacher/Student" as user
+
+' UI Layer
+user --> "Web UI (Blade Views)"
+
+' Application Layer
+package "Controllers" {
+  [MarkController]
+  [SectionController]
+  [RoutineController]
+  [CourseController]
+  [UserController]
+  [ExamController]
+}
+
+' Domain Layer
+package "Models" {
+  [User]
+  [Routine]
+  [Course]
+  [Section]
+  [Exam]
+  [Mark]
+  [AssignedTeacher]
+  [SchoolClass]
+}
+
+' Data Access Layer
+package "Repositories" {
+  [UserRepository]
+  [RoutineRepository]
+  [CourseRepository]
+  [SectionRepository]
+  [ExamRepository]
+  [MarkRepository]
+}
+
+package "Interfaces" {
+  interface "UserInterface"
+  interface "RoutineInterface"
+  interface "CourseInterface"
+  interface "SectionInterface"
+  interface "ExamInterface"
+  interface "MarkInterface"
+}
+
+' Relationships between layers
+"Web UI (Blade Views)" --> MarkController : submit marks, view marks
+"Web UI (Blade Views)" --> SectionController : manage sections
+"Web UI (Blade Views)" --> RoutineController : manage routines
+"Web UI (Blade Views)" --> CourseController : manage courses
+"Web UI (Blade Views)" --> UserController : manage users
+"Web UI (Blade Views)" --> ExamController : manage exams
+
+MarkController --> MarkRepository
+MarkRepository ..|> MarkInterface
+MarkRepository --> Mark
+Mark --> User : student_id
+Mark --> Exam
+Mark --> Course
+Mark --> Section
+Mark --> SchoolClass
+
+SectionController --> SectionRepository
+SectionRepository ..|> SectionInterface
+SectionRepository --> Section
+Section --> SchoolClass
+
+RoutineController --> RoutineRepository
+RoutineRepository ..|> RoutineInterface
+RoutineRepository --> Routine
+Routine --> Course
+Routine --> Section
+Routine --> SchoolClass
+Routine --> User : teacher_id
+
+CourseController --> CourseRepository
+CourseRepository ..|> CourseInterface
+CourseRepository --> Course
+Course --> SchoolClass
+
+UserController --> UserRepository
+UserRepository ..|> UserInterface
+UserRepository --> User
+User --> AssignedTeacher
+AssignedTeacher --> SchoolClass
+
+ExamController --> ExamRepository
+ExamRepository ..|> ExamInterface
+ExamRepository --> Exam
+Exam --> Course
+Exam --> SchoolClass
+
+' Database Layer
+database "MySQL DB" as db
+
+' Models to DB
+User --> db
+Routine --> db
+Course --> db
+Section --> db
+Exam --> db
+Mark --> db
+AssignedTeacher --> db
+SchoolClass --> db
+
+' Key Flows
+user -left-> "Web UI (Blade Views)" : interacts via browser
+"Web UI (Blade Views)" -down-> MarkController : submits marks
+MarkController -down-> MarkRepository : save marks
+MarkRepository -down-> Mark : create mark record
+Mark -down-> db : persist data
+
+"Web UI (Blade Views)" -down-> RoutineController : create/view timetable
+RoutineController -down-> RoutineRepository : save routine
+RoutineRepository -down-> Routine : create routine record
+Routine -down-> db : persist data
+
+@enduml

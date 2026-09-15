@@ -1,0 +1,42 @@
+name: 🚀 Deploy cms-api via FTP
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
+
+jobs:
+  web-deploy:
+    name: 🎉 Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 🚚 Get latest repo codebase
+        uses: actions/checkout@v4
+
+      - name: 📂 Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SERVER }}
+          username: ${{ secrets.USERNAME }}
+          password: ${{ secrets.PASSWORD }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/vendor/**  
+            **/database/TSQL/**
+            **/database/migrations/**
+            **/storage/**
+            **/postman_collection/**
+            **/scripts/**
+            **/tests/**
+            **/.env
+            **/.plantuml
+            **/.pdf
+            **/.sql
+            **/.md

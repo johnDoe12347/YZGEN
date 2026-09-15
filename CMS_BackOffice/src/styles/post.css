@@ -1,0 +1,27 @@
+.detail-rich-content {
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* TABLE */
+.detail-rich-content table {
+  border-collapse: collapse;
+  margin: 15px auto;
+  width: auto;
+}
+
+/* HEADER + CELL */
+.detail-rich-content th,
+.detail-rich-content td {
+  border: 1px solid #bfc5cc;
+  padding: 8px 10px;
+  text-align: left;
+  min-width: 62px;
+}
+
+/* HEADER */
+.detail-rich-content th {
+  font-weight: 700;
+  background: #f3f4f6;
+}

@@ -1,0 +1,30 @@
+export interface PageType {
+  id: number;
+  parent_id?: number | null;
+  menu_id: number | null;
+  menu_item_id?: number | null;
+  category_id: number;
+  slug: string;
+  route_url: string;
+  status?: string;
+  is_show_on_home?: boolean;
+  title_en: string;
+  title_my: string;
+  title_ch: string;
+  content_en: string;
+  content_my: string;
+  content_ch: string;
+  short_description_en: string;
+  short_description_my: string;
+  short_description_ch: string;
+  featured_mobile_image_left:  string | null;
+  featured_mobile_image_right:  string | null;
+  featured_desktop_image_left:  string | null;
+  featured_desktop_image_right: string | null;
+  video_url?: string | null;
+  youtube_video_url?: string | null;
+  template_no: string;
+  sort_order: number;
+  is_replace_preview: boolean;
+  bg_color:string;
+}
