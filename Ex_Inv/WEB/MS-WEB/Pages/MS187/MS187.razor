@@ -1,0 +1,213 @@
+﻿@page "/187"
+
+<h1 class="display-title">MASTER - 船社グループマスタ保守画面</h1>
+<div class="ms187 card">
+    <div class="shipping-line-list card-body">
+        <MudDataGrid T="ShippingLineGroupDataForGridView" Items="_shippingLineGroupGridViewList" @bind-SelectedItems="_selectedShippingLineGroupList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedShippingLineGroupDataRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+            <ToolBarContent>
+                <MudText>@CurrentSelectedShippingLineGroupDataCountLabel</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn />
+                <PropertyColumn Property="context => context.MainShippingLineCode" Title="親船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => context.SubShippingLineCode" Title="子船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+            </Columns>
+        </MudDataGrid>
+    </div>
+    <div class="msw-actbtn btn-area card-footer">
+        <button class="btn btn-primary redisplay-btn" @onclick="ShippingLineGroupLoadButton_OnClickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button class="btn btn-primary create-btn" @onclick="OpenCreateModalButton_OnClick">新規</button>
+            <button class="btn btn-primary update-btn" @onclick="OpenUpdateModalButton_OnClick" disabled="@(!CheckShippingLineGroupsSelected())">編集</button>
+            <button class="btn btn-primary delete-btn" @onclick="OpenDeleteConfirmationButton_OnClick" disabled="@(!CheckShippingLineGroupsSelected())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsCreateModal" OnClose="CloseCreateModal_OnClick">
+    <Header>
+        <h4 class="title">船社グループマスタ登録</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="shipping-line-grp-item">
+                    <label for="MS187_Detail_MainShippingCd" class="main-shipping-label">親船社</label>
+                    <select id="MS187_Detail_MainShippingCd" class="form-control main-shipping-select-item"
+                            style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(_updatedShippingLineGroup.MainShippingLineCode)) ; background-color: @_mainShippingLineCdBackColor"
+                            @bind=@_updatedShippingLineGroup.MainShippingLineCode>
+                        <option hidden>選択してください</option>
+                        @foreach (var shippingLine in _shippingLineList)
+                        {
+                            @if (shippingLine.ShippingCd != _updatedShippingLineGroup.SubShippingLineCode)
+                            {
+                                <option style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(shippingLine.ShippingCd))" value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="shipping-line-grp-item">
+                    <label for="MS187_Detail_SubShippingCd" class="sub-shipping-label">子船社</label>
+                    <select id="MS187_Detail_SubShippingCd" class="form-control sub-shipping-select-item"
+                            style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(_updatedShippingLineGroup.SubShippingLineCode)) ; background-color: @_subShippingLineCdBackColor"
+                            @bind=@_updatedShippingLineGroup.SubShippingLineCode>
+                        <option hidden>選択してください</option>
+                        @foreach (var shippingLine in _shippingLineList)
+                        {
+                            @if (shippingLine.ShippingCd != _updatedShippingLineGroup.MainShippingLineCode)
+                            {
+                                <option style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(shippingLine.ShippingCd))" value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS187_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="OpenCreateConfirmationModalButton_OnClickAsync">保存</button>
+            <button id="MS187_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="CloseCreateModal_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCreateConfirmationModal" OnClose="CloseCreateConfirmationModal_OnClick">
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoCreateButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseCreateConfirmationModal_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCreatedModal" OnClose="CloseCreatedModalButton_OnClick">
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseCreatedModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdateModal" OnClose="CloseUpdateModal_OnClick">
+    <Header>
+        <h4 class="title">船社グループマスタ編集</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="shipping-line-grp-item">
+                    <label for="MS187_Detail_MainShippingCd" class="main-shipping-label">親船社</label>
+                    <input id="MS187_Detail_MainShippingCd" class="form-control main-shipping-select-item" type="text" readonly
+                           style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(_updatedShippingLineGroup.MainShippingLineCode)) ; background-color: @_mainShippingLineCdBackColor"
+                           @bind=@_updatedShippingLineGroup.MainShippingLineCode />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="shipping-line-grp-item">
+                    <label for="MS187_Detail_SubShippingCd" class="sub-shipping-label">子船社</label>
+                    <select id="MS187_Detail_SubShippingCd" class="form-control sub-shipping-select-item"
+                            style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(_updatedShippingLineGroup.SubShippingLineCode)) ; background-color: @_subShippingLineCdBackColor"
+                            @bind=@_updatedShippingLineGroup.SubShippingLineCode>
+                        <option value="@_updatedShippingLineGroup.SubShippingLineCode">@_updatedShippingLineGroup.SubShippingLineCode</option>
+                        @foreach (var shippingLine in _shippingLineList)
+                        {
+                            @if (shippingLine.ShippingCd != _updatedShippingLineGroup.MainShippingLineCode)
+                            {
+                                <option style="@(_shippingLineList.CreateBackColorAndTextColorForHtmlStyle(shippingLine.ShippingCd))" value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS187_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="OpenUpdateConfirmationModalButton_OnClickAsync">保存</button>
+            <button id="MS187_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="CloseUpdateModal_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdateConfirmationModal" OnClose="CloseUpdateConfirmationModal_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">編集内容を保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoUpdateButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseUpdateConfirmationModal_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdatedModal" OnClose="CloseUpdatedModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">編集しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseUpdatedModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeleteConfirmationModal" OnClose="CloseDeleteConfirmationModal_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                選択した行を削除しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoDeleteButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseDeleteConfirmationModal_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeletedModal" OnClose="CloseDeletedModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">@(_deletedShippingLineGroupListForCount.Count)件、削除しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDeletedModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorModal" OnClose="CloseErrorModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errorMessage in _errorMessages)
+            {
+                <p>@errorMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

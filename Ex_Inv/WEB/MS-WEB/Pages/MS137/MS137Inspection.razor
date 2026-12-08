@@ -1,0 +1,405 @@
+﻿@page "/137Inspection"
+
+<div class="msw-area msw-area-menubtn">
+    <button id="MS137_Inspection_BtnShowContainerDamageRegistScreen" class="btn btn-primary msw-menubtn" @onclick="ShowContainerDamageRegisterScreenButton_OnClickAsync">コンテナダメージ登録</button>
+</div>
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <RadzenRadioButtonList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Change=@((args) => NewOrReprint_OnChangeAsync(args))>
+                    <Items>
+                        <RadzenRadioButtonListItem Text="新規" Value="0" />
+                        <RadzenRadioButtonListItem Text="再印刷" Value="1" />
+                    </Items>
+                </RadzenRadioButtonList>
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS137_Inspection_ContainerNoSearch" class="msw-sz-4">コンテナ番号</label>
+                <input id="MS137_Inspection_ContainerNoSearch" class="form-control msw-sz-7" style="background-color:@_inputContainerNoBackColor" type="text" maxlength="14" @bind="_inputContainerNo" />
+                <button id="MS137_Inspection_BtnClearContainer" class="btn btn-primary" @onclick="ClearContainerButton_OnClickAsync"><i class="bi bi-eraser-fill" /></button>
+                <button id="MS137_Inspection_BtnInquireContainer" class="btn btn-primary msw-actbtn" @onclick="InquireContainerButton_OnClickAsync">照会</button>
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS137_Inspection_PlacardNoSearch" class="msw-sz-5">プラカード番号</label>
+                <input id="MS137_Inspection_PlacardNoSearch" class="form-control msw-sz-7" maxlength="4" style="background-color:@_inputPlacardNoBackColor" type="text" @bind="_inputPlacardNo" />
+                <button id="MS137_Inspection_BtnClearPlacard" class="btn btn-primary" @onclick="ClearPlacardButton_OnClickAsync"><i class="bi bi-eraser-fill" /></button>
+                <button id="MS137_Inspection_BtnInquirePlacard" class="btn btn-primary msw-actbtn" @onclick="InquirePlacardButton_OnClickAsync">照会</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_OperatorCd" class="msw-sz-44">港運</label>
+                    <input id="MS137_Inspection_OperatorCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="_fgInspectionContainer.OperatorCd" />
+                    <input id="MS137_Inspection_OperatorNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="_fgInspectionContainer.OperatorNmJpn" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ImpOrExp" class="msw-sz-3">輸入/輸出</label>
+                    <input id="MS137_Inspection_ImpOrExp" class="form-control msw-sz-4" type="text" maxlength="1" readonly @bind="_fgInspectionContainer.ImpOrExp" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ShippingCd" class="msw-sz-44">船社</label>
+                    <input id="MS137_Inspection_ShippingCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="_fgInspectionContainer.ShippingCd" />
+                    <input id="MS137_Inspection_ShippingNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="_fgInspectionContainer.ShippingNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_VesselCd" class="msw-sz-44">本船</label>
+                    <input id="MS137_Inspection_VesselCd" class="form-control msw-sz-4" type="text" maxlength="10" readonly @bind="_fgInspectionContainer.VesselCd" />
+                    <input id="MS137_Inspection_VesselNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="_fgInspectionContainer.VesselNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ConsigneeNm" class="msw-sz-44">SHIPPER/CONSIGNEE</label>
+                    <input id="MS137_Inspection_ConsigneeNm" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="_fgInspectionContainer.ConsigneeNm" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_FreightformCd" class="msw-sz-44">実/空</label>
+                    <input id="MS137_Inspection_FreightformCd" class="form-control msw-sz-4" type="text" maxlength="3" readonly @bind="_fgInspectionContainer.FreightformCd" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ContainerSize" class="msw-sz-4">サイズ</label>
+                    <input id="MS137_Inspection_ContainerSize" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgInspectionContainer.ContainerSize" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ContainerType" class="msw-sz-4">タイプ</label>
+                    <input id="MS137_Inspection_ContainerType" class="form-control msw-sz-4" type="text" maxlength="4" readonly @bind="_fgInspectionContainer.ContainerType" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ContainerHeight" class="msw-sz-4">高さ</label>
+                    <input id="MS137_Inspection_ContainerHeight" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgInspectionContainer.ContainerHeight" />
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_GrossWeight" class="msw-sz-44">G/W(KG)</label>
+                    <input id="MS137_Inspection_GrossWeight" class="form-control msw-sz-4" type="text" maxlength="10" readonly @bind="_fgInspectionContainer.GrossWeight" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_SetReeferTemp" class="msw-sz-4">REEF温度</label>
+                    <input id="MS137_Inspection_SetReeferTemp" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgInspectionContainer.SetReeferTemp" />
+                </div>
+                <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;">
+                    <Items>
+                        <RadzenRadioButtonListItem Text="℃" Value="0" Disabled />
+                        <RadzenRadioButtonListItem Text="F" Value="1" Disabled />
+                    </Items>
+                </RadzenRadioButtonList>
+            </div>
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_AmountOfVentilation" class="msw-sz-4">ベンチレータ</label>
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="開度" Value="0" Disabled />
+                            <RadzenRadioButtonListItem Text="換気量" Value="1" Disabled />
+                        </Items>
+                    </RadzenRadioButtonList>
+                    <input id="MS137_Inspection_AmountOfVentilation" class="form-control msw-sz-4" type="text" maxlength="1" readonly @bind="_fgInspectionContainer.AmountOfVentilation" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_Remarks" class="msw-sz-44">REMARKS</label>
+                    <textarea id="MS137_Inspection_Remarks" class="form-control msw-sz-444m" maxlength="100" rows="3" readonly @bind="_fgInspectionContainer.Remarks"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ReceptionDt" class="msw-sz-5">引取受付時間</label>
+                    <input id="MS137_Inspection_ReceptionDt" class="form-control msw-sz-5" type="text" maxlength="11" readonly @bind="_fgInspectionContainer.ReceptionDt" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_VoyageNo" class="msw-sz-5">VOY</label>
+                    <input id="MS137_Inspection_VoyageNo" class="form-control msw-sz-5" type="text" maxlength="11" readonly @bind="_fgInspectionContainer.VoyageNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_RoutesCd" class="msw-sz-2">LINE</label>
+                    <input id="MS137_Inspection_RoutesCd" class="form-control msw-sz-5" type="text" maxlength="5" readonly @bind="_fgInspectionContainer.RoutesCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_DangerImdg" class="msw-sz-5">IMDG</label>
+                    <select id="MS137_Inspection_DangerImdg1" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerImdg1 != null ? _fgInspectionContainer.DangerImdg1 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerImdg2" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerImdg2 != null ? _fgInspectionContainer.DangerImdg2 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerImdg3" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerImdg3 != null ? _fgInspectionContainer.DangerImdg3 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerImdg4" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerImdg4 != null ? _fgInspectionContainer.DangerImdg4 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerImdg5" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerImdg5 != null ? _fgInspectionContainer.DangerImdg5 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_DangerUn" class="msw-sz-5">UN</label>
+                    <select id="MS137_Inspection_DangerUn1" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerUn1 != null ? _fgInspectionContainer.DangerUn1 : "選択してください")</option>
+                        @foreach (var msmUn in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                            {
+                                <option>@msmUn.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerUn2" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerUn2 != null ? _fgInspectionContainer.DangerUn2 : "選択してください")</option>
+                        @foreach (var msmUn in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                            {
+                                <option>@msmUn.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerUn3" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerUn3 != null ? _fgInspectionContainer.DangerUn3 : "選択してください")</option>
+                        @foreach (var msmUn in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                            {
+                                <option>@msmUn.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerUn4" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerUn4 != null ? _fgInspectionContainer.DangerUn4 : "選択してください")</option>
+                        @foreach (var msmUn in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                            {
+                                <option>@msmUn.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS137_Inspection_DangerUn5" class="form-select msw-combo msw-sz-4" disabled>
+                        <option hidden>@(_fgInspectionContainer.DangerUn5 != null ? _fgInspectionContainer.DangerUn5 : "選択してください")</option>
+                        @foreach (var msmUn in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                            {
+                                <option>@msmUn.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="MS137_Inspection_AsDryFlg" type="checkbox" disabled value="1" />
+                    <label for="MS137_Inspection_AsDryFlg" class="msw-sz-5">AS DRY</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_RemarksAdd" class="msw-sz-5">REMARKS(追加情報)</label>
+                    <textarea id="MS137_Inspection_RemarksAdd" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="_fgInspectionContainer.RemarksAdd"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_ContainerNo" class="msw-sz-4">コンテナ番号</label>
+                    <input id="MS137_Inspection_ContainerNo" class="form-control msw-sz-9" type="text" maxlength="14" readonly @bind="_fgInspectionContainer.ContainerNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_DamageCleanDiv" class="msw-sz-4">クリーニング</label>
+                    <input id="MS137_Inspection_DamageCleanDiv" class="form-control msw-sz-4 msw-center" type="text" readonly @bind="_fgInspectionContainer.DamageCleanDiv" />
+                </div>
+                <div class="msw-grp-item">
+                    <div class="msw-grp-item damage-info-list">
+                        <MudDataGrid Items="_fgInspectionContainerDamageList" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                            <Columns>
+                                <PropertyColumn Property="container => container.DamagePointDtlCd" Title="ダメージ場所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageSplitCd" Title="コンテナ分割コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamagePartsCd" Title="ダメージ部品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageContentsCd" Title="ダメージ内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageRemark" Title="Remark" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                <PropertyColumn Property="container => container.DamageRepairName" Title="仮修理区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                <PropertyColumn Property="container => container.DamageRepairCostName" Title="修理費用負担先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_GateRemark" class="msw-sz-4">REMARKS(ゲートアウト)</label>
+                    <input id="MS137_Inspection_GateRemark" class="form-control msw-sz-9" type="text" maxlength="80" style="background-color:@_gateRemarkBackColor" @bind="_fgInspectionContainer.GateRemark" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_CarrierJp" class="msw-sz-4">運送業者</label>
+                    <input id="MS137_Inspection_CarrierJp" class="form-control msw-sz-9" style="background-color: @_carrierJpBackColor" type="text" maxlength="50" @bind="_fgInspectionContainer.CarrierJp" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_Seal" class="msw-sz-4">SEAL</label>
+                    <input id="MS137_Inspection_Seal1" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_seal1BackColor" @bind="_fgInspectionContainer.Seal1" disabled="@_hidesNewButton" />
+                    <input id="MS137_Inspection_Seal2" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_seal2BackColor" @bind="_fgInspectionContainer.Seal2" disabled="@_hidesNewButton" />
+                    <input id="MS137_Inspection_Seal3" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_seal3BackColor" @bind="_fgInspectionContainer.Seal3" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_Reseal" class="msw-sz-4">RESEAL</label>
+                    <input id="MS137_Inspection_Reseal1" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_reseal1BackColor" @bind="_fgInspectionContainer.Reseal1" disabled="@_hidesNewButton" />
+                    <input id="MS137_Inspection_Reseal2" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_reseal2BackColor" @bind="_fgInspectionContainer.Reseal2" disabled="@_hidesNewButton" />
+                    <input id="MS137_Inspection_Reseal3" class="form-control msw-sz-6" type="text" maxlength="15" style="background-color:@_reseal3BackColor" @bind="_fgInspectionContainer.Reseal3" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_HandOverSealNo" class="msw-sz-4">渡しシール</label>
+                    <input id="MS137_Inspection_HandOverSealNo1" class="form-control msw-sz-6" type="text" maxlength="15" readonly @bind="_fgInspectionContainer.HandOverSealNo1" />
+                    <input id="MS137_Inspection_HandOverSealNo2" class="form-control msw-sz-6" type="text" maxlength="15" readonly @bind="_fgInspectionContainer.HandOverSealNo2" />
+                    <input id="MS137_Inspection_HandOverSealNo3" class="form-control msw-sz-6" type="text" maxlength="15" readonly @bind="_fgInspectionContainer.HandOverSealNo3" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_Inspection_UserNm" class="msw-sz-4">担当者</label>
+                    <input id="MS137_Inspection_UserNm" class="form-control msw-sz-6" style="background-color: @_inputUserNameBackColor" type="text" maxlength="30" @bind="_fgInspectionContainer.UserNm" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area msw-area-actbtn">
+    <button id="MS137_Inspection_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync" hidden="@_hidesNewButton">保存</button>
+    <button id="MS137_Inspection_BtnReprint" class="btn btn-primary msw-actbtn" @onclick="ReprintEirButton_OnClickAsync" hidden="@_hidesReprintButton">EIR再印刷</button>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDamageRegistModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナダメージ登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS032 RequestContainerInfoId="@Convert.ToInt32(_fgInspectionContainer.ContainerInfoId)"></MS032>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn " @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>@_errorTitle</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

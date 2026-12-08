@@ -1,0 +1,47 @@
+﻿.shipping-line-list {
+    overflow-y: auto;
+    height: 488px;
+}
+
+.btn-area {
+    text-align: right;
+}
+
+.shipping-line-grp-item {
+    display: flex;
+    margin: 10px;
+}
+
+.main-shipping-label,
+.sub-shipping-label {
+    font-weight: bold;
+    margin-top: 8px;
+    margin-left: 30px;
+    width: 100px;
+}
+
+.main-shipping-select-item,
+.sub-shipping-select-item {
+    width: 200px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+
+.redisplay-btn,
+.create-btn,
+.update-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn {
+    width: 130px;
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.msw-actbtn {
+    display: flex;
+    justify-content: flex-end;
+}

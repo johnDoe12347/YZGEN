@@ -1,0 +1,71 @@
+﻿.terminal-list-area {
+    margin: 4px;
+    overflow: hidden;
+}
+
+.table-contents {
+    white-space: nowrap;
+}
+
+.btn-area {
+    text-align: right;
+}
+
+.terminal-setting-grp {
+    display: flex;
+    margin: 10px;
+}
+
+.terminal-setting-item {
+    display: flex;
+    margin-right: 20px;
+}
+
+.terminal-code-label,
+.owner-ship-name-label,
+.terminal-name-jpn-label,
+.terminal-type-name-label,
+.operator-code-label,
+.bonded-area-code-label,
+.port-code-label {
+    font-weight: bolder;
+    margin-top: 5px;
+    width: 120px;
+}
+
+.input-terminal-code,
+.input-terminal-name-jpn,
+.input-bonded-area-code {
+    width: 250px;
+}
+
+.select-owner-ship-name-item,
+.select-terminal-type-name-item,
+.select-operator-code-item,
+.select-port-code-item {
+    width: 250px;
+}
+
+.modal-btn-area {
+    text-align: center;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.reload-btn,
+.regist-btn,
+.update-btn,
+.remove-btn,
+.save-btn,
+.cancel-btn {
+    width: 130px;
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.msw-actbtn {
+    display: flex;
+    justify-content: flex-end;
+}

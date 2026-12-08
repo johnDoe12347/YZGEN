@@ -1,0 +1,22 @@
+﻿.permission-register-grp {
+    display: flex;
+    margin: 10px
+}
+
+.permission-no-label,
+.permission-date-label {
+    width: 180px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.permission-no-text-field,
+.permission-date-item {
+    height: 37px;
+    width: 200px;
+    border: 1px solid #ced4da;
+}
+
+.btn-area {
+    text-align: center;
+}

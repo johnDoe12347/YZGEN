@@ -1,0 +1,50 @@
+﻿@page "/090"
+
+<h1 class="display-title">MASTER - ユーザーマスタ保守画面</h1>
+<div class="ms090 card">
+    <div class="ms090-user-list card-body">
+        <MudDataGrid T="User" Items="_users" @bind-SelectedItems="_selectedUsers" RowStyleFunc="GetSelectedUserFunctionRowStyle" Height="350px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+            <ToolBarContent>
+                <MudText>@CurrentSelectedUserDataCountLabel</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn />
+                <PropertyColumn Property="context => context.Name" Title="ユーザー名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                <PropertyColumn Property="context => _userGroups.FindUserGroupName(context.Group)" Title="グループ名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                <PropertyColumn Property="context => context.OperatorCode.Value" Title="港運業者コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => GetAuthorityNameByAuthorityType(context.FunctionAuthorities.MsAuthority)" Title="使用権限MS" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => GetAuthorityNameByAuthorityType(context.FunctionAuthorities.YpAuthority)" Title="使用権限YP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => GetAuthorityNameByAuthorityType(context.FunctionAuthorities.GateAuthority)" Title="使用権限GATE" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => GetAuthorityNameByAuthorityType(context.FunctionAuthorities.VpAuthority)" Title="使用権限VP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => GetAuthorityNameByAuthorityType(context.FunctionAuthorities.YoAuthority)" Title="使用権限YO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+            </Columns>
+        </MudDataGrid>
+    </div>
+    <div class="ms090-buttons card-footer">
+        <button class="btn btn-primary" @onclick="ReloadButton_OnClickAsync">再表示</button>
+        @if (_operatingUser.IsAdministrator(this))
+        {
+            <button class="btn btn-primary" @onclick="CreateModalDisplayButton_OnClick">新規</button>
+            <button class="btn btn-primary" @onclick="UpdateModalDisplayButton_OnClick" disabled="@(!CheckUsersSelected())">編集</button>
+            <button class="btn btn-primary" @onclick="DeleteModalDisplayButton_OnClick" disabled="@(!CheckUsersSelected())">削除</button>
+        }
+    </div>
+</div>
+
+<UserEditModal @bind-IsDisplayed="_showsEditModal" EditedUser="_editedUser" OperatingUser="_operatingUser" OnClose="async () => await LoadCurrentUserDataAsync()" />
+<UserDeleteModal @bind-IsDisplayed="_showsDeleteModal" DeletedUsers="_selectedUsers.ToList()" OperatingUser="_operatingUser" OnClose="async () => await LoadCurrentUserDataAsync()"></UserDeleteModal>
+
+<ModalComponent IsDisplayed="ShowsErrorModal()" OnClose="ErrorModalCloseButton_OnClick">
+    <Header>エラー</Header>
+    <Body>
+        <div class="error-messages">
+            @foreach (var message in _errorMessages)
+            {
+                <div>@message</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="ErrorModalCloseButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

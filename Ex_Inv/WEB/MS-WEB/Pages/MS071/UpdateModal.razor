@@ -1,0 +1,227 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<ModalComponent Size="ModalSize.ExLarge" IsDisplayed="ShowsUpdateModal" OnClose="CloseUpdateModalButton_OnClick">
+    <Header>
+        <span>船社マスタ編集</span>
+    </Header>
+    <Body>
+        <div class="ms071-detail">
+            <div class="shipping-line-setting-area card">
+                <div class="card-body">
+                    <div class="shipping-line-setting-grp">
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_ShippingCd" class="shipping-code-label">船社コード</label>
+                            <input id="MS071_Detail_ShippingCd" class="form-control shipping-code-input"
+                                   inert  style="background-color:@(DefaultColor.DisabledColor);"
+                                   type="text" maxlength="5" @bind="ShippingLine.ShippingCd" />
+                        </div>
+                    </div>
+                    <div class="shipping-line-setting-grp">
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_ShippingNmEng" class="shipping-name-eng-label">船社名（英）</label>
+                            <input id="MS071_Detail_ShippingNmEng" class="form-control shipping-name-eng-input" type="text" maxlength="50"
+                                   style="background-color:@_shippingNmEngBackColor;" @bind="ShippingLine.ShippingNmEng" />
+                        </div>
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_ShippingNmJpn" class="shipping-name-jpn-label">船社名（日）</label>
+                            <input id="MS071_Detail_ShippingNmJpn" class="form-control shipping-name-jpn-input" type="text" maxlength="50"
+                                   @bind="ShippingLine.ShippingNmJpn" />
+                        </div>
+                    </div>
+                    <div class="shipping-line-setting-grp">
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_NaccsCd" class="naccs-code-label">NACCSコード</label>
+                            <input id="MS071_Detail_NaccsCd" class="form-control naccs-code-input" type="text" maxlength="8"
+                                   style="background-color:@_naccsCdBackColor;" @bind="ShippingLine.NaccsCd" />
+                        </div>
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_Color" class="shipping-color-label">色設定</label>
+                            <input inert disabled id="MS071_Detail_Color" class="form-control shipping-color-input" type="text" value="Text" style=@($"color: {ShippingLine.TextColor}; background-color: {ShippingLine.BackColor};") />
+                            @*テキストカラー*@
+                            <span class="shipping-color-item">
+                                <input id="MS071_Detail_TextColor" class="form-control-color" type="color" @bind="ShippingLine.TextColor" />
+                                <button id="MS071_Detail_BtnTextColor" class="btn btn-primary text-color-btn" type="button" onclick="document.getElementById('MS071_Detail_TextColor').click()"><i class="bi bi-file-earmark-font" /></button>
+                            </span>
+                            @*バックカラー*@
+                            <span class="shipping-color-item">
+                                <input id="MS071_Detail_BackColor" class="form-control-color" type="color" @bind="ShippingLine.BackColor" />
+                                <button id="MS071_Detail_BtnBackColor" class="btn btn-primary back-color-btn" type="button" onclick="document.getElementById('MS071_Detail_BackColor').click()"><i class="bi bi-file-earmark-font-fill" /></button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="shipping-line-setting-grp">
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_AdminAddress" class="admin-address-label">管理者住所</label>
+                            <textarea id="MS071_Detail_AdminAddress" class="form-control adminAddress-textarea" maxlength="200" rows="2"
+                                      style="background-color:@_adminAddressBackColor;" @bind="ShippingLine.AdminAddress"></textarea>
+                        </div>
+                    </div>
+                    <div class="shipping-line-setting-grp">
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_NmOfRepresentative" class="name-of-representative-label">氏名又は名称</label>
+                            <input id="MS071_Detail_NmOfRepresentative" class="form-control name-of-representative-input" type="text" maxlength="50"
+                                   style="background-color:@_nmOfRepresentativeBackColor;" @bind="ShippingLine.NmOfRepresentative" />
+                        </div>
+                        <div class="shipping-line-setting-item">
+                            <label for="MS071_Detail_DefaultReturnPlaceCd" class="default-return-place-cd-label">返却先</label>
+                            <input list="MS071_Detail_DefaultReturnPlaceCd" class="form-control default-return-place-cd-input" type="text" maxlength="5"
+                                   style="background-color:@_numberOfFreetimeDaysBackColor;" @bind="ShippingLine.DefaultReturnPlaceCd" />
+                            <datalist id="MS071_Detail_DefaultReturnPlaceCd">
+                                @foreach (var terminal in _msmTerminals)
+                                {
+                                    <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                                }
+                            </datalist>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="shipping-line-setting-area card">
+            <div class="card-header">ディテンション設定</div>
+            <div class="card-body">
+                <div class="shipping-line-setting-grp">
+                    <div class="shipping-line-setting-item">
+                        <label class="dt-container-size-label">サイズ</label>
+                        <select class="form-select select-dt-container-size-item" style="background-color:@_containerSizeBackColor;" @bind="_inputContainerSize">
+                            <option hidden>選択してください</option>
+                            @foreach (var containerSizeCode in _containerSizeCodes)
+                            {
+                                <option value="@containerSizeCode">@containerSizeCode</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="shipping-line-setting-item">
+                        <label class="dt-container-type-label">タイプ</label>
+                        <select class="form-select select-dt-container-type-item" style="background-color:@_containerTypeBackColor;" @bind="_inputContainerType">
+                            <option hidden>選択してください</option>
+                            @foreach (var containerTypeCode in _containerTypeCodes)
+                            {
+                                <option value="@containerTypeCode">@containerTypeCode</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="shipping-line-setting-grp">
+                    <div class="shipping-line-setting-item">
+                        <label class="dt-free-time-reckoning-date-label">DT Free起算日</label>
+                        <select class="form-select select-dt-free-time-reckoning-date-item" style="background-color:@_freetimeStartPointTypeBackColor;" @bind="_inputFreetimeStartPointType">
+                            <option hidden>選択してください</option>
+                            @foreach (var freeTimeStartPoint in FreeTimeStartPointEnum.AllFreetimeStartPoints)
+                            {
+                                <option value="@freeTimeStartPoint.Type">@freeTimeStartPoint.DisplayName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="shipping-line-setting-item">
+                        <label class="dt-free-time-label">DT Free日数</label>
+                        <input class="form-control dt-free-time-days-label"
+                               type="number" min="1" maxlength="9999" style="background-color:@_numberOfFreetimeDaysBackColor;" @bind="_inputNumberOfFreetimeDays" />
+                    </div>
+                    <div class="shipping-line-setting-item">
+                        <input id="dt_holiday_checkbox" class="dt-holiday-checkbox" type="checkbox" @bind="_inputIsNotCountedIncludingPublicHolidays" />
+                        <label for="dt_holiday_checkbox" class="dt-holiday-flg-label">祝日含まない</label>
+                        <input id="dt_saturday_checkbox" class="dt-saturday-checkbox" type="checkbox" @bind="_inputIsNotCountedIncludingSaturdays" />
+                        <label for="dt_saturday_checkbox" class="dt-saturday-flg-label">土曜含まない</label>
+                        <input id="dt_sunday_checkbox" class="dt-sunday-checkbox" type="checkbox" @bind="_inputIsNotCountedIncludingSundays" />
+                        <label for="dt_sunday_checkbox" class="dt-sunday-flg-label">日曜含まない</label>
+                    </div>
+                </div>
+                <div class="detension-setting-btn-grp">
+                    <button class="btn btn-primary add-detension-btn" type="button" @onclick="AddDetensionSettingButton_OnClickAsync"><i class="bi bi-plus-lg button-icon" /></button>
+                    <button class="btn btn-primary remove-detension-btn" type="button" @onclick="RemoveDetensionSettingButton_OnClick"><i class="bi bi-dash-lg button-icon" /></button>
+                    <button class="btn btn-primary remove-detension-btn" type="button" @onclick="UpdateDetensionSettingButton_OnClick"><i class="oi oi-check button-icon" /></button>
+                </div>
+                <div class="shipping-line-setting-grp">
+                    <MudDataGrid T="MsmDetensionSetting" Items="DetensionSettingsForGridView" SelectedItems="_selectedDetensionSettings" RowClick="DetensionSettingsTable_SelectedItemListRowClick" Height="150px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="detensionSettings => detensionSettings.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="detensionSettings => detensionSettings.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="detensionSettings => SelectFreeTimeStartPointDisplayName(detensionSettings.FreetimeStartPointType)" Title="DT Free起算日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="detensionSettings => detensionSettings.NumberOfFreetimeDays" Title="DT Free日数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                            <PropertyColumn Property="detensionSettings => detensionSettings.IsNotCountedIncludingPublicHolidays" Title="祝日含まない" HeaderStyle="@ListStyle.Column.Minimum">
+                                <CellTemplate>
+                                    <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsNotCountedIncludingPublicHolidays" />
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="detensionSettings => detensionSettings.IsNotCountedIncludingSaturdays" Title="土曜含まない" HeaderStyle="@ListStyle.Column.Minimum">
+                                <CellTemplate>
+                                    <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsNotCountedIncludingSaturdays" />
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="detensionSettings => detensionSettings.IsNotCountedIncludingSundays" Title="日曜含まない" HeaderStyle="@ListStyle.Column.Minimum">
+                                <CellTemplate>
+                                    <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsNotCountedIncludingSundays" />
+                                </CellTemplate>
+                            </PropertyColumn>
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+        </div>
+        <div class="shipping-line-setting-area card">
+            <div class="card-body">
+                <div class="shipping-line-setting-grp">
+                    <div class="shipping-line-setting-item">
+                        <input id="scac_code_checkbox" class="scac-code-checkbox" type="checkbox" @bind="ShippingLine.IsRequiredOutputEdiWithoutScacCode" />
+                        <label for="scac_code_checkbox" class="scac-code-label">EDI出力時にSCACコードを除外する</label>
+                    </div>
+                </div>
+                <div class="shipping-line-setting-grp">
+                    <div class="shipping-line-setting-item">
+                        <input id="codeco_and_coarri_auto-sending_checkbox" class="codeco-and-coarri-auto-sending-checkbox" type="checkbox" @bind="ShippingLine.IsRequiredAutoCodecoAndCoarriSending" />
+                        <label for="codeco_and_coarri_auto-sending_checkbox" class="codeco-and-coarri-auto-sending-label">次の時間ごとに自動送信を行う</label>
+                        <input class="codeco-sending-time-interval-input" type="time"
+                               readonly="@(!ShippingLine.IsRequiredAutoCodecoAndCoarriSending)" @bind="ShippingLine.AutoCodecoAndCoarriSendingInterval">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="OpenConfirmationModalButton_OnClick">保存</button>
+        <button class="btn btn-primary" @onclick="CloseUpdateModalButton_OnClick">キャンセル</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="UpdateShippingLineButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

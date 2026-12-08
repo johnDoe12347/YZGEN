@@ -1,0 +1,118 @@
+﻿@page "/194/{MasterPortSchedule}/{User}"
+@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms194">
+    <div class="card setting-area">
+        <div class="card-body">
+            <div class="setting-grp">
+                <div class="setting-item">
+                    <label class="shipping-label">船社</label>
+                    <select class="form-select shipping-select-item" style="@SetShippingCodeSelectBoxColor()" disabled="@IsSelectingPortSchedule()" @bind="_settings.ShippingCode">
+                        <option hidden>@(_settings.ShippingCode ?? "選択してください")</option>
+                        @foreach (var shippingLine in _shippingLines)
+                        {
+                            <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};")
+                                    value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <input class="form-control shipping-nm-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_shippingLines.FindShippingNmEngByShippingCd(_settings.ShippingCode)" />
+                </div>
+            </div>
+            <div class="setting-grp">
+                <div class="setting-item">
+                    <label class="import-voyage-no-label">輸入VOY</label>
+                    <input class="form-control import-voyage-no-input" type="text" maxlength="15" @bind="_settings.LocalImpVoyageNo" />
+                </div>
+                <div class="setting-item">
+                    <label class="export-voyage-no-label">輸出VOY</label>
+                    <input class="form-control export-voyage-no-input" type="text" maxlength="15" @bind="_settings.LocalExpVoyageNo" />
+                </div>
+            </div>
+            <div class="body-btn-area">
+                <button type="button" class="btn btn-primary plus-btn" disabled="@IsSelectingPortSchedule()" @onclick="AddButton_OnClick">
+                    <span class="oi oi-plus" />
+                </button>
+                <button type="button" class="btn btn-primary check-btn" disabled="@(!IsSelectingPortSchedule())" @onclick="EditButton_OnClick">
+                    <i class="oi oi-check"></i>
+                </button>
+                <button type="button" class="btn btn-primary minus-btn" disabled="@(!IsSelectingPortSchedule())" @onclick="OpenRemoveConfirmationModalButton_OnClick">
+                    <span class="oi oi-minus" />
+                </button>
+            </div>
+            <div class="portschedule-list">
+                <MudDataGrid T="MstPortschedule" Items="_portSchedules" SelectedItems="_selectPortSchedule" RowClick="PortScheduleLine_RowClick" Height="150px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <Columns>
+                        <PropertyColumn Property="portSchedules => portSchedules.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="portSchedules => _shippingLines.FindShippingNmEngByShippingCd(portSchedules.ShippingCd)" Title="船社(英)" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="portSchedules => portSchedules.LocalImpVoyageNo" Title="輸入VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="portSchedules => portSchedules.LocalExpVoyageNo" Title="輸出VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </div>
+    <div class="footer-btn-area">
+        <button class="btn btn-primary save-btn" @onclick="OpenSaveConfirmationModalButton_OnClick">登録</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseSaveConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button class="btn btn-primary" @onclick="RegistrationButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseSaveConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsRemoveConfirmationModal" OnClose="CloseRemoveConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">選択した行を削除します。<br>よろしいですか？ </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button class="btn btn-primary" @onclick="RemoveButton_OnClick">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseRemoveConfirmationModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

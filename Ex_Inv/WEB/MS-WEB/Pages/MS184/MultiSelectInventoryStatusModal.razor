@@ -1,0 +1,47 @@
+﻿<ModalComponent IsDisplayed="ShowsSelectModal" Size=ModalSize.Medium OnClose="@(async () => await CancelSelectButton_OnClickAsync())">
+    <Header>
+        <div>ステータスを選択してください</div>
+    </Header>
+
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <SelectableTable Source="_inventoryStatusList" @bind-SelectedItemList="_selectedInventoryStatusList" RowSelectionMode="RowSelectionMode.Multiple">
+                        <Header>
+                        </Header>
+                        <RowTemplate>
+                            <td>@context.Code</td>
+                        </RowTemplate>
+                    </SelectableTable>
+                </div>
+            </div>
+        </div>
+    </Body>
+
+    <Footer>
+        <div class="modal-footer-contents">
+            <button class="btn btn-primary save-btn" @onclick="@(async () => await DecideSelectButton_OnClickAsync())">決定</button>
+            <button class="btn btn-primary save-btn" @onclick="@SelectOutOfManagementItemsButton_OnClick">管理切れ</button>
+            <button class="btn btn-secondary cancel-btn" @onclick="@DeselectAllItemsButton_OnClick">全解除</button>
+            <button class="btn btn-secondary cancel-btn" @onclick="async () => await CancelSelectButton_OnClickAsync()">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

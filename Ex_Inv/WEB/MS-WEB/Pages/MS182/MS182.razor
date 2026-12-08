@@ -1,0 +1,198 @@
+﻿@page "/182/{PortScheduleId:int?}"
+@using MS_WEB.Shared.Components.MsInputFile
+
+<h1 class="display-title">CONTAINER - ステータス変更画面</h1>
+<div class="MS182">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS182_VesselCd" class="label-name">本船</label>
+                    <input list="MS182_VesselCd" class="select-vessel-code" type="text"
+                           style="@VesselCodeStyle(_selectedVessel)"
+                           value="@_selectedVessel?.VesselCd" @onchange="SelectVessel_OnChange" />
+                    <datalist id="MS182_VesselCd">
+                        @foreach (var vessel in _vesselList)
+                        {
+                            <option value=@vessel.VesselCd style=@VesselCodeStyle(vessel)>
+                                @vessel.VesselCd
+                            </option>
+                        }
+                    </datalist>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182_ImpVoyageNo" class="label-name">輸入VOY</label>
+                    <select id="MS182_ImpVoyageNo" class="form-select" style="background-color:@_importBackColor" value="@_selectedImportVoyage" @onchange="SelectImportVoyage_OnChange">
+                        <option hidden>@(_selectedImportVoyage is null ? "指定なし" : _selectedImportVoyage)</option>
+                        <option value="">指定なし</option>
+                        @foreach (var impVoyageNo in SelectImpVoyageNos(_portscheduleList))
+                        {
+                            @*style =@($"color: {portschedule.TextColorImp.OrDefaultTextColor()}; background-color: {portschedule.BackColorImp.OrDefaultBackColor()};")*@
+                            <option value="@impVoyageNo">
+                                @impVoyageNo
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182_ExpVoyageNo" class="label-name">輸出VOY</label>
+                    <select id="MS182_ExpVoyageNo" class="form-select" style="background-color:@_exportVoyageBackColor" value="@_selectedExportVoyage" @onchange="SelectExportVoyage_OnChange">
+                        <option hidden>@(_selectedExportVoyage is null ? "指定なし" : _selectedExportVoyage)</option>
+                        <option value="">指定なし</option>
+                        @foreach (var expVoyageNo in SelectExpVoyageNos(_portscheduleList))
+                        {
+                            @*style=@($"color: {portschedule.TextColorExp.OrDefaultTextColor()}; background-color: {portschedule.BackColorExp.OrDefaultBackColor()};")*@
+                            <option value="@expVoyageNo">
+                                @expVoyageNo
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182_ShippingCd" class="label-name">船社</label>
+                    <select id="MS182_ShippingCd" class="form-select" @bind="_selectedShippindCd">
+                        <option hidden>@(_selectedShippindCd is null ? "指定なし" : _selectedShippindCd)</option>
+                        <option value="">指定なし</option>
+                        @foreach (var shippingLine in _shippingLineList)
+                        {
+                            <option value="@shippingLine.ShippingCd">
+                                @shippingLine.ShippingCd
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS182_Status" class="label-name">ステータス</label>
+                    <select id="MS182_Status" class="form-select" @bind="_selectedStatus">
+                        <option value="">指定なし</option>
+                        <option value="1">管理内</option>
+                        <option value="2">管理切れ</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182_BlNo" class="label-name">B/L No.</label>
+                    <input id="MS182_BlNo" class="form-control" style="background-color:@_blNoBackColor" type="text" maxlength=35 @bind="_editedBlNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182_BookingNo" class="label-name">Booking No.</label>
+                    <input id="MS182_BookingNo" class="form-control" style="background-color:@_bookingNoBackColor" type="text" maxlength=35 @bind="_editedBookingNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS182ContainerNo" class="label-name">コンテナNo.</label>
+                    <input id="MS182ContainerNo" class="form-control" style="background-color:@_containerNoBackColor" type="text" @bind="_editedContainerNo" />
+                </div>
+                <div class="ms182-last-column">
+                    <button id="MS182_BtnSearch" class="btn btn-primary" @onclick="async () => await SearchButton_OnClickAsync()">
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                        検索
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <MsInputFile DisplayName="EXCEL読込" LabelStyle="width: 120px;" OnChange="async (e) => await ReadExcel_OnChangeAsync(e)" />
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">コンテナリスト</div>
+        <div class="card-body">
+            <MudDataGrid Items="_statusChangeContainerList" @bind-SelectedItems="_selectedContainerList" Height="540px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true">
+                <ToolBarContent>
+                    <MudText>@_currentSelectedContainerCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="x => x.MstContainer.ContainerNo" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="x => x.MstContainer.ContainerSize" Title="SZ" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="x => x.MstContainer.ContainerType" Title="TP" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="x => x.MstContainer.FreightformCd" Title="F/E" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="x => x.VesselCode" Title="本船" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="x => x.ImpVoyageNo" Title="輸入VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="x => x.ExpVoyageNo" Title="輸出VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="x => x.BlNo" Title="B/L No." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="x => x.BookingNo" Title="Booking No." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="x => x.MstContainer.InventoryStatus" Title="インベントリステータス" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="x => x.Damage.Status" Title="ダメージステータス" CellStyle="@ListStyle.Cell.TextCenter">
+                            <CellTemplate>
+                                <MudSelect @bind-Value="context.Item.Damage" ToStringFunc="x => x?.Status" Margin="Margin.Dense" Dense="true">
+                                    <MudSelectItem Value="@(new ContainerDamage("D", context.Item.Damage.Rank))" />
+                                    <MudSelectItem Value="@(new ContainerDamage("S", context.Item.Damage.Rank))" />
+                                    <MudSelectItem Value="@(new ContainerDamage("U", context.Item.Damage.Rank))" />
+                                </MudSelect>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.Damage.Rank" Title="ダメージランク">
+                            <CellTemplate>
+                                <MudSelect @bind-Value="context.Item.Damage" ToStringFunc="x => x?.Rank" Margin="Margin.Dense" Dense="true">
+                                    <MudSelectItem Value="@(new ContainerDamage(context.Item.Damage.Status,"A"))" />
+                                    <MudSelectItem Value="@(new ContainerDamage(context.Item.Damage.Status,"B"))" />
+                                    <MudSelectItem Value="@(new ContainerDamage(context.Item.Damage.Status,"C"))" />
+                                    <MudSelectItem Value="@(new ContainerDamage(context.Item.Damage.Status,"D"))" />
+                                    <MudSelectItem Value="@(new ContainerDamage(context.Item.Damage.Status,"E"))" />
+                                </MudSelect>
+                            </CellTemplate>
+                        </PropertyColumn>
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS182_BtnDeleteLatestWorkResult" class="btn btn-primary" @onclick="ShowConfirmationDeleteLatestWorkResultModalButton_OnClickAsync">最新実績削除</button>
+            <button id="MS182_BtnChangeInventryStatus" class="btn btn-primary" @onclick="ShowChangeInventoryStatusModalButton_OnClickAsync">インベントリーステータス変更</button>
+            <button id="MS182_BtnSave" class="btn btn-primary" @onclick="async () => await CommitChangeContainerDamageButton_OnClickAsync()">ダメージ保存</button>
+        </div>
+    </div>
+
+    <ChangeInventoryStatusModal User="_user" @bind-IsDisplayed="_showsChangeInventoryStatusModal" StatusChangeContainerList="_selectedContainerList.ToList()" OnSave="async () => await ChangeInventoryStatus_OnSave()" />
+
+    <ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+        <Header>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">最新の実績を削除しますか？（ステータス：@SelectedInventoryStatus()）</div>
+            </div>
+        </Body>
+        <Footer>
+            <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="async () => await YesButton_OnClickAsync()">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+            </div>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClick">
+        <Header>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">保存しました。</div>
+            </div>
+        </Body>
+        <Footer>
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClick">OK</button>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent IsDisplayed="@ShowsErrorModal()" OnClose="CloseErrorModalButton_OnClick">
+        <Header>
+            <span>エラー</span>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal"
+                               ContainerNumbers="_checkDigitErrorContainerNumbers"
+                               OnAfterClosed="async () => await ContinueExcelLoadingAsync()" />

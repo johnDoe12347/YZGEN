@@ -1,0 +1,60 @@
+﻿@page "/071"
+
+<h1 class="display-title">MASTER - 船社マスタ保守画面</h1>
+<div class="ms071">
+    <div class="btn-area">
+        <button id="MS071_BtnShippingGrp" class="btn btn-primary shipping-grp-btn" @onclick="OpenShippingLineGroupMasterScreenButton_OnClick">船社グループ</button>
+    </div>
+    <div class="shipping-line-list-area card">
+        <div class="card-body">
+            <div class="table-contents">
+                <MudDataGrid Items="_shippingLines" @bind-SelectedItems="_selectedShippingLines" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <ToolBarContent>
+                        <MudText>@CurrentSelectedShippingLinesCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingCd" Title="船社コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingNmEng" Title="船社名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingNmJpn" Title="船社名（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.NaccsCd" Title="NACCSコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.TextWithBackgroundColor" Title="色" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingLineCellStyleFunc" />
+                        <PropertyColumn Property="shippingLine => shippingLine.AdminAddress" Title="管理者住所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.NmOfRepresentative" Title="氏名又は名称" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.DefaultReturnPlaceCd" Title="返却先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS071_BtnReload" class="btn btn-primary reload-btn" @onclick="ReloadButton_OnClickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS071_BtnShowShippingLinesRegistScreen" class="btn btn-primary regist-btn" @onclick="OpenCreationModalButton_OnClick">新規</button>
+            <button id="MS071_BtnShowShippingLinesUpdateScreen" class="btn btn-primary update-btn" @onclick="OpenUpdateModalButton_OnClickAsync" disabled="@(!CheckVesselsSelected())">編集</button>
+            <button id="MS071_BtnRemove" class="btn btn-primary remove-btn" @onclick="OpenDeleteConfirmationButton_OnClick" disabled="@(!CheckVesselsSelected())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<CreationModal @bind-ShowsCreationModal="_showsShippingLineCreationModal" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+<UpdateModal @bind-ShowsUpdateModal="_showsShippingLineUpdateModal" ShippingLine="_selectedShippingLine" DetensionSettingsForGridView="_detensionSettingsForGridView" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+<DeleteConfirmationModal @bind-ShowsDeleteConfirmationModal="_showsrShippingLineDeleteConfirmationModal" ShippingLines="_selectedShippingLines" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />

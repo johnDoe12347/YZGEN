@@ -1,0 +1,140 @@
+﻿.search-area,
+.container-list-area {
+    margin: 4px;
+}
+
+.search-grp {
+    display: flex;
+    margin: 10px;
+}
+
+.container-list-grp {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.search-grp-item,
+.list-no-grp-item {
+    display: flex;
+}
+
+.booking-no-grp-item {
+    display: flex;
+    width: 820px;
+    flex-wrap: wrap;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.vessel-label,
+.freight-form-label,
+.list-no-label,
+.booking-no-label {
+    width: 110px;
+}
+
+.voyage-no-label,
+.shipping-label,
+.pol-label {
+    width: 110px;
+    margin-left: 10px
+}
+
+.reefer-label,
+.hazard-label,
+.over-size-label {
+    width: 80px;
+    margin-left: 100px;
+}
+
+.vessel-select-item {
+    width: 200px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.voyage-no-select-item,
+.shipping-select-item {
+    width: 175px;
+}
+
+.pol-input-item {
+    width: 175px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.list-no-text-field {
+    width: 200px;
+}
+
+.booking-no-text-field {
+    width: 200px;
+    margin-top: 5px;
+    margin-right: 5px;
+}
+
+.freight-form-select-item {
+    width: 120px;
+    margin-right: 50px;
+}
+
+.btn-area {
+    text-align: right;
+}
+
+.search-btn,
+.save-btn {
+    width: 120px;
+}
+
+.grouping-btn,
+.ungrouping-btn,
+.permission-no-register-btn,
+.work-end-date-register-btn,
+.coarri-send-btn {
+    width: 130px;
+    margin-left: 5px;
+}
+
+.table-contents {
+    overflow-y: auto;
+    white-space: nowrap;
+}
+
+.container-list {
+    height: 350px;
+    overflow: auto;
+}
+
+.column-list-no,
+.column-booking-no,
+.column-container-no,
+.column-size,
+.column-type,
+.column-freight-form,
+.column-reefer,
+.column-hazard,
+.column-over-size,
+.column-permission-no,
+.column-permission-date,
+.column-work-end-date,
+.column-coarri-send-date {
+    text-align: center;
+}
+
+.cell-container-size,
+.cell-container-type,
+.cell-freight-form-code,
+.cell-reefer-check-box,
+.cell-hazard-check-box,
+.cell-over-size-check-box,
+.cell-sending-check-box {
+    text-align: center;
+}

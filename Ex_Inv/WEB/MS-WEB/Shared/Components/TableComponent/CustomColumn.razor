@@ -1,0 +1,9 @@
+﻿@typeparam TItem
+
+<th style="@Style">
+    <div class="custom-column">
+        <FilterButton ButtonClass="custom-column-Filter" @bind-Setting="FilterSetting" OnFilter="Column_OnSettingChanged" />
+        <label class="custom-column-name" for="@_id">@Name</label>
+        <SortButton Id="@_id" ButtonClass="custom-column-sort" @bind-Setting="SortSetting" OnSort="Column_OnSettingChanged" />
+    </div>
+</th>

@@ -1,0 +1,10 @@
+﻿button {
+    min-width: 120px;
+}
+
+.button-area {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    column-gap: 10px;
+}

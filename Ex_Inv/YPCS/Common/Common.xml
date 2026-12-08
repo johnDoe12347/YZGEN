@@ -1,0 +1,518 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Common</name>
+    </assembly>
+    <members>
+        <!-- 正しくない形式の XML コメントがメンバー "T:RecvProcBase" で無視されました -->
+        <member name="T:RecvProcBase.RecMode">
+            <summary>
+            受信ﾓｰﾄﾞ
+            </summary>
+        </member>
+        <member name="M:RecvProcBase.Main(System.String[])">
+            <summary>
+            メイン処理
+            </summary>
+            <param name="CmdArgs"></param>
+            <remarks></remarks>
+        </member>
+        <member name="M:RecvProcBase.ProcMain(System.String[])">
+            <summary>
+            受信処理
+            </summary>
+            <param name="strLineLists">ﾌｧｲﾙﾃﾞｰﾀ</param>
+            <returns>True：正常　False：異常</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:RecvProcBase.SaveYPCSDB">
+            <summary>
+            登録処理
+            </summary>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:RecvProcBase.ReMakeFile(System.String,System.String[])">
+            <summary>
+            ﾌｧｲﾙ再作成
+            </summary>
+            <param name="ReNakeFileName">再作成ﾌｧｲﾙ名s</param>
+            <param name="strLineLists">ﾌｧｲﾙの内容</param>
+            <returns></returns>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:RecvProcBaseEx" で無視されました -->
+        <member name="M:RecvProcBaseEx.ProcMain(System.String[])">
+            <summary>
+            受信処理
+            </summary>
+            <param name="strLineLists">ﾌｧｲﾙﾃﾞｰﾀ</param>
+            <returns>True：正常　False：異常</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:RecvProcBaseEx.SaveYPCSDB">
+            <summary>
+            登録処理
+            </summary>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="T:SendProcBaseMW">
+            <summary>
+            送信処理基本ｸﾗｽ(三井倉庫用)
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:SendProcBaseMW.ExtPtnAdvance">
+            <summary>SQL生成方法</summary>
+        </member>
+        <member name="M:SendProcBaseMW.Main(System.String[])">
+            <summary>
+            送信処理ﾒｲﾝ
+            </summary>
+            <param name="CmdArgs">
+            パラメータ情報
+            1.ｵﾍﾟﾚｰﾀ
+            2.送信ｽｹｼﾞｭｰﾙ区分
+            3.送信識別
+            4.送信管理区分
+            5.船社ｺｰﾄﾞ
+            </param>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcBaseMW.SendFileFtp(System.String,System.String,System.String)">
+            <summary>
+            FTP処理
+            </summary>
+            <param name="_FileName">ファイルパス</param>
+            <param name="_FtpPath">FTPパス</param>
+            <param name="_FtpNm">ファイル名称</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcBaseMW.FileCleanup(System.String,System.String,System.String)">
+            <summary>
+            特定ファイル削除
+            </summary>
+            <param name="_PrefixNm">ファイル名</param>
+            <param name="_FtpPath">ディレクトリ</param>
+            <param name="_ExeNm">処理機能名</param>
+            <returns name="FileCleanup_Ret">bool</returns>
+            <remarks>FTPディレクトリより特定残ファイルが存在している場合、削除</remarks>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:SendProcBase" で無視されました -->
+        <member name="M:SendProcBase.Main(System.String[])">
+            <summary>
+            送信処理ﾒｲﾝ
+            </summary>
+            <param name="CmdArgs"></param>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcBase.ReSendProc(System.String,System.String,System.String@,System.String@)">
+            <summary>
+            再送信処理
+            </summary>
+            <param name="OpeCode">ｵﾍﾟﾚｰﾀ</param>
+            <param name="ReSendFileName">再送信元ﾌｧｲﾙ名</param>
+            <param name="SendFileName">再送信ﾌｧｲﾙ名</param>
+            <param name="NCTokuteiNum">入力情報特定番号</param>
+            <returns></returns>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:SendProcBaseDataMW" で無視されました -->
+        <member name="T:SendProcBaseDataMW.ParamExt">
+            <summary>抽出対象情報構造体</summary>
+        </member>
+        <member name="M:SendProcBaseDataMW.SendProc(System.String[])">
+            <summary>
+            送信処理
+            </summary>
+            <param name="argCmd">EDI要求(ｹﾞｰﾄ搬出入/本船揚積)</param>
+            <remarks>
+            1.Operator オペレータ
+            2.SndSch 送信スケジュール区分(T or M)
+            3.SndCls 送信要求識別
+            4.SndAdm 送信管理区分(GTRD or VSLDL)
+            5.船社コード
+            6.OutputSort 出力ソート
+            </remarks>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:SendProcBaseDataTable" で無視されました -->
+        <member name="M:SendProcBaseDataTable.SendProc(System.String@,System.String@,System.String@)">
+            <summary>
+            送信処理
+            </summary>
+            <param name="SendFileName">送信ﾌｧｲﾙ名</param>
+            <param name="NCTokuteiNum">入力情報特定番号</param>
+        </member>
+        <member name="T:Common">
+            <summary>
+            共通関数クラス（三井倉庫用）
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.GetPrivateProfileString(System.String,System.String,System.String,System.Text.StringBuilder,System.Int32,System.String)">
+            <summary>
+            INIファイル読込み用API関数定義
+            </summary>
+            <param name="lpApplicationName"></param>
+            <param name="lpKeyName"></param>
+            <param name="lpDefault"></param>
+            <param name="lpReturnedString"></param>
+            <param name="nSize"></param>
+            <param name="lpFileName"></param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.C_INIFILENAME">
+            <summary>
+            DEFAULTのINIファイル名
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.MachineName">
+            <summary>
+            サービス実行端末のHOST名
+            </summary>
+            <remarks>DBの項目定義(UpdtTmnl)がChar(12)なので、念のため先頭12桁としておく</remarks>
+        </member>
+        <member name="F:Common.clsEDILock">
+            <summary>
+            EDI側の自動採番テーブルを制御する為に別トランザクションを発行したいので
+            それ専用のコネクションを作る
+            </summary>
+            <remarks>MES EDI コンテナ情報メッセージテーブルSeqNo取得用に追加</remarks>
+        </member>
+        <member name="F:Common.C_EDI_SERVERNAME">
+            <summary>
+            EDI DB SERVER INFO
+            </summary>
+            <remarks>EDICOMMON.INI から取得した値を保持する変数群</remarks>
+        </member>
+        <member name="F:Common.c_strLog">
+            <summary>
+            LOG FOLDER PATH
+            </summary>
+            <remarks>EDICOMMON.INI から取得した値を保持する変数</remarks>
+        </member>
+        <member name="F:Common.C_NacRiyouID">
+            <summary>
+            EDI利用者情報
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.C_ConctSV_FOR_LOCK">
+            <summary>
+            c_ConctSV Enum の例外値(自動採番ロジック用)
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.C_PROCFLG_MISHORI">
+            <summary>
+            EDI指示情報テーブル(nNcInstruct)のCmpFlg設定値
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.C_UPDTUSERID">
+            <summary>
+            UpdtUserIdの設定値
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="F:Common.OPERATOR_NAKATANI">
+            <summary>
+            オペレーター：中谷
+            </summary>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.GetIniSet">
+            <summary>
+            INIファイルよりデータ設定
+            </summary>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgGetIni(System.String,System.String,System.String)">
+            <summary>
+            INIファイル読込み
+            </summary>
+            <param name="strSection">セクション名</param>
+            <param name="strEntry">エントリ名</param>
+            <param name="strFileName">ファイルパス</param>
+            <returns>取得した文字列</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.sgOutputLog(System.String,System.String,System.String)">
+            <summary>
+            アプリケーションログの出力を行う。
+            </summary>
+            <param name="LogKbn">出力内容の区分</param>
+            <param name="strMsg">ログ出力内容</param>
+            <param name="strFilePath">(オプション)ファイルパス 未指定の場合はデフォルトの出力先を使用します。</param>
+            <remarks>Added storage destination specification processing</remarks>
+        </member>
+        <member name="M:Common.sgOutputSQLLog(Common.c_ConctSV,System.String,System.String)">
+            <summary>
+            SQLログの出力を行う。
+            </summary>
+            <param name="SV"></param>
+            <param name="strMsg"></param>
+            <param name="strFilePath"></param>
+        </member>
+        <member name="M:Common.sgOutputLogMain(System.String,System.Boolean,System.String)">
+            -----------------------------------------------------------------------------
+            <summary>
+            ログ出力処理
+            </summary>
+            <param name="strMsg">ログ出力内容</param >
+            <param name="strFilePath">ログファイル格納パス（省略時はアプリケーションパス）</param >
+            <remarks></remarks>
+            -----------------------------------------------------------------------------
+        </member>
+        <member name="M:Common.sgDelErrLog(System.String)">
+            -----------------------------------------------------------------------------
+            <summary>
+            エラーログファイル削除
+            </summary>
+            -----------------------------------------------------------------------------
+        </member>
+        <member name="M:Common.slMakeDir(System.String)">
+            -----------------------------------------------------------------------------
+            <summary>
+            フォルダ作成
+            </summary>
+            <param name="strPath">フォルダパス</param >
+            -----------------------------------------------------------------------------
+        </member>
+        <member name="M:Common.fgConnectDB(Common.c_ConctSV)">
+            <summary>
+            DB接続
+            </summary>
+            <param name="SV">接続サーバ</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgConnectDB(Common.c_ConctSV,System.Boolean)">
+            <summary>
+            DB接続
+            </summary>
+            <param name="SV">接続サーバ</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgSelectSQL(System.Data.DataSet@,System.String,System.String,Common.c_ConctSV)">
+            <summary>
+            SELECT文発行
+            </summary>
+            <param name="SqlDtSet">データセット</param>
+            <param name="mySQL">SQL文</param>
+            <param name="myName">データセットの名前</param>
+            <param name="SV">接続DB</param>
+            <returns>c_DBRslt</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgSelectSQL(System.Data.DataSet@,System.String,System.String,Common.c_ConctSV,System.Boolean)">
+            <summary>
+            SELECT文発行
+            </summary>
+            <param name="SqlDtSet">データセット</param>
+            <param name="mySQL">SQL文</param>
+            <param name="myName">データセットの名前</param>
+            <param name="SV">接続DB</param>
+            <returns>c_DBRslt</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgExecSQL(System.String,Common.c_ConctSV)">
+            <summary>
+            更新SQLの実行
+            </summary>
+            <param name="mySQL">SQL文</param>
+            <param name="SV">接続DB</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgExecSQLTrans(System.String,Common.c_ConctSV)">
+            <summary>
+            更新SQLの実行
+            </summary>
+            <param name="mySQL">SQL文</param>
+            <param name="SV">接続DB</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgCloseDB(Common.c_ConctSV)">
+            <summary>
+            DBクローズ
+            </summary>
+            <param name="SV">接続DB</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgCloseDB(Common.c_ConctSV,System.Boolean)">
+            <summary>
+            DBクローズ
+            </summary>
+            <param name="SV">接続DB</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgBiginTrans(Common.c_ConctSV)">
+            <summary>
+            トランザクション開始
+            </summary>
+            <param name="SV">接続DB</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgCommitTrans(Common.c_ConctSV)">
+            <summary>
+            コミット
+            </summary>
+            <param name="SV">接続DB</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgRoleBackTrans(Common.c_ConctSV)">
+            <summary>
+            ロールバック
+            </summary>
+            <param name="SV">接続DB</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgSQLEncode(System.Object)">
+            <summary>
+            fgSQLEncode
+            </summary>
+            <param name="strSQL"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Common.fgNullToStr(System.Object)">
+            -----------------------------------------------------------------------------
+            <summary>
+            Null文字列を""にして返す
+            </summary>
+            <param name="objString">変換対象オブジェクト</param >
+            <remarks>変換後文字列</remarks>
+            -----------------------------------------------------------------------------
+        </member>
+        <member name="M:Common.fgReplaceSingleQuote(System.String)">
+            -----------------------------------------------------------------------------
+            <summary>
+            '→''変換
+            </summary>
+            <param name="strInText">変換する文字列</param >
+            <remarks> 変換後の文字列</remarks>
+            <history>
+            [Konagawa]  2006/10/20	Created
+            </history>
+            -----------------------------------------------------------------------------
+        </member>
+        <member name="M:Common.fgNmbJobEntry(System.String,System.String)">
+            <summary>
+            ﾊﾞｯﾁ型ｱﾌﾟﾘｹｰｼｮﾝのｼﾞｮﾌﾞ登録を行います
+            </summary>
+            <param name="ApName">ｱﾌﾟﾘｹｰｼｮﾝ名</param>
+            <param name="MailboxName">ｱﾌﾟﾘｹｰｼｮﾝが定義されているﾒｰﾙﾎﾞｯｸｽ名</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgNmeJobInitialize">
+            <summary>
+            起動型ｱﾌﾟﾘｹｰｼｮﾝ実行時の初期設定を行います
+            </summary>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgNmaJobEnd(System.String)">
+            <summary>
+            ｼﾞｮﾌﾞの終了をNISMAILに通知します
+            </summary>
+            <returns></returns>
+            <param name="JobStatus">ｼﾞｮﾌﾞの終了状態</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.fgNmaGetUseFile(System.String)">
+            <summary>
+            使用ﾒｰﾙﾎﾞｯｸｽに届いているﾌｧｲﾙを、任意に指定したﾃﾝﾎﾟﾗﾘﾌｧｲﾙに書き出します
+            </summary>
+            <param name="UserFileName">ﾃﾝﾎﾟﾗﾘﾌｧｲﾙ名</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.GetItem(System.String,System.Int32,System.Int32)">
+            <summary>
+            文字列取得
+            </summary>
+            <param name="str">取得元文字列</param>
+            <param name="StartIndex">開始ｲﾝﾃﾞｯｸｽ</param>
+            <param name="Length">取得長さ</param>
+            <returns>取得した文字列</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:Common.CutStrByte(System.String@,System.Int32)">
+            <summary>
+            ﾊﾞｲﾄ数文字列取得
+            </summary>
+            <param name="str">文字列</param>
+            <param name="byteLen">指定ﾊﾞｲﾄ数</param>
+            <returns>指定ﾊﾞｲﾄ数の文字列</returns>
+            <remarks>指定されたﾊﾞｲﾄ数の文字列を取得し元の文字列から削除する</remarks>
+        </member>
+        <member name="M:Common.GetStrByte(System.String,System.Int32)">
+            <summary>
+            ﾊﾞｲﾄ数文字列取得
+            </summary>
+            <param name="str">文字列</param>
+            <param name="byteLen">指定ﾊﾞｲﾄ数</param>
+            <returns>指定ﾊﾞｲﾄ数の文字列</returns>
+            <remarks>指定されたﾊﾞｲﾄ数の文字列を取得する</remarks>
+        </member>
+        <member name="M:Common.CopyToBinBackUp(System.String,System.String,System.String)">
+            <summary>
+            EDIファイルバックアップ処理
+            </summary>
+            <param name="EDIFileName"></param>
+            <param name="fileName"></param>
+            <param name="opter"></param>
+            <remarks>格納先指定不可</remarks>
+        </member>
+        <member name="M:Common.CopyToBackUp(System.String,System.String,System.String)">
+            <summary>
+            EDIファイルバックアップ処理
+            </summary>
+            <param name="EDIFileName"></param>
+            <param name="fileName"></param>
+            <param name="opter"></param>
+            <remarks>格納先指定可</remarks>
+        </member>
+        <member name="M:Common.fgExecSQLTrans(System.String,Common.c_ConctSV,System.Boolean)">
+            <summary>
+            更新SQLの実行(ログ制御)
+            </summary>
+            <param name="mySQL">SQL文</param>
+            <param name="SV">接続DB</param>
+            <param name="bSQLLogOut">ログ出力有無</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="T:My.Resources.Resources">
+            <summary>
+            ローカライズされた文字列などを検索するための、厳密に型指定されたリソース クラスです。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.ResourceManager">
+            <summary>
+            このクラスで使用されているキャッシュされた ResourceManager インスタンスを返します。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.Culture">
+            <summary>
+            厳密に型指定されたこのリソース クラスを使用して、すべての検索リソースに対し、
+            現在のスレッドの CurrentUICulture プロパティをオーバーライドします。
+            </summary>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:SendProcBaseDataRow" で無視されました -->
+        <member name="M:SendProcBaseDataRow.SendProc(System.String@,System.String@,System.String@)">
+            <summary>
+            送信処理
+            </summary>
+            <param name="SendFileName">送信ﾌｧｲﾙ名</param>
+            <param name="NCTokuteiNum">入力情報特定番号</param>
+        </member>
+    </members>
+</doc>

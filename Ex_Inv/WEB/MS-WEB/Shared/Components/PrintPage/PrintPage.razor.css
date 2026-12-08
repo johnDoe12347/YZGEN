@@ -1,0 +1,13 @@
+﻿
+.sheet {
+    width: 210mm;
+    background: white;
+}
+
+    .sheet:not(:last-of-type) {
+        page-break-after: always
+    }
+
+@page {
+    size: A4;
+}

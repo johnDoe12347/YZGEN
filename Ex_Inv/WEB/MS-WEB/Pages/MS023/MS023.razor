@@ -1,0 +1,159 @@
+﻿<div class="modal-contents">
+    <div class="card">
+        <div class="card-body card-body-radio">
+            <div class="msw-grp">
+                <div class="msw-grp-item-radio">
+                    <RadzenRadioButtonList Orientation="Radzen.Orientation.Vertical" @bind-Value=@_specifiedShippingLineOrBooking Style="max-height:100px">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="指定した船社" Value="1" />
+                            <RadzenRadioButtonListItem Text="指定したBooking NO" Value="2" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+                <div class="msw-grp-item-select">
+                    <select id="MS023_ShippingCd" class="form-select select-item" style="@(_editedVessel.ShippingCdBefore == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_editedVessel.ShippingCdBefore))"
+                            @bind=_editedVessel.ShippingCdBefore>
+                        <option hidden>@(_editedVessel.ShippingCdBefore != null ? _editedVessel.ShippingCdBefore + " / " + _editedVessel.ShippingLineNmJpnBefore : "選択してください")</option>
+                        @foreach (var msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmShippingLine.ShippingCd))
+                            {
+                                <option style=@($"color: {msmShippingLine.TextColor}; background-color: {msmShippingLine.BackColor};") value="@msmShippingLine.ShippingCd">@msmShippingLine.ShippingCd / @msmShippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS023_VesselVoyageBefore" class="msw-sz-4">本船</label>
+                    <select id="MS023_VesselCd_SelVal" class="form-select select-item" style="@(_msmVesselList.CreateBackColorAndTextColorForHtmlStyle(_mstPortSchedule.VesselCd))"
+                            disabled>
+                        <option hidden>@(_mstPortSchedule.VesselCd != null && _mstPortSchedule.ExpVoyageNo != null ? _mstPortSchedule.VesselCd + " / " + _mstPortSchedule.ExpVoyageNo : "選択してください")</option>
+                        @foreach (var mstPortSchedule in _mstPortScheduleList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(mstPortSchedule.VesselCd))
+                            {
+                                <option style="@(_msmVesselList.CreateBackColorAndTextColorForHtmlStyle(mstPortSchedule.VesselCd))">@(mstPortSchedule.VesselCd + " / " + mstPortSchedule.ExpVoyageNo)</option>
+                            }
+                        }
+                    </select>
+                    <input id="MS023_VesselVoyageBefore_SelCnts" class="form-control msw-sz-7" type="text" readonly @bind=_editedVessel.VesselNmJpnBefore />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS023_VoyageNoBefore" class="msw-sz-4">輸出VOY</label>
+                    <input id="MS023_VoyageNoBefore" class="form-control msw-sz-7" type="text" style=@($"color: {_mstPortSchedule.TextColorExp}; background-color: {_mstPortSchedule.BackColorExp};") readonly @bind="_mstPortSchedule.ExpVoyageNo" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS023_VesselVoyageAfter" class="msw-sz-4">本船</label>
+                    <select id="MS027_VesselCd_SelVal" class="form-select select-item" style="@(string.IsNullOrWhiteSpace(_editedVessel.VesselCdAfter) ? $"background-color: {_portScheduleIdAfterBackgroundColor};" : _msmVesselList.CreateBackColorAndTextColorForHtmlStyle(_editedVessel.VesselCdAfter))"
+                            @onchange="AfterVesselSelectBox_OnChangeAsync">
+                        <option hidden>選択してください</option>
+                        @foreach (var mstPortSchedule in _mstPortScheduleList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(mstPortSchedule.VesselCd))
+                            {
+                                <option style="@(_msmVesselList.CreateBackColorAndTextColorForHtmlStyle(mstPortSchedule.VesselCd))" value="@mstPortSchedule.PortScheduleId">@(mstPortSchedule.VesselCd + " / " + mstPortSchedule.ExpVoyageNo)</option>
+                            }
+                        }
+                    </select>
+                    <input id="MS023_VesselVoyageAfter_SelCnts" class="form-control msw-sz-7" type="text" maxlength="999" readonly @bind=_editedVessel.VesselNmJpnAfter />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS023_VoyageNoAfter" class="msw-sz-4">輸出VOY</label>
+                    <input id="MS023_VoyageNoAfter" class="form-control msw-sz-7" type="text" style="@(_editedVessel.VesselCdAfter == null ? "" : _mstPortScheduleList.CreateBackColorAndTextColorForHtmlStyle(_editedVessel.PortScheduleIdAfter))" readonly @bind=_editedVessel.ExpVoyNoAfter />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <RadzenRadioButtonList @bind-Value=@_naccsCyoCyaProcess>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="NACCS送信しない" Value="1" />
+                            <RadzenRadioButtonListItem Text="CYO/CYA送信する" Value="2" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="message-footer">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS023_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

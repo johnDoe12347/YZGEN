@@ -1,0 +1,111 @@
+﻿.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px;
+    float: left;
+    display: flex;
+}
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-area {
+    margin: 4px;
+}
+
+.btn-area {
+    text-align: right;
+    margin-top: 10px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.voyage-no-label {
+    width: 80px;
+    margin-left: 30px
+}
+
+.shipping-label,
+.vessel-label,
+.bl-no-label,
+.container-no-label,
+.ic-label,
+.ic-permission-no-label,
+.ic-permission-date-label,
+.olt-label,
+.olt-permission-no-label,
+.olt-permission-date-label,
+.olt-period-label,
+.inspection-order-label,
+.inspection-order-no-label,
+.inspection-order-date-label {
+    width: 100px;
+}
+
+.do-state-label,
+.do-id-label {
+    width: 100px;
+    margin-left: 3px;
+}
+
+.gate-out-fee-state-label,
+.inspection-fee-state-label {
+    width: 250px;
+    margin-left: 3px;
+}
+
+.mark-label {
+    width: 100px;
+    margin-left: 2px;
+}
+
+.bl-select-item,
+.container-select-item {
+    width: 250px;
+}
+
+.voyage-no-item {
+    width: 200px;
+}
+
+.shipping-nm-item,
+.vessel-nm-item,
+.shipping-item,
+.vessel-item,
+.do-id-item,
+.ic-permission-no-item,
+.olt-permission-no-item,
+.inspection-order-item {
+    width: 250px;
+    margin-right: 2px;
+}
+
+.ic-permission-date-item,
+.olt-permission-date-item,
+.olt-period-from-date-item,
+.olt-period-to-date-item,
+.inspection-order-date-item {
+    height: 37px;
+    width: 250px;
+    border: 1px solid #ced4da;
+}
+
+.search-btn,
+.save-btn {
+    width: 120px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

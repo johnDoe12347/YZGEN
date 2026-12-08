@@ -1,0 +1,219 @@
+﻿<div class="modal-contents">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS021_VesselCd" class="msw-sz-2">本船</label>
+                    <input id="MS021_VesselCd" class="form-control msw-sz-3" type="text" style="color: @_msmVessel.TextColor; background-color: @_msmVessel.BackColor;" readonly value="@_mstPortschedule?.VesselCd" />
+                    <input id="MS021_VesselNmJpn" class="form-control msw-sz-9" type="text" readonly value="@_msmVessel.VesselNmJpn" />
+                    <input id="MS021_VoyageNo" class="form-control msw-sz-7" type="text" style="color: @_mstPortschedule?.TextColorExp; background-color: @_mstPortschedule?.BackColorExp;" readonly value="@_mstPortschedule?.ExpVoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS021_Etd" class="msw-sz-2">ETD</label>
+                    <input id="MS021_Etd" class="form-control msw-sz-5" type="text" readonly value="@($"{_mstPortschedule?.Etd:yyyy/MM/dd}")" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">コンテナリスト</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-area msw-area-actbtn">
+                    <button id="MS021_BtnSetExportPermit" class="btn btn-primary msw-actbtn" @onclick="@SetExportPermitButton_OnClickAsync">許可済設定</button>
+                    <button id="MS021_BtnUnsetExportPermit" class="btn btn-primary msw-actbtn" @onclick="@UnsetExportPermitButton_OnClickAsync">許可済解除</button>
+                </div>
+            </div>
+            <div class="msw-grp permission-list">
+                <SelectableTable Source="_editedPermissionDataList" TItem="PermissionDataForGridView" RowSelectionMode="RowSelectionMode.Single" SelectedItemListChanged=@Row_OnClickAsync>
+                    <Header>
+                    <tr class="header-title">
+                        <th class="column-booking-no">Booking No.</th>
+                        <th class="column-container-no">コンテナNo.</th>
+                        <th class="column-van-number">VAN数量</th>
+                        <th class="column-acl-number">ACL数量</th>
+                        <th class="column-in-kind-weight">現物重量</th>
+                        <th class="column-van-weight">VAN重量</th>
+                        <th class="column-acl-weight">ACL重量</th>
+                        <th class="column-van-volume">VAN容積</th>
+                        <th class="column-acl-volume">ACL容積</th>
+                        <th class="column-is-export-permit">許可</th>
+                        <th class="column-start-permitdt">許可日</th>
+                    </tr>
+                    </Header>
+                    <RowTemplate>
+                        <td>@context.BookingNo</td>
+                        <td>@context.ContainerNo</td>
+                        <td class="context-right">@context.VanNumber</td>
+                        <td class="context-right">@context.AclNumber</td>
+                        <td class="context-right">@context.InKindWeight</td>
+                        <td class="context-right">@context.VanWeight</td>
+                        <td class="context-right">@context.AclWeight</td>
+                        <td class="context-right">@context.VanVolume</td>
+                        <td class="context-right">@context.AclVolume</td>
+                        <td class="context-center"><input type="checkbox" checked="@context.IsExportPermit" disabled /></td>
+                        <td>@context.StrPermitDt</td>
+                    </RowTemplate>
+                </SelectableTable>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">コンテナ詳細</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS021_ContainerNo" class="msw-sz-4">コンテナNo.</label>
+                    <input id="MS021_ContainerNo" class="form-control msw-sz-7" type="text" maxlength="14" readonly value="@_editedPermissionData.ContainerNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">許可情報</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_VanCount" class="msw-sz-3">VAN数量</label>
+                            <input id="MS021_VanCount" class="form-control msw-sz-4m context-right" style="background-color:@_editedPermissionData.VanNumberBackColor" type="text" maxlength="10" @bind="@_editedPermissionData.VanNumber" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_VanWeight" class="msw-sz-3">VAN重量</label>
+                            <input id="MS021_VanWeight" class="form-control msw-sz-4m context-right" style="background-color:@_editedPermissionData.VanWeightBackColor" type="text" maxlength="10" @bind="@_editedPermissionData.VanWeight" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_VanCapacity" class="msw-sz-3">VAN容積</label>
+                            <input id="MS021_VanCapacity" class="form-control msw-sz-4m context-right" style="background-color:@_editedPermissionData.VanVolumeBackColor" type="text" maxlength="10" @bind="@_editedPermissionData.VanVolume" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label class="msw-sz-3">許可日</label>
+                            <div class="msw-combo msw-sz-5 select-date-time">
+                                <input id="MS021_PermitDt_SelVal"  type="date" min="1900-01-01" max="2999-12-31" @bind="@_editedPermissionData.PermitDt" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <button id="MS021_BtnOk1" type="button" class="btn btn-primary" @onclick="@SaveVanButton_OnClickAsync"><i class="oi oi-check"></i></button>
+                            <button id="MS021_BtnClear1" type="button" class="btn btn-primary" @onclick="@RemoveVanButton_OnClickAsync"><i class="bi bi-eraser-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">ACL情報</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_AclCount" class="msw-sz-3">ACL数量</label>
+                            <input id="MS021_AclCount" class="form-control msw-sz-4m context-right" style="background-color:@_editedPermissionData.AclNumberBackColor" type="text" maxlength="10" @bind="@_editedPermissionData.AclNumber" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_AclWeight" class="msw-sz-3">ACL重量</label>
+                            <input id="MS021_AclWeight" class="form-control msw-sz-4m context-right" type="text" style="background-color:@_editedPermissionData.AclWeightBackColor" maxlength="10" @bind="@_editedPermissionData.AclWeight" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS021_AclCapacity" class="msw-sz-3">ACL容積</label>
+                            <input id="MS021_AclCapacity" class="form-control msw-sz-4m context-right" style="background-color:@_editedPermissionData.AclVolumeBackColor" type="text" maxlength="10" @bind="@_editedPermissionData.AclVolume" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <button id="MS021_BtnOk2" type="button" class="btn btn-primary" @onclick="@SaveAclButton_OnClickAsync"><i class="oi oi-check"></i></button>
+                            <button id="MS021_BtnClear2" type="button" class="btn btn-primary" @onclick="@RemoveAclButton_OnClickAsync"><i class="bi bi-eraser-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS021_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSaveModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSaveModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

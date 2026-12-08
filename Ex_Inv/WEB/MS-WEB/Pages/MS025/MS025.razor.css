@@ -1,0 +1,97 @@
+﻿﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex;
+}
+
+    .msw-grp-item input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.vessel-code-label {
+    width: 100px;
+    font-weight: bolder;
+    margin-top: 10px;
+}
+
+.select-vessel-code {
+    width: 250px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding-left: 12px;
+}
+
+.eta-label {
+    width: 50px;
+    font-weight: bolder;
+    margin-top: 10px;
+}
+
+.select-date {
+    width: 120px;
+    margin-left: 2px;
+    margin-right: 1px;
+    height: 38px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+#MS025_DisplayScope1,
+#MS025_DisplayScope2,
+#MS025_DisplayScope3,
+#MS025_DisplayScope4 {
+    margin-right: 10px;
+}
+
+.search-btn,
+.remove-btn {
+    width: 120px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

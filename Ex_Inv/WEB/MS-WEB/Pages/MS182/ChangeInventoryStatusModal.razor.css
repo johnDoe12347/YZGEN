@@ -1,0 +1,45 @@
+﻿.card {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: flex;
+    margin: 5px;
+}
+
+.msw-grp-item {
+    display: flex;
+    margin: 10px;
+}
+
+.label-filter,
+.label-inventry-status,
+.label-work-result,
+.label-terminal-code,
+.label-previous-terminal-code,
+.label-next-terminal-code,
+.label-return-preplace,
+.label-work-end-date,
+.label-gross-weight {
+    align-self: center;
+    width: 200px;
+    font-weight: bolder;
+}
+
+.form-select {
+    width: 200px;
+}
+
+.work-end-date-item {
+    height: 37px;
+    width: 200px;
+    border: 1px solid #ced4da;
+}
+
+.gross-weight {
+    width: 200px;
+}
+
+.label-work-result-mode {
+    width: 200px;
+}

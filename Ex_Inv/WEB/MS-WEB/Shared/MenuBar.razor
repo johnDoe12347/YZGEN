@@ -1,0 +1,95 @@
+﻿@page "/test-menu-bar"
+
+<MudStack Row="true" Spacing="0">
+    <LayeredMenu Name="@("Vessel")" SubMenus="_vesselSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Import")" SubMenus="_importSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Export")" SubMenus="_exportSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Container")" SubMenus="_containerSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Report")" SubMenus="_reportSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("YOGate")" SubMenus="_yoGateSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Master")" SubMenus="_masterSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("NACCS")" SubMenus="_naccsSubMenuList"></LayeredMenu>
+</MudStack>
+
+@code {
+    private List<SubMenu> _vesselSubMenuList = new()
+    {
+        new(){Name="本船管理画面", Url="/"},
+    };
+
+    private List<SubMenu> _importSubMenuList = new()
+    {
+        new(){Name="B/Lリスト画面", Url="/001"},
+        new(){Name="B/L進捗画面", Url="/005"},
+        new(){Name="卸リスト登録画面", Url="/180"},
+    };
+
+    private List<SubMenu> _exportSubMenuList = new()
+    {
+        new(){Name="Bookingリスト画面", Url="/016"},
+        new(){Name="Booking進捗画面", Url="/020"},
+        new(){Name="積リスト登録画面", Url="/181"},
+    };
+
+    private List<SubMenu> _containerSubMenuList = new()
+    {
+        new(){Name="コンテナ情報画面(属性)", Url="/030"},
+        new(){Name="管理者変更画面", Url="/192"},
+        new(){Name="ステータス変更画面", Url="/182"},
+        new(){Name="再輸出期間設定画面", Url="/183"},
+    };
+
+    private List<SubMenu> _reportSubMenuList = new()
+    {
+        new(){Name="インベントリー確認画面", Url="/176"},
+        new(){Name="アクティビティ管理画面(本船)", Url="/184Vessel"},
+        new(){Name="アクティビティ管理画面(コンテナ)", Url="/184Container"},
+        new(){Name="EDI用請求データ出力画面", Url="/185"},
+    };
+
+    private List<SubMenu> _yoGateSubMenuList = new()
+    {
+        new(){Name="作業進捗モニタ画面", Url="/112"},
+        new(){Name="搬入受付画面(輸出)", Url="/129export"},
+        new(){Name="搬入受付画面(空VAN)", Url="/129emptyvan"},
+        new(){Name="搬入受付画面(税関検査)", Url="/129Inspection"},
+        new(){Name="搬入受付画面(回送)", Url="/129Forwarding"},
+        new(){Name="引取画面(輸入)", Url="/133Import"},
+        new(){Name="引取画面(空VAN)", Url="/133EmptyVan"},
+        new(){Name="引取画面(税関検査)", Url="/133Inspection"},
+        new(){Name="引取画面(回送)", Url="/133Forwarding"},
+        new(){Name="搬出確認画面(輸入)", Url="/137Import"},
+        new(){Name="搬出確認画面(空VAN)", Url="/137EmptyVan"},
+        new(){Name="搬出確認画面(税関検査)", Url="/137Inspection"},
+        new(){Name="搬出確認画面(回送)", Url="/137Forwarding"},
+    };
+
+    private List<SubMenu> _masterSubMenuList = new()
+    {
+        new(){Name="本船マスタ保守画面", Url="/070"},
+        new(){Name="船社マスタ保守画面", Url="/071"},
+        new(){Name="PORTマスタ保守画面", Url="/072"},
+        new(){Name="コンテナマスタ保守画面", Url="/073"},
+        new(){Name="共通変換マスタ保守画面", Url="/076"},
+        new(){Name="ダメージマスタ保守画面(ダメージ組合わせ)", Url="/077"},
+        new(){Name="ダメージマスタ保守画面(部品)", Url="/077Parts"},
+        new(){Name="ダメージマスタ保守画面(内容)", Url="/077Contents"},
+        new(){Name="危険品マスタ保守画面(UN)", Url="/078Un"},
+        new(){Name="危険品マスタ保守画面(IMDG)", Url="/078Imdg"},
+        new(){Name="品目マスタ保守画面", Url="/080"},
+        new(){Name="拠点マスタ保守画面", Url="/081"},
+        new(){Name="航路マスタ保守画面", Url="/089"},
+        new(){Name="ユーザーマスタ保守画面", Url="/090"},
+        new(){Name="メニュー権限マスタ保守画面", Url="/092"},
+        new(){Name="港湾業者マスタ保守画面", Url="/093"},
+        new(){Name="共通(汎用)マスタ保守画面", Url="/094"},
+        new(){Name="船社グループマスタ保守画面", Url="/187"},
+        new(){Name="メール送信先マスタ保守画面", Url="/188"},
+        new(){Name="YML EDI請求マスタ保守画面", Url="/193"},
+    };
+
+    private List<SubMenu> _naccsSubMenuList = new()
+    {
+        new(){Name="EDIモニタ", Url="/173"},
+    };
+}

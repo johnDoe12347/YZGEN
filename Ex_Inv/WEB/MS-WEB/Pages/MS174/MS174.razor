@@ -1,0 +1,72 @@
+﻿<div class="modal-contents">
+    <div class="msw-grp">
+        <div class="msw-grp-item">
+            <label for="MS174_ShippingCd" class="msw-sz-4">船社指定</label>
+            <select id="MS174_ShippingCd_SelVal" class="form-select select-item" style="@(string.IsNullOrWhiteSpace( _shippingCd) ? $"background-color: {_shippingCdBackgroundColor};" :_msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd))" @bind="_shippingCd">
+                <option hidden>選択してください</option>
+                @foreach (var blShippingCdNmJpn in _blShippingList)
+                {
+                    if (!string.IsNullOrWhiteSpace(blShippingCdNmJpn.ShippingCd))
+                    {
+                        <option style=@(_msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(blShippingCdNmJpn.ShippingCd)) value="@blShippingCdNmJpn.ShippingCd">@blShippingCdNmJpn.ShippingCd : @blShippingCdNmJpn.ShippingNmJpn</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS174_BtnSend" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">送信</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">選択した内容で「再送信」処理を実行します。<br />よろしいですか。？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

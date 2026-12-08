@@ -1,0 +1,169 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.label-name,
+.label-import-voyage_order {
+    width: 100px;
+    font-weight: bolder;
+}
+
+.label-exp-voyage {
+    width: 100px;
+    font-weight: bolder;
+    margin-left: 60px;
+}
+
+.label-export-voyage_order {
+    width: 130px;
+    font-weight: bolder;
+    margin-left: 130px;
+}
+
+.checkbox-inner-flg {
+    margin-left: 105px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.form-control-color {
+    position: relative;
+    margin-left: 2px;
+}
+
+.text-color-btn {
+    position: absolute;
+    left: 352px;
+    width: 48px;
+    height: 40px;
+}
+
+.back-color-btn {
+    position: absolute;
+    left: 402px;
+    width: 48px;
+    height: 40px;
+}
+
+.text-color-btn2 {
+    position: absolute;
+    left: 844px;
+    width: 48px;
+    height: 40px;
+}
+
+.back-color-btn2 {
+    position: absolute;
+    left: 894px;
+    width: 48px;
+    height: 40px;
+}
+
+.input-field {
+    width: 230px;
+    margin-left: 2px;
+}
+
+.text-field {
+    width: 295px;
+    margin-left: 2px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+    .msw-area-actbtn > label {
+        text-align: left;
+    }
+
+.select-item {
+    width: 230px;
+    margin-left: 2px;
+}
+
+.select-vessel-code {
+    width: 230px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding-left: 12px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.port-of-call-cd-input-item,
+.prior-port-cd-input-item,
+.next-port-cd-input-item {
+    width: 230px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    margin-right: 2px
+}
+
+.remarks-text-area {
+    width: 502px;
+    resize: both;
+    margin-left: 2px;
+}
+
+.save-btn {
+    min-width: 120px;
+}
+
+.msw-right{
+    text-align: right;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

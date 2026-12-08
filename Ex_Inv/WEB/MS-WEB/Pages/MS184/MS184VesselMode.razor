@@ -1,0 +1,137 @@
+﻿@page "/184Vessel"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">REPORT - アクティビティ管理画面(本船)</h1>
+<div class="vessel-display-mode">
+    <div class="search-area card">
+        <div class="card-body">
+            <div class="search-grp">
+                <label class="vessel-label">本船</label>
+                <input list="MS184_VesselCd" class="vessel-select-item" type="text" @onchange="VesselSelectBox_OnChangeAsync" />
+                <datalist id="MS184_VesselCd">
+                    @foreach (var vessel in _vessels)
+                    {
+                        <option value="@vessel.VesselCd">@vessel.VesselCd</option>
+                    }
+                </datalist>
+                <input class="form-control vessel-name-field" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="_selectedVessel.VesselNmJpn" />
+
+                <label class="import-voy-label">輸入VOY</label>
+                <!-- input class="form-control import-voy-text-field" type="text" /-->
+                <select class="form-select import-voy-select-item" @bind="@_selectPortScheduleIdImp">
+                    <option hidden>選択してください</option>
+                    <option value=0>指定なし</option>
+                    @foreach (var portschedules in _portschedules.FindAll(p => _selectedVessel.VesselCd == p.VesselCd).OrderBy(p => p.ImpVoyageNo))
+                    {
+                        <option value="@portschedules.PortScheduleId">@portschedules.ImpVoyageNo</option>
+                    }
+                </select>
+
+                <label class="export-voy-label">輸出VOY</label>
+                <!--input class="form-control export-voy-text-field" type="text" /-->
+                <select class="form-select export-voy-select-item" @bind="@_selectPortScheduleIdExp">
+                    <option hidden>選択してください</option>
+                    <option value=0>指定なし</option>
+                    @foreach (var portschedules in _portschedules.FindAll(p => _selectedVessel.VesselCd == p.VesselCd).OrderBy(p => p.ExpVoyageNo))
+                    {
+                        <option value="@portschedules.PortScheduleId">@portschedules.ExpVoyageNo</option>
+                    }
+                </select>
+
+                <label class="bl-no-label">B/L No.</label>
+                <input class="form-control bl-no-text-field" type="text" @bind="_inputBlNo" />
+
+                <label class="booking-no-label">Booking No.</label>
+                <input class="form-control booking-no-text-field" type="text" @bind="_inputBookingNo" />
+            </div>
+            <div class="search-grp">
+                <label class="shipping-label">船社</label>
+                <input class="form-select shipping-select-item" type="text" readonly @bind="_selectedShippingCodes" @onclick="ShowSelectShippingLineModalButton_OnClick" />
+            </div>
+            <div class="btn-area">
+                <button class="btn btn-primary search-btn" @onclick="SearchButton_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+                <button class="btn btn-primary update-btn" @onclick="UpdateButton_OnClickAsync">ダメージランク変更</button>
+                <button class="btn btn-primary csv-export-btn" @onclick="CsvExportButton_OnClickAsync">CSV出力</button>
+                <button class="btn btn-primary detention-export-btn" @onclick="DetentionExportButton_OnClickAsync">ディテンション出力</button>
+                <button class="btn btn-primary send-btn" @onclick="SendButton_OnClickAsync">COARRI送信</button>
+            </div>
+        </div>
+    </div>
+    <div class="list-area card">
+        <div class="card-body">
+            <MudDataGrid Items="_workingcontainers" @bind-SelectedItems="_selectedContainers" Height="590px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true">
+                <ToolBarContent>
+                    <MudText>@_currentSelectedContainerCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="container => container.InventoryStatusTo" CellStyleFunc="InventoryStatusCellStyleFunc" Title="ステータス" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.WorkEndDate" Format="yyyy/MM/dd hh:mm" Title="作業実績日時" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ContainerSize" Title="SZ" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.ContainerType" Title="TP" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.FreightformCode" Title="F/E" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.VesselCode" Title="本船" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.CallSign" Title="CALLSIGN" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ImpVoyageNo" Title="輸入VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ExpVoyageNo" Title="輸出VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.Eta" Format="yyyy/MM/dd" Title="ETA" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.YardBlockId" Title="CY" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.OperatorCode" Title="港運業者" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.ShippingCode" Title="船社" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.BlNo" Title="B/L No." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.BookingNo" Title="Booking No." CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDateDs" Format="yyyy/MM/dd" Title="DATE_DS" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.DaysInCy" Title="CY日数" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.WorkEndDateGo" Format="yyyy/MM/dd" Title="DATE_GO" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ReturnPlaceCode" Title="返却先" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ReceiptPlaceCode" Title="搬入CY" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.WorkEndDateGi" Format="yyyy/MM/dd" Title="DATE_GI" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.DaysOfDetention" Title="DT日数" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.WorkEndDateLd" Format="yyyy/MM/dd" Title="DATE_LD" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDatePi" Format="yyyy/MM/dd" Title="DATE_PI" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDatePo" Format="yyyy/MM/dd" Title="DATE_PO" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.RankCode" Title="ランク" CellStyle="@ListStyle.Cell.TextCenter" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </div>
+
+    <ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+        <Header>
+            <span>エラー</span>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ChangeDamageRankModal @bind-ShowsChangeDamageRankModal="_showsChangeDamageRankModal"
+                       User="_user" SelectedContainers="_selectedContainers.ToList()" SaveDamageRankModalChanged="@ShowsChangeDamageRankModalChanged" />
+
+<ModalComponent @bind-IsDisplayed="_showsSendedMessageModal" OnClose="CloseSendedMessageModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">送信しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSendedMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<MultiSelectShippingLineModal User="_user" @bind-ShowsSelectModal="_showsSelectShippingLineModal" CurrentSelectedShippingLineList="_selectedShippingLineList" OnClose="ChangeSelectedShippingLineList"></MultiSelectShippingLineModal>

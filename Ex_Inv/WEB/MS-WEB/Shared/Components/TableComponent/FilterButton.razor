@@ -1,0 +1,8 @@
+﻿@typeparam TItem
+
+<button class="@ButtonClass" @onclick="async () => await ShowTextBoxButton_OnClickAsync()">
+    <img src="@_imageSource" />
+</button>
+<span style=@_popUpStyle class="filter-popup">
+    <input type="text" @ref="_filterTextBox" @bind="_filterString" />
+</span>

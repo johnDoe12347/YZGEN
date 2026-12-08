@@ -1,0 +1,209 @@
+﻿@page "/020/{PortScheduleId:int?}"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">EXPORT - Booking進捗画面</h1>
+<div class="ms020">
+    <div class="card search-card">
+        <div class="card-body search-card-body">
+            <div class="search-area">
+                <div class="search-grp">
+                    <div class="search-items">
+                        <label for="MS020_VesselVoyage" class="vessel-cd-label">本船</label>
+                        <select id="MS020_VesselVoyage_SelVal" class="form-select select-item"
+                                style="@(_selectedPortSchedule.VesselCd == null ? $"background-color : {_inputVesselCdBackColor}" : _msmVessels.GetSelectedVesselColor(_selectedPortSchedule.VesselCd))"
+                                @onchange="VesselVoyageSelectBox_OnChange">
+                            <option hidden>@(_selectedPortSchedule.VesselCd != null ? _selectedPortSchedule.VesselCd + "/" + _selectedPortSchedule.ExpVoyageNo : "選択してください")</option>
+                            @foreach (var portSchedule in _portSchedules)
+                            {
+                                var msmVessel = _msmVessels.Find(x => x.VesselCd == portSchedule.VesselCd);
+                                if (msmVessel != null)
+                                {
+                                    <option style=@($"color: {msmVessel.TextColor}; background-color: {msmVessel.BackColor};") value=@portSchedule.PortScheduleId>@portSchedule.VesselCd / @portSchedule.ExpVoyageNo</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS020_VesselCd_SelCnts" class="form-control vessel-cd-name-jpn" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="_selectedVessel.VesselNmJpn" />
+                        <div class="search-items">
+                            <label for="MS020_VoyageNo" class="voyage-no-label">VOY</label>
+                            <input id="MS020_VoyageNo" class="form-control voyage-no" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_selectedPortSchedule.ExpVoyageNo" />
+                        </div>
+                        <div class="search-items">
+                            <label for="MS020_Etd" class="etd-label">ETD</label>
+                            <input id="MS020_Etd" class="form-control etd-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_selectedPortSchedule.Etd?.ToString("yyyy/MM/dd")" />
+                        </div>
+                    </div>
+                </div>
+                <div class="search-grp">
+                    <div class="search-items">
+                        <label for="MS020_BookingNo" class="booking-no-label">Booking No.</label>
+                        <input id="MS020_BookingNo" class="form-control booking-no" type="text" style="background-color:@_inputBookingNoBackColor" @bind="@_inputBookingNo" @onkeyup="@EnterKey_OnKeyUpAsync" />
+                    </div>
+                </div>
+            </div>
+            <div class="total-number-of-containers-area">
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_Full20" class="full20-label">20 F</label>
+                        <input id="MS020_Full20" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@Full20" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_Empty20" class="empty20-label">E</label>
+                        <input id="MS020_Empty20" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@Empty20" />
+                    </div>
+                </div>
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_Full40" class="full40-label">40 F</label>
+                        <input id="MS020_Full40" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@Full40" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_Empty40" class="empty40-label">E</label>
+                        <input id="MS020_Empty40" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@Empty40" />
+                    </div>
+                </div>
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_FullTTL" class="full-ttl-label">TTL F</label>
+                        <input id="MS020_FullTTL" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@FullTTL" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_EmptyTTL" class="empty-ttl-label">E</label>
+                        <input id="MS020_EmptyTTL" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@EmptyTTL" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS001_GTTL" class="g-ttl-label">TS TTL</label>
+                        <input id="MS001_GTTL" class="form-control container-item" type="text" readonly value="@TSTTL" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_GTTL" class="g-ttl-label">G TTL</label>
+                        <input id="MS020_GTTL" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@GTTL" />
+                    </div>
+                </div>
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS020_UnarrivedCount" class="unarrived-label">未着数</label>
+                        <input id="MS020_UnarrivedCount" class="form-control container-item" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_unarrivedContainerCount" />
+                    </div>
+                    <button id="MS020_BtnShowUnarrivedContainerList" class="btn btn-primary detail-btn"
+                            @onclick="BtnShowUnarriveContainerListInfo_OnClickAsync" disabled="@(!IsUnarriveContainerExist())">
+                        詳細
+                    </button>
+                </div>
+            </div>
+            <div class="search-btn-area">
+                <button id="MS020_BtnSearch" class="btn btn-primary search-btn" @onclick="SearchButton_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card shipping-list-card">
+        <div class="card-header">船社別作業進捗</div>
+        <div class="card-body">
+            <MudDataGrid T="FGProgressShipping" Items="_progressShippings" Height="110px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedShippingRowStyle" RowClick="ProgressShippingGridView_RowClick" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <Columns>
+                    <PropertyColumn Property="container => container.ShippingCd" Title="船社コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.Quantity" Title="本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountVO" Title="実搬入" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountEI" Title="空搬出" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountEp" Title="輸出許可" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+    <div class="card booking-list-card">
+        <div class="card-header">Bookingリスト</div>
+        <div class="card-body">
+            <MudDataGrid T="FGProgressBooking" Items="_progressBookings" Height="130px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedBookingRowStyle" RowClick="ProgressBookingGridView_RowClick" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <Columns>
+                    <PropertyColumn Property="container => container.BookingNo" Title="Booking No." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ConsigneeNm" Title="荷主名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.CommodityNmJpn" Title="品名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ForwarderNm" Title="海貨" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.Por" Title="POR" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.Pol" Title="POL" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.Pot" Title="T/S" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.Pod" Title="POD" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.FinalDestinationCd" Title="仕向地" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.Quantity" Title="本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountEp" Title="輸出許可" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountVO" Title="空搬出" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="container => container.CountEI" Title="実搬入" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+    <div class="card container-list-card">
+        <div class="card-header">コンテナ作業進捗</div>
+        <div class="card-body">
+            <MudDataGrid T="FGProgressContainer" Items="_progressContainers" Height="240px" SelectOnRowClick="true" MultiSelection="false" RowClick="ProgressContainerGridView_RowClick" RowStyleFunc="GetSelectedContainerRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <Columns>
+                    <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.GateOutDate" Title="空搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.GateInDate" Title="実搬入日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.EpDate" Title="輸出許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.InspectionCount" Title="検査数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div>
+            <input id="MS020_PortScheduleId" type="hidden" value="@_selectedPortSchedule.PortScheduleId" />
+            <input id="MS020_ShippingCd" type="hidden" value="@_selectedPortSchedule.ShippingCd" />
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsBookingListModal" Size="ModalSize.Large">
+    <Header>
+        <div class="message-header">
+            <h4>未着コンテナリスト</h4>
+        </div>
+    </Header>
+    <Body>
+        <div class="card unarrived-container-card">
+            <div class="card-body">
+                <div class="unarrived-container-list">
+                    <MudDataGrid T="FGUnarrivedContainer" Items="_unarrivedContainerList" Height="350px" SelectOnRowClick="true" MultiSelection="false" RowClick="ProgressUnarrivedContainerGridView_RowOnClick" RowStyleFunc="GetSelectedUnarrivedContainerRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="container => container.BookingNo" Title="Booking No." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="_shippingCdCellStyleFunc" />
+                            <PropertyColumn Property="container => container.CarryOutDate" Title="空搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+            <div class="close-btn-area">
+                <button id="MS020_BtnCloseUnarrivedContainerList" class="btn btn-primary close-btn" @onclick="@BtnCloseUnarrivedContainerList_OnClickAsync">閉じる</button>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            @_errorTitle
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

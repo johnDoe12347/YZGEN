@@ -1,0 +1,89 @@
+<resources>
+    <string name="title8">CTS</string>
+    <string name="CaptionLogin">ログイン</string>
+    <string name="CaptionOPID">OP-ID:</string>
+    <string name="CaptionEnd">終了</string>
+    <string name="CaptionSetting">設定</string>
+    <string name="lbl_gate">GATE</string>
+    <string name="lbl_Containerselection">コンテナ選択</string>
+    <string name="lbl_Content">内容</string>
+    <string name="btphotograph">撮影</string>
+    <!--activity_plug_in.xml values-->
+    <string name="back">戻る</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="btnSetting">設定</string>
+    <string name="btnLogOut">ログアウト</string>
+    <string name="btnClarkContact">クラーク連絡</string>
+    <string name="btnSearch">検索</string>
+    <string name="btnChoice">選択</string>
+    <string name="operatorId">OperatorId</string>
+    <string name="gateNo">GateNo</string>
+    <string name="terminalId">TerminalId</string>
+    <string name="ipAddress">IpAddress</string>
+    <string name="portNo">PortNo</string>
+    <string name="keyReceiveLD">receiveLD</string>
+    <string name="keyReceiveDS">receiveDS</string>
+    <string name="keyReceiveFO">receiveFO</string>
+    <string name="keyReceiveFI">receiveFI</string>
+    <string name="keyReceiveSO">receiveSO</string>
+    <string name="keyReceiveSI">receiveSI</string>
+    <string name="resealReason">resealReason</string>
+    <string name="originalContractor">originalContractor</string>
+    <string name="damageType">damageType</string>
+    <string name="damageLocation">damageLocation</string>
+    <string name="lbl_reefer_checker">ゲート端末システム</string>
+    <string name="WifiSignalLevel">受信信号強度＆信号レベル [RSSI : %1$d / Level : %2$d/4]</string>
+    <string name="LevelNone">無</string>
+    <string name="LevelLow">弱</string>
+    <string name="LevelMiddle">中</string>
+    <string name="LevelHi">強</string>
+    <string name="FailedToCreateFolder">フォルダ作成時に失敗しました。</string>
+    <string name="PermissionTitle">許可が必要です</string>
+    <string name="PermissionMessage">このアプリを実行するには、外部ストレージを管理するためのアクセスが必要です。</string>
+    <string name="PermissionDeniedMessage">このアプリにはファイルの読み取りおよび書き込み権限が必要です。アプリの設定で有効にしてください。</string>
+    <string name="FileNotFound">ファイルが存在しません。</string>
+    <string name="FileNotFoundTitle">ファイルが見つからない問題</string>
+    <string name="lbl_Damage_Input">ダメージ入力画面</string>
+    <string name="lbl_registration">登録</string>
+    <string name="lbl_terminal_setting">端末設定</string>
+    <string name="lbl_login_info">ログイン情報</string>
+    <string name="lbl_terminal_id">端末ID:</string>
+    <string name="lbl_yos_info">YOS情報</string>
+    <string name="lbl_ip_address">IPアドレス</string>
+    <string name="lbl_port_no">ポート番号</string>
+    <string name="lbl_door">(扉)</string>
+    <string name="version_code">VersionCode</string>
+    <string name="lbl_printer1">Printer1</string>
+    <string name="lbl_printer2">Printer2</string>
+    <string name="lbl_error">エラー</string>
+    <string name="sp_item_no_specification">指定無し</string>
+    <string name="choose_printer">「Printer1」と「Printer2」のどちらかを選択してください。</string>
+    <string name="version_name">バージョン :</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_damage">ダメージ</string>
+    <string name="btn_cancel">戻る</string>
+    <string name="container_number_empty">コンテナ番号が入力されていません。</string>
+    <string name="placard_number_empty">プラカード番号を入力してください。</string>
+    <string name="error_14701_msg">プラカード検索0件。</string>
+    <string name="error_14702_msg">コンテナ検索0件。</string>
+    <string name="error_147031_msg">システムエラーが発生しました。システム管理者へ連絡して下さい。</string>
+    <string name="error_147032_msg">DBエラーが発生しました。システム管理者へ連絡して下さい。</string>
+    <string name="error_147033_msg">データが不正です。詳細はシステム管理者へ連絡して下さい。</string>
+    <string name="error_147034_msg">マスタデータの変換に失敗しました。詳細はシステム管理者へ連絡して下さい。</string>
+    <string name="error_147035_msg">条件に一致するエリアがありません。</string>
+    <string name="error_147036_msg">一致するエリアに使用可能なロケーションがありません。。</string>
+    <string name="error_147037_msg">一致するエリアに空きロケーションがありません。</string>
+    <string name="error_147038_msg">想定外の重量です。</string>
+    <string name="error_147039_msg">重量ランクに一致するエリアがありません。</string>
+    <string name="error_147040_msg">照会したコンテナ番号[%1$s]は搬出不可に設定されています。クラークへ連絡して下さい。</string>
+    <string name="error_connection_failed_msg">サーバへの接続に失敗しました。</string>
+    <string name="eir_success_msg">EIRの出力が完了しました。</string>
+    <string name="data_save_success_msg">データの保存が完了しました。</string>
+
+    <string-array name="planets_array">
+        <item>画像を確認してください。</item>
+        <item>Another Value</item>
+    </string-array>
+
+</resources>

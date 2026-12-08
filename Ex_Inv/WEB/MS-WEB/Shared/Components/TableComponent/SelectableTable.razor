@@ -1,0 +1,144 @@
+﻿@typeparam TItem
+
+<HeadContent>
+    <link href="css/selectable-table.css" rel="stylesheet" />
+</HeadContent>
+
+<div class="table-frame">
+    <table class="selectable-table table table-striped table-hover">
+        <thead class="sticky-top table-light">
+            @if (ColumnList.Any())
+            {
+                <tr>
+                    @for (int i = 0; i < ColumnList.Count; i++)
+                    {
+                        var column = ColumnList[i];
+                        <CustomColumn Model="column" OnSettingChanged="async () => await Column_OnChangeSettingAsync(column)" />
+                    }
+                </tr>
+            }
+            else
+            {
+                @Header
+            }
+
+        </thead>
+        <tbody>
+            @if (DisplayItems is null)
+            {
+                <tr>
+                    <td>Data source is nothing</td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in DisplayItems)
+                {
+                    <tr class="@RowClass(item)" @onclick="async () => await Row_OnClickAsync(item)">
+                        @RowTemplate(item)
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+
+    [Parameter]
+    public RenderFragment? Header { get; set; }
+    [Parameter]
+    public RenderFragment<TItem>? RowTemplate { get; set; }
+    [Parameter]
+    public IReadOnlyCollection<TItem>? Source { get; set; }
+    [Parameter]
+    public List<TItem>? SelectedItemList { get; set; } = new List<TItem>();
+    [Parameter]
+    public EventCallback<List<TItem>> SelectedItemListChanged { get; set; }
+    [Parameter]
+    public RowSelectionMode RowSelectionMode { get; set; } = RowSelectionMode.Single;
+    [Parameter]
+    public Action<TItem> RowOnClick { get; set; }
+    [Parameter]
+    public List<CustomColumn<TItem>> ColumnList { get; set; } = new();
+    [Parameter]
+    public EventCallback<List<CustomColumn<TItem>>> ColumnListChanged { get; set; }
+
+    private protected IReadOnlyCollection<TItem>? DisplayItems =>
+         Source?.Filter(ColumnList)
+            .Sort(ColumnList)
+            .ToList();
+
+    private protected async Task Row_OnClickAsync(TItem item)
+    {
+        await SwitchSelectedStateAsync(item);
+        if (RowOnClick is null)
+            return;
+        RowOnClick.Invoke(item);
+    }
+
+    private protected async ValueTask Column_OnChangeSettingAsync(CustomColumn<TItem> column)
+    {
+        await SwitchAppliedSortAsync(column);
+        SelectedItemList = new();
+        await SelectedItemListChanged.InvokeAsync(SelectedItemList);
+    }
+
+    private protected bool RowIsSelected(TItem item)
+    {
+        return SelectedItemList?.Contains(item) ?? false;
+    }
+
+    private protected async ValueTask SwitchSelectedStateAsync(TItem item)
+    {
+        SelectedItemList ??= new();
+        switch (RowSelectionMode, RowIsSelected(item))
+        {
+            case (RowSelectionMode.Single, true):
+                SelectedItemList = new();
+                break;
+
+            case (RowSelectionMode.Single, false):
+                SelectedItemList = new() { item };
+                break;
+
+            case (RowSelectionMode.Multiple, true):
+                SelectedItemList = new(SelectedItemList);
+                SelectedItemList.Remove(item);
+                break;
+
+            case (RowSelectionMode.Multiple, false):
+                SelectedItemList = new(SelectedItemList);
+                SelectedItemList.Add(item);
+                break;
+
+            default:
+                return;
+        };
+
+        await SelectedItemListChanged.InvokeAsync(SelectedItemList);
+    }
+
+    private protected string RowClass(TItem item)
+    {
+        var rowClassList = new List<string>();
+
+        if (RowIsSelected(item))
+            rowClassList.Add("table-primary");
+
+        return string.Join(" ", rowClassList);
+    }
+
+    private async ValueTask SwitchAppliedSortAsync(CustomColumn<TItem> column)
+    {
+        foreach (var item in ColumnList)
+        {
+            if (item == column)
+                continue;
+
+            item.SortSetting.Order = Shared.SortOrder.Default;
+        }
+
+        await ColumnListChanged.InvokeAsync(ColumnList);
+    }
+}

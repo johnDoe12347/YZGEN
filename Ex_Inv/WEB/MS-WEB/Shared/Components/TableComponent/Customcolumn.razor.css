@@ -1,0 +1,20 @@
+﻿.custom-column {
+    display: table;
+    width: 100%;
+}
+
+.custom-column-name {
+    display: table-cell;
+    text-align: center;
+    width: 100%;
+}
+
+.custom-column-Filter{
+    display: table-cell;
+    text-align: left;
+}
+
+.custom-column-sort{
+    display: table-cell;
+    text-align: right;
+}

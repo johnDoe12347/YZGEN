@@ -1,0 +1,14 @@
+﻿.print-review {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    gap: 15px;
+}
+
+@media print {
+    .print-review {
+        display: block;
+        width: fit-content;
+        height: fit-content;
+    }
+}

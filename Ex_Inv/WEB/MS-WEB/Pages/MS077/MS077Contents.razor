@@ -1,0 +1,163 @@
+﻿@page "/077Contents"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - ダメージマスタ保守画面(内容)</h1>
+<div class="msw-area msw-area-menubtn">
+    <button id="MS077_Contents_BtnShowDamageCombination" class="btn btn-primary msw-menubtn" @onclick="@NavigateDamageCombinationsScreen_OnClickAsync">ダメージ組合せ</button>
+</div>
+
+<div class="ms077Contents card">
+    <div class="damage-contents-list card-body">
+        @if (_damageContentsGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid Items="_damageContentsGridViewDataList" @bind-SelectedItems="_selectedDamageContentsList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedDamageContentsCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="damageContents => damageContents.DamagePartsContentsCd" Title="ダメージ内容コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="damageContents => damageContents.DamagePartsContentsNmEng" Title="ダメージ内容名(英)" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="damageContents => damageContents.DamagePartsContentsNmJpn" Title="ダメージ内容名(日)" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS077_Contents_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS077_Contents_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS077_Contents_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingDamageContents())">編集</button>
+            <button id="MS077_Contents_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeleteModalButton_OnClickAsync" disabled="@(!IsSelectingDamageContents())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Medium" @bind-IsDisplayed="_showsModal" OnClose="EditCancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">ダメージマスタ登録（ダメージ内容）</h4>
+        }
+        else
+        {
+            <h4 class="tital">ダメージマスタ編集（ダメージ内容）</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS077_Detail_Contents_damagePartsContentsCd" class="msw-sz-5">ダメージ内容コード</label>
+                        <input id="MS077_Detail_Contents_damagePartsContentsCd" class="form-control msw-sz-4"
+                               inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _damagePartsContentsCdBackColor);"
+                               type="text" maxlength="2" @bind="_editedDamageContentsData.DamagePartsContentsCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS077_Detail_Contents_damagePartsContentsNmEng" class="msw-sz-5">ダメージ内容(英)</label>
+                        <input id="MS077_Detail_Contents_damagePartsContentsNmEng" style="background-color:@_damagePartsContentsNmEngBackColor" class="form-control msw-sz-8" type="text" maxlength="30" @bind="_editedDamageContentsData.DamagePartsContentsNmEng" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS077_Detail_Contents_damagePartsContentsNmJpn" class="msw-sz-5">ダメージ内容(日)</label>
+                        <input id="MS077_Detail_Contents_damagePartsContentsNmJpn" style="background-color:@_damagePartsContentsNmJpnBackColor" class="form-control msw-sz-8" type="text" maxlength="30" @bind="_editedDamageContentsData.DamagePartsContentsNmJpn" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS077_Detail_Contents_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS077_Detail_Contents_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedDamageContentsList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

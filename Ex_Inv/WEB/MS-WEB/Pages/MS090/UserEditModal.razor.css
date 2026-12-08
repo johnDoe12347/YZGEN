@@ -1,0 +1,102 @@
+﻿.basic-user-info {
+    display: grid;
+    grid-template:
+        "username-label input-username ...   password-label input-password" auto
+        "group-label    input-group    ...   operator-label input-operator" auto
+        /120px 1fr 1rem 120px 1fr;
+    padding: 1rem;
+}
+
+button {
+    min-width: 120px;
+}
+
+label {
+    align-self: center;
+    font-weight: bolder;
+}
+
+.username-label {
+    grid-area: username-label;
+}
+
+.input-username {
+    grid-area: input-username;
+}
+
+.password-label {
+    grid-area: password-label;
+}
+
+.input-password {
+    grid-area: input-password;
+}
+
+.group-label {
+    grid-area: group-label;
+}
+
+.input-group {
+    grid-area: input-group;
+}
+
+.operator-label {
+    grid-area: operator-label;
+}
+
+.input-operator {
+    grid-area: input-operator;
+}
+
+.usable-function-settings {
+    display: flex;
+    flex-flow: column nowrap;
+    row-gap: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.usable-function-setting-selections {
+    display: grid;
+    grid-template:
+        "functaion-name-label input-function ...   functaion-authority-name-label input-function-authority" auto
+        /120px 1fr 1rem 120px 1fr;
+}
+
+.functaion-name-label {
+    grid-area: functaion-name-label;
+}
+
+.input-function {
+    grid-area: input-function;
+}
+
+.functaion-authority-name-label {
+    grid-area: functaion-authority-name-label;
+}
+
+.input-function-authority {
+    grid-area: input-function-authority;
+}
+
+.usable-function-setting-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+    .usable-function-setting-buttons > button {
+        min-width: 40px;
+        height: 40px;
+    }
+
+.user-function-authority-list {
+    height: 150px;
+    overflow: hidden;
+}
+
+.button-area {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    column-gap: 10px;
+}

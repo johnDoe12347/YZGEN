@@ -1,0 +1,574 @@
+﻿using Microsoft.AspNetCore.Components;
+using MS_WEB.Data;
+using MS_WEB.Services.Interfaces;
+using MS_WEB.Shared;
+using MS_WEB.Shared.DefaultValues;
+using MS_WEB.Shared.Exceptions;
+using MS_WEB.Shared.Extensions;
+using MudBlazor;
+
+namespace MS_WEB.Pages.MS071
+{
+    public partial class UpdateModal : ComponentBase
+    {
+        [Inject]
+        public IMsmCommonQueryService MsmCommonQueryService { get; set; } = null!;
+        [Inject]
+        public IMsmDetensionSettingQueryService MsmDetensionSettingQueryService { get; set; } = null!;
+        [Inject]
+        public IShippingLineSaveTransactionService ShippingLineSaveTransactionService { get; set; } = null!;
+        [Inject]
+        public IMsmTerminalsQueryService MsmTerminalsQueryService { get; set; } = null!;
+        [Inject]
+        public ILogger<MS071> Logger { get; set; } = null!;
+        [Parameter]
+        public User User { get; set; } = new();
+        [Parameter]
+        public bool ShowsUpdateModal
+        {
+            get => _showsUpdateModal;
+            set
+            {
+                if (_showsUpdateModal == value) return;
+                _showsUpdateModal = value;
+                ShowsUpdateModalChanged.InvokeAsync(value);
+            }
+        }
+        [Parameter]
+        public EventCallback<bool> ShowsUpdateModalChanged { get; set; }
+        [Parameter]
+        public ShippingLineDataForGridView ShippingLine { get; set; } = null!;
+        [Parameter]
+        public List<MsmDetensionSetting> DetensionSettingsForGridView { get; set; } = null!;
+        [Parameter]
+        public EventCallback OnAfterSaved { get; set; }
+
+        private MsmDetensionSetting _inputDetensionSetting = new();
+        private HashSet<MsmDetensionSetting> _selectedDetensionSettings = new();
+        private List<MsmTerminal> _msmTerminals = new();
+        private List<string> _containerSizeCodes = new();
+        private List<string> _containerTypeCodes = new();
+        private List<string> _errorMessages = new();
+        private string _shippingNmEngBackColor = DefaultColor.BackColor;
+        private string _naccsCdBackColor = DefaultColor.BackColor;
+        private string _adminAddressBackColor = DefaultColor.BackColor;
+        private string _nmOfRepresentativeBackColor = DefaultColor.BackColor;
+        private string _containerSizeBackColor = DefaultColor.BackColor;
+        private string _containerTypeBackColor = DefaultColor.BackColor;
+        private string _freetimeStartPointTypeBackColor = DefaultColor.BackColor;
+        private string _numberOfFreetimeDaysBackColor = DefaultColor.BackColor;
+        private string _containerSize = "";
+        private string _containerType = "";
+        private string _inputContainerSize;
+        private string _inputContainerType;
+        private int? _inputFreetimeStartPointType;
+        private int? _inputNumberOfFreetimeDays;
+        private bool _inputIsNotCountedIncludingPublicHolidays = true;
+        private bool _inputIsNotCountedIncludingSaturdays = true;
+        private bool _inputIsNotCountedIncludingSundays = true;
+        private bool _showsUpdateModal = false;
+        private bool _showsConfirmationModal = false;
+        private bool _showsSavedMessageModal = false;
+        private bool _showsErrorMessageModal = false;
+
+        protected override async Task OnInitializedAsync()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                _msmTerminals = await MsmTerminalsQueryService.FetchAllAsync();
+                await CreateContainerSizesAsync();
+                await CreateContainerTypesAsync();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        public void OpenConfirmationModalButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                ValidateShippingLine();
+                OpenConfirmationModal();
+            }
+            catch (InvalidOperationException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        public async Task UpdateShippingLineButton_OnClickAsync()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                await UpdateShippingLineAsync();
+                CloseConfirmationModal();
+                OpenSavedMessageModal();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        public void CloseUpdateModalButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                CloseUpdateModal();
+                ResetShippingLineInputeErrors();
+                ResetDetensionSettingInputeErrors();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        public void CloseConfirmationModalButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                CloseConfirmationModal();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        public async Task CloseSavedMessageModalButton_OnClickAsync()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                CloseSavedMessageModal();
+                CloseUpdateModal();
+                await OnAfterSaved.InvokeAsync();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private async Task AddDetensionSettingButton_OnClickAsync()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                bool isUpdate = false;
+
+                await ValidateDetensionSettingAsync(isUpdate);
+                AddDetensionSettingFromTable();
+                NewDetensionSetting();
+            }
+            catch (DuplicateDataException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private async Task UpdateDetensionSettingButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+            try
+            {
+                if (!IsSelectingDetensionSettings())
+                    _errorMessages.Add("ディテンションを選択してください。");
+
+                if (_errorMessages.Any())
+                    throw new InvalidOperationException();
+
+                bool isUpdate = true;
+
+                await ValidateDetensionSettingAsync(isUpdate);
+                await UpdateDetensionSettingFromTable();
+            }
+            catch (DuplicateDataException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private async ValueTask UpdateDetensionSettingFromTable()
+        {
+            _containerSize = _inputContainerSize;
+            _containerType = _inputContainerType;
+            foreach (var item in _selectedDetensionSettings)
+            {
+                item.FreetimeStartPointType = _inputFreetimeStartPointType;
+                item.NumberOfFreetimeDays = _inputNumberOfFreetimeDays;
+                item.IsNotCountedIncludingPublicHolidays = _inputIsNotCountedIncludingPublicHolidays;
+                item.IsNotCountedIncludingSaturdays = _inputIsNotCountedIncludingSaturdays;
+                item.IsNotCountedIncludingSundays = _inputIsNotCountedIncludingSundays;
+            }
+
+            await InvokeAsync(StateHasChanged);
+        }
+
+        private void RemoveDetensionSettingButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                if (!IsSelectingDetensionSettings())
+                    _errorMessages.Add("ディテンションを選択してください。");
+
+                if (_errorMessages.Any())
+                    throw new InvalidOperationException();
+
+                RemoveDetensionSettingFromTable();
+            }
+            catch (InvalidOperationException ex)
+            {
+                ShowExpectedErrorMessageModal(ex);
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private void CloseErrorMessageModalButton_OnClick()
+        {
+            Logger.WriteMethodStarted(User.Name);
+
+            try
+            {
+                CloseErrorMessageModal();
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private void OpenConfirmationModal()
+        {
+            _showsConfirmationModal = true;
+        }
+
+        private void OpenSavedMessageModal()
+        {
+            _showsSavedMessageModal = true;
+        }
+
+        private void CloseUpdateModal()
+        {
+            NewDetensionSetting();
+            ShowsUpdateModal = false;
+        }
+
+        private void CloseConfirmationModal()
+        {
+            _showsConfirmationModal = false;
+        }
+
+        private void CloseSavedMessageModal()
+        {
+            _showsSavedMessageModal = false;
+        }
+
+        private void CloseErrorMessageModal()
+        {
+            _errorMessages.Clear();
+            _showsErrorMessageModal = false;
+        }
+
+        private async ValueTask CreateContainerSizesAsync()
+        {
+            var containerSizes = await MsmCommonQueryService.FetchContainerSizesAsync();
+
+            _containerSizeCodes = containerSizes
+                .Select(containerSize => containerSize.CommonCd)
+                .ToList();
+        }
+
+        private async ValueTask CreateContainerTypesAsync()
+        {
+            var containerTypes = await MsmCommonQueryService.FetchContainerTypesAsync();
+
+            _containerTypeCodes = containerTypes
+                .Select(containerType => containerType.CommonCd)
+                .ToList();
+        }
+
+        private string SelectFreeTimeStartPointDisplayName(int? type)
+        {
+            if (type is null) return "";
+
+            var targettFreeTimeStartPoint = FreeTimeStartPointEnum.AllFreetimeStartPoints
+                                    .SingleOrDefault(freeTimeStartPoint => freeTimeStartPoint.Type == type);
+
+            if (targettFreeTimeStartPoint is null) return "";
+
+            return targettFreeTimeStartPoint.DisplayName;
+        }
+
+        private void ValidateShippingLine()
+        {
+            ResetShippingLineInputeErrors();
+
+            if (!ShippingLine.ShippingNmEng.MatchesShippingNmEngFormat())
+            {
+                _shippingNmEngBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「船社名（英）」は半角英数字(大文字)(スペース、改行、記号「!\"#%&'()*+,-./:;<=>?@」を許可)で入力してください。");
+            }
+
+            if (!ShippingLine.NaccsCd.MatchesShippingNaccsCdFormat())
+            {
+                _naccsCdBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「NACCSコード」は半角英数字(大文字)(スペース、改行、記号「!\"#%&'()*+,-./:;<=>?@」で入力してください。");
+            }
+
+            if (!ShippingLine.AdminAddress.MatchesAdminAddressFormat())
+            {
+                _adminAddressBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「管理者住所」は200文字以下で入力してください。");
+            }
+
+            if (!ShippingLine.NmOfRepresentative.MatchesNmOfRepresentativeFormat())
+            {
+                _nmOfRepresentativeBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「氏名又は名称」は50文字以下で入力してください。");
+            }
+
+            if (_errorMessages.Any())
+                throw new InvalidOperationException();
+        }
+
+        private bool IsSelectingDetensionSettings()
+        {
+            return _selectedDetensionSettings?.Any(x => x is not null) ?? false;
+        }
+
+        private async ValueTask ValidateDetensionSettingAsync(bool isUpdate)
+        {
+            ResetDetensionSettingInputeErrors();
+
+            if (_inputContainerSize is null)
+            {
+                _containerSizeBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「サイズ」を選択してください。");
+            }
+
+            if (_inputContainerType is null)
+            {
+                _containerTypeBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「タイプ」を選択してください。");
+            }
+
+            if (_inputFreetimeStartPointType is null)
+            {
+                _freetimeStartPointTypeBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「DT Free起算日」を選択してください。");
+            }
+
+            if (!_inputNumberOfFreetimeDays.MatchesNumberOfFreetimeDaysFormat())
+            {
+                _numberOfFreetimeDaysBackColor = DefaultColor.ErrorColor;
+                _errorMessages.Add("「DT Free日数」は0以上999以下の整数(半角)で入力してください。");
+            }
+
+            if (_errorMessages.Any())
+                throw new InvalidOperationException();
+
+            if (await IsRegisteredDetensionSettingAsync(isUpdate))
+                throw new DuplicateDataException();
+        }
+
+        private async ValueTask<bool> IsRegisteredDetensionSettingAsync(bool isUpdate)
+        {
+            if (_selectedDetensionSettings.Any() && isUpdate)
+            {
+                if (_selectedDetensionSettings.First().ContainerSize == _inputContainerSize &&
+                    _selectedDetensionSettings.First().ContainerType == _inputContainerType)
+                    return false;
+            }
+
+            //画面側リスト内チェック
+            var targetDetensionSetting = DetensionSettingsForGridView
+                .Where(detensionSetting =>
+                    detensionSetting.ContainerSize == _inputContainerSize
+                    && detensionSetting.ContainerType == _inputContainerType)
+                .ToList();
+
+            if (targetDetensionSetting.Any())
+            {
+                _errorMessages.Add("既に同じディテンションがリストに追加されています。");
+                return true;
+            }
+
+            return false;
+        }
+
+        private void AddDetensionSettingFromTable()
+        {
+            _selectedDetensionSettings.Clear();
+
+            _inputDetensionSetting = new();
+            _inputDetensionSetting.ContainerSize = _inputContainerSize;
+            _inputDetensionSetting.ContainerType = _inputContainerType;
+            _inputDetensionSetting.FreetimeStartPointType = _inputFreetimeStartPointType;
+            _inputDetensionSetting.NumberOfFreetimeDays = _inputNumberOfFreetimeDays;
+            _inputDetensionSetting.IsNotCountedIncludingPublicHolidays = _inputIsNotCountedIncludingPublicHolidays;
+            _inputDetensionSetting.IsNotCountedIncludingSaturdays = _inputIsNotCountedIncludingSaturdays;
+            _inputDetensionSetting.IsNotCountedIncludingSundays = _inputIsNotCountedIncludingSundays;
+            DetensionSettingsForGridView.Add(_inputDetensionSetting);
+        }
+
+        private void RemoveDetensionSettingFromTable()
+        {
+            DetensionSettingsForGridView
+                .RemoveAll(detensionSetting => _selectedDetensionSettings.Contains(detensionSetting));
+
+            _selectedDetensionSettings.Clear();
+        }
+
+        private async ValueTask UpdateShippingLineAsync()
+        {
+            var shippingLine = ShippingLine.ConvertToMsmShippingLine(User.Name);
+            await ShippingLineSaveTransactionService.ExecuteAsync(shippingLine, DetensionSettingsForGridView);
+        }
+
+        private void ResetShippingLineInputeErrors()
+        {
+            _shippingNmEngBackColor = DefaultColor.BackColor;
+            _naccsCdBackColor = DefaultColor.BackColor;
+            _adminAddressBackColor = DefaultColor.BackColor;
+            _nmOfRepresentativeBackColor = DefaultColor.BackColor;
+        }
+
+        private void ResetDetensionSettingInputeErrors()
+        {
+            _containerSizeBackColor = DefaultColor.BackColor;
+            _containerTypeBackColor = DefaultColor.BackColor;
+            _freetimeStartPointTypeBackColor = DefaultColor.BackColor;
+            _numberOfFreetimeDaysBackColor = DefaultColor.BackColor;
+        }
+
+        private void ShowExpectedErrorMessageModal(Exception ex)
+        {
+            _showsErrorMessageModal = true;
+            Logger.WriteExpectedExceptionOccured(ex);
+        }
+
+        private void ShowUnexpectedErrorMessageModal(Exception ex)
+        {
+            _errorMessages.Add("予期せぬ障害が発生しました。");
+            _showsErrorMessageModal = true;
+            Logger.WriteUnexpectedExceptionOccured(ex);
+        }
+
+        private async void DetensionSettingsTable_SelectedItemListRowClick(DataGridRowClickEventArgs<MsmDetensionSetting> selectRow)
+        {
+            Logger.WriteMethodStarted(User.Name);
+            try
+            {
+                if (_selectedDetensionSettings.Contains(selectRow.Item))
+                {
+                    _selectedDetensionSettings.Clear();
+                    NewDetensionSetting();
+                }
+                else
+                {
+                    _selectedDetensionSettings.Clear();
+                    _selectedDetensionSettings.Add(selectRow.Item);
+                    _containerSize = selectRow.Item.ContainerSize;
+                    _containerType = selectRow.Item.ContainerType;
+                    _inputContainerSize = _containerSize;
+                    _inputContainerType = _containerType;
+                    _inputFreetimeStartPointType = selectRow.Item.FreetimeStartPointType;
+                    _inputNumberOfFreetimeDays = selectRow.Item.NumberOfFreetimeDays;
+                    _inputIsNotCountedIncludingPublicHolidays = selectRow.Item.IsNotCountedIncludingPublicHolidays;
+                    _inputIsNotCountedIncludingSaturdays = selectRow.Item.IsNotCountedIncludingSaturdays;
+                    _inputIsNotCountedIncludingSundays = selectRow.Item.IsNotCountedIncludingSundays;
+                }
+                await InvokeAsync(StateHasChanged);
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private void NewDetensionSetting()
+        {
+            Logger.WriteMethodStarted(User.Name);
+            try
+            {
+                _inputContainerSize = null;
+                _inputContainerType = null;
+                _inputFreetimeStartPointType = null;
+                _inputNumberOfFreetimeDays = null;
+                _inputIsNotCountedIncludingPublicHolidays = true;
+                _inputIsNotCountedIncludingSaturdays = true;
+                _inputIsNotCountedIncludingSundays = true;
+            }
+            catch (Exception ex)
+            {
+                ShowUnexpectedErrorMessageModal(ex);
+            }
+            Logger.WriteMethodFinished(User.Name);
+        }
+
+        private string GetSelectedRowStyle(MsmDetensionSetting detensionSetting, int rowIndex)
+        {
+            return _selectedDetensionSettings.Contains(detensionSetting) ? ListStyle.Row.Selected : "";
+        }
+    }
+}

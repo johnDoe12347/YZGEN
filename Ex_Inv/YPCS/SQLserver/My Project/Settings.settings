@@ -1,0 +1,42 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="SG_ServerName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">SXGW</Value>
+    </Setting>
+    <Setting Name="SG_DatabaseName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">SaxsGW</Value>
+    </Setting>
+    <Setting Name="SG_Account" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">sa</Value>
+    </Setting>
+    <Setting Name="SG_Password" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">sa</Value>
+    </Setting>
+    <Setting Name="SG_ConnectionTimeout" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+    <Setting Name="SG_CommandTimeout" Type="System.Int32" Scope="Application">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+    <Setting Name="CD_ServerName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">dellpc7</Value>
+    </Setting>
+    <Setting Name="CD_DatabaseName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">container_yokohama</Value>
+    </Setting>
+    <Setting Name="CD_Account" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">sa</Value>
+    </Setting>
+    <Setting Name="CD_Password" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">sa</Value>
+    </Setting>
+    <Setting Name="CD_ConnectionTimeout" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+    <Setting Name="CD_CommandTimeout" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">120</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

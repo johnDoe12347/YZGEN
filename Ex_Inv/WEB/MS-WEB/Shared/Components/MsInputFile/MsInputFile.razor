@@ -1,0 +1,21 @@
+﻿<InputFile id="select-file" style="display:none;" OnChange="async (e) => await InputFile_OnChangeAsync(e)" />
+<label for="select-file" class="btn btn-primary" style="@LabelStyle" tabindex="@TabIndex">@DisplayName</label>
+
+@code {
+    [Parameter]
+    public string DisplayName { get; set; } = "ファイル選択";
+    [Parameter]
+    public EventCallback<InputFileChangeEventArgs> OnChange { get; set; }
+    [Parameter]
+    public string LabelStyle { get; set; } = "";
+    [Parameter] 
+    public int TabIndex { get; set; } = 0;
+
+    private async ValueTask InputFile_OnChangeAsync(InputFileChangeEventArgs e)
+    {
+        if (!OnChange.HasDelegate)
+            return;
+
+        await OnChange.InvokeAsync(e);
+    }
+}

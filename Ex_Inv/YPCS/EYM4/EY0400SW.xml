@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EYM4</name>
+    </assembly>
+    <members>
+        <member name="T:EYM4">
+            <summary>
+            EYM4_本船揚積実績抽出
+            </summary>
+        </member>
+        <member name="M:EYM4.Main(System.String[])">
+            <summary>
+            メイン処理
+            </summary>
+            <param name="CmdArgs"></param>
+            <remarks></remarks>
+            
+        </member>
+        <member name="T:My.Resources.Resources">
+            <summary>
+            ローカライズされた文字列などを検索するための、厳密に型指定されたリソース クラスです。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.ResourceManager">
+            <summary>
+            このクラスで使用されているキャッシュされた ResourceManager インスタンスを返します。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.Culture">
+            <summary>
+            厳密に型指定されたこのリソース クラスを使用して、すべての検索リソースに対し、
+            現在のスレッドの CurrentUICulture プロパティをオーバーライドします。
+            </summary>
+        </member>
+        <member name="T:SendProcEYM4">
+            <summary>
+            本船揚積実績
+            </summary>
+        </member>
+        <member name="F:SendProcEYM4.C_STR_ParamlExt">
+            <summary>手動抽出対象情報構造体</summary>
+        </member>
+        <member name="P:SendProcEYM4.GetPgName">
+            <summary>プログラム処理名</summary>
+        </member>
+        <member name="P:SendProcEYM4.TrnsMngName">
+            <summary>送信管理区分</summary>
+        </member>
+        <member name="P:SendProcEYM4.GetPgID">
+            <summary>プログラムID</summary>
+        </member>
+        <member name="M:SendProcEYM4.SendProcessJudge(System.String)">
+            <summary>
+            初期処理
+            送信区分より抽出対象の絞込情報の取得方法を判断及び準備
+            </summary>
+            <param name="_SndAdmCls">送信管理区分</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcEYM4.SendAutoAdvancePrepare(SendProcBaseDataMW.ParamExt[]@,System.String[])">
+            <summary>
+            [ACT02] 自動送信処理(抽出事前処理)
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_EdiParam">EDI送信先情報(三井倉庫用)</param>
+            1.ｵﾍﾟﾚｰﾀ
+            2.送信ｽｹｼﾞｭｰﾙ区分
+            3.送信識別(R or D or A)
+            4.送信管理区分
+            5.船社ｺｰﾄﾞ
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.SendManualAdvancePrepare(SendProcBaseDataMW.ParamExt[]@,System.String[])">
+            <summary>
+            手動送信処理(抽出事前処理)
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_EdiParam">EDI送信先情報(三井倉庫用)</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetMWSendData(SendProcBaseDataMW.ParamExt,System.Data.DataSet@)">
+            <summary>
+            [ACT04] データ抽出処理
+            送信ファイル出力情報を取得します
+            </summary>
+            <param name="_PrmData">送信要求情報</param>
+            <param name="_dataSet">結果レコード</param>
+            <returns>
+            E:エラー
+            </returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcEYM4.FileCreateBase_MW(SendProcBaseDataMW.ParamExt,System.Data.DataSet,System.String)">
+            <summary>
+            実績ファイル作成処理
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_ds">抽出ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_SndSchCls">送信ｽｹｼﾞｭｰﾙ区分</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetDataVslDL(System.Data.DataSet@,System.String[])">
+            <summary>
+            ゲート搬出入送信要求抽出処理
+            </summary>
+            <param name="_ds"></param>
+            <param name="_EdiParam"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.UpdateEDISendFlg(System.String,System.String,System.String,System.String)">
+            <summary>
+            履歴エンティティ更新処理（ステータス変更）
+            </summary>
+            <param name="_ActTime">ｱｸﾃｨﾋﾞｨﾃｨ時間</param>
+            <param name="_ActCode">ｱｸﾃｨﾋﾞｨﾃｨｺｰﾄﾞ</param>
+            <param name="_CntnrNo">ｺﾝﾃﾅ№</param>
+            <param name="_EdiSndFlg">EDI送信ﾌﾗｸﾞ</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.UpdateDataVslDL(SendProcBaseDataMW.ParamExt,System.String)">
+            <summary>
+            送信要求エンティティを更新（ステータス変更）
+            </summary>
+            <param name="_pe">要求情報リスト</param>
+            <param name="_StsKbn">ステータスコード</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlMainSelect">
+            <summary>
+            抽出事前処理SelectSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlPreSelect">
+            <summary>
+            抽出事前処理SelectSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlMainFrom">
+            <summary>
+            抽出事前処理From区Sqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlPreAutoWhere(System.String,System.String,System.String)">
+            <summary>
+            抽出事前処理WhereSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="OpeCd">ｵﾍﾟﾚｰﾀ</param>
+            <param name="RDway">送信要求識別</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlPreManualWhere(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            抽出事前処理WhereSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="OpeCd">ｵﾍﾟﾚｰﾀ</param>
+            <param name="RDway">送信要求識別</param>
+            <param name="VslCode">本船ｺｰﾄﾞ</param>
+            <param name="VoyCtrl">Voy管理番号</param>
+            <param name="ResendFlg">再送フラグ</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlMainWhere(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            抽出事前処理WhereSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="OpeCd">ｵﾍﾟﾚｰﾀ</param>
+            <param name="RDway">送信要求識別</param>
+            <param name="VslCode">本船ｺｰﾄﾞ</param>
+            <param name="VoyCtrl">Voy管理番号</param>
+            <param name="ResendFlg">再送フラグ</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSqlOrderBy">
+            <summary>
+            抽出事前処理WhereSqlの生成
+            SQLの組み立てを実施する
+            </summary>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateMstMSSql(SendProcBaseDataMW.ParamExt,System.String)">
+            <summary>
+            SQLの組み立てを実施する
+            </summary>
+            <param name="_PrmData"></param>
+            <param name="_SndSchCls"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateMainSql(SendProcBaseDataMW.ParamExt)">
+            <summary>
+            メインＳＱＬ生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="_PrmData"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GeneratePreAutoSql(System.String,System.String,System.String)">
+            <summary>
+            メインＳＱＬ生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="OpeCd">ｵﾍﾟﾚｰﾀ</param>
+            <param name="RDway">送信要求識別</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GeneratePreManualSql(System.String,System.String,System.String,System.String,System.String,System.String)">
+            <summary>
+            メインＳＱＬ生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="OpeCd">ｵﾍﾟﾚｰﾀ</param>
+            <param name="RDway">送信要求識別</param>
+            <param name="VslCode">本船ｺｰﾄﾞ</param>
+            <param name="VoyCtrl">Voy管理番号</param>
+            <param name="ResendFlg">再送フラグ</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.GenerateSql(System.String,System.String,System.String,System.String)">
+            <summary>
+            メインＳＱＬ生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="select">ｵﾍﾟﾚｰﾀ</param>
+            <param name="from"></param>
+            <param name="where"></param>
+            <param name="order"></param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM4.SpacePad(System.String,System.Int32)">
+            <summary>
+            補完処理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.AddTxtFixLen(System.Text.StringBuilder,System.Int32,System.String)">
+            <summary>
+            補完処理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.CreateFileHeader(SendProcBaseDataMW.ParamExt,System.Data.DataRow,System.Data.DataRow)">
+            <summary>
+            ヘッダ作成処理
+            </summary>
+            <param name="_pe">送信処理引数</param>
+            <param name="itemRow">送信データ</param>
+            <param name="_drMstms">送信処理マスタ</param>
+            <returns>ヘッダ文字列</returns>
+        </member>
+        <member name="M:SendProcEYM4.CreateFL1(SendProcBaseDataMW.ParamExt,System.Data.DataRow,System.Data.DataRow)">
+            <summary>
+            F1作成処理
+            </summary>
+            <param name="_pe">送信処理引数</param>
+            <param name="itemRow">送信データ</param>
+            <param name="_drMstms">送信処理マスタ</param>
+            <returns>F1文字列</returns>
+        </member>
+        <member name="M:SendProcEYM4.CreateFL2(SendProcEYM4.DGInfo)">
+            <summary>
+            F2作成処理
+            </summary>
+            <param name="_pe">送信処理引数</param>
+            <param name="itemRow">送信データ</param>
+            <param name="_drMstms">送信処理マスタ</param>
+            <returns>F2文字列</returns>
+        </member>
+        <member name="M:SendProcEYM4.FileWrite(SendProcBaseDataMW.ParamExt,System.Data.DataSet,System.Data.DataRow,System.String,System.String,System.Collections.Generic.List{SendProcEYM4.CompleteData})">
+            <summary>
+            出力データ編集処理
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="ds">抽出ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_drMstms"></param>
+            <param name="_SendFileName"></param>
+            <param name="_completeList"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.StopProcess(SendProcBaseDataMW.ParamExt,System.Data.DataSet)">
+            <summary>
+            中断処理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetEPlaceCdConvMS(System.Data.DataRow,System.String,System.Data.DataRow,System.Int32)">
+            <summary>
+            EDI用場所コード変換マスタ(三井倉庫用)エンティティ取得
+            名称を取得する
+            </summary>
+            <param name="_dr">ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_PlaceCd">場所ｺｰﾄﾞ</param>
+            <param name="_Len">指定桁</param>
+            <returns>名称</returns>
+        </member>
+        <member name="M:SendProcEYM4.GetMPortCode(System.String)">
+            <summary>
+            港ｺｰﾄﾞエンティティ取得
+            名称を取得する
+            </summary>
+            <param name="_StrCode">港ｺｰﾄﾞ</param>
+            <returns>SCACｺｰﾄﾞ</returns>
+        </member>
+        <member name="M:SendProcEYM4.GetEPortCode(System.String,System.String)">
+            <summary>
+            船社別ポートｺｰﾄﾞ取得
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetEStatus(System.Data.DataRow,System.String)">
+            <summary>
+            船社別ポートｺｰﾄﾞ取得
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetEPortName(System.String,System.String)">
+            <summary>
+            船社別ポートｺｰﾄﾞ取得
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetEline(System.String,System.String)">
+            <summary>
+            船社別取扱船社ｺｰﾄﾞ取得
+            </summary>
+            <param name="_CntnrOpe">ｺﾝﾃﾅｵﾍﾟﾚｰﾀ</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetMSzTpHt(System.Data.DataRow,System.String)">
+            <summary>
+            ｻｲｽﾞﾀｲﾌﾟﾊｲﾄエンティティ取得
+            </summary>
+            <param name="dr">レコード情報</param>
+            <param name="_IsoCode">ISOｺｰﾄﾞ</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetESzTpHtCodeMS(System.Data.DataRow)">
+            <summary>
+            ｻｲｽﾞﾀｲﾌﾟﾊｲﾄ変換マスタ(三井倉庫用)エンティティ取得
+            </summary>
+            <param name="dr">レコード情報</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetCHistoryDGInfoList(SendProcBaseDataMW.ParamExt,System.Data.DataRow)">
+            <summary>
+            F2:Dangerous Cargo Format　データ取得処理
+            </summary>
+            <param name="_pe"></param>
+            <param name="itemRow"></param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM4.GetCHistoryDGInfo(System.Data.DataSet@,System.DateTime,System.String,System.String)">
+            <summary>
+            危険品貨物情報取得
+            履歴危険品情報テーブルを参照しデータ取得
+            </summary>
+            <param name="_dataSet"></param>
+            <param name="ActTime"></param>
+            <param name="CntnrNo"></param>
+            <param name="ActCode"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

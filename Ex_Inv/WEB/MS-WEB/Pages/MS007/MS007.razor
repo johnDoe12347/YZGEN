@@ -1,0 +1,132 @@
+﻿<div class="ms007">
+    <div class="msw-area card-group card">
+        <div class="card-body">
+            @if (_blGridViewDataList == null)
+            {
+                <p><em>Loading...</em></p>
+            }
+            else
+            {
+                <SelectableTable Source="_blGridViewDataList">
+                    <Header>
+                    <tr class="text-align-center">
+                        <th class="column-bl-no">B/L NO</th>
+                        <th class="column-shipping-cd">船社コード</th>
+                        <th class="column-consignee-nm">荷主名</th>
+                        <th class="column-commodity-nm-jpn">品名</th>
+                        <th class="column-forwarder-cd">海貨</th>
+                        <th class="column-pol">POL</th>
+                    </tr>
+                    </Header>
+                    <RowTemplate>
+                        <td>@context.BlNo</td>
+                        <td style="color: @context.ShippingLineTextColor; background-color: @context.ShippingLineBackColor;">@context.ShippingCd</td>
+                        <td>@context.ConsigneeNm</td>
+                        <td>@context.CommodityNmJpn</td>
+                        <td>@context.ForwarderCd</td>
+                        <td>@context.Pol</td>
+                    </RowTemplate>
+                </SelectableTable>
+            }
+        </div>
+    </div>
+    <div class="msw-area card-group card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS007_BlNo" class="msw-sz-4">新しいB/L番号</label>
+                    <input id="MS007_BlNo" style="background-color:@_blNoBackgroundColor" class="form-control ms007-txt-sz-e-xl" type="text" maxlength="35" @bind="_combinedBl.BlNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS007_CargoWeight" class="msw-sz-4">重量(C/W)</label>
+                    <input id="MS007_CargoWeight" style="background-color:@_cargoWeightBackgroundColor" class="form-control ms007-txt-sz-e-xs msw-right" type="text" maxlength="6" @bind="_combinedBl.CargoWeight" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS007_Measurement" class="ms007-lbl-sz-e-ss">容積</label>
+                    <input id="MS007_Measurement" style="background-color:@_measurementBackgroundColor" class="form-control ms007-txt-sz-e-xs msw-right" type="text" maxlength="5" @bind="_combinedBl.Measurement" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS007_Quantity" class="ms007-lbl-sz-e-ss">個数</label>
+                    <input id="MS007_Quantity" style="background-color:@_quantityBackgroundColor" class="form-control ms007-txt-sz-e-xs msw-right" type="text" maxlength="10" @bind="_combinedBl.Quantity" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS007_PackageCd" class="ms007-lbl-sz-e-ss">単位</label>
+                    <select id="MS007_PackageCd_SelVal" style="background-color:@_packageCdBackgroundColor" class=" form-select select-item msw-sz-4" @onchange="SelectBoxPackageCd_OnChange">
+                        <option hidden>選択してください</option>
+                        @foreach (var _msmCommon in _msmCommonList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmCommon.CommonCd))
+                            {
+                                <option style=@($"background-color: {_packageCdBackgroundColor.ToString()};") value="@_msmCommon.CommonCd">@_msmCommon.CommonCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

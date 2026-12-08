@@ -1,0 +1,23 @@
+﻿@if (ShowsLoadingIcon)
+{
+    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+}
+
+
+@code {
+    [Parameter]
+    public bool ShowsLoadingIcon
+    {
+        get => _showsLoadingIcon;
+        set
+        {
+            if (_showsLoadingIcon == value) return;
+            _showsLoadingIcon = value;
+            ShowsLoadingIconChanged.InvokeAsync(value);
+        }
+    }
+    [Parameter]
+    public EventCallback<bool> ShowsLoadingIconChanged { get; set; }
+
+    private bool _showsLoadingIcon = false;
+}

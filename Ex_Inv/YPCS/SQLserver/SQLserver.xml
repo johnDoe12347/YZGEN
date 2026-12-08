@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SQLserver</name>
+    </assembly>
+    <members>
+        <member name="T:My.Resources.Resources">
+            <summary>
+            ローカライズされた文字列などを検索するための、厳密に型指定されたリソース クラスです。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.ResourceManager">
+            <summary>
+            このクラスで使用されているキャッシュされた ResourceManager インスタンスを返します。
+            </summary>
+        </member>
+        <member name="P:My.Resources.Resources.Culture">
+            <summary>
+            厳密に型指定されたこのリソース クラスを使用して、すべての検索リソースに対し、
+            現在のスレッドの CurrentUICulture プロパティをオーバーライドします。
+            </summary>
+        </member>
+        <member name="M:SQLserver.SelectSQL(System.Data.DataSet@,System.String,System.String)">
+            <summary>
+            SELECT文を発行して、データセットを返す
+            </summary>
+            <param name="SqlDtSet">実行後のデータセット</param>
+            <param name="mySQL">SQL文</param>
+            <param name="myName">データセットの名称</param>
+            <returns>true：正常、false：異常</returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SQLserver.ExecSQL(System.String)">
+            <summary>
+            更新SQLの実行
+            </summary>
+            <param name="mySQL">実行SQL文</param>
+            <remarks></remarks>
+        </member>
+        <member name="M:SQLserver.ExecSQLTrans(System.String)">
+            <summary>
+            更新SQLの実行
+            </summary>
+            <param name="mySQL">実行SQL文</param>
+            <remarks></remarks>
+        </member>
+    </members>
+</doc>

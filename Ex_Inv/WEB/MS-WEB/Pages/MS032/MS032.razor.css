@@ -1,0 +1,132 @@
+﻿.panel-body {
+    padding: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 4px;
+}
+
+label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-block;
+}
+
+.msw-grp-item ~ .msw-grp-item {
+    margin-left: 40px;
+}
+
+.msw-grp-item > input {
+    display: inline;
+}
+
+.msw-grp-item > textarea {
+    display: inline;
+}
+
+.msw-grp-item input, label, textarea {
+    margin-bottom: 0px;
+    vertical-align: middle;
+}
+
+.msw-grp-item ~ .msw-grp-item {
+    margin-left: 40px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.msw-actbtn, .save-btn {
+    min-width: 120px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-3 {
+    width: 80px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-5 {
+    width: 150px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.checkbox-inline-div {
+    display: inline-block;
+}
+
+.msw-grid {
+    background-color: white;
+    margin-top:2px;
+    margin-bottom: 6px;
+    max-height: 320px;
+    width: 100%;
+    overflow-x: scroll;
+}
+
+.panel-default > .panel-heading {
+    background-image: -webkit-linear-gradient(top,#f5f5f5 0,#e8e8e8 100%);
+    background-image: -o-linear-gradient(top,#f5f5f5 0,#e8e8e8 100%);
+    background-image: -webkit-gradient(linear,left top,left bottom,from(#f5f5f5),to(#e8e8e8));
+    background-image: linear-gradient(to bottom,#f5f5f5 0,#e8e8e8 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fff5f5f5', endColorstr='#ffe8e8e8', GradientType=0);
+    background-repeat: repeat-x
+}
+
+.panel-heading {
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+}
+
+.msw-txt-sz-ex-m {
+    width: 453px;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.vertical-align-radiobtn {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row;
+}

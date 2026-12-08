@@ -1,0 +1,45 @@
+﻿.setting-area {
+    margin: 4px;
+}
+
+.setting-grp,
+.setting-item {
+    margin: 4px;
+    display: flex;
+}
+
+.shipping-label,
+.import-voyage-no-label,
+.export-voyage-no-label {
+    font-weight: bolder;
+    margin-top: 8px;
+    width: 100px;
+}
+
+.shipping-select-item,
+.shipping-nm-item,
+.import-voyage-no-input,
+.export-voyage-no-input {
+    width: 200px;
+}
+
+.shipping-nm-item {
+    width: 300px;
+}
+
+.portschedule-list {
+    height: 200px;
+    overflow: auto;
+}
+
+.body-btn-area {
+    text-align: left;
+    margin: 4px;
+}
+
+.footer-btn-area {
+    text-align: right;
+}
+.save-btn {
+    width: 120px;
+}

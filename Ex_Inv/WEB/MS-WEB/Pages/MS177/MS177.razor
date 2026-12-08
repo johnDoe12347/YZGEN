@@ -1,0 +1,81 @@
+﻿@page "/177"
+
+<div class="ms177">
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS177_ShippingCd" class="msw-sz-4">船社</label>
+                    <select id="MS177_ShippingCd_SelVal" class="form-select select-item msw-combo msw-sz-7" style="@(_shippingCd == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd))"
+                            @bind="_shippingCd">
+                        <option hidden>選択してください</option>
+                        @foreach (var _msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmShippingLine.ShippingCd))
+                            {
+                                <option value="@_msmShippingLine.ShippingCd" style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;">@_msmShippingLine.ShippingCd : @_msmShippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS177_Date" class="msw-sz-4">日付</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_reportDate" />
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-checkbox">
+                <div class="msw-grp-item">
+                    <label for="MS177_ContainerSizeCd" class="msw-sz-4">サイズ</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenCheckBoxList @bind-Value=@_selectedContainerSizes TValue="int">
+                        <Items>
+                            <RadzenCheckBoxListItem Text="20FT" Value="20" />
+                            <RadzenCheckBoxListItem Text="40FT" Value="40" />
+                        </Items>
+                    </RadzenCheckBoxList>
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-checkbox">
+                <div class="msw-grp-item">
+                    <label for="MS177_ContainerTypeCd" class="msw-sz-4">タイプ</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenCheckBoxList @bind-Value=@_selectedContainerTypes TValue="int">
+                        <Items>
+                            <RadzenCheckBoxListItem Text="Dry" Value="1" />
+                            <RadzenCheckBoxListItem Text="Open Top" Value="2" />
+                            <RadzenCheckBoxListItem Text="Flat Rack" Value="3" />
+                            <RadzenCheckBoxListItem Text="Reefer" Value="4" />
+                            <RadzenCheckBoxListItem Text="Tank" Value="5" />
+                        </Items>
+                    </RadzenCheckBoxList>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS177_BtnPrint" class="btn btn-primary msw-actbtn" @onclick="@ExportCsv_OnClickAsync">CSV出力</button>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

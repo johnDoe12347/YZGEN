@@ -1,0 +1,39 @@
+﻿<ModalComponent IsDisplayed="ShowsCoarriSendingConfirmationModal" Size=ModalSize.Medium OnClose="CloseSendCoarriConfirmationButton_OnClick">
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">COARRIを送信しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button class="btn btn-primary" @onclick="SendCoarriButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseSendCoarriConfirmationButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsCoarriSentMessageModal" OnClose="CloseSentCoarriMessageModalButton_OnClickAsync">
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">COARRIを送信しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSentCoarriMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

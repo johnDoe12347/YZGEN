@@ -1,0 +1,167 @@
+﻿<div class="ms043">
+    <div class="msw-area">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_ContainerInfoId" class="msw-sz-6">コンテナNO</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_editedInspectionData.ContainerInfoIdBackColor"
+                            @onchange="SelectBoxContainerNo_OnChangeAsync">
+                        <option hidden>@(_editedInspectionData.ContainerInfoId > 0 ? $"{_mstContainer.ContainerNo} {_mstContainer.ContainerSize} {_mstContainer.ContainerType}" : "選択してください")</option>
+                        @foreach (var mstContainer in _mstContainerList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(mstContainer.ContainerNo))
+                            {
+                                <option value="@mstContainer.ContainerInfoId">@mstContainer.ContainerNo @mstContainer.ContainerSize @mstContainer.ContainerType</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionCd" class="msw-sz-6">検査</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_editedInspectionData.InspectionCdBackColor"
+                            @onchange="SelectBoxInspectionCd_OnChangeAsync">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_editedInspectionData.InspectionCd) ? _editedInspectionData.InspectionNm : "選択してください")</option>
+                        @foreach (var _inspectionType in _inspectionTypeList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_inspectionType.CommonCd))
+                            {
+                                <option value="@_inspectionType.CommonCd">@_inspectionType.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-6">検査内容</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_editedInspectionData.InspectionContentsDivBackColor"
+                            @onchange="SelectBoxInspectionContentsDiv_OnChangeAsync">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_inspectionContentsDivName) ? _inspectionContentsDivName : "選択してください")</option>
+                        @foreach (var _inspectionMethod in _inspectionMethodList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_inspectionMethod.CommonCd))
+                            {
+                                <option value="@_inspectionMethod.CommonCd">@_inspectionMethod.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="ms043-lbl-sz-ls" />
+                </div>
+                <div class="msw-grp-item">
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.IsNotReturn" TValue="bool" Disabled="@_isReturnFlgDisabled" />
+                    <RadzenLabel Text="返却無し" Component="IsNotReturn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_SamplePermitNo" class="msw-sz-6">見本持出許可番号</label>
+                    <input id="MS043_SamplePermitNo" class="form-control msw-sz-7" style="background-color:@_editedInspectionData.SamplePermitNoBackColor" type="text" maxlength="8" @bind="_editedInspectionData.SamplePermitNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionDate" class="msw-sz-6">検査日/検査開始時間</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_editedInspectionData.InspectionDate" />
+                    <div class="datetime-div msw-sz-4 select-date-time">
+                        <select class="form-select select-item msw-combo msw-sz-4" @bind="@_editedInspectionData.InspectionStartDate">
+                            <option hidden>@_editedInspectionData.InspectionStartDate</option>
+                            @foreach (var timeSpan in _timeSpanList)
+                            {
+                                <option>@timeSpan</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_Reseal" class="msw-sz-6">Reseal</label>
+                    <input id="MS043_Reseal1" class="form-control msw-sz-7" style="background-color:@_editedInspectionData.Reseal1BackColor" type="text" maxlength="15" @bind="_editedInspectionData.Reseal1" />
+                    <input id="MS043_Reseal2" class="form-control msw-sz-7" style="background-color:@_editedInspectionData.Reseal2BackColor" type="text" maxlength="15" @bind="_editedInspectionData.Reseal2" />
+                    <input id="MS043_Reseal3" class="form-control msw-sz-7" style="background-color:@_editedInspectionData.Reseal3BackColor" type="text" maxlength="15" @bind="_editedInspectionData.Reseal3" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionEndDate" class="msw-sz-6">検査完了日/検査終了時間</label>
+                    <input id="MS043_InspectionEndDate" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="_editedInspectionData.InspectionDate" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="ms043-lbl-sz-ls" />
+                </div>
+                <div class="msw-grp-item">
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.IsInspectionCompletion" TValue="bool" />
+                    <RadzenLabel Text="検査完了" Component="InspectionCompletionFlg" />
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.IsContinuationInspection" TValue="bool" />
+                    <RadzenLabel Text="継続検査" Component="ContinuationInspectionFlg" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_Remarks" class="msw-sz-6">Remarks</label>
+                    <textarea class="form-control msw-sz-89m" maxlength="100" rows="2" @bind="_editedInspectionData.Remarks"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseDialogAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDialogAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

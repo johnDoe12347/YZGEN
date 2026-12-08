@@ -1,0 +1,275 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms032">
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS032_ContainerNo" class="msw-sz-3">コンテナNo.</label>
+                    <input id="MS032_ContainerNo" class="form-control msw-sz-7" type="text" inert style="background-color:@(DefaultColor.DisabledColor);" value="@_mstContainer.ContainerNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS032_OperatorCd" class="msw-sz-3">港運業者</label>
+                    <input id="MS032_OperatorCd" class="form-control msw-sz-4" type="text" inert style="background-color:@(DefaultColor.DisabledColor);" maxlength="5" value="@_mstContainer.OperatorCd" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS032_ShippingCd" class="msw-sz-2">船社</label>
+                    <input id="MS032_ShippingCd" class="form-control msw-sz-4" type="text" style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;" inert maxlength="5" value="@_mstContainer.ShippingCd" />
+                    <input id="MS032_ShippingNmJpn" class="form-control msw-sz-7" type="text" inert style="background-color:@(DefaultColor.DisabledColor);" maxlength="50" value="@_mstContainer.ShippingNmJpn" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS032_VesselCd" class="msw-sz-2">本船</label>
+                    <input id="MS032_VesselCd" class="form-control msw-sz-4" type="text" style="color: @_msmVessel.TextColor; background-color: @_msmVessel.BackColor;" inert maxlength="5" value="@_msmVessel.VesselCd" />
+                    <input id="MS032_VesselNmJpn" class="form-control msw-sz-7" type="text" inert style="background-color:@(DefaultColor.DisabledColor);" maxlength="50" value="@_msmVessel.VesselNmJpn" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-heading">クリーニング情報</div>
+        <div class="panel-body">
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">区分</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenRadioButtonList @bind-Value=@_editedDamageData.DamageCleanDiv TValue="int">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="なし" Value="0" />
+                            <RadzenRadioButtonListItem Text="水洗い　" Value="1" />
+                            <RadzenRadioButtonListItem Text="化学洗浄" Value="2" />
+                            <RadzenRadioButtonListItem Text="温水洗浄" Value="3" />
+                            <RadzenRadioButtonListItem Text="清掃" Value="4" />
+                            <RadzenRadioButtonListItem Text="洗浄不要" Value="5" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">費用負担先</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenRadioButtonList @bind-Value=@_editedDamageData.DamageCleanCostDiv TValue="int">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="なし" Value="0" />
+                            <RadzenRadioButtonListItem Text="荷主負担" Value="1" />
+                            <RadzenRadioButtonListItem Text="船社負担" Value="2" />
+                            <RadzenRadioButtonListItem Text="港運業者負担" Value="3" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-heading">ダメージ詳細入力</div>
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS032_DamagePointDtlCd" class="msw-sz-4">ダメージ場所</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_damagePointBackColor"
+                        @bind=_editedDamageData.DamagePointDtlCd>
+                        <option hidden>選択してください</option>
+                        @foreach (var _msmDamagePoint in _msmDamagePointList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmDamagePoint.CommonCd))
+                            {
+                                <option value="@_msmDamagePoint.CommonCd">@_msmDamagePoint.CommonCd : @_msmDamagePoint.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS032_DamageSplitCd" class="msw-sz-5">コンテナ分割コード</label>
+                    <input class="form-control msw-sz-7" style="background-color:@_damageSplitCdBackColor" type="text" maxlength="2" @bind=_editedDamageData.DamageSplitCd />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS032_DamagePartsCd" class="msw-sz-4">ダメージ部品</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_damagePartsCdBackColor"
+                        @bind=_editedDamageData.DamagePartsCd>
+                        <option hidden>選択してください</option>
+                        @foreach (var _msmDamagePart in _msmDamagePartList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmDamagePart.DamagePartsContentsCd))
+                            {
+                                <option value="@_msmDamagePart.DamagePartsContentsCd">@_msmDamagePart.DamagePartsContentsCd : @_msmDamagePart.DamagePartsContentsNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS032_DamageContentsCd" class="msw-sz-5">ダメージ内容</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="background-color:@_damageContentsCdBackColor"
+                        @bind=_editedDamageData.DamageContentsCd>
+                        <option hidden>選択してください</option>
+                        @foreach (var _msmDamageContent in _msmDamageContentsList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmDamageContent.DamagePartsContentsCd))
+                            {
+                                <option value="@_msmDamageContent.DamagePartsContentsCd">@_msmDamageContent.DamagePartsContentsCd : @_msmDamageContent.DamagePartsContentsNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS032_DamageRemark" class="msw-sz-4">Remarks</label>
+                    <input id="MS032_DamageRemark" class="form-control msw-txt-sz-ex-m" type="text" maxlength="100" @bind=_editedDamageData.DamageRemark />
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3">修理情報</label>
+                </div>
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3">区分</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenRadioButtonList @bind-Value=@_editedDamageData.DamageRepairDiv TValue="int">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="なし" Value="0" />
+                            <RadzenRadioButtonListItem Text="小修理　" Value="1" />
+                            <RadzenRadioButtonListItem Text="大修理　" Value="2" />
+                            <RadzenRadioButtonListItem Text="仮修理" Value="3" />
+                            <RadzenRadioButtonListItem Text="修理不要" Value="4" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp vertical-align-radiobtn">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3">費用負担先</label>
+                </div>
+                <div class="checkbox-inline-div">
+                    <RadzenRadioButtonList @bind-Value=@_editedDamageData.DamageRepairCostDiv TValue="int">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="なし" Value="0" />
+                            <RadzenRadioButtonListItem Text="荷主負担" Value="1" />
+                            <RadzenRadioButtonListItem Text="船社負担" Value="2" />
+                            <RadzenRadioButtonListItem Text="港運業者負担" Value="3" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <button id="MS032_BtnPlus" type="button" class="btn btn-primary" @onclick="@AddDamage_OnClickAsync"><i class="oi oi-plus"></i></button>
+                    <button id="MS032_BtnMinus" type="button" class="btn btn-primary" @onclick="@RemoveDamage_OnClickAsync"><i class="oi oi-minus"></i></button>
+                    <button id="MS032_BtnOk" type="button" class="btn btn-primary" @onclick="@SaveDamage_OnClickAsync"><i class="oi oi-check"></i></button>
+                    <button id="MS032_BtnClearList" class="btn btn-primary" @onclick="@ClearDamageList_OnClickAsync"><i class="bi bi-eraser-fill" /></button>
+                </div>
+            </div>
+            <div class="msw-grid">
+                <div class="msw-grp-item">
+                    <MudDataGrid T="DamageDataForGridView" Items="_editedDamageDataList" Height="350px" SelectOnRowClick="true" RowClick="EditedDamageBLGridView_RowClick" MultiSelection="true" RowStyleFunc="GetSelectedDamageBLDataRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="context => context.DamagePointDtlCd" Title="ダメージ場所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.DamageSplitCd" Title="コンテナ分割コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.DamagePartsCd" Title="ダメージ部品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.DamageContentsCd" Title="ダメージ内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.DamageRemark" Title="Remarks" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="context => context.StrDamageRepairDiv" Title="修理区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.StrDamageRepairCostDiv" Title="費用負担先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS032_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsRemoveSelectedRecordModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">選択している行を削除してよろしいですか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesRemoveSelectedRecordButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsClearListModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">すべての行を削除してもよろしいですか?</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesClearListButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSaveModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSaveModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

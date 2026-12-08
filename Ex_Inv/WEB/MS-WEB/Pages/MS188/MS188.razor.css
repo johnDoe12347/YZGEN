@@ -1,0 +1,21 @@
+﻿.ms188-user-list {
+    overflow-y: auto;
+    height: 488px;
+}
+
+.ms188-btns {
+    display: flex;
+    justify-content: flex-end;
+    column-gap: 10px;
+}
+
+.redisplay-btn,
+.create-btn,
+.edit-btn,
+.delete-btn {
+    min-width: 120px;
+}
+
+label {
+    font-weight: bolder;
+}

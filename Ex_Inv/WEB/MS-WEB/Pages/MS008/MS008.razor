@@ -1,0 +1,216 @@
+﻿<div class="ms008">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="shipping-label">船社</label>
+                    <input id="MS008_ShippingCd" class="form-control shipping-item" type="text" readonly
+                           style=@($"color: {_msmShippingLine.TextColor}; background-color: {_msmShippingLine.BackColor};") value="@_msmShippingLine.ShippingCd" />
+                    <input id="MS008_ShippingNmJpn" class="form-control shipping-nm-item" type="text" readonly value="@_msmShippingLine.ShippingNmEng" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="vessel-label">本船</label>
+                    <input id="MS008_VesselCd" class="form-control vessel-item" type="text" readonly
+                           style=@($"color: {_msmVessel.TextColor}; background-color: {_msmVessel.BackColor};") value="@_msmVessel.VesselCd" />
+                    <input id="MS008_VesselNmJpn" class="form-control vessel-nm-item" type="text" readonly value="@_msmVessel.VesselNmJpn" />
+                    <label class="ms008-space" />
+                    <label class="voyage-no-label">輸入VOY</label>
+                    <input id="MS008_VoyageNo" class="form-control voyage-no-item" type="text" readonly
+                           style=@($"color: {_mstPortSchedule.TextColorImp}; background-color: {_mstPortSchedule.BackColorImp};") value="@_selectedBl.VoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="bl-no-label">B/L No.</label>
+                    <select id="MS008_BlNo_SelVal" class="form-select bl-select-item" @onchange="BlSelectBox_OnChangeAsync">
+                        <option hidden>@(_selectedBl == null ? "選択してください" : _selectedBl.BlNo)</option>
+                        @foreach (var bl in _mstBls)
+                        {
+                            <option value="@bl.BlId">@bl.BlNo</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label class="container-no-label">コンテナ</label>
+                    <select id="MS008_ContainerNo_SelVal" class="form-select container-select-item" @onchange="ContainerSelectBox_OnChange">
+                        <option hidden>選択してください</option>
+                        @foreach (var container in _mstContainers)
+                        {
+                            <option value="@container.ContainerNo">@container.ContainerNo @container.ContainerSize @container.ContainerType</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area btn-area">
+            <button id="MS008_BtnSearch" class="btn btn-primary search-btn" @onclick="@SearchButton_OnClickAsync">
+                <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                検索
+            </button>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <label class="do-state-label">D/O</label>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="do_ng_radiobtn" type="radio" name="MS008_DoStateFlg" value=2 checked="@(_editImporPermission.DoStateFlg == 2)" @onchange="DoStateRadioButton_OnChange" />
+                    <label for="do_ng_radiobtn" class="do-state-label">NG</label>
+                    <input id="do_ok_radiobtn" type="radio" name="MS008_DoStateFlg" value="1" checked="@(_editImporPermission.DoStateFlg == 1)" @onchange="DoStateRadioButton_OnChange" />
+                    <label for="do_ok_radiobtn" class="do-state-label">OK</label>
+                    <input id="do_less_radiobtn" type="radio" name="MS008_DoStateFlg" value="3" checked="@(_editImporPermission.IsDoLess())" @onchange="DoStateRadioButton_OnChange" />
+                    <label for="do_less_radiobtn" class="do-state-label">D/O LESS</label>
+                </div>
+                <div class="msw-grp-item">
+                    <label class="do-id-label">ID</label>
+                    <input id="MS008_DoId" class="form-control do-id-item" type="text" maxlength="10" style="background-color:@_doIdBackColor;"
+                           readOnly="@(!_editImporPermission.IsDoLess())" @bind="_editImporPermission.DoId" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <input type="radio" name="import_type" value="0" checked="@(_editImporPermission.IsImportForConsumption())" @onchange="ImportTypeRadioButton_OnChange" />
+            <label class="ic-label">I/C</label>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="ic-permission-no-label">許可番号</label>
+                    <input id="MS008_IcPermissionNo" class="form-control ic-permission-no-item" type="text" maxlength="8"
+                           style="background-color:@_icPermissionNoBackColor;" readOnly="@(!_editImporPermission.IsImportForConsumption())" @bind="_editImporPermission.IcPermissionNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="ic-permission-date-label">許可日</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_icPermissionDateBackColor;"
+                           disabled="@(!_editImporPermission.IsImportForConsumption())" @bind="_editImporPermission.IcPermissionDate" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <input type="radio" name="import_type" value="1" checked="@(_editImporPermission.IsOverLandTransport())" @onchange="ImportTypeRadioButton_OnChange" />
+            <label class="olt-label">輸入OLT</label>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="olt-permission-no-label">承認番号</label>
+                    <input class="form-control olt-permission-no-item" style="background-color:@_oltPermissionNoBackColor;"
+                           readOnly="@(!_editImporPermission.IsOverLandTransport())" type="text" maxlength="8" @bind="_editImporPermission.OltPermissionNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="olt-permission-date-label">承認日</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_oltPermissionDateBackColor;"
+                           disabled="@(!_editImporPermission.IsOverLandTransport())" @bind="_editImporPermission.OltPermissionDate" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="olt-period-label">OLT期間</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_oltPeriodFromBackColor;"
+                           disabled="@(!_editImporPermission.IsOverLandTransport())" @bind="_editImporPermission.OltPeriodFrom" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="mark-label">→</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_oltPeriodToBackColor;"
+                           disabled="@(!_editImporPermission.IsOverLandTransport())" @bind="_editImporPermission.OltPeriodTo" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <input type="radio" name="import_type" value="2" checked="@(_editImporPermission.IsInspectionOrder())" @onchange="ImportTypeRadioButton_OnChange" />
+            <label class="inspection-order-label">指定票</label>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="inspection-order-no-label">申告番号</label>
+                    <input id="MS008_OltCombinedPermissionNo" class="form-control inspection-order-item" type="text" maxlength="11"
+                           style="background-color:@_oltCombinedPermissionNoBackColor;" readOnly="@(!_editImporPermission.IsInspectionOrder())" @bind="_editImporPermission.OltCombinedPermissionNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="inspection-order-date-label">検査日</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_oltCombinedPermissionDateBackColor;"
+                           disabled="@(!_editImporPermission.IsInspectionOrder())" @bind="_editImporPermission.OltCombinedPermissionDate" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <label>その他</label>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="gate_out_fee-state_checkbox" type="checkbox" @bind="_editImporPermission.IsGateOutFeeStated" />
+                    <label for="gate_out_fee-state_checkbox" class="gate-out-fee-state-label">搬出料徴収済み</label>
+                </div>
+                <div class="msw-grp-item">
+                    <input id="inspection_fee_state_checkbox" type="checkbox" @bind="_editImporPermission.IsInspectionFeeStated" />
+                    <label for="inspection_fee_state_checkbox" class="inspection-fee-state-label">検査料徴収済み</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area btn-area">
+            <button id="MS008_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClick">保存</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

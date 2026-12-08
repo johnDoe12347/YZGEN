@@ -1,0 +1,182 @@
+﻿@page "/183"
+@using MS_WEB.Shared.Components.MsInputFile
+
+<h1 class="display-title">CONTAINER - 再輸出期間設定画面</h1>
+<div class="ms183">
+    <div class="search-area card">
+        <div class="card-body">
+            <div class="search-grp">
+                <div class="search-grp-item">
+                    <label class="export-period-label">再輸出期限</label>
+                    <input id="MS183_ExportPeriod_SelVal" tabindex="1" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-3" @bind="@_reexportDeadlineTo" />
+                </div>
+                <div class="search-grp-item">
+                    <label class="shipping-cd-label">船社</label>
+                    <select id="MS183_ShippingCd_SelVal" class="form-select" tabindex="2" @bind="_shippingCd" style="@_shippingCdList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd)">
+                        <option>指定なし</option>
+                        @foreach (var shippingLine in _shippingCdList)
+                        {
+                            <option value=@shippingLine.ShippingCd>
+                                @shippingLine.ShippingCd
+                            </option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="btn-area">
+                <button class="btn btn-primary search-btn" tabindex="3" @onclick="SearchButton_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="btn-area">
+        <MsInputFile DisplayName="Excel読込" LabelStyle="width: 120px;" TabIndex="4" OnChange="async (e) => await ReadExcelButton_OnClickAsync(e)" />
+        <button class="btn btn-primary clear-btn" tabindex="5" @onclick="ClearContainerListButton_OnClick">
+            クリア
+        </button>
+        <button class="btn btn-primary export-btn" tabindex="6" @onclick="OpenOutputApplicationFormModalButton_OnClick">
+            出力
+        </button>
+    </div>
+    <div class="container-list-area card">
+        <div class="card-header">コンテナリスト</div>
+        <div class="card-body">
+            <MudDataGrid Items="_reexportPeriodGridViewDataList" @bind-SelectedItems="_selectedReexportPeriodList" Height="500px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedReexportPeriodDataRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedReexportPeriodDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="context => context.RowNumber" Title="No" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.PermissionDsListDate" Title="許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.PermissionDsListNo" Title="許可番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ReexportPeriodFrom" Title="再輸出期間From" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ReexportPeriodTo" Title="再輸出期間To" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsOutputApplicationFormModal" Size=ModalSize.Large OnClose="CancelOutputApplicationFormButton_OnClick">
+    <Header>
+        <div>再輸出期間延長申請書出力画面</div>
+    </Header>
+    <Body>
+        <div class="card">
+            <div class="card-body application-form-export-body">
+                <div class="application-form-export-grp">
+                    <label class="applicant-label">申請者</label>
+                </div>
+                <div class="application-form-export-grp">
+                    <div class="application-form-export-grp">
+                        <div class="application-form-export-item">
+                            <label class="address-label">住所</label>
+                            <input class="form-control address-text-field" type="text" maxlength="200" style="background-color: @_inputAddressBackColor" @bind="_reexportPeriodInformation.Address" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="name-label">氏名又は名称</label>
+                            <input class="form-control name-text-field" type="text" maxlength="50" style="background-color: @_inputNameBackColor" @bind="_reexportPeriodInformation.Name" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="export-plan-date-label">輸出予定年月日</label>
+                            <input id="MS183_ExportPlanDate_SelVal" style="background-color:@_inputExportPlanDateBackColor !important" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="@_reexportPeriodInformation.ExportPlanDate" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="export-plan-location-label">輸出予定地</label>
+                            <input class="form-control export-plan-location-text-field" type="text" maxlength="30" style="background-color: @_inputExportPlanLocationBackColor" @bind="_reexportPeriodInformation.ExportPlanLocation" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="olt-combined-permission-no-label">申請番号</label>
+                            <input class="form-control olt-combined-permission-no-text-field" type="text" maxlength="30" style="background-color: @_inputOltPermissionNo" @bind="_reexportPeriodInformation.OltCombinedPermissionNo" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="extension-period-from-label">延長期間From</label>
+                            <input id="MS183_ExtensionPeriodFromDate_SelVal" style="background-color:@_inputExtensionPeriodFromDateBackColor !important" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="@_reexportPeriodInformation.ExtensionPeriodFrom" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="extension-period-to-label">延長期間To</label>
+                            <input id="MS183_ExtensionPeriodToDate_SelVal" style="background-color:@_inputExtensionPeriodToDateBackColor !important" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="@_reexportPeriodInformation.ExtensionPeriodTo" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="reason-for-extension-label">延長理由</label>
+                            <input class="form-control reason-for-extension-text-field" type="text" maxlength="200" style="background-color: @_inputReasonForExtensionBackColor" @bind="_reexportPeriodInformation.ReasonForExtension" />
+                        </div>
+                        <div class="application-form-export-item">
+                            <label class="export-type-label">出力形式</label>
+                            <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center;" @bind-Value="_outPutForm">
+                                <Items>
+                                    <RadzenRadioButtonListItem Text="Excel" Value="0" />
+                                    <RadzenRadioButtonListItem Text="Pdf" Value="1" />
+                                </Items>
+                            </RadzenRadioButtonList>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary application-form-export-btn" @onclick="ExecuteChangeReexportPeriodButton_OnClick">出力</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseDialog">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDialog">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal"
+                               ContainerNumbers="_checkDigitErrorContainerNumbers"
+                               OnAfterClosed="async () => await ContinueExcelLoadingAsync()" />

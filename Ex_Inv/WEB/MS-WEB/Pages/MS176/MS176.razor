@@ -1,0 +1,134 @@
+﻿@page "/176"
+
+<h1 class="display-title">REPORT - インベントリー確認画面</h1>
+<div class="ms176">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS176_CargoType" class="msw-sz-9">貨物種別</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" @bind="_cargoType">
+                        <option value="">指定無し</option>
+                        <option value="Import">輸入</option>
+                        <option value="Export">輸出</option>
+                        <option value="Empty">空バン</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS176_ShippingCd" class="msw-sz-4">船社</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="@(_msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd))"
+                    @bind="_shippingCd">
+                        <option value="">指定無し</option>
+                        @foreach (var _msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmShippingLine.ShippingCd))
+                            {
+                                <option value="@_msmShippingLine.ShippingCd" style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;">@_msmShippingLine.ShippingCd : @_msmShippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS176_StatusCd" class="msw-sz-5">ステータスコード</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" @bind="_statusCd">
+                        <option value="">指定無し</option>
+                        @foreach (var inventoryStatus in _inventoryStatusList)
+                        {
+                            <option value="@inventoryStatus.Code">@inventoryStatus.Code</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS176_DamageRank" class="msw-sz-5">ダメージランク</label>
+                    <select class="form-select select-item msw-combo msw-sz-6" @bind="_damageRankMajorItem">
+                        <option value="">指定無し</option>
+                        <option value="D">D</option>
+                        <option value="S">S</option>
+                        <option value="U">U</option>
+                    </select>
+                    <select class="form-select select-item msw-combo msw-sz-6" @bind="_damageRankSmallItem">
+                        <option value="">指定無し</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS176_Terminal" class="msw-sz-9">ターミナル</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" @bind="_terminalCd">
+                        <option value="">指定無し</option>
+                        @foreach (var _msmTerminal in _msmTerminalList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmTerminal.TerminalCd))
+                            {
+                                <option value="@_msmTerminal.TerminalCd">@_msmTerminal.TerminalCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area msw-area-actbtn card-footer">
+            <button class="btn btn-primary msw-actbtn" @onclick="@ExportCsv_OnClickAsync">CSV出力</button>
+            <button class="btn btn-primary msw-actbtn" @onclick="@ListExcel_OnClickAsync">リスト出力</button>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS176_ReportOutputFormat" class="msw-sz-8">レポート出力フォーマット</label>
+                    <select id="MS176_ReportOutputFormat" class="form-select select-item msw-combo msw-sz-7" @onchange="ReportOutputFormatSelectBox_OnChange" style="background-color:@_reportOutputFormatBackColor">
+                        <option hidden>選択してください</option>
+                        <option value="IAL">IAL</option>
+                        <option value="STM">STM</option>
+                        <option value="WHL">WHL</option>
+                        <option value="YML">YML</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS176_ShippingCd" class="msw-sz-4">船社</label>
+                    <select id="MS176_ShippingCd" class="form-select select-item msw-combo msw-sz-7" @onchange="ShippingCdSelectBox_OnChange" style="@(string.IsNullOrWhiteSpace(_shippingCdForReportOutput) ? $"background-color : {_shippingCdForReportOutputBackColor}" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCdForReportOutput))">
+                        <option value="">指定無し</option>
+                        @if (!string.IsNullOrWhiteSpace(@_msmShippingLine?.ShippingCd))
+                        {
+                            <option selected value="@_msmShippingLine.ShippingCd" style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;">@_msmShippingLine.ShippingCd : @_msmShippingLine.ShippingNmEng</option>
+                        }
+                        @foreach (var msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmShippingLine.ShippingCd))
+                            {
+                                <option value="@msmShippingLine.ShippingCd" style="color: @msmShippingLine.TextColor; background-color: @msmShippingLine.BackColor;">@msmShippingLine.ShippingCd : @msmShippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-area msw-area-actbtn">
+                <button id="MS176_BtnReportExcel" class="btn btn-primary msw-actbtn" @onclick="@ReportExcel_OnClickAsync">レポート出力</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

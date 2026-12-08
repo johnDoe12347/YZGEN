@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="cts.android.gatechecker.activity.DamageInputActivity">
+
+    <TextView
+        android:id="@+id/tvScreenName"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="#228B22"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:text="@string/lbl_Damage_Input"
+        android:textColor="@color/white"
+        android:textSize="@dimen/dp_xl"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <LinearLayout
+        android:id="@+id/layoutC1Item"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvScreenName">
+
+        <LinearLayout
+            android:layout_width="30dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/border">
+
+            <TextView
+                android:id="@+id/tvSelectedDamageLOCCode"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/border"
+                android:gravity="center"
+                android:textSize="20dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/border"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/spDamageTypes"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingLeft="5dp" />
+        </LinearLayout>
+
+        <Button
+            android:foreground="?attr/selectableItemBackground"
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:text="削除"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layouttvWidthHeightResultBtnX"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutC1Item">
+
+        <EditText
+            android:id="@+id/edtWidthHeightResult"
+            android:layout_width="270dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/border"
+            android:gravity="center"
+            android:maxLength="30"
+            android:textSize="20dp" />
+
+        <Button
+            android:foreground="?attr/selectableItemBackground"
+            android:id="@+id/btnX"
+            android:layout_width="70dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:text="X"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutControls10"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="6dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layouttvWidthHeightResultBtnX">
+
+        <EditText
+            android:id="@+id/edt1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt7"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt8"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+
+        <EditText
+            android:id="@+id/edt9"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/border_yellow"
+            android:textColor="@color/red"
+            android:editable="false"
+            android:gravity="center"
+            android:inputType="numberSigned"
+            android:textSize="20dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayoutWith7Buttons"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutControls10">
+
+        <Button
+            android:id="@+id/btnLeft"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnRight"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnRoof"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnBottomSurface"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnFrontDoor"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:id="@+id/btnMoveLeft"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="0.5"
+            android:background="@android:drawable/ic_media_previous"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl" />
+
+        <Button
+            android:id="@+id/btnMoveRight"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="0.5"
+            android:background="@android:drawable/ic_media_next"
+            android:padding="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl" />
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayoutBottom"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayoutWith7Buttons">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/tvLeftImgTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginRight="@dimen/dp_m"
+                android:gravity="end"
+                android:text="@string/lbl_door"
+                android:textColor="@color/purple_200"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/layoutWithImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/imgDamageImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleType="center" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/tvRightImgTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginLeft="@dimen/dp_m"
+                android:text="@string/lbl_door"
+                android:textColor="@color/purple_200"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayoutBottom"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="10dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="150dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/border"
+            android:orientation="horizontal">
+
+            <Spinner
+                android:id="@+id/spDamagescales"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingLeft="10dp" />
+        </LinearLayout>
+
+        <Button
+            android:foreground="?attr/selectableItemBackground"
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:text="@string/btn_save"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+
+        <Button
+            android:foreground="?attr/selectableItemBackground"
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="#a9a9a9"
+            android:padding="0dp"
+            android:text="@string/btn_cancel"
+            android:textColor="@color/black"
+            android:textSize="@dimen/dp_xl"
+            app:backgroundTint="@null" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

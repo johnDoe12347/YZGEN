@@ -1,0 +1,104 @@
+﻿/*　Bookingリスト画面(ボタン一覧)　*/
+.menu-btn-area {
+    margin: 4px;
+    text-align: left;
+}
+
+.menu-btn {
+    min-width: 150px;
+}
+
+/*　Bookingリスト画面(検索エリア)　*/
+.search-card {
+    margin: 4px;
+}
+
+.search-card-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-grp,
+.total-number-of-containers-grp {
+    display: flex;
+}
+
+.search-items {
+    display: flex;
+    margin: 4px;
+}
+
+.total-number-of-containers-items {
+    display: flex;
+    margin: 2px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.vessel-cd-label,
+.booking-no-label,
+.terminal-code-label {
+    width: 85px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label,
+.g-ttl-label {
+    width: 55px;
+}
+
+.voyage-no-label,
+.eta-label,
+.empty20-label,
+.empty40-label,
+.empty-ttl-label {
+    width: 45px;
+    text-align: center;
+}
+
+.vessel-cd-select-item {
+    width: 250px;
+    margin-right: 3px;
+}
+
+.vessel-cd-name-jpn,
+.voyage-no,
+.eta-item,
+.booking-no,
+.terminal-code-item {
+    width: 250px;
+}
+
+.container-item {
+    width: 70px;
+    text-align: right;
+}
+
+.search-btn-area {
+    margin-top: auto;
+}
+
+.search-btn {
+    min-width: 150px;
+}
+
+/*　Bookingリスト画面[Bookingリスト,コンテナリスト]　*/
+.booking-list-card,
+.container-list-card {
+    margin: 4px;
+}
+
+.delete-btn-area {
+    margin-top: 4px;
+    margin-right: 12px;
+    text-align: right;
+}
+
+.delete-btn {
+    min-width: 150px;
+}
+

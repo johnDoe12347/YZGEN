@@ -1,0 +1,101 @@
+﻿label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: bolder;
+    font-size: 14px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex;
+}
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.select-date {
+    display: inline-block;
+    height: 35px;
+    width: 250px !important;
+
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.checkbox-inline-div {
+    display: inline-block;
+}
+
+.table-contents {
+    width: inherit;
+    overflow: scroll;
+    white-space: nowrap;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

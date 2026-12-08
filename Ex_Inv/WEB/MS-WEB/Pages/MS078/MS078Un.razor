@@ -1,0 +1,121 @@
+﻿@page "/078Un"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 危険品マスタ保守画面(UN)</h1>
+<div class="ms078-un card">
+    <div class="un-change-list card-body">
+        <MudDataGrid Items="_unDataForViewList" @bind-SelectedItems="_selectedUnList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+            <ToolBarContent>
+                <MudText>@CurrentSelectedUnDataCountLabel</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn />
+                <PropertyColumn Property="unData => unData.ImdgUnCd" Title="危険品UNコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="unData => unData.ImdgUnNm" Title="危険品UN名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+            </Columns>
+        </MudDataGrid>
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS078_Un_BtnReload" class="btn btn-primary reload-btn" @onclick="ReloadButton_OnClickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS078_Un_BtnRegist" class="btn btn-primary regist-btn" @onclick="CreateButton_OnClickAsync">新規</button>
+            <button id="MS078_Un_BtnEdit" class="btn btn-primary update-btn" @onclick="EditButton_OnClickAsync" disabled="@(!IsSelectingUns())">編集</button>
+            <button id="MS078_Un_BtnRemove" class="btn btn-primary remove-btn" @onclick="DeleteButton_OnClickAsync" disabled="@(!IsSelectingUns())">削除</button>
+        }
+    </div>
+</div>
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsRegistrationModal" OnClose="CancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <span>危険品マスタ登録(UN)</span>
+        }
+        else
+        {
+            <span>危険品マスタ編集(UN)</span>
+        }
+    </Header>
+    <Body>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="un-code-label">危険品UNコード</label>
+                        <input id="MS078_Un_Detail_ImdgUnCd" class="form-control un-code-item"
+                               inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _unCdBackColor);"
+                               type="number" maxlength="4" @bind="_editedUnData.ImdgUnCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="un-name-label">危険品UN名</label>
+                        <input id="MS078_Un_Detail_ImdgUnNm" class="form-control un-name-item" style="background-color: @_unNmBackColor;"
+                               type="text" maxlength="20" @bind="_editedUnData.ImdgUnNm" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SaveButton_OnClickAsync">保存</button>
+        <button class="btn btn-secondary" @onclick="CancelButton_OnClickAsync">キャンセル</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseRegistrationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedUnList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseRegistrationModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent IsDisplayed="@_errorMessageList.Any()" OnClose="CloseMessageModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

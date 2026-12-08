@@ -1,0 +1,110 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    flex-direction: row-reverse;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-multi-columns-margin > .msw-grp > .msw-grp-item {
+    margin-left: 60px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-3 {
+    width: 80px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-4m {
+    width: 110px;
+}
+
+.msw-sz-34m {
+    width: 223px;
+}
+
+.msw-sz-434m {
+    width: 327px;
+}
+
+.msw-sz-444m {
+    width: 347px;
+}
+
+.msw-sz-5 {
+    width: 180px;
+}
+
+.msw-sz-6 {
+    width: 200px;
+}
+
+.msw-sz-7 {
+    width: 260px;
+}
+
+.msw-sz-47 {
+    width: 365px;
+}
+
+.vertical-align-radiobtn {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.damage-info-list {
+    width: 880px;
+    margin-right: 10px;
+}

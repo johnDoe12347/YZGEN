@@ -1,0 +1,109 @@
+﻿.card-body {
+    padding: 15px;
+    border: 1px solid #ddd;
+    margin-bottom: 4px;
+}
+
+label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: bolder;
+    font-size: 14px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-block;
+}
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+    .msw-area-actbtn > label {
+        text-align: left;
+    }
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.msw-actbtn, .save-btn {
+    min-width: 120px;
+}
+
+.msw-combo, .datetime-div {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-5 {
+    width: 150px;
+}
+
+.msw-sz-6 {
+    width: 200px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.ms043-lbl-sz-ls {
+    width: 160px;
+}
+
+.msw-sz-89m {
+    width: 743px;
+}

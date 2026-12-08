@@ -1,0 +1,190 @@
+﻿<ModalComponent @bind-IsDisplayed="IsDisplayed" OnClose="CancelButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="label-filter">表示範囲</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS182_KindAll" type="radio" @onchange="async () => await SelectKind_OnChangeAsync(0)" checked="@(_selectKind == 0)" />
+                        <label for="MS182_KindAll">指定無し</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Import" type="radio" @onchange="async () => await SelectKind_OnChangeAsync(1)" checked="@(_selectKind == 1)" />
+                        <label for="MS182_Import">輸入</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Export" type="radio" @onchange="async () => await SelectKind_OnChangeAsync(2)" checked="@(_selectKind == 2)" />
+                        <label for="MS182_Export">輸出</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Van" type="radio" @onchange="async () => await SelectKind_OnChangeAsync(3)" checked="@(_selectKind == 3)" />
+                        <label for="MS182_Van">空バン</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS182_FullEmptyAll" type="radio" @onchange="async () => await SelectFE_OnChangeAsync(0)" checked="@(_selectFE == 0)" />
+                        <label for="MS182_FullEmptyAll">指定無し</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Full" type="radio" @onchange="async () => await SelectFE_OnChangeAsync(1)" checked="@(_selectFE == 1)" />
+                        <label for="MS182_Full">Full</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Empty" type="radio" @onchange="async () => await SelectFE_OnChangeAsync(2)" checked="@(_selectFE == 2)" />
+                        <label for="MS182_Empty">Empty</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS182_InOutAll" type="radio" @onchange="async () => await SelectInOut_OnChangeAsync(0)" checked="@(_selectInOut == 0)" />
+                        <label for="MS182_InOutAll">指定無し</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_In" type="radio" @onchange="async () => await SelectInOut_OnChangeAsync(1)" checked="@(_selectInOut == 1)" />
+                        <label for="MS182_In">IN</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Out" type="radio" @onchange="async () => await SelectInOut_OnChangeAsync(2)" checked="@(_selectInOut == 2)" />
+                        <label for="MS182_Out">OUT</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS182_Ondock" type="checkbox" @bind="IsOndock" />
+                        <label for="MS182_Ondock">オンドック</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_Offdock" type="checkbox" @bind="IsOffdock" />
+                        <label for="MS182_Offdock">オフドック</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_InnerShip" type="checkbox" @bind="IsInnerShip" />
+                        <label for="MS182_InnerShip">内航船</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS182_OutOfManage" type="checkbox" @bind="IsOutOfManage" />
+                        <label for="MS182_OutOfManage">管理切れ</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_InventryStatus" class="label-inventry-status">インベントリーステータス</label>
+                    <select id="MS182_InventryStatus" class="form-select" @onchange="InventoryStatusCode_OnChange" value="@_selectedInventoryStatusCode">
+                        @foreach (var inventoryStatus in _inventoryStatusList)
+                        {
+                            <option value="@inventoryStatus.Code">@inventoryStatus.Code</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <label class="label-work-result">作業実績</label>
+                </div>
+                <div class="msw-grp">
+                    <input id="MS182_IsCreateWorkResult" type="radio" name="MS182_WorkResult" @onchange="WorkResultEditMode_OnChange" value="@((int)WorkResultEditMode.Create)" />
+                    <label for="MS182_IsCreateWorkResult" class="label-work-result-mode">新規作成</label>
+                    <input id="MS182_IsUpdateWorkResult" type="radio" name="MS182_WorkResult" @onchange="WorkResultEditMode_OnChange" value="@((int)WorkResultEditMode.Update)" />
+                    <label for="MS182_IsUpdateWorkResult" class="label-work-result-mode">更新</label>
+                    <input id="MS182_IsNotUpdateWorkResult" type="radio" name="MS182_WorkResult" @onchange="WorkResultEditMode_OnChange" value="@((int)WorkResultEditMode.NotUpdate)" checked />
+                    <label for="MS182_IsNotUpdateWorkResult" class="label-work-result-mode">作成/更新しない</label>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_InYard" class="label-terminal-code">搬入先</label>
+                    <select id="MS182_InYard" class="form-select" @bind="@_selectedInYard" disabled="@(IsNotUpdateMode() || _isDisabledInYard)">
+                        <option value=""></option>
+                        @foreach (var terminal in _msmTerminals)
+                        {
+                            <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_PreviousTerminalCd" class="label-previous-terminal-code">発送地</label>
+                    <select id="MS182_PreviousTerminalCd" class="form-select" @bind="@_selectedPreviousTerminalCd" disabled="@(IsNotUpdateMode() || _isDisabledInPreviousTerminalCd)">
+                        <option value=""></option>
+                        @foreach (var terminal in _msmTerminals)
+                        {
+                            <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_NextTerminalCd" class="label-next-terminal-code">行先</label>
+                    <select id="MS182_NextTerminalCd" class="form-select" @bind="@_selectedNextTerminalCd" disabled="@(IsNotUpdateMode() || _isDisabledNextTerminalCd)">
+                        <option value=""></option>
+                        @foreach (var terminal in _msmTerminals)
+                        {
+                            <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_ReturnPreplace" class="label-return-preplace">返却先</label>
+                    <select id="MS182_ReturnPreplace" class="form-select" @bind="@_selectedReturnPreplace" disabled="@(IsNotUpdateMode() || IsReturnPreplace())">
+                        <option value=""></option>
+                        @foreach (var terminal in _msmTerminals)
+                        {
+                            <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp">
+                    <label for="MS182_WorkEndDate" class="label-work-end-date">作業日時</label>
+                    <input class="work-end-date-item" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" disabled="@(IsNotUpdateMode() || IsUpdateMode())" @bind="_inputWorkEndDate" />
+                </div>
+                <div class="msw-grp">
+                    <label class="label-gross-weight">G/W</label>
+                    <input class="form-control gross-weight" type="text" maxlength="9" disabled="@(IsNotUpdateMode() || IsUpdateMode() || _isDisabledInYard)" @bind="_inputGrossWeight" />
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="async () => await SaveButton_OnClickAsync()">登録</button>
+            <button class="btn btn-secondary" @onclick="CancelButton_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="async () => await YesButton_OnClickAsync()">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="@ShowsErrorModal()" OnClose="CloseErrorModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

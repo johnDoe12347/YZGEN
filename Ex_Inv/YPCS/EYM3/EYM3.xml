@@ -1,0 +1,258 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EYM3</name>
+    </assembly>
+    <members>
+        <member name="T:SendProcEYM3">
+            <summary>
+            ゲート搬出入実績_データ抽出処理(三井倉庫用)
+            </summary>
+            <remarks>2020/01/22 新規作成</remarks>
+        </member>
+        <member name="F:SendProcEYM3.C_STR_ParamlExt">
+            <summary>手動抽出対象情報構造体</summary>
+        </member>
+        <member name="P:SendProcEYM3.GetPgName">
+            <summary>プログラム処理名</summary>
+        </member>
+        <member name="P:SendProcEYM3.TrnsMngName">
+            <summary>送信管理区分</summary>
+        </member>
+        <member name="P:SendProcEYM3.GetPgID">
+            <summary>プログラムID</summary>
+        </member>
+        <member name="P:SendProcEYM3.C_ExeSql">
+            <summary>SQL本文</summary>
+        </member>
+        <member name="P:SendProcEYM3.C_IoPorperty">
+            <summary>搬出入区分ﾌﾟﾛﾊﾟﾃｨ</summary>
+        </member>
+        <member name="P:SendProcEYM3.C_PutHeader">
+            <summary>出力判定(ﾍｯﾀﾞ)</summary>
+        </member>
+        <member name="P:SendProcEYM3.C_PutFooter">
+            <summary>出力判定(ﾌｯﾀ)</summary>
+        </member>
+        <member name="P:SendProcEYM3.C_EdiType">
+            <summary>ﾃﾞｰﾀﾀｲﾌﾟ</summary>
+        </member>
+        <member name="M:SendProcEYM3.SendProcessJudge(System.String)">
+            <summary>
+            初期処理
+            送信管理区分により実行対象機能であるか判定
+            </summary>
+            <param name="_SndAdmCls">送信管理区分</param>
+            <returns></returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcEYM3.SendAutoAdvancePrepare(SendProcBaseDataMW.ParamExt[]@,System.String[])">
+            <summary>
+            自動送信処理(抽出事前処理)
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_EdiParam">EDI送信先情報(三井倉庫用)</param>
+            1.ｵﾍﾟﾚｰﾀ
+            2.送信ｽｹｼﾞｭｰﾙ区分
+            3.送信識別(R or D or A)
+            4.送信管理区分
+            5.船社ｺｰﾄﾞ
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.SendManualAdvancePrepare(SendProcBaseDataMW.ParamExt[]@,System.String[])">
+            <summary>
+            手動送信処理(抽出事前処理)
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_EdiParam">EDI送信先情報(三井倉庫用)</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GetDataGtRD(System.Data.DataSet@,System.String[])">
+            <summary>
+            ゲート搬出入送信要求抽出処理
+            </summary>
+            <param name="_ds">結果リスト</param>
+            <param name="_param">EDI送信先情報(三井倉庫用)</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GetMWSendData(SendProcBaseDataMW.ParamExt,System.Data.DataSet@)">
+            <summary>
+            データ抽出メイン
+            送信ファイル出力情報を取得します
+            </summary>
+            <param name="_PrmData">送信要求情報</param>
+            <param name="_dataSet">結果レコード</param>
+            <returns>
+            E:エラー
+            </returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcEYM3.FileCreateBase_MW(SendProcBaseDataMW.ParamExt,System.Data.DataSet,System.String)">
+            <summary>
+            ゲート搬出入実績ファイル作成処理
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="_ds">抽出ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_SndSchCls">送信ｽｹｼﾞｭｰﾙ区分</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.UpdateEDISendFlg(System.Data.DataRow,SendProcBaseDataMW.ParamExt,System.String)">
+            <summary>
+            履歴エンティティ更新処理（ステータス変更）
+            </summary>
+            <param name="_dr">対象レコード</param>
+            <param name="_pe">送信要求情報</param>
+            <param name="_EdiSndFlg">EDI送信ﾌﾗｸﾞ</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.UpdateDataGtRD(SendProcBaseDataMW.ParamExt[],System.String)">
+            <summary>
+            ゲート搬出入送信要求エンティティ更新処理（ステータス変更）
+            </summary>
+            <param name="_pe">要求情報リスト</param>
+            <param name="_StsKbn">ステータスコード</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GenerateMainSql(SendProcBaseDataMW.ParamExt,System.String)">
+            <summary>
+            メインＳＱＬ生成
+            SQLの組み立てを実施する
+            </summary>
+            <param name="_pe">EDI要求情報</param>
+            <param name="ProcessCls">処理区分(1:事前抽出 2:ﾌｧｲﾙﾃﾞｰﾀ抽出)</param>
+            <returns>生成したSQL</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetCHistoryDGInfo(System.Data.DataRow,System.Data.DataSet@)">
+            <summary>
+            危険品貨物情報取得
+            履歴危険品情報テーブルを参照しデータ取得
+            </summary>
+            <param name="dr">抽出レコード</param>
+            <param name="_dataSet">返却結果レコード</param>
+            <returns>
+            E:エラー
+            </returns>
+            <remarks></remarks>
+        </member>
+        <member name="M:SendProcEYM3.GetEline(System.String)">
+            <summary>
+            船社別取扱船社ｺｰﾄﾞ取得
+            </summary>
+            <param name="_CntnrOpe">ｺﾝﾃﾅｵﾍﾟﾚｰﾀ</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GetMSzTpHt(System.Data.DataRow)">
+            <summary>
+            ｻｲｽﾞﾀｲﾌﾟﾊｲﾄエンティティ取得
+            </summary>
+            <param name="_dr">レコード情報</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GetESzTpHtCodeMS(System.Data.DataRow)">
+            <summary>
+            ｻｲｽﾞﾀｲﾌﾟﾊｲﾄ変換マスタ(三井倉庫用)エンティティ取得
+            </summary>
+            <param name="dr">レコード情報</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.GetMPortCode(System.String)">
+            <summary>
+            港ｺｰﾄﾞエンティティ取得
+            名称を取得する
+            </summary>
+            <param name="_StrCode">港ｺｰﾄﾞ</param>
+            <returns>SCACｺｰﾄﾞ</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetEOpeOtherCodeMS(System.Data.DataRow,System.String,System.Int32)">
+            <summary>
+            他ﾔｰﾄﾞ変換マスタ(三井倉庫用)エンティティ取得
+            </summary>
+            <param name="_dr">ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_Ocd">他ﾔｰﾄﾞ/ﾘｰｽ会社ｺｰﾄﾞ</param>
+            <param name="_Len">指定桁</param>
+            <returns>名称</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetEPlaceCdConvMS(System.Data.DataRow,System.String,System.Int32)">
+            <summary>
+            EDI用場所コード変換マスタ(三井倉庫用)エンティティ取得
+            </summary>
+            <param name="_dr">ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_PlaceCd">場所ｺｰﾄﾞ</param>
+            <param name="_Len">指定桁</param>
+            <returns>名称</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetMCntnrActStatusConv(System.Data.DataRow,System.String,System.String)">
+            <summary>
+            ｺﾝﾃﾅｽﾃｰﾀｽ変換ﾏｽﾀエンティティ取得
+            </summary>
+            <param name="_Line">抽出レコード</param>
+            <param name="_GtIO">搬出入区分</param>
+            <param name="_MngStat">管理ｽﾃｰﾀｽ</param>
+            <returns>bool</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetEOpeServiceMS(System.Data.DataRow,System.String)">
+            <summary>
+            ｻｰﾋﾞｽﾀｲﾌﾟ変換マスタ(三井倉庫用)エンティティ取得
+            </summary>
+            <param name="_Line">抽出レコード</param>
+            <param name="_Srv">ｻｰﾋﾞｽﾀｲﾌﾟｺｰﾄﾞ</param>
+            <returns>SCACｺｰﾄﾞ</returns>
+        </member>
+        <member name="M:SendProcEYM3.GetBreakKey(System.Data.DataRow,System.String[]@)">
+            <summary>
+            ブレイクキー処理
+            </summary>
+            <param name="_dr">当該レコード</param>
+            <param name="_vs">キー項目</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.WriteHdrRec(System.String,System.String,System.String,System.Int32,System.Boolean@)">
+            <summary>
+            ヘッダ出力設定
+            </summary>
+            <param name="_Scac">SCAC</param>
+            <param name="_IoCls">搬出入区分</param>
+            <param name="_Prep">ﾌﾞﾚｲｸｷｰ</param>
+            <param name="_Cnt">件数</param>
+            <param name="bSet">ｺﾝﾃﾅ№設定有無</param>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.FileWrite(SendProcBaseDataMW.ParamExt,System.Data.DataSet,System.String,System.IO.StreamWriter@)">
+            <summary>
+            出力データ編集処理
+            </summary>
+            <param name="_pe">送信要求情報</param>
+            <param name="ds">抽出ﾃﾞｰﾀﾘｽﾄ</param>
+            <param name="_Scac">SCAC</param>
+            <param name="_Writer">書込みｵﾌﾞｼﾞｪｸﾄ</param>
+            <returns></returns>
+            <remarks>IYV(ﾔｰﾄﾞ内ﾊﾞﾝﾆﾝｸﾞ),ODV(ﾔｰﾄﾞ内ﾃﾞﾊﾞﾝﾆﾝｸﾞ)
+            ,MCN(コンテナ番号訂正)ﾃﾞｰﾀは取得対象外（処理対象外）</remarks>
+        </member>
+        <member name="M:SendProcEYM3.SetColumnItem">
+            <summary>DB項目</summary>
+            <remarks>マッピングに必要なDB項目を追加する</remarks>
+        </member>
+        <member name="M:SendProcEYM3.StopProcess(SendProcBaseDataMW.ParamExt,System.String)">
+            <summary>
+            中断処理
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:SendProcEYM3.SpacePad(System.String,System.Int32)">
+            <summary>
+            補完処理
+            </summary>
+            <returns></returns>
+        </member>
+        <!-- 正しくない形式の XML コメントがメンバー "T:EYM3" で無視されました -->
+        <member name="M:EYM3.Main(System.String[])">
+            <summary>
+            メイン処理
+            </summary>
+            <param name="CmdArgs"></param>
+            <remarks></remarks>
+            
+        </member>
+    </members>
+</doc>

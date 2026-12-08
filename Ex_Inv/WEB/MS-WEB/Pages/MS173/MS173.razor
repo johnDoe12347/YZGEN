@@ -1,0 +1,124 @@
+﻿@page "/173"
+@using MS_WEB.Shared.Components.MsInputFile
+
+<div class="ms173">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <div class="msw-grp-item">
+                        <input id="MS173_DisplayScope1" name="MS173_DisplayScope" type="radio" @onchange="SwitchNaccsEdi_OnChangeAsync" value="3" checked="checked" />
+                        <label for="MS173_DisplayScope1">IMI</label>
+                        <input id="MS173_DisplayScope2" name="MS173_DisplayScope" type="radio" @onchange="SwitchNaccsEdi_OnChangeAsync" value="4" />
+                        <label for="MS173_DisplayScope2">YPCS</label>
+                        <input id="MS173_DisplayScope3" name="MS173_DisplayScope" type="radio" @onchange="SwitchNaccsEdi_OnChangeAsync" value="5" />
+                        <label for="MS173_DisplayScope3">CODECO</label>
+                        <input id="MS173_DisplayScope4" name="MS173_DisplayScope" type="radio" @onchange="SwitchNaccsEdi_OnChangeAsync" value="6" />
+                        <label for="MS173_DisplayScope4">COARRI</label>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS173_ProcessTimeFrom" class="msw-sz-4">処理日時 From</label>
+                    <input class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="_processTimeFrom" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS173_ProcessTimeTo" class="msw-sz-4 processTimeTo">To</label>
+                    <input class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" @bind="_processTimeTo" />
+                </div>
+                <button id="MS173_BtnSearch" class="btn btn-primary msw-actbtn" @onclick="@SearchButton_OnClickAsync">検索</button>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <MudDataGrid Items="_editedNaccsList" @bind-SelectedItems="_selectedNaccsEdiList" Height="650px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedNaccsEdiDataForGridViewRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="context => context.NaccsTypeName" Title="NACCSタイプ/EDIタイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.NaccsSendFile" Title="送信ファイル名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.NaccsReceiveFile" Title="受信ファイル名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ProcessTime.ToShortDateTimeStringWithoutSeconds()" Title="処理日時" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.Message" Title="メッセージ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.NaccsErrorCd" Title="エラーコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS173_BtnDownload" class="btn btn-primary msw-actbtn" @onclick="@DownloadButton_OnClickAsync">ダウンロード</button>
+        <MsInputFile DisplayName="アップロード" OnChange="UploadButton_OnClickAsync" />
+        <button id="MS173_BtnResend" class="btn btn-primary msw-actbtn" @onclick="@ResendButton_OnClickAsync" disabled="@(!IsSelectingNaccs())">再送信</button>
+        <button id="MS173_BtnRemove" class="btn btn-primary msw-actbtn" @onclick="@DeleteButton_OnClickAsync" disabled="@(!IsSelectingNaccs())">削除</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="@NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Update)
+            {
+                <div class="modal-contents-message">
+                    選択した内容で「再送信」処理を実行します。
+                    よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。
+                    よろしいですか？
+                </div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="@YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="@NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="@CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedNaccsEdiList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">@(_selectedNaccsEdiList.Count)件、再送信しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="@_errorMessageList.Any()" OnClose="@CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

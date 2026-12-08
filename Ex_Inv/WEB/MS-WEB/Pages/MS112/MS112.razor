@@ -1,0 +1,185 @@
+﻿@page "/112"
+
+<div class="ms112">
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="MS112_WorkState1" type="radio" name="MS112_WorkState" value="0" @onchange="WorkStateRadio_OnChangeAsync" />
+                    <label for="MS112_WorkState1" class="msw-sz-4">予定</label>
+                    <input id="MS112_WorkState2" type="radio" name="MS112_WorkState" value="12" @onchange="WorkStateRadio_OnChangeAsync" checked="checked" />
+                    <label for="MS112_WorkState2" class="msw-sz-4">作業</label>
+                    <input id="MS112_WorkState3" type="radio" name="MS112_WorkState" value="3" @onchange="WorkStateRadio_OnChangeAsync" />
+                    <label for="MS112_WorkState3" class="msw-sz-3">完了</label>
+                    <label for="MS112_WorkEndDt" class="msw-sz-4">作業完了日</label>
+                    <div id="MS112_WorkEndDt" class="msw-combo msw-sz-5"></div>
+                    <input id="MS112_WorkEndDt_SelVal" type="hidden" value="" />
+                    <input type="date" @bind="_inputShowWorkDate" @bind:format="yyyy-MM-dd" min="2000-01-01" max="2999-12-31" disabled="@(ShowWorkType != _workTypeComplete)">
+                    <button id="MS112_BtnSearch" class="btn btn-primary msw-actbtn" @onclick="SearchButton_OnClickAsync">検索</button>
+                    <button id="MS112_BtnRegistDsWork" class="btn btn-primary msw-actbtn" @onclick="RegistDsWorkButton_OnClickAsync">本船揚げ作業作成</button>
+                    <button id="MS112_BtnRegistLdWork" class="btn btn-primary msw-actbtn" @onclick="RegistLdWorkButton_OnClickAsync">本船積み作業作成</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS112_CargohandringVehicleCd" class="msw-sz-4">荷役車両コード</label>
+                    <div id="MS112_CargohandringVehicleCd" class="msw-combo msw-sz-7"></div>
+                    <select @bind="@_inputCargohandringVehicleCd">
+                        <option hidden>選択してください</option>
+                        @foreach (var v in _vehicles)
+                        {
+                            <option value="@v.Value5">@v.Value1</option>
+                        }
+                    </select>
+                    <!--input id="MS112_CargohandringVehicleCd_SelVal" type="hidden" @bind="@_inputCargohandringVehicleCd" /-->
+                    <label for="MS112_LocationFrom" class="msw-sz-4">LOC From</label>
+                    <input id="MS112_LocationFrom" class="form-control msw-sz-7" type="text" maxlength="12" @bind="@_inputLocationFrom" />
+                    <label for="MS112_LocationTo" class="msw-sz-4">LOC To</label>
+                    <input id="MS112_LocationTo" class="form-control msw-sz-7" type="text" maxlength="12" @bind="@_inputLocationTo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS112_Remarks" class="msw-sz-4">Remarks</label>
+                    <input id="MS112_Remarks" class="form-control msw-sz-747" type="text" maxlength="100" @bind="@_inputRemarks" />
+                    <button id="MS112_BtnRegistWorkProgress" class="btn btn-primary msw-actbtn" @onclick="RegistWorkProgressButton_OnClickAsync">保存</button>
+                </div>
+            </div>
+        </div>
+    </div>
+     <div class="msw-area panel-group panel panel-default">
+         <div class="panel-heading">進捗状況</div>
+         <div class="panel-body">
+             <div class="msw-grp">
+                 <div class="msw-grp-item">
+                     <button id="MS112_BtnPlanningToWork" class="btn btn-primary msw-actbtn" @onclick="PlanningToWorkButton_OnClickAsync">予定</button>
+                     <button id="MS112_BtnWaitingForWork" class="btn btn-primary msw-actbtn" @onclick="WaitingForWorkButton_OnClickAsync">作業待ち</button>
+                     <button id="MS112_BtnWorking" class="btn btn-primary msw-actbtn" @onclick="WorkingButton_OnClickAsync">作業中</button>
+                     <button id="MS112_BtnCompleteToWork" class="btn btn-primary msw-actbtn" @onclick="CompleteToWorkButton_OnClickAsync">完了</button>
+                     <button id="MS112_BtnRemoveWork" class="btn btn-primary msw-actbtn" @onclick="RemoveWorkButton_OnClickAsync">削除</button>
+                 </div>
+             </div>
+             <div class="msw-grp">
+                 <div id="MS112_FGWorkProgress" class="msw-grid"></div>
+                <MudDataGrid T="FGWorkProgress" Items="_fgWorkProgress" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedFGWorkRowStyle" ColumnResizeMode="ResizeMode.Container" RowClick="FGWorkProgress_RowClick" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" Filterable="true" Height="350px">
+                    <Columns>
+                    <PropertyColumn Property="context => context.WorkStateName" Title="作業進捗" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.OperationCd" Title="作業内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.WorkStartDtString" Title="作業開始日時" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ContainerNo" Title="コンテナ番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.BlBookingNo" Title="BL/Booking/回送" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.VesselCd" Title="本船コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.DsLdVoyageNo" Title="Voyage(揚/積)" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.Remarks" Title="Remarks" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.ContainerSize" Title="Size" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.ContainerType" Title="Type" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.ContainerHeight" Title="高さ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.SpecialRemarksCd" Title="SRC" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.LocationFrom" Title="LOC From" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.LocationTo" Title="LOC To" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.VehicleIdFromTo" Title="荷役車両コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.WorkEndDtString" Title="作業完了日時" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+             </div>
+         </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsRegistDsWorkModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>本船揚げ作業作成</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp-item">
+                <label for="MS112_VesselCd" class="msw-sz-4">本船</label>
+                <div id="MS112_VesselCd" class="msw-combo msw-txt-sz-ex-m"></div>
+                <select id="MS112_VesselCd_SelVal" class="form-select select-item" style="@(_selectedPortSchedule.VesselCd == null ? "" : _vessels.GetSelectedVesselColor(_selectedPortSchedule.VesselCd))"
+                        @onchange="VesselVoyageSelectBox_OnChange">
+                    <option hidden>選択してください</option>
+                    @foreach (var portSchedule in _portSchedules)
+                    {
+                        var msmVessel = _vessels.Find(x => x.VesselCd == portSchedule.VesselCd);
+                        if (msmVessel != null)
+                        {
+                            <option style=@($"color: {msmVessel.TextColor}; background-color: {msmVessel.BackColor};") value=@portSchedule.PortScheduleId>@portSchedule.VesselCd / @portSchedule.ImpVoyageNo</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button id="MS112_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveDsWorkButton_OnClickAsync">作成</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsRegistLdWorkModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>本船積み作業作成</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp-item">
+                <label for="MS112_VesselCd" class="msw-sz-4">本船</label>
+                <div id="MS112_VesselCd" class="msw-combo msw-txt-sz-ex-m"></div>
+                <select id="MS112_VesselCd_SelVal" class="form-select select-item" style="@(_selectedPortSchedule.VesselCd == null ? "" : _vessels.GetSelectedVesselColor(_selectedPortSchedule.VesselCd))"
+                        @onchange="VesselVoyageSelectBox_OnChange">
+                    <option hidden>選択してください</option>
+                    @foreach (var portSchedule in _portSchedules)
+                    {
+                        var msmVessel = _vessels.Find(x => x.VesselCd == portSchedule.VesselCd);
+                        if (msmVessel != null)
+                        {
+                            <option style=@($"color: {msmVessel.TextColor}; background-color: {msmVessel.BackColor};") value=@portSchedule.PortScheduleId>@portSchedule.VesselCd / @portSchedule.ExpVoyageNo</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button id="MS112_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveLdWorkButton_OnClickAsync">作成</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                @foreach (var message in ConfirmationTexts)
+                {
+                    <p>@message</p>
+                }
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>@_errorTitle</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

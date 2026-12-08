@@ -1,0 +1,124 @@
+package cts.android.gatechecker.socket.message;
+
+/**
+ * Socket Message Length
+ */
+public final class MessageLength {
+    public static final int DB_SEQ = 20;
+    public static final int SHIPPING_CD = 4;
+    public static final int LOCATION_FROM_BERTH = 5;
+    public static final int LOCATION_FROM_LANE = 2;
+    public static final int LOCATION_FROM_BAY = 2;
+    public static final int LOCATION_FROM_ROW = 2;
+    public static final int LOCATION_FROM_TIER = 1;
+    public static final int LOCATION_TO_BERTH = 5;
+    public static final int LOCATION_TO_LANE = 2;
+    public static final int LOCATION_TO_BAY = 2;
+    public static final int LOCATION_TO_ROW = 2;
+    public static final int LOCATION_TO_TIER = 1;
+    public static final int CONF_RESULT = 1;
+    public static final int CONF_MODULE = 1;
+    public static final int CONF_CODE = 6;
+    public static final int ERROR_CD = 7;
+    public static final int SYSTEM_TIME = 14;
+    public static final int CARGO_HANDLING_NO = 10;
+    public static final int GANTRY_CLANE_ID = 4;
+    public static final int VESSEL_OWNER_ID = 4;
+    public static final int OPERATOR_ID = 5;
+    public static final int TERMINAL_ID = 10;
+    public static final int VECHICLE_ID = 10;
+    public static final int ERROR_CODE = 7;
+    public static final int SYSTEM_INFO = 6;
+    public static final int COMMENT = 256;
+    public static final int YOS_SYSTEM_INFO = 6;
+    public static final int VESSEL_COUNT = 2;
+    public static final int ALONG_SIDE_CODE = 3;
+    public static final int VOYAGE_NO = 11;
+    public static final int VESSEL_ID = 4;
+    public static final int ETA = 8;
+    public static final int YARD_LOCATION = 5;
+    public static final int VESSEL_LOCATION = 10;
+    public static final int CONTAINER_SIZE = 2;
+    public static final int CONTAINER_TYPE = 4;
+    public static final int CONTAINER_HEIGHT = 2;
+    public static final int FREIGHT_STATUS_ID = 1;
+    public static final int BERTH_ID = 5;
+    public static final int ORD_ID = 21;
+    public static final int CARGO_TYPE_ID = 3;
+    public static final int OPERATION_KIND = 2;
+    public static final int REMARK = 4;
+    public static final int CONTAINER_NO = 13;
+    public static final int CONTAINER_WEIGHT = 4;
+    public static final int WORK_CREATION_DATE = 14;
+    public static final int DAMAGE_SCALE = 1;
+    public static final int PLACARD_NO = 4;
+    public static final int PLUG_ON_OFF_FLG = 1;
+    public static final int REQUEST_REEFER_TEMP = 6;
+    public static final int TEMPERATURE = 6;
+    public static final int BEFORE_LAST_REEFER_TEMP = 6;
+    public static final int LAST_REEFER_TEMP = 6;
+    public static final int CHECK_REEFER_TEMP = 6;
+    public static final int REEFER_UNIT = 1;
+    public static final int CHECK_DATE_TIME = 14;
+    public static final int CHECK_TIME_ZONE = 2;
+    public static final int VENTILATION_TYPE = 4;
+    public static final int VENTILATION_VALUE = 4;
+    public static final int VENTILATION_UNIT = 3;
+    public static final int ORGNL_CONTRACTOR_CD = 2;
+    public static final int REHANDLING_SHIFT_FLAG = 1;
+    public static final int DOMESTIC_PRODUCT = 1;
+    public static final int SEAL1 = 15;
+    public static final int GATE_REMARKS = 80;
+    public static final int IS_SEAL_EDIT1 = 1;
+    public static final int IS_RESEAL1 = 1;
+    public static final int RESEAL_REASON_CODE1 = 2;
+    public static final int SEAL2 = 15;
+    public static final int IS_SEAL_EDIT2 = 1;
+    public static final int IS_RESEAL2 = 1;
+    public static final int RESEAL_REASON_CODE2 = 2;
+    public static final int SEAL3 = 15;
+    public static final int IS_SEAL_EDIT3 = 1;
+    public static final int IS_RESEAL3 = 1;
+    public static final int RESEAL_REASON_CODE3 = 2;
+    public static final int DAMAGE_CNT = 2;
+    public static final int GROUP_CONTAINER_NO = 13;
+    public static final int VOYAGE = 11;
+    public static final int PLANNING_GROUP_NO = 11;
+    public static final int VECHICLE_STATUS_CD = 2;
+    public static final int SELECT_STATUS = 1;
+    public static final int SEARCH_MODE = 1;
+    public static final int LANE_BAY = 3;
+    public static final int PLUG_ON_OFF = 1;
+    public static final int CHECKER_NAME = 16;
+    public static final int LENGTH_1 = 1;
+    public static final int LENGTH_2 = 2;
+    public static final int REFER_CONFIRMATION_TYPE = 2;
+    public static final int AM_WORK_CNT = 5;
+    public static final int AM_END_CNT = 5;
+    public static final int PM_WORK_CNT = 5;
+    public static final int PM_END_CNT = 5;
+    public static final int VESSEL_CNT = 3;
+    public static final int VESSEL_WORK_CNT = 5;
+    public static final int VESSEL_END_CNT = 5;
+    public static final int AM_PM = 2;
+    public static final int IS_EMPTY_INCLUDED = 1;
+    public static final int CHECK_DATE = 8;
+    public static final int CHECK_TIME = 2;
+    public static final int LANE = 2;
+    public static final int PTI_STATUS = 1;
+    //socket message length for ContainerCheck
+    public static final int GATE_NO = 2;
+    public static final int REGIST_TYPE = 1;
+    public static final int PRINTER_NO = 2;
+
+    //socket message length for Damage Info
+    public static final int DMGTYPE_CODE = 2;
+    public static final int DMGLOC_CODE = 1;
+    public static final  int DMGTYPE_LABEL = 3;
+
+    public static final int DMGPOS_X = 5;
+
+    public static final int DMGPOS_Y = 5;
+    public static final int DMGREMARKS = 30;
+    public static final int GATE_OUT_FORBID_FLG = 1;
+}

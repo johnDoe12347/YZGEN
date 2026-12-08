@@ -1,0 +1,189 @@
+﻿<div class="ms006">
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS006_BlNo" class="msw-sz-3">B/L NO</label>
+                    <input id="MS006_BlNo" class="form-control ms006-txt-sz-e-xl" type="text" value="@_originalBlData.BlNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS006_CargoWeight" class="msw-sz-3">重量(C/W)</label>
+                    <input id="MS006_CargoWeight" class="form-control msw-sz-4 msw-right" type="text" value="@_originalBlData.CargoWeight" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS006_Measurement" class="ms006-lbl-sz-e-ss">容積</label>
+                    <input id="MS006_Measurement" class="form-control msw-sz-4 msw-right" type="text" value="@_originalBlData.Measurement" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS006_Quantity" class="ms006-lbl-sz-e-ss">個数</label>
+                    <input id="MS006_Quantity" class="form-control ms006-txt-sz-e-xs msw-right" type="text" value="@_originalBlData.Quantity" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS006_Quantity" class="ms006-lbl-sz-e-ss">単位</label>
+                    <input id="MS006_Quantity" class="form-control ms006-txt-sz-e-xs msw-right" type="text" value="@_originalBlData.PackageCd" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    @if (_originalBlData.FGContainerList == null)
+                    {
+                        <p><em>Loading...</em></p>
+                    }
+                    else
+                    {
+                        <SelectableTable Source="_originalBlData.FGContainerList" @bind-SelectedItemList="_selectedOriginalContainerList" RowSelectionMode="RowSelectionMode.Multiple">
+                            <Header>
+                            <tr>
+                                <th class="column-container-no">コンテナNO</th>
+                                <th class="column-container-size">サイズ</th>
+                                <th class="column-container-type">タイプ</th>
+                            </tr>
+                            </Header>
+                            <RowTemplate>
+                                <td>@context.ContainerNo</td>
+                                <td>@context.ContainerSize</td>
+                                <td>@context.ContainerType</td>
+                            </RowTemplate>
+                        </SelectableTable>
+                    }
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-area msw-area-actbtn">
+                    <button id="MS006_BtnSelect" class="btn btn-primary msw-actbtn" @onclick="SplitContainerForSplitedBl_OnClick">選択</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="ms006-BLSplitList">
+        @foreach (var splitedBl in _splitedBlList)
+        {
+            <div id="MS006_BLSplitListItem" class="msw-area panel-group panel panel-default ms006-BLSplitListItem" @onclick="() => SelectBlPanel_OnClick(splitedBl.Id)">
+                <div class="panel-body @(splitedBl.Id == _currentSelectedIdForSplitedBl ? "div-selected" : "div-unselected")">
+                    <div class="msw-grp" onselect="true">
+                        <div class="msw-grp-item">
+                            <label for="MS006_BlNo" class="msw-sz-3">B/L NO</label>
+                            <input id="MS006_BlNo" class="form-control ms006-txt-sz-e-xl" style="background-color:@splitedBl.BlNoBackgroundColor" type="text" @bind=@splitedBl.BlNo />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS006_CargoWeight" class="msw-sz-3">重量(C/W)</label>
+                            <input id="MS006_CargoWeight" class="form-control msw-sz-4 msw-right" style="background-color:@splitedBl.CargoWeightBackgroundColor" type="text" @bind=@splitedBl.CargoWeight />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS006_Measurement" class="ms006-lbl-sz-e-ss">容積</label>
+                            <input id="MS006_Measurement" class="form-control msw-sz-4 msw-right" style="background-color:@splitedBl.MeasurementBackgroundColor" type="text" @bind=@splitedBl.Measurement />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS006_Quantity" class="ms006-lbl-sz-e-ss">個数</label>
+                            <input id="MS006_Quantity" class="form-control ms006-txt-sz-e-xs msw-right" style="background-color:@splitedBl.QuantityBackgroundColor" type="text" @bind=@splitedBl.Quantity />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS006_PackageCd" class="ms006-lbl-sz-e-ss">単位</label>
+                            <input id="MS006_PackageCd" class="form-control ms006-txt-sz-e-xs msw-right" type="text" value="@splitedBl.PackageCd" readonly />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            @if (_splitedBlList == null)
+                            {
+                                <p><em>Loading...</em></p>
+                            }
+                            else
+                            {
+                                <SelectableTable Source="splitedBl.FGContainerList" RowSelectionMode="RowSelectionMode.Multiple">
+                                    <Header>
+                                    <tr>
+                                        <th class="column-container-no">コンテナNO</th>
+                                        <th class="column-container-size">サイズ</th>
+                                        <th class="column-container-type">タイプ</th>
+                                    </tr>
+                                    </Header>
+                                    <RowTemplate>
+                                        <td>@context.ContainerNo</td>
+                                        <td>@context.ContainerSize</td>
+                                        <td>@context.ContainerType</td>
+                                    </RowTemplate>
+                                </SelectableTable>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="msw-area panel-group panel panel-default">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <button id="MS006_BtnPlus" type="button" class="btn btn-primary plus-btn" @onclick="AddSplitedBlButton_OnClick"><span class="oi oi-plus" /></button>
+                <button id="MS006_BtnMinus" type="button" class="btn btn-primary minus" @onclick="DeleteSplitedBlButton_OnClick" disabled="@(_splitedBlList.Count() > 2 == true ? null : "disabled")"><span class="oi oi-minus" /></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                入力した内容で保存しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

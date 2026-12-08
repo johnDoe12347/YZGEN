@@ -1,0 +1,209 @@
+﻿@page "/077"
+
+<h1 class="display-title">MASTER - ダメージマスタ保守画面(ダメージ組合わせ)</h1>
+<div class="msw-area msw-area-menubtn">
+    <button id="MS077_Combination_BtnShowDamageParts" class="btn btn-primary msw-menubtn" @onclick="@NavigateDamagePartsScreen_OnClickAsync">ダメージ部品</button>
+    <button id="MS077_Combination_BtnShowDamageContents" class="btn btn-primary msw-menubtn" @onclick="@NavigateDamageContentsScreen_OnClickAsync">ダメージ内容</button>
+</div>
+
+<div class="ms077 card">
+    <div class="damage-combination-list card-body">
+        @if (_damageCombinationGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid Items="_damageCombinationGridViewDataList" @bind-SelectedItems="_selectedDamageCombinationList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedDamageCountLabel</MudText>
+                </ToolBarContent>
+                <Header>
+                    <MudTHeadRow>
+                        <MudTh colspan="3" Style="@ListStyle.Cell.TextCenter">ダメージ場所</MudTh>
+                        <MudTh colspan="2" Style="@ListStyle.Cell.TextCenter">ダメージ部品</MudTh>
+                        <MudTh colspan="2" Style="@ListStyle.Cell.TextCenter">ダメージ内容</MudTh>
+                    </MudTHeadRow>
+                </Header>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="damage => damage.DamagePointCd" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="damage => damage.DamagePointName" Title="名称" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="damage => damage.DamagePartsCd" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="damage => damage.DamagePartsName" Title="名称" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="damage => damage.DamageContentsCd" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="damage => damage.DamageContentsName" Title="名称" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS077_Combination_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS077_Combination_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS077_Combination_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingDamageCombinations())">編集</button>
+            <button id="MS077_Combination_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeleteModalButton_OnClickAsync" disabled="@(!IsSelectingDamageCombinations())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="EditCancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">ダメージマスタ登録(ダメージ組合せ)</h4>
+        }
+        else
+        {
+            <h4 class="tital">DAMAGEマスタ編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-area card">
+                <div class="card-header">ダメージ場所</div>
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="checkbox-inline-div">
+                            <RadzenRadioButtonList @bind-Value=@_editedDamageCombinationData.DamagePointCd TValue="string" Disabled="@(_crudMode == CrudMode.Update)">
+                                <Items>
+                                    <RadzenRadioButtonListItem Text="FRONT END" Value=@("F") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="LEFT SIDE" Value=@("L") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="CONTAINER INTERIOR" Value=@("C") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="RIGHT SIDE" Value=@("R") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="DOOR END（REAR）" Value=@("D") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="ROOF OR TOP" Value=@("T") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="BOTTOM（FLOOR）" Value=@("B") Style="width:170px;" />
+                                    <RadzenRadioButtonListItem Text="UNDERSTRUCTURE" Value=@("U") Style="width:170px;" />
+                                </Items>
+                            </RadzenRadioButtonList>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-area card">
+                <div class="card-header">ダメージ部品</div>
+                <div class="damage-parts-list card-body">
+                    <MudDataGrid Items="_damagePartsGridViewDataList" @bind-SelectedItems="_selectedDamagePartsDataList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedDamagePartsRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedDamagePartsCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <SelectColumn />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsCd" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsNmEng" Title="ダメージ部品（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsNmJpn" Title="ダメージ部品（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+            <div class="msw-area card">
+                <div class="card-header">ダメージ内容</div>
+                <div class="damage-contents-list card-body">
+                    <MudDataGrid Items="_damageContentsGridViewDataList" @bind-SelectedItems="_selectedDamageContentsDataList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedDamageContentsRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedDamageContentsCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <SelectColumn />
+                            <PropertyColumn Hidden="@_isHideRegisterColumn" Property="damage => damage.AlreadyRegistered" Title="" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsCd" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsNmEng" Title="ダメージ内容（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="damage => damage.DamagePartsContentsNmJpn" Title="ダメージ内容（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS077_Detail_Combination_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS077_Detail_Combination_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">
+                    選択されている行を保存します。「登録済」項目を選択しなかった場合(更新時のみ)、その項目は未登録(未設定)となります。
+                    <br />
+                    よろしいですか？
+                </div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedDamageCombinationList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

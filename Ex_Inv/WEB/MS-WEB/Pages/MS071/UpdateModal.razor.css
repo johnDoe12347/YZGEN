@@ -1,0 +1,98 @@
+﻿.shipping-line-setting-area {
+    margin: 4px;
+}
+
+.shipping-line-setting-grp {
+    display: flex;
+    margin: 5px;
+}
+
+.shipping-line-setting-item {
+    display: flex;
+    margin-right: 20px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 5px;
+}
+
+.shipping-code-label,
+.shipping-name-eng-label,
+.shipping-name-jpn-label,
+.naccs-code-label,
+.shipping-color-label,
+.admin-address-label,
+.name-of-representative-label,
+.select-dt-container-size-item,
+.select-dt-container-type-item,
+.dt-free-time-days-label,
+.dt-free-time-label,
+.dt-holiday-flg-label,
+.dt-saturday-flg-label,
+.dt-sunday-flg-label,
+.default-return-place-cd-label {
+    width: 110px;
+}
+
+.dt-container-size-label,
+.dt-container-type-label,
+.dt-free-time-reckoning-date-label {
+    width: 120px;
+}
+
+.scac-code-label,
+.codeco-and-coarri-auto-sending-label {
+    width: 300px;
+}
+
+.select-dt-free-time-reckoning-date-item {
+    width: 200px;
+}
+
+.shipping-code-input,
+.shipping-name-eng-input,
+.shipping-name-jpn-input,
+.naccs-code-input,
+.name-of-representative-input,
+.default-return-place-cd-input {
+    width: 250px;
+}
+
+.adminAddress-textarea {
+    width: 650px;
+    resize: both;
+}
+
+.shipping-color-input {
+    width: 110px;
+}
+
+.shipping-color-item {
+    position: relative;
+    margin-left: 10px;
+}
+
+.text-color-btn {
+    position: absolute;
+    right: 0px;
+    height: 40px;
+    width: 50px;
+}
+
+.back-color-btn {
+    position: absolute;
+    right: 0px;
+    height: 40px;
+    width: 50px;
+}
+
+.detension-setting-btn-grp {
+    margin: 10px;
+}
+
+.scac-code-checkbox,
+.codeco-and-coarri-auto-sending-checkbox {
+    margin-top: 5px;
+    margin-right: 5px;
+}

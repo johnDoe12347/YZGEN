@@ -1,0 +1,115 @@
+﻿@page "/BlContainerList/{PortScheduleId:int?}"
+<MudStack>
+    <MudStack Style="background-color: lightblue; padding:3px;" Row="true">
+        <MudDataGrid Height="1000px" T="MstBl" Items="_trackedBls" SelectOnRowClick="true" SelectedItemChanged="SetBlContainers">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">B/Lリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn ShowInFooter="false"></SelectColumn>
+                <PropertyColumn Property="x => x.BlNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+        <MudDataGrid Height="1000px" T="MstContainer" Items="_trackedBlContainers" SelectOnRowClick="true" SelectedItemChanged="SetContainerBls">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">選択B/Lコンテナリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <PropertyColumn Property="x => x.ContainerNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+        <MudDataGrid Height="1000px" Items="_trackedContainerBls">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">選択コンテナB/Lリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn></SelectColumn>
+                <PropertyColumn Property="x => x.BlNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+    </MudStack>
+
+
+    <MudStack Style="background-color: lightgreen; padding:3px;" Row="true">
+        <MudDataGrid Height="1000px" T="MstBl" Items="_trackedBls" SelectOnRowClick="true" SelectedItemChanged="FetchBlContainers">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">B/Lリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn ShowInFooter="false"></SelectColumn>
+                <PropertyColumn Property="x => x.BlNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+        <MudDataGrid Height="1000px" T="MstContainer" Items="_trackedBlContainers" SelectOnRowClick="true" SelectedItemChanged="FetchContainerBls">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">選択B/Lコンテナリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <PropertyColumn Property="x => x.ContainerNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+        <MudDataGrid Height="1000px" Items="_trackedContainerBls">
+            <ToolBarContent>
+                <MudText Typo="Typo.h6">選択コンテナB/Lリスト</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn></SelectColumn>
+                <PropertyColumn Property="x => x.BlNo"></PropertyColumn>
+                <PropertyColumn Property="x => x.VesselCd"></PropertyColumn>
+                <PropertyColumn Property="x => x.VoyageNo"></PropertyColumn>
+            </Columns>
+        </MudDataGrid>
+    </MudStack>
+
+</MudStack>
+
+@code {
+    [Parameter]
+    public int? PortScheduleId { get; set; } = 1;
+    [Inject]
+    public IMstBlQueryService BlQueryService { get; set; } = null!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var portScheduleId = PortScheduleId.GetValueOrDefault();
+        _trackedBls = await BlQueryService.FetchPortScheduleBlsWithTrackingAsync(portScheduleId);
+        _noTrackedBls = await BlQueryService.FetchPortScheduleBlsWithoutTrackingAsync(portScheduleId);
+    }
+
+    // トラッキング有り
+    private List<MstBl> _trackedBls = new();
+    private List<MstContainer> _trackedBlContainers = new();
+    private List<MstBl> _trackedContainerBls = new();
+
+    private void SetBlContainers(MstBl? bl)
+        => _trackedBlContainers = bl?.Containers ?? new();
+
+    private void SetContainerBls(MstContainer? container)
+        => _trackedContainerBls = container?.Bls ?? new();
+
+
+    // トラッキング無し
+    private List<MstBl> _noTrackedBls = new();
+    private List<MstContainer> _noTrackedBlContainers = new();
+    private List<MstBl> _noTrackedContainerBls = new();
+
+    private void FetchBlContainers(MstBl? bl)
+        => _noTrackedBlContainers = bl?.Containers ?? new();
+
+    private async Task FetchContainerBls(MstContainer? container)
+    {
+        var targetCotainerInfoId = container?.ContainerInfoId ?? 0;
+        _noTrackedContainerBls = await BlQueryService.FetchContainerBlsAsync(targetCotainerInfoId);
+    }
+
+}

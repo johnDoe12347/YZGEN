@@ -1,0 +1,4159 @@
+Imports SQLserver
+
+''' <summary>
+''' 共通関数クラス
+''' </summary>
+''' <remarks></remarks>
+Public Class Common
+
+#Region "INIファイル操作関連の定義情報"
+
+    ''' <summary>
+    ''' INIファイル読込み用API関数定義
+    ''' </summary>
+    ''' <param name="lpApplicationName"></param>
+    ''' <param name="lpKeyName"></param>
+    ''' <param name="lpDefault"></param>
+    ''' <param name="lpReturnedString"></param>
+    ''' <param name="nSize"></param>
+    ''' <param name="lpFileName"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Declare Function GetPrivateProfileString Lib "kernel32" Alias "GetPrivateProfileStringA" (ByVal lpApplicationName As String, ByVal lpKeyName As String, ByVal lpDefault As String, ByVal lpReturnedString As String, ByVal nSize As Integer, ByVal lpFileName As String) As Integer    '' 初期設定ファイルより文字列の取得
+    ''' <summary>
+    ''' DEFAULTのINIファイル名
+    ''' </summary>
+    ''' <remarks></remarks>
+    Private Const C_INIFILENAME As String = "NACCSCOMMON.INI"
+#End Region
+
+#Region "NISMAIL関連の定義情報"
+
+    ' NMVB4API.TXTの内容で定義を差し替える。
+
+    Public Const NMAPI_NORMAL As Integer = 0    ' 正常終了
+
+    Public Const NMA_JOB_END_NORMAL As String = "00000"     ' 正常終了
+    '☆☆☆ Modify 2015/01/20 Start M.Hayashi GATIUSへの戻り値対応(ｴﾗｰでも正常終了を返すようにする)
+    'Public Const NMA_JOB_END_ABNORMAL As String = "A0001"   ' 異常正常終了
+    Public Const NMA_JOB_END_ABNORMAL As String = NMA_JOB_END_NORMAL   ' 異常正常終了
+    '☆☆☆ Modify 2015/01/20 Start M.Hayashi GATIUSへの戻り値対応 (ｴﾗｰでも正常終了を返すようにする)
+
+    Public Const NMA_GET_REPLACE As Integer = 1         ' ﾘﾌﾟﾚｰｽﾓｰﾄﾞで書き出します
+    Public Const NMA_GET_APPEND As Integer = 2          ' ｱﾍﾟﾝﾄﾞﾓｰﾄﾞで書き出します
+
+    Public Const NMA_PF_NO_MODE As Integer = 0              ' ﾓｰﾄﾞ指定なし
+    Public Const NMA_PF_PERMIT_EMPTY_FILE As Integer = 1    ' 空ﾌｧｲﾙ投入可能指定
+
+    Declare Function WinNmbJobEntry Lib "nm_api2.dll" Alias "NmbJobEntry" (
+        ByVal szApName As String,
+        ByVal szMailboxName As String,
+        ByVal szSNO As StringBuilder,
+        ByRef ipDetal1 As Integer,
+        ByRef ipDetal2 As Integer,
+        ByRef ipDetal3 As Integer) As Integer
+
+    Declare Function WinNmeJobInitialize Lib "nm_api2.dll" Alias "NmeJobInitialize" (
+        ByVal szSNO As String,
+        ByVal szMailboxName As String,
+        ByVal szApName As String,
+        ByRef ipDetal1 As Integer,
+        ByRef ipDetal2 As Integer,
+        ByRef ipDetal3 As Integer) As Integer
+
+    Declare Function WinNmaJobEnd Lib "nm_api2.dll" Alias "NmaJobEnd" (
+        ByVal szSNO As String,
+        ByVal szJobStatus As String,
+        ByRef ipDetal1 As Integer,
+        ByRef ipDetal2 As Integer,
+        ByRef ipDetal3 As Integer) As Integer
+
+    Declare Function WinNmaGetUseFile Lib "nm_api2.dll" Alias "NmaGetUseFile" (
+        ByVal szSNO As String,
+        ByVal szUserFileName As String,
+        ByVal iMode As Integer,
+        ByRef ipDetal1 As Integer,
+        ByRef ipDetal2 As Integer,
+        ByRef ipDetal3 As Integer) As Integer
+
+    Declare Function WinNmaPutFile Lib "nm_api2.dll" Alias "NmaPutFile" (
+        ByVal szSNO As String,
+        ByVal iMode As Integer,
+        ByVal szLogicalFileName As String,
+        ByVal szDistinationMailboxName As String,
+        ByVal szUserFileName As String,
+        ByRef ipDetal1 As Integer,
+        ByRef ipDetal2 As Integer,
+        ByRef ipDetal3 As Integer) As Integer
+
+#End Region
+
+    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    'Public Shared c_FileName As String
+    'Public Shared c_TokuteiPreFix As String
+    'Public Shared c_TokuteiSeq As String
+    '☆☆☆
+    Public Shared c_SNO As String           ' ｼｽﾃﾑ採番
+    Public Shared c_MailboxName As String   ' ﾒｰﾙﾎﾞｯｸｽ名
+    Public Shared c_ApName As String        ' ｱﾌﾟﾘｹｰｼｮﾝ名
+    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    Public Shared c_MngKey1 As String
+    Public Shared c_MngKey2 As String
+    Public Shared c_MngKey3 As String
+    Public Shared c_MngKey4 As String
+    Public Shared c_MngKey5 As String
+
+    Public Shared clsYPCS As SQLserver
+
+    Public Shared c_ErrMsgCommonHeader As String = String.Empty
+
+    ' 送受信ﾓｰﾄﾞ
+    Public Shared c_SndRec As c_SndRecMode = c_SndRecMode.None
+
+    ' NACCS受信履歴
+    Public Shared c_NcRecvHist As RecvHistType
+
+    '☆☆☆ Delete 2019/02/28 Start M.Hayashi 
+    '' NACCS送受信バックアップフォルダ名
+    'Public Shared c_NCSndRcvBupFolder As String = ""
+    '☆☆☆ Delete 2019/02/28 End   M.Hayashi 
+
+    ''' <summary>
+    ''' サービス実行端末のHOST名
+    ''' </summary>
+    ''' <remarks>DBの項目定義(UpdtTmnl)がChar(12)なので、念のため先頭12桁としておく</remarks>
+    Public Shared MachineName As String = Strings.Left(Environment.MachineName, 12)
+
+    Public Shared c_PgID As String = String.Empty
+    Public Shared c_PgName As String = String.Empty
+
+    ''' <summary>
+    ''' YPCS側の自動採番テーブルを制御する為に別トランザクションを発行したいので
+    ''' それ専用のコネクションを作る
+    ''' </summary>
+    ''' <remarks>MES YPCS コンテナ情報メッセージテーブルSeqNo取得用に追加</remarks>
+    Private Shared clsYPCSLock As SQLserver
+
+    ' ☆☆☆ 2019/02/07 Ins.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+    ' 通関フラグ更新要求ログのキーテーブル
+    Public Shared c_CstmFlgUpdtLogTbl As New Hashtable
+    ' ☆☆☆ 2019/02/07 Ins.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+
+#Region "INIファイル取得情報格納用変数"
+    ''' <summary>
+    ''' YPCS DB SERVER INFO
+    ''' </summary>
+    ''' <remarks>NACCSCOMMON.INI から取得した値を保持する変数群</remarks>
+    Private Shared C_YPCS_SERVERNAME As String = String.Empty
+    Private Shared C_YPCS_DBNAME As String = String.Empty
+    Private Shared C_YPCS_DBACCOUNT As String = String.Empty
+    Private Shared C_YPCS_DBPASSWORD As String = String.Empty
+    Private Shared C_YPCS_CONTIMEOUT As String = String.Empty
+    Private Shared C_YPCS_CMDTIMEOUT As Integer = -1
+
+    ''' <summary>
+    ''' LOG FOLDER PATH
+    ''' </summary>
+    ''' <remarks>NACCSCOMMON.INI から取得した値を保持する変数</remarks>
+
+    Public Shared c_strLog As String = String.Empty
+    Public Shared C_PATH_SENDFOLDER As String = String.Empty
+    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    Public Shared C_PATH_RECVFOLDER As String = String.Empty        ' 受信ﾌｫﾙﾀﾞ
+    Public Shared C_DISTINATIONMAILBOXNAME As String = String.Empty ' 使用ﾒｰﾙﾎﾞｯｸｽ名
+    Public Shared C_DEBUGMODE As Boolean = False                ' ﾃﾞﾊﾞｯｸﾓｰﾄﾞ
+    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    ''' <summary>
+    ''' NACCS利用者情報
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Shared C_NacRiyouID As String = String.Empty 'NACCS利用者コード
+    Public Shared C_NacRiyouPW As String = String.Empty 'NACCS利用者パスワード
+    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    Public Shared C_SndMailBoxName As String = String.Empty 'NACCS利用者パスワード
+    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+#End Region
+
+    Public Enum c_RoundType
+        RoundDown = 0     '切捨て
+        RoundUp = 1       '切り上げ
+        Round = 2         '四捨五入
+        RoundUpEx = 3     '以降切り上げ
+    End Enum
+
+    Public Enum c_DBRslt
+        OK = 0
+        NoRec = 1
+        Err = 2
+    End Enum
+
+    Public Enum c_ConctSV
+        YPCS = 0
+    End Enum
+
+    Public Enum c_SaveMode
+        Insert = 0
+        Update = 1
+    End Enum
+    Public Enum c_SndRecMode
+        None = 0    ' なし         
+        Snd         ' 送信
+        ReSnd       ' 再送信
+        RcvGatius   ' 受信(GATIUS)
+        RcvFolder   ' 受信(ﾌｫﾙﾀﾞ監視)
+        ReRcv       ' 再受信
+    End Enum
+
+    Public Enum c_SendRecv
+        Send = 0        ' 送信
+        Recv            ' 受信
+    End Enum
+
+
+    Public Enum c_FileOperate
+        Copy = 0    ' ｺﾋﾟｰ
+        Move        ' 移動
+    End Enum
+
+    ''' <summary>
+    ''' c_ConctSV Enum の例外値(自動採番ロジック用)
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_ConctSV_FOR_LOCK As Integer = 2
+
+    ''' <summary>
+    ''' NACCS指示情報テーブル(nNcInstruct)のCmpFlg設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_PROCFLG_MISHORI As String = ""
+    Public Const C_PROCFLG_SHORISUMI As String = "1"
+    Public Const C_PROCFLG_ERR As String = "9"
+    Public Const C_PROCFLG_NOW As String = "0"  '処理中
+
+    'Public Const P_CODE_SAS0870 As String = "SAS0871"   ' 積荷目録情報照会
+
+    'Public Const P_CODE_SAS0800 As String = "SAS0800"   ' 輸入貨物荷渡ID登録通知情報
+    'Public Const P_CODE_SAS0810 As String = "SAS0810"   ' 輸入貨物荷渡ID取消通知情報
+
+    'Public Const P_CODE_SAE4080 As String = "SAE4081"   ' 許可・承認貨物（輸出）情報
+
+    '' 貨物情報仕訳（CHJ/SHC/SHS 電文受信処理）
+    'Public Const P_CODE_SAL0200 As String = "SAL0200"   ' 貨物情報仕分け取消情報
+    'Public Const P_CODE_SAL0110 As String = "SAL0110"   ' 貨物取扱取消通知情報
+    'Public Const P_CODE_SAL0190 As String = "SAL0191"   ' 貨物情報仕分け情報
+    'Public Const P_CODE_SAL0040 As String = "SAL0041"   ' 貨物取扱(改装・仕訳)情報
+
+    '' 許可承認貨物(輸入情報)   (IDC 電文受信処理):SAD4310/SAD4320
+    '' 保税運送承認貨物情報     (OLC 電文受信処理):SAS0410/SAS0420/SAS0430/SAS0440
+    '' 保税運送承認訂正貨物情報 (SET 電文受信処理):SAS0600/SAS0610/SAS0620
+    '' 個別運送訂正受付情報     (SOT 電文受信処理):SAS0490/SAS0500/SAS0520/SAS0530
+    'Public Const P_CODE_SAS0620 As String = "SAS0620"   ' 保税運送承認取消通知情報
+    'Public Const P_CODE_SAS0520 As String = "SAS0520"   ' 個別運送取消通知情報
+    'Public Const P_CODE_SAS0530 As String = "SAS0530"   ' 到着SAL050地取消通知情報
+    'Public Const P_CODE_SAD4310 As String = "SAD4311"   ' 許可・承認貨物(輸入)情報
+    'Public Const P_CODE_SAD4320 As String = "SAD4321"   ' 許可・承認貨物(U)情報
+    'Public Const P_CODE_SAS0410 As String = "SAS0411"   ' 保税運送承認貨物情報(1欄用)
+    'Public Const P_CODE_SAS0420 As String = "SAS0421"   ' 保税運送承認貨物情報(複数欄用)
+    'Public Const P_CODE_SAS0430 As String = "SAS0431"   ' 個別運送受付情報(1欄用)
+    'Public Const P_CODE_SAS0440 As String = "SAS0441"   ' 個別運送受付情報(複数欄用)
+    'Public Const P_CODE_SAS0600 As String = "SAS0601"   ' 保税運送承認訂正貨物情報(1欄用)
+    'Public Const P_CODE_SAS0610 As String = "SAS0611"   ' 保税運送承認訂正貨物情報(複数欄用)
+    'Public Const P_CODE_SAS0490 As String = "SAS0491"   ' 個別運送訂正受付情報(1欄用)
+    'Public Const P_CODE_SAS0500 As String = "SAS0501"   ' 個別運送訂正受付情報(複数欄用)
+
+    '' 卸コンテナ受信
+    'Public Const P_CODE_SAS0210 As String = "SAS0211"   ' 許可・承認貨物（輸出）情報
+    'Public Const P_CODE_SAS0220 As String = "SAS0221"   ' 許可・承認貨物（輸出）情報
+
+    '' 積コンテナ受信
+    'Public Const P_CODE_SAT0340 As String = "SAT0341"   ' 積コンテナ輸出許可通知情報
+    'Public Const P_CODE_SAT0330 As String = "SAT0331"   ' 積コンテナ輸出許可通知情報
+
+    ''''''☆☆☆ 2018/07/26 Add S T.Watanabe 
+    ''''Public Const P_CODE_SAL0171 As String = "SAL0171"
+    ''''Public Const P_CODE_SAL0180 As String = "SAL0180"
+    '''''☆☆☆ 2018/07/26 Add E T.Watanabe
+
+    '*--- NR01 ---*
+    Public Const P_CODE_SCYA As String = "*SCYA"        ' 通知受信
+    Public Const P_CODE_SCYO As String = "*SCYO"
+    Public Const P_CODE_SCYC As String = "*SCYC"
+    Public Const P_CODE_SPKI As String = "*SPKI"
+    Public Const P_CODE_SPKK As String = "*SPKK"
+    Public Const P_CODE_SCCX As String = "*SCCX"
+    Public Const P_CODE_SCLR As String = "*SCLR"
+    Public Const P_CODE_SDCL01 As String = "*SDCL01"
+    Public Const P_CODE_SCYD As String = "*SCYD"
+    Public Const P_CODE_SRST01 As String = "*SRST01"
+    Public Const P_CODE_SMHO As String = "*SMHO"
+    Public Const P_CODE_SFTR As String = "*SFTR"
+    Public Const P_CODE_SPID As String = "*SPID"
+    Public Const P_CODE_SDCL02 As String = "*SDCL02"
+    Public Const P_CODE_SAT070 As String = "SAT0700"
+
+    '*--- NR02 ---*
+    ' 積荷目録情報照会（IMI受信電文処理）※IMI1による戻り電文の受信処理
+    Public Const P_CODE_SAS087 As String = "SAS0871"     ' 積荷目録情報照会
+
+    '*--- NR03 ---*
+    ' 輸入貨物荷渡ID登録(取消)通知情報（DOR電文受信処理）
+    Public Const P_CODE_SAS080 As String = "SAS0800"    ' 輸入貨物荷渡ID登録通知情報
+    Public Const P_CODE_SAS081 As String = "SAS0810"    ' 輸入貨物荷渡ID取消通知情報
+
+    '*--- NR04 ---*
+    Public Const P_CODE_SAE408 As String = "SAE4081"    ' 許可・承認貨物（輸出）情報
+    Public Const P_CODE_SAE451 As String = "SAE4511"    ' 許可・承認内容変更貨物（輸出）情報
+    Public Const P_CODE_SAE452 As String = "SAE4521"    ' 許可・承認等登録通知情報（輸出通関）
+    Public Const P_CODE_SAE453 As String = "SAE4531"    ' 解除・取消通知情報（輸出通関）
+
+    '*--- NR05 ---*
+    ' 貨物情報仕訳（CHJ/SHC/SHS 電文受信処理）
+    Public Const P_CODE_SAL019 As String = "SAL0191"    ' 貨物情報仕分け情報
+    Public Const P_CODE_SAL020 As String = "SAL0200"    ' 貨物情報仕分け取消情報
+    Public Const P_CODE_SAL004 As String = "SAL0041"    ' 貨物取扱(改装・仕訳)情報
+    Public Const P_CODE_SAL011 As String = "SAL0110"    ' 貨物取扱取消通知情報
+
+    '*--- NR06 ---*
+    ' 許可承認貨物(輸入情報)   (IDC 電文受信処理):SAD4310/SAD4320
+    ' 保税運送承認貨物情報     (OLC 電文受信処理):SAS0410/SAS0420/SAS0430/SAS0440/SAS037 /SAS038
+    ' 保税運送承認訂正貨物情報 (SET 電文受信処理):SAS0600/SAS0610/SAS0620/SAS058 /SAS059
+    ' 個別運送訂正受付情報     (SOT 電文受信処理):SAS0490/SAS0500/SAS0520/SAS0530
+    Public Const P_CODE_SAD431 As String = "SAD4311"    ' 許可・承認貨物(輸入)情報
+    Public Const P_CODE_SAD432 As String = "SAD4321"    ' 許可・承認貨物(U)情報
+    Public Const P_CODE_SAS041 As String = "SAS0411"    ' 保税運送承認貨物情報(1欄用)
+    Public Const P_CODE_SAS042 As String = "SAS0421"    ' 保税運送承認貨物情報(複数欄用)
+    Public Const P_CODE_SAS043 As String = "SAS0431"    ' 個別運送受付情報(1欄用)
+    Public Const P_CODE_SAS044 As String = "SAS0441"    ' 個別運送受付情報(複数欄用)
+    Public Const P_CODE_SAS037 As String = "SAS0371"    ' 保税運送承認通知情報（１欄用）
+    Public Const P_CODE_SAS038 As String = "SAS0381"    ' 保税運送承認通知情報（複数欄用）
+    Public Const P_CODE_SAS049 As String = "SAS0491"    ' 個別運送訂正受付情報(1欄用)
+    Public Const P_CODE_SAS050 As String = "SAS0501"    ' 個別運送訂正受付情報(複数欄用)
+    Public Const P_CODE_SAS052 As String = "SAS0520"    ' 個別運送取消通知情報
+    Public Const P_CODE_SAS053 As String = "SAS0530"    ' 到着地取消通知情報
+    Public Const P_CODE_SAS060 As String = "SAS0601"    ' 保税運送承認訂正貨物情報(1欄用)
+    Public Const P_CODE_SAS061 As String = "SAS0611"    ' 保税運送承認訂正貨物情報(複数欄用)
+    Public Const P_CODE_SAS062 As String = "SAS0620"    ' 保税運送承認取消通知情報
+    Public Const P_CODE_SAS058 As String = "SAS0581"    ' 保税運送承認訂正通知情報（1欄用）
+    Public Const P_CODE_SAS059 As String = "SAS0591"    ' 保税運送承認訂正通知情報（複数欄用）
+
+    '*--- NR07 ---*
+    ' 卸コンテナ受信
+    Public Const P_CODE_SAS021 As String = "SAS0211"    ' 許可・承認貨物（輸出）情報
+    Public Const P_CODE_SAS022 As String = "SAS0221"    ' 許可・承認貨物（輸出）情報
+
+    '*--- NR08 ---*
+    ' 積コンテナ受信
+    Public Const P_CODE_SAT034 As String = "SAT0341"    ' 積コンテナ輸出許可通知情報
+    Public Const P_CODE_SAT033 As String = "SAT0331"    ' 積コンテナ輸出許可通知情報
+
+    '*--- NR09 ---*
+    Public Const P_CODE_SAE478 As String = "SAE4781"    ' 検査取止情報(輸出)
+    Public Const P_CODE_SAD488 As String = "SAD4881"    ' 検査指定情報(倉主等用/運送なし/輸入)
+    Public Const P_CODE_SAD489 As String = "SAD4891"    ' 検査指定情報(運搬・倉主等用/輸入)
+    Public Const P_CODE_SAD490 As String = "SAD4901"    ' 検査指定情報(倉主等用/運送あり/輸入)
+    Public Const P_CODE_SAD491 As String = "SAD4911"    ' 検査取止情報(輸入)
+    Public Const P_CODE_SAD493 As String = "SAD4931"    ' 運送指定情報(輸入)
+    Public Const P_CODE_SAD495 As String = "SAD4951"    ' 検査指定情報(倉主等用/マニュアル申告/運送なし/輸入)
+    Public Const P_CODE_SAD497 As String = "SAD4971"    ' 検査指定情報(倉主等用/マニュアル申告/運送あり/輸入)
+    Public Const P_CODE_SAE475 As String = "SAE4751"    ' 検査指定情報(倉主等用/運送なし/輸出)
+    Public Const P_CODE_SAE476 As String = "SAE4761"    ' 検査指定情報(運搬・倉主等用/輸出)
+    Public Const P_CODE_SAE477 As String = "SAE4771"    ' 検査指定情報(倉主等用/運送あり/輸出)
+    Public Const P_CODE_SAE480 As String = "SAE4801"    ' 検査指定情報(倉主等用/マニュアル申告/運送なし/輸出)
+    Public Const P_CODE_SAE482 As String = "SAE4821"    ' 検査指定情報(倉主等用/マニュアル申告/運送あり/輸出)
+    Public Const P_CODE_SAE483 As String = "SAE4831"    ' 検査指定情報(取止/マニュアル申告/輸出)
+    Public Const P_CODE_SAE485 As String = "SAE4851"    ' 検査指定情報(特定輸出申告/輸出)
+    '☆☆☆ 2018/12/28 Mod Start MES Aoyagi SAD498も取込対象に追加
+    Public Const P_CODE_SAD498 As String = "SAD4981"    ' 検査指定情報(取止/マニュアル申告/輸入)
+    '☆☆☆ 2018/12/28 Mod End   MES Aoyagi SAD498も取込対象に追加
+
+    '*--- NR11 ---*
+    '☆☆☆ 2018/07/26 Add S T.Watanabe 
+    Public Const P_CODE_SAL017 As String = "SAL0171"    ' 見本持出許可貨物情報
+    Public Const P_CODE_SAL018 As String = "SAL0180"    ' 見本持出取消通知情報
+    '☆☆☆ 2018/07/26 Add E T.Watanabe
+
+    '*--- NR12 ---*
+    Public Const P_CODE_SAL050 As String = "SAL0501"    ' 輸入コンテナ引取予定ＩＤ通知情報
+
+    '*--- NR13 ---*
+    Public Const P_CODE_SAT024 As String = "SAT0241"    ' コンテナ通知情報
+    Public Const P_CODE_SAT025 As String = "SAT0251"    ' コンテナ通知訂正情報
+    Public Const P_CODE_SAT026 As String = "SAT0260"    ' コンテナ通知取消情報
+
+    '*--- NR14 ---*
+    Public Const P_CODE_SAD439 As String = "SAD4391"    ' 併せ運送通知情報
+
+    '*--- NR15 ---*
+    Public Const P_CODE_SAD463 As String = "SAD4631"    ' 許可・承認登録通知情報(輸入通関)
+    Public Const P_CODE_SAD465 As String = "SAD4651"    ' 解除・取消通知情報（輸入通関）
+
+    '*--- NR16 ---*
+    Public Const P_CODE_SAS012 As String = "SAS0120"    ' 仮陸揚届提出情報
+    Public Const P_CODE_SAS142 As String = "SAS1420"    ' 仮空コンテナ仮陸揚届提出情報
+
+    '*--- NR17 ---*
+    Public Const P_CODE_SAS064 As String = "SAS0641"    ' 運送期間延長承認通知情報（１欄用）
+    Public Const P_CODE_SAS065 As String = "SAS0651"    ' 運送期間延長承認通知情報（複数欄用）
+    Public Const P_CODE_SAS066 As String = "SAS0661"    ' 運送期間延長承認貨物情報（１欄用）
+    Public Const P_CODE_SAS067 As String = "SAS0671"    ' 運送期間延長承認貨物情報（複数欄用）
+
+    '*--- NR18 ---*
+    Public Const P_CODE_SAS098 As String = "SAS0981"    ' 特定保税運送受付（１欄用）
+    Public Const P_CODE_SAS099 As String = "SAS0991"    ' 特定保税運送受付（複数欄用）
+    Public Const P_CODE_SAS100 As String = "SAS1001"    ' 特定保税運送訂正受付（１欄用）
+    Public Const P_CODE_SAS101 As String = "SAS1011"    ' 特定保税運送訂正受付（複数欄用）
+
+    '*--- NR19 ---*
+    Public Const P_CODE_SAA031 As String = "SAA0310"    ' 内国貨物運送承認通知情報
+    Public Const P_CODE_SAA032 As String = "SAA0320"    ' 内国貨物運送承認情報
+    Public Const P_CODE_SAA034 As String = "SAA0340"    ' 内国貨物運送承認変更・取消控情報
+
+    '*--- NR20 ---*
+    Public Const P_CODE_SAT009 As String = "SAT0091"    ' 積戻貨物登録情報
+    Public Const P_CODE_SAT010 As String = "SAT0101"    ' 積戻貨物情報取消
+
+    '*--- NR21 ---*
+    Public Const P_CODE_SAL026 As String = "SAL0261"    ' 貨物情報照会情報(全体情報)
+    Public Const P_CODE_SAL035 As String = "SAL0350"    ' 貨物情報照会情報(保税運送申告等税関手続情報)
+
+    '*--- NR22 ---*
+    Public Const P_CODE_SAT071 As String = "SAT0710"    ' 船積コンテナ情報照会情報(船積可能コンテナ一覧情報)
+    Public Const P_CODE_SAT073 As String = "SAT0730"    ' 船積コンテナ情報照会情報(積載船舶差異情報)
+
+    '*--- NR23 ---*
+    Public Const P_CODE_SAL006 As String = "SAL0060"    ' 貨物取扱(仕合せ)情報
+
+    '*--- NS13 ---*
+    '☆☆☆ 2019/01/07 Mod S Muroyama 文言変更
+    'Public Const RST01_KIJI_ON As String = "1"
+    'Public Const RST01_KIJI_NOTICES As String = "YOKUJITU NO HIKITORI NI NARIMASU"  ' 記事
+    '☆☆☆
+    Public Const RST01_KIJI1_ON As String = "1"
+    Public Const RST01_KIJI1_NOTICES As String = "JIKANGAI HIKITORI YOYAKU NI NARUTAME YOKUEIGYOUBI NO HIKITORI NI NARIMASU"    ' 記事
+    Public Const RST01_KIJI2_ON As String = "2"
+    Public Const RST01_KIJI2_NOTICES As String = "SUDENI HIKITORI YOYAKU GA ARIMASU. TERMINAL NI TOIAWASE KUDASAI"              ' 記事
+    Public Const RST01_KIJI12_ON As String = "3"
+    Public Const RST01_KIJI12_NOTICES As String = RST01_KIJI1_NOTICES & " / " & RST01_KIJI2_NOTICES                             ' 記事
+    Public Const RST01_KIJI3_ON As String = "4"
+    ' TODO: Fukumoto 過去日付の調整は文言未決定　決定後修正すること
+    Public Const RST01_KIJI3_N0OTICES As String = ""             ' 記事
+    Public Const RST01_KIJI23_ON As String = "5"
+    'Public Const RST01_KIJI23_NOTICES As String = RST01_KIJI2_NOTICES & " / " & RST01_KIJI3_N0OTICES                            ' 記事
+    Public Const RST01_KIJI23_NOTICES As String = RST01_KIJI2_NOTICES                            ' 記事
+    '☆☆☆ 2019/01/07 Mod E Muroyama 文言変更
+
+    Public Const XIE_I As String = "I"
+    Public Const XIE_X As String = "X"
+    Public Const XIE_S As String = "S"
+
+    ' ICOLT区分
+    Public Const ICOLTFLG_ICT As String = "I"   ' I：輸入許可
+    Public Const ICOLTFLG_OLT As String = "O"   ' O：通常の保税運送許可
+    Public Const ICOLTFLG_A As String = "A"     ' A：特定保税運送許可
+
+    ''' <summary>
+    ''' NACCSﾌｫﾙﾀﾞ経由受信管理(nRcvSwitch)のEffectiveFlg設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_EFFECTIVEFLG_VALID As String = "1"   ' 有効
+
+    '☆☆☆ Modify 2014/08/04 Start Y.Irie 出力先を取得する
+
+    ''' <summary>
+    ''' NACCS送受信管理(nOpeSndRcvCtrl)のNCSndFlg設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_NCSNDFLG_SOUSHIN As String = "S" '送信
+    Public Const C_NCSNDFLG_FORUDSYUTURYOKU As String = "F" 'フォルダ出力のとき
+    Public Const C_NCSNDFLG_SOUSHIN_HUYOU As String = "X" '送信不要
+
+    ''' <summary>
+    ''' NACCS送受信管理(nOpeSndRcvCtrl)のNCRcvFlg設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_NCRCVFLG_JYUSIN As String = "S"              '受信
+    Public Const C_NCRCVFLG_FOLDERSYUTURYOKU As String = "F"    'フォルダ出力のとき
+    Public Const C_NCRCVFLG_SOUSHIN_HUYOU As String = "X"       '受信不要
+
+    ''' <summary>
+    ''' NACCS送信要否(nSndSwitch)のSndFlg設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_SNDFLG_SOUSHIN As String = "S" '送信
+    Public Const C_SNDFLG_FORUDSYUTURYOKU As String = "F" 'フォルダ出力のとき
+    Public Const C_SNDFLG_SOUSHIN_HUYOU As String = "X" '送信不要
+
+    ''' <summary>
+    ''' NACCS送信要否(nSndSwitch)のNcWkCd設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_NCWKCD_CYA As String = "CYA"
+    Public Const C_NCWKCD_CYC As String = "CYC"
+    Public Const C_NCWKCD_CYO As String = "CYO"
+    Public Const C_NCWKCD_IMI As String = "IMI"
+    Public Const C_NCWKCD_PKI As String = "PKI"
+    Public Const C_NCWKCD_PKK As String = "PKK"
+    Public Const C_NCWKCD_CCX As String = "CCX"
+    Public Const C_NCWKCD_CLR As String = "CLR"
+    '☆☆☆ Modify 2014/08/04 End   Y.Irie 出力先を取得する
+    '☆☆☆ Add 2014/10/27 Start M.Hayashi ﾊﾞｰｽﾌﾟﾗﾝEDI対応
+    Public Const C_NCWKCD_VPX As String = "VPX"
+    Public Const C_NCWKCD_JPT As String = "JPT"
+    Public Const C_NCWKCD_KLT As String = "KLT"
+    '☆☆☆ Add 2014/10/27 End   M.Hayashi ﾊﾞｰｽﾌﾟﾗﾝEDI対応
+    '☆☆☆ Add 2015/01/27 Start M.Hayashi DCL01追加
+    Public Const C_NCWKCD_DCL01 As String = "DCL01"
+    '☆☆☆ Add 2015/01/27 End   M.Hayashi DCL01追加
+    Public Const C_NCWKCD_RST01 As String = "RST01"
+    '☆☆☆ Modify 2018/10/24 Start M.Hayashi DCL02追加
+    Public Const C_NCWKCD_DCL02 As String = "DCL02"
+    '☆☆☆ Modify 2018/10/24 End   M.Hayashi DCL02追加
+
+    '☆☆☆ Modify 2018/10/29 Start M.Hayashi NACCS利用者ｺｰﾄﾞの切替対応
+    Public Const C_NACCSUSERCD_NCUSRCD As String = "NCUSRCD"        ' CY
+    Public Const C_NACCSUSERCD_NCUSRCDAG As String = "NCUSRCDAG"    ' 代理店
+    '☆☆☆ Modify 2018/10/29 End   M.Hayashi NACCS利用者ｺｰﾄﾞの切替対応
+
+    '☆☆☆ Modify 2014/08/06 Start Muroyama 水島CTMS対応
+    ''' <summary>
+    ''' UpdtUserIdの設定値
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const C_UPDTUSERID As String = "GATIUS"
+    '☆☆☆ Modify 2014/08/06 End   Muroyama 水島CTMS対応
+
+    '☆☆☆ Modify 2014/11/20 Start Muroyama 入庫前申請送信対応
+    '処理区分
+    Public Const C_NCPROCCLS_DEL As String = "1" '取消
+    Public Const C_NCPROCCLS_MOD As String = "5" '訂正
+    Public Const C_NCPROCCLS_ADD As String = "9" '登録
+
+    '港湾管理者官署
+    Public Const C_PORTADMIN_OFFICE As String = "KWMIZ002"
+
+    '接岸方向
+    Public Const C_BERTHDIR_CTMS_L As String = "L"   '左舷(CTMS)
+    Public Const C_BERTHDIR_CTMS_R As String = "R"   '右舷(CTMS)
+    Public Const C_BERTHDIR_L As String = "VSP"      '左舷
+    Public Const C_BERTHDIR_R As String = "VSS"      '右舷
+    Public Const C_BERTHDIR_O As String = "VOT"      'その他
+    '☆☆☆ Modify 2014/11/20 End   Muroyama 入庫前申請送信対応
+
+    '☆☆☆ Modify 2015/1/20 End   Muroyama 入庫前申請送信対応
+    Public Const LOGKBN_NRM As String = "N"
+    Public Const LOGKBN_ERR As String = "ERROR "
+    Public Const LOGKBN_INFO As String = "INFOMATION "
+    Public Const LOGKBN_LOG As String = "LOG "
+    '☆☆☆ Modify 2014/11/20 End   Muroyama 入庫前申請送信対応
+
+    '☆☆☆ 2015/03/16 Ins.Start T.Tagashira 対応No.96 中谷、日通：DEM=チェック、上組：DEM=チェックなしで改造
+    ''' <summary>
+    ''' オペレーター：中谷
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Const OPERATOR_NAKATANI As String = "1"
+    '☆☆☆ 2015/03/16 Ins.End T.Tagashira 対応No.96 中谷、日通：DEM=チェック、上組：DEM=チェックなしで改造
+
+    ''☆☆☆ 2018/07/26 Add S T.Watanabe
+    Public Const NNCRCVHIST_CMPFLG_COMPLETION As String = "1"   '正常
+    Public Const NNCRCVHIST_CMPFLG_HOLD As String = "5"         '保留
+    Public Const NNCRCVHIST_CMPFLG_ERROR As String = "9"        'エラー
+    '☆☆☆ 2018/07/26 Add E T.Watanabe
+
+    Structure RecvHistType
+        Public DatRcvTime As Nullable(Of DateTime)
+        Public strNcWkCd As String
+        Public strNcOutWkCd As String
+        Public strRcvFile As String
+        Public strCallSign As String
+        Public strInVoyage As String
+        Public strExVoyage As String
+        Public strBLNo As String
+        Public strBookNo As String
+        Public strCmpFlg As String
+        Public strMessage As String
+        ' ☆☆☆ 2019/02/14 Add Start Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+        Public strCntnrNo As String
+        ' ☆☆☆ 2019/02/14 Add End Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+        Public Sub Init()
+            DatRcvTime = Nothing
+            strNcWkCd = ""
+            strNcOutWkCd = ""
+            strRcvFile = ""
+            strCallSign = ""
+            strInVoyage = ""
+            strExVoyage = ""
+            strBLNo = ""
+            strBookNo = ""
+            strCmpFlg = ""
+            strMessage = ""
+            ' ☆☆☆ 2019/02/14 Add Start Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+            strCntnrNo = ""
+            ' ☆☆☆ 2019/02/14 Add End Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+        End Sub
+    End Structure
+
+    ''' <summary>
+    ''' INIファイルよりデータ設定
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetIniSet() As Boolean
+        Try
+            GetIniSet = False
+
+            'YPCS DB INFO をINIファイルから取得し、変数に格納する
+            C_YPCS_SERVERNAME = fgGetIni("YPCS", "HOSTNAME", )
+            C_YPCS_DBNAME = fgGetIni("YPCS", "DBNAME", )
+            C_YPCS_DBACCOUNT = fgGetIni("YPCS", "ACCOUNT", )
+            C_YPCS_DBPASSWORD = fgGetIni("YPCS", "PASSWORD", )
+            C_YPCS_CONTIMEOUT = fgGetIni("YPCS", "CONTIMEOUT", )
+            C_YPCS_CMDTIMEOUT = fgGetIni("YPCS", "CMDTIMEOUT", )
+
+            c_strLog = fgGetIni("PATH", "Log", )
+            C_PATH_SENDFOLDER = fgGetIni("PATH", "SND", )
+            '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+            C_PATH_RECVFOLDER = fgGetIni("PATH", "RCV", )
+            C_DISTINATIONMAILBOXNAME = fgNullToStr(fgGetIni("MAILBOX", "DISTINATIONMAILBOXNAME", ))
+            If fgNullToStr(fgGetIni("DEBUG", "MODE")).Trim.ToUpper = "ON" Then
+                C_DEBUGMODE = True
+            Else
+                C_DEBUGMODE = False
+            End If
+            '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+            'INIからデータを取得できない場合
+            If fgNullToStr(C_YPCS_SERVERNAME) = String.Empty _
+                Or fgNullToStr(C_YPCS_DBNAME) = String.Empty _
+                Or fgNullToStr(C_YPCS_DBACCOUNT) = String.Empty _
+                Or fgNullToStr(C_YPCS_DBPASSWORD) = String.Empty _
+                Or fgNullToStr(C_YPCS_CONTIMEOUT) = String.Empty _
+                Or fgNullToStr(C_YPCS_CMDTIMEOUT) = -1 _
+            Then
+                sgOutputLog(LOGKBN_ERR, "[GetIniSet]INIファイル取得失敗" & vbCrLf)
+                Exit Function
+            End If
+
+            GetIniSet = True
+
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "INIファイルよりデータ設定処理が発生しました。[GetIniSet][" & ex.Message & "]")
+            'Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' INIファイル読込み
+    ''' </summary>
+    ''' <param name="strSection">セクション名</param>
+    ''' <param name="strEntry">エントリ名</param>
+    ''' <param name="strFileName">ファイルパス</param>
+    ''' <returns>取得した文字列</returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgGetIni(ByVal strSection As String, ByVal strEntry As String,
+                                             Optional ByVal strFileName As String = Nothing) As String
+
+        Dim intRetCd As Integer                 'リターンコード
+        Dim strWork As String                   '文字列取得用ワーク
+        Const C_MaxLen As Integer = 5000        '取得最大文字数
+        Dim sbFilePass As New StringBuilder()   'iniファイルパス
+
+        Try
+
+            fgGetIni = Nothing
+
+            If strFileName Is Nothing Then
+                'INIファイル名の取得
+                With sbFilePass
+                    .Length = 0
+                    .Append(Application.StartupPath.ToString)
+                    .Append("\")
+                    .Append(C_INIFILENAME)
+                End With
+            Else
+                With sbFilePass
+                    .Length = 0
+                    .Append(strFileName)
+                End With
+            End If
+
+            strWork = Space(C_MaxLen)    '文字列取得用ワークのクリア
+
+            intRetCd = GetPrivateProfileString(strSection.Trim, strEntry.Trim, " ", strWork, C_MaxLen, sbFilePass.ToString)
+            If intRetCd > 0 Then
+                fgGetIni = Strings.Left(strWork.Trim, intRetCd).Trim
+            End If
+
+        Catch ex As Exception
+            '親にエラーを返す
+            Throw ex
+        End Try
+    End Function
+
+#Region "ログ出力処理"
+
+    ''' <summary>
+    ''' アプリケーションログの出力を行う。
+    ''' </summary>
+    ''' <param name="LogKbn">出力内容の区分</param>
+    ''' <param name="strMsg">ログ出力内容</param>
+    ''' <param name="strFilePath">(オプション)ファイルパス 未指定の場合はデフォルトの出力先を使用します。</param>
+    Public Shared Sub sgOutputLog(ByVal LogKbn As String, ByVal strMsg As String, Optional ByVal strFilePath As String = "")
+
+        Dim msg As String = strMsg
+
+        ' ﾛｸﾞの種別を付加する
+        Select Case LogKbn
+            Case LOGKBN_NRM
+                msg = "" & msg
+            Case LOGKBN_ERR
+                msg = "ERROR " & msg
+            Case LOGKBN_INFO
+                msg = "INFOMATION " & msg
+            Case LOGKBN_LOG
+                msg = "" & msg
+        End Select
+
+        sgOutputLogMain(msg, False, strFilePath)
+
+    End Sub
+
+    ''' <summary>
+    ''' SQLログの出力を行う。
+    ''' </summary>
+    ''' <param name="SV"></param>
+    ''' <param name="strMsg"></param>
+    ''' <param name="strFilePath"></param>
+    Public Shared Sub sgOutputSQLLog(ByVal SV As c_ConctSV, ByVal strMsg As String, Optional ByVal strFilePath As String = "")
+
+        Dim msg As String
+
+        If SV = c_ConctSV.YPCS Then
+            msg = String.Format("[YPCS] {0}", strMsg)
+        ElseIf SV = C_ConctSV_FOR_LOCK Then
+            msg = String.Format("[FOR_LOCK] {0}", strMsg)
+        Else
+            '想定外
+            msg = String.Format("[不明] {0}", strMsg)
+        End If
+
+        sgOutputLogMain(msg, True, strFilePath)
+
+    End Sub
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' ログ出力処理
+    ''' </summary>
+    ''' <param name="strMsg">ログ出力内容</param >
+    ''' <param name="strFilePath">ログファイル格納パス（省略時はアプリケーションパス）</param >
+    ''' <remarks></remarks>
+    ''' -----------------------------------------------------------------------------
+    Private Shared Sub sgOutputLogMain(ByVal strMsg As String, ByVal bSQLFlg As Boolean, Optional ByVal strFilePath As String = "")
+
+        Dim sbLogPath As New StringBuilder
+        Dim outputDate As Date = Now
+
+        'ログの格納パスの取得
+        If strFilePath = "" Then
+            strFilePath = Application.StartupPath.ToString & "\Log"
+        End If
+
+        '90日超えのログファイルを削除
+        sgDelErrLog(strFilePath)
+
+        '出力用フォルダが存在しない場合は作成する
+        slMakeDir(strFilePath)
+
+        'ファイルパスを作成
+        sbLogPath.Append(strFilePath)
+        If Strings.Right(strFilePath, 1) <> "\" Then
+            sbLogPath.Append("\")
+        End If
+
+        Dim fileNameTail As String = ""
+        If bSQLFlg Then
+            fileNameTail = "_SQL"
+        End If
+        sbLogPath.AppendFormat("{0}_{1}{2}.log", c_PgID, outputDate.ToString("yyyyMMdd"), fileNameTail)
+
+        '出力内容の設定
+        Dim strOut As String = String.Format("{0}  |{1}", outputDate.ToString("yyyy/MM/dd HH:mm:ss.fff"), strMsg)
+
+        'ログファイルの出力
+        For retryCount As Integer = 1 To 50
+            Try
+                Using writer As IO.StreamWriter = New IO.StreamWriter(sbLogPath.ToString, True)
+                    writer.WriteLine(strOut)
+                End Using
+
+                Return
+            Catch ex As Exception
+                'リトライまでの待機時間
+                Threading.Thread.Sleep(100)
+            End Try
+        Next
+
+    End Sub
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' エラーログファイル削除
+    ''' </summary>
+    ''' -----------------------------------------------------------------------------
+    Private Shared Sub sgDelErrLog(ByVal strPath As String)
+        Dim datDelDate As Date
+        Dim strFiles As String()
+        Dim strName As String
+        Try
+            If System.IO.Directory.Exists(strPath) = False Then
+                Exit Sub
+            End If
+
+            datDelDate = Now.AddDays(-90)   '90日間保持
+            strFiles = System.IO.Directory.GetFiles(strPath, "*.log")
+
+            For Each strName In strFiles
+                If System.IO.Path.GetFileNameWithoutExtension(strName).Trim.Length = 17 Then
+                    If System.IO.Path.GetFileNameWithoutExtension(strName).Substring(9, 8) < datDelDate.ToString("yyyyMMdd") Then
+                        System.IO.File.Delete(strName)
+                    End If
+                End If
+            Next
+        Catch ex As Exception
+            'Throw ex
+        End Try
+    End Sub
+#End Region
+
+#Region "フォルダ作成"
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' フォルダ作成
+    ''' </summary>
+    ''' <param name="strPath">フォルダパス</param >
+    ''' -----------------------------------------------------------------------------
+    Private Shared Sub slMakeDir(ByVal strPath As String)
+        Dim strFolders As String()
+        Dim sbWork As New StringBuilder
+        Dim intIdx As Integer
+        Try
+            '指定されたパスのフォルダがなければ作成する
+            If IO.Directory.Exists(strPath) = False Then
+                strFolders = strPath.Split("\")
+                sbWork.Append(strFolders(0))
+                For intIdx = 1 To strFolders.Length - 1
+                    sbWork.Append("\")
+                    sbWork.Append(strFolders(intIdx))
+                    If IO.Directory.Exists(sbWork.ToString) = False Then
+                        IO.Directory.CreateDirectory(sbWork.ToString)
+                    End If
+                Next
+            End If
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Sub
+#End Region
+
+#Region "引数チェック"
+    ''' <summary>
+    ''' 引数チェック（電文受信処理用 NISMAIL→後続JOB起動の時に使用する）
+    ''' </summary>
+    ''' <param name="CmdArgs"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function CmdLineChk(ByVal CmdArgs() As String, ByVal PgName As String) As Boolean
+        Try
+
+            sgOutputLog(LOGKBN_LOG, "*------------------------------------------------------------------------------*")
+
+            If Not C_DEBUGMODE Then
+
+                '*--- ﾛｸﾞ ---*
+                Dim buff As String = ""
+                If UBound(CmdArgs) = -1 Then
+                    buff = "PGID:" & c_PgID & PgName & " パラメータ:指定されていません"
+                Else
+                    Dim cmdLine As String = ""
+                    For Each cmdArg As String In CmdArgs
+                        cmdLine &= cmdArg & " "
+                    Next
+                    buff = "PGID:" & c_PgID & c_PgName & " パラメータ:" & fgNullToStr(cmdLine)
+                End If
+                sgOutputLog(LOGKBN_LOG, buff)
+                '*--- ﾛｸﾞ ---*
+
+                If UBound(CmdArgs) = 2 Then
+                    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+                    'c_FileName = strCmd(0)
+                    'c_TokuteiPreFix = strCmd(1)
+                    'c_TokuteiSeq = strCmd(2)
+                    '☆☆☆
+                    c_SNO = CmdArgs(0)
+                    c_MailboxName = CmdArgs(1)
+                    c_ApName = CmdArgs(2)
+                    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+                    Return True
+                Else
+                    sgOutputLog(LOGKBN_ERR, "引数の数が不正です。" & PgName)
+                    Return False
+                End If
+
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "引数チェックでエラーが発生しました。[CmdLineChk][" & ex.Message & "]")
+            'Throw ex
+            Return False
+        End Try
+    End Function
+    ''' <summary>
+    ''' 引数チェック（電文送信処理用 TOM0000N→EXE起動の時に使用する）
+    ''' </summary>
+    ''' <param name="CmdArgs"></param>
+    ''' <returns></returns>
+    ''' <remarks>NACCS指示情報テーブル(nNcInstruct)のKey情報がパラメータで渡される</remarks>
+    Public Shared Function CmdLineChkSnd(ByVal CmdArgs() As String, ByVal PgName As String) As Boolean
+        Try
+
+            '*--- ﾛｸﾞ ---*
+            sgOutputLog(LOGKBN_LOG, "*------------------------------------------------------------------------------*")
+            Dim buff As String = ""
+            If UBound(CmdArgs) = -1 Then
+                buff = "PGID:" & c_PgID & c_PgName & " パラメータ:指定されていません"
+            Else
+                buff = "PGID:" & c_PgID & c_PgName & " パラメータ:" & fgNullToStr(CmdArgs(0))
+            End If
+            sgOutputLog(LOGKBN_LOG, buff)
+            '*--- ﾛｸﾞ ---*
+
+            Dim strCmd() As String
+
+            If UBound(CmdArgs) = 0 Then
+                strCmd = Split(CmdArgs(0), ",")
+                If UBound(strCmd) = 4 Then
+                    c_MngKey1 = strCmd(0)
+                    c_MngKey2 = strCmd(1)
+                    c_MngKey3 = strCmd(2)
+                    c_MngKey4 = strCmd(3)
+                    c_MngKey5 = strCmd(4)
+                    Return True
+                Else
+                    sgOutputLog(LOGKBN_ERR, "[CmdLineChkSnd]引数の数が不正です。" & PgName)
+                    Return False
+                End If
+            Else
+                sgOutputLog(LOGKBN_ERR, "[CmdLineChkSnd]引数の数が不正です。" & PgName)
+                Return False
+            End If
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "引数チェックでエラーが発生しました。[CmdLineChkSnd][" & ex.Message & "]")
+            'Throw ex
+            Return False
+        End Try
+    End Function
+    ''' <summary>
+    ''' 引数チェック（ﾌｫﾙﾀﾞ指定の受信時に使用する）
+    ''' </summary>
+    ''' <param name="CmdArgs">引数</param>
+    ''' <param name="FileName">ﾌｧｲﾙ名</param>
+    ''' <param name="PgName">ﾌﾟﾛｸﾞﾗﾑ名</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function CmdLineChkRcvFolder(ByVal CmdArgs() As String, ByRef FileName As String, ByVal PgName As String) As Boolean
+        Try
+            Dim strCmd() As String
+
+            '初期化
+            FileName = ""
+
+            '*--- ﾛｸﾞ ---*
+            sgOutputLog(LOGKBN_LOG, "*------------------------------------------------------------------------------*")
+            Dim buff As String = ""
+            If UBound(CmdArgs) = -1 Then
+                buff = "PGID:" & c_PgID & c_PgName & " パラメータ:指定されていません"
+            Else
+                Dim cmdLine As String = ""
+                For Each cmdArg As String In CmdArgs
+                    cmdLine &= cmdArg & " "
+                Next
+                buff = "PGID:" & c_PgID & c_PgName & " パラメータ:" & fgNullToStr(cmdLine)
+            End If
+            sgOutputLog(LOGKBN_LOG, buff)
+            '*--- ﾛｸﾞ ---*
+
+            If UBound(CmdArgs) = 0 Then
+                strCmd = Split(CmdArgs(0), ",")
+                If UBound(strCmd) = 3 Then
+                    c_MngKey1 = strCmd(0)
+                    c_MngKey2 = strCmd(1)
+                    c_MngKey3 = strCmd(2)
+                    c_MngKey4 = strCmd(3)
+                    c_MngKey5 = ""
+                    FileName = strCmd(3)
+                    Return True
+                Else
+                    sgOutputLog(LOGKBN_ERR, "[CmdLineChkRcvFolder]引数の数が不正です。" & PgName)
+                    Return False
+                End If
+                Return True
+            Else
+                sgOutputLog(LOGKBN_ERR, "[CmdLineChkRcvFolder]引数の数が不正です。" & PgName)
+                Return False
+            End If
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "引数チェックでエラーが発生しました。[CmdLineChkRcvFolder][" & ex.Message & "]")
+            'Throw ex
+            Return False
+        End Try
+    End Function
+#End Region
+
+#Region "端数処理"
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' 数値の端数処理
+    ''' </summary>
+    ''' <param name="decData">端数処理する数値</param >
+    ''' <param name="intDecP">端数処理する位置(1：小数第一位、2：小数第二位、-1:一の位、-2：十の位・・・、0は指定不可)</param >
+    ''' <param name="intFract">0:切り捨て,1:切り上げ,2:四捨五入,3:以降切り上げ</param >
+    ''' <returns>処理結果</returns>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Function fgRound(ByVal decData As Decimal _
+                                , ByVal intDecP As Integer _
+                                , ByVal intFract As c_RoundType) As Decimal
+        Try
+            Dim intliwDp As Integer '端数処理する位置用
+            Dim decWork As Decimal
+
+            If intDecP < 0 Then
+                intDecP = Math.Abs(intDecP) '絶対値の取得
+                intliwDp = intDecP - 1
+
+                Select Case intFract
+                    Case 0 ' 切り捨て
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData / CDec(10@ ^ intliwDp)) / 10@) * 10@ ^ (intliwDp + 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData / CDec(10@ ^ intliwDp)) / 10@) * 10@ ^ (intliwDp + 1))
+                        End If
+                    Case 1 ' 切り上げ
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData / CDec(10@ ^ intliwDp) + 9@) / 10@) * 10@ ^ (intliwDp + 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData / CDec(10@ ^ intliwDp) - 9@) / 10@) * 10@ ^ (intliwDp + 1))
+                        End If
+
+                    Case 2 ' 四捨五入
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData / CDec(10@ ^ intliwDp) + 5@) / 10@) * 10@ ^ (intliwDp + 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData / CDec(10@ ^ intliwDp) - 5@) / 10@) * 10@ ^ (intliwDp + 1))
+                        End If
+
+                    Case 3 ' 以降切り上げ
+                        If decData > 0 Then
+                            decWork = (decData / CDec(10@ ^ intDecP)) - Int(decData / CDec(10@ ^ intDecP))
+                            If decWork > 0 Then
+                                Return (Int(decData / CDec(10@ ^ intDecP)) + 1) * CDec(10@ ^ intDecP)
+                            Else
+                                Return (Int(decData / CDec(10@ ^ intDecP))) * CDec(10@ ^ intDecP)
+                            End If
+                        Else
+                            decWork = (decData / CDec(10@ ^ intDecP)) - Fix(decData / CDec(10@ ^ intDecP))
+                            If decWork < 0 Then
+                                Return (Fix(decData / CDec(10@ ^ intDecP)) - 1) * CDec(10@ ^ intDecP)
+                            Else
+                                Return (Fix(decData / CDec(10@ ^ intDecP))) * CDec(10@ ^ intDecP)
+                            End If
+                        End If
+
+                    Case Else
+                        Return 0
+                End Select
+
+            ElseIf intDecP > 0 Then
+                intliwDp = intDecP
+
+
+                Select Case intFract
+                    Case 0 ' 切り捨て
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData * CDec(10@ ^ intliwDp)) / 10@) / 10@ ^ (intliwDp - 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData * CDec(10@ ^ intliwDp)) / 10@) / 10@ ^ (intliwDp - 1))
+                        End If
+                    Case 1 ' 切り上げ
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData * CDec(10@ ^ intliwDp) + 9@) / 10@) / 10@ ^ (intliwDp - 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData * CDec(10@ ^ intliwDp) - 9@) / 10@) / 10@ ^ (intliwDp - 1))
+                        End If
+
+                    Case 2 ' 四捨五入
+                        If decData > 0 Then
+                            Return Convert.ToDecimal(Int((decData * CDec(10@ ^ intliwDp) + 5@) / 10@) / 10@ ^ (intliwDp - 1))
+                        Else
+                            Return Convert.ToDecimal(Fix((decData * CDec(10@ ^ intliwDp) - 5@) / 10@) / 10@ ^ (intliwDp - 1))
+                        End If
+
+                    Case 3 ' 以降切り上げ
+                        intliwDp = intliwDp - 1
+                        If decData > 0 Then
+                            decWork = (decData * CDec(10@ ^ intliwDp)) - Int(decData * CDec(10@ ^ intliwDp))
+                            If decWork > 0 Then
+                                Return (Int(decData * CDec(10@ ^ intliwDp)) + 1) / CDec(10@ ^ intliwDp)
+                            Else
+                                Return (Int(decData * CDec(10@ ^ intliwDp))) / CDec(10@ ^ intliwDp)
+                            End If
+                        Else
+                            decWork = (decData * CDec(10@ ^ intliwDp)) - Fix(decData * CDec(10@ ^ intliwDp))
+                            If decWork < 0 Then
+                                Return (Fix(decData * CDec(10@ ^ intliwDp)) - 1) / CDec(10@ ^ intliwDp)
+                            Else
+                                Return (Fix(decData * CDec(10@ ^ intliwDp))) / CDec(10@ ^ intliwDp)
+                            End If
+                        End If
+
+                    Case Else
+                        Return 0
+                End Select
+            Else
+                Return 0
+            End If
+        Catch ex As Exception
+            '親にエラーを返す
+            Throw ex
+        End Try
+    End Function
+#End Region
+
+#Region "SQLサーバ関連"
+    ''' <summary>
+    ''' DB接続
+    ''' </summary>
+    ''' <param name="SV">接続サーバ</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgConnectDB(ByVal SV As c_ConctSV) As Boolean
+        Return fgConnectDB(SV, True)
+    End Function
+
+    ''' <summary>
+    ''' DB接続
+    ''' </summary>
+    ''' <param name="SV">接続サーバ</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgConnectDB(ByVal SV As c_ConctSV, ByVal bSQLLogOut As Boolean) As Boolean
+        Try
+            If bSQLLogOut Then
+                sgOutputSQLLog(SV, "OPEN")
+            End If
+
+            'DBコネクションオープン
+            Select Case SV
+                Case c_ConctSV.YPCS
+                    clsYPCS = New SQLserver(C_YPCS_SERVERNAME, C_YPCS_DBNAME,
+                                            C_YPCS_DBACCOUNT, C_YPCS_DBPASSWORD,
+                                            C_YPCS_CONTIMEOUT, C_YPCS_CMDTIMEOUT)
+                Case C_ConctSV_FOR_LOCK
+                    clsYPCSLock = New SQLserver(C_YPCS_SERVERNAME, C_YPCS_DBNAME,
+                                                C_YPCS_DBACCOUNT, C_YPCS_DBPASSWORD,
+                                                C_YPCS_CONTIMEOUT, C_YPCS_CMDTIMEOUT)
+            End Select
+
+            Return True
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "SQLサーバ接続失敗" & vbCrLf & ex.Message)
+            Return False
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' SELECT文発行
+    ''' </summary>
+    ''' <param name="SqlDtSet">データセット</param>
+    ''' <param name="mySQL">SQL文</param>
+    ''' <param name="myName">データセットの名前</param>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns>c_DBRslt</returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgSelectSQL(ByRef SqlDtSet As DataSet, ByVal mySQL As String, ByVal myName As String, Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS) As c_DBRslt
+        Return fgSelectSQL(SqlDtSet, mySQL, myName, SV, True)
+    End Function
+
+    ''' <summary>
+    ''' SELECT文発行
+    ''' </summary>
+    ''' <param name="SqlDtSet">データセット</param>
+    ''' <param name="mySQL">SQL文</param>
+    ''' <param name="myName">データセットの名前</param>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns>c_DBRslt</returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgSelectSQL(ByRef SqlDtSet As DataSet, ByVal mySQL As String, ByVal myName As String, ByVal SV As c_ConctSV, ByVal bSQLLogOut As Boolean) As c_DBRslt
+        Try
+            If bSQLLogOut Then
+                sgOutputSQLLog(SV, mySQL)
+            End If
+
+            Select Case SV
+                Case c_ConctSV.YPCS
+                    Return clsYPCS.SelectSQL(SqlDtSet, mySQL, myName)
+                Case C_ConctSV_FOR_LOCK
+                    Return clsYPCSLock.SelectSQL(SqlDtSet, mySQL, myName)
+            End Select
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "Select文発行失敗" & vbCrLf & mySQL & vbCrLf & ex.Message)
+            Return c_DBRslt.Err
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' 更新SQLの実行
+    ''' </summary>
+    ''' <param name="mySQL">SQL文</param>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgExecSQL(ByVal mySQL As String, Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS) As Boolean
+        Try
+            sgOutputSQLLog(SV, mySQL)
+
+            Select Case SV
+                Case c_ConctSV.YPCS
+                    clsYPCS.ExecSQL(mySQL)
+                Case C_ConctSV_FOR_LOCK
+                    clsYPCSLock.ExecSQL(mySQL)
+            End Select
+            Return True
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "DB更新失敗" & vbCrLf & mySQL & vbCrLf & ex.Message)
+            Return False
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' 更新SQLの実行
+    ''' </summary>
+    ''' <param name="mySQL">SQL文</param>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgExecSQLTrans(ByVal mySQL As String, Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS) As Boolean
+        Try
+            sgOutputSQLLog(SV, mySQL)
+
+            Select Case SV
+                Case c_ConctSV.YPCS
+                    clsYPCS.ExecSQLTrans(mySQL)
+                Case C_ConctSV_FOR_LOCK
+                    clsYPCSLock.ExecSQLTrans(mySQL)
+            End Select
+            Return True
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "DB更新失敗" & vbCrLf & mySQL & vbCrLf & ex.Message)
+            Return False
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' DBクローズ
+    ''' </summary>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgCloseDB(ByVal SV As c_ConctSV) As Boolean
+        Return fgCloseDB(SV, True)
+    End Function
+
+    ''' <summary>
+    ''' DBクローズ
+    ''' </summary>
+    ''' <param name="SV">接続DB</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgCloseDB(ByVal SV As c_ConctSV, ByVal bSQLLogOut As Boolean) As Boolean
+        Try
+            If bSQLLogOut Then
+                sgOutputSQLLog(SV, "CLOSE")
+            End If
+
+            Select Case SV
+                Case c_ConctSV.YPCS
+                    clsYPCS.CloseDB()
+                Case C_ConctSV_FOR_LOCK
+                    clsYPCSLock.CloseDB()
+            End Select
+            Return True
+        Catch ex As Exception
+            sgOutputLog(LOGKBN_ERR, "DBクローズ失敗" & vbCrLf & ex.Message)
+            Return False
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' トランザクション開始
+    ''' </summary>
+    ''' <param name="SV">接続DB</param>
+    ''' <remarks></remarks>
+    Public Shared Sub fgBiginTrans(Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS)
+
+        sgOutputSQLLog(SV, "BEGIN TRANSACTION")
+
+        Select Case SV
+            Case c_ConctSV.YPCS
+                clsYPCS.BiginTrans()
+            Case C_ConctSV_FOR_LOCK
+                clsYPCSLock.BiginTrans()
+        End Select
+    End Sub
+
+    ''' <summary>
+    ''' コミット
+    ''' </summary>
+    ''' <param name="SV">接続DB</param>
+    ''' <remarks></remarks>
+    Public Shared Sub fgCommitTrans(Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS)
+
+        sgOutputSQLLog(SV, "COMMIT")
+
+        Select Case SV
+            Case c_ConctSV.YPCS
+                clsYPCS.CommitTrans()
+            Case C_ConctSV_FOR_LOCK
+                clsYPCSLock.CommitTrans()
+        End Select
+    End Sub
+
+    ''' <summary>
+    ''' ロールバック
+    ''' </summary>
+    ''' <param name="SV">接続DB</param>
+    ''' <remarks></remarks>
+    Public Shared Sub fgRoleBackTrans(Optional ByVal SV As c_ConctSV = c_ConctSV.YPCS)
+
+        sgOutputSQLLog(SV, "ROLLBACK")
+
+        Select Case SV
+            Case c_ConctSV.YPCS
+                If Not clsYPCS Is Nothing Then
+                    clsYPCS.RoleBackTrans()
+                End If
+            Case C_ConctSV_FOR_LOCK
+                If Not clsYPCSLock Is Nothing Then
+                    clsYPCSLock.RoleBackTrans()
+                End If
+        End Select
+    End Sub
+#End Region
+
+#Region "処理結果関連(NaxT_Result)"
+
+    '''' <summary>
+    '''' 処理結果をDBに書き込む
+    '''' </summary>
+    '''' <remarks></remarks>
+    'Public Shared Sub sgInsErrMsg(ByVal intCol As Integer, ByVal intRow As Integer, ByVal strMsg As String)
+
+    '    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    '    'Dim sbSQL As New StringBuilder
+
+    '    'With sbSQL
+    '    '    .Length = 0
+    '    '    .Append("insert into NaxT_Result (")
+    '    '    .Append("TokuteiPreFix")
+    '    '    .Append(", TokuteiSeq")
+    '    '    .Append(", ColNo")
+    '    '    .Append(", RowNo")
+    '    '    .Append(", Datatxt")
+    '    '    .Append(") values (")
+    '    '    .Append("'").Append(c_TokuteiPreFix).Append("'")
+    '    '    .Append(", ").Append(c_TokuteiSeq)
+    '    '    .Append(", ").Append(intCol)
+    '    '    .Append(", ").Append(intRow)
+    '    '    .Append(", '").Append(strMsg).Append("'")
+    '    '    .Append(")")
+    '    'End With
+    '    'fgExecSQL(sbSQL.ToString, c_ConctSV.SXGW)
+    '    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    'End Sub
+
+    '''' <summary>
+    '''' NaxT_TokuteiテーブルのRemarkを更新する
+    '''' </summary>
+    '''' <remarks></remarks>
+    'Public Shared Sub sgUpdErrRemark(Optional ByVal _Msg As String = "")
+
+    '    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    '    'Dim sbSQL As New StringBuilder
+
+    '    'With sbSQL
+    '    '    .Length = 0
+    '    '    .Append("update NaxT_Tokutei")
+    '    '    '2012/10/16 Upd-S Yuasa
+    '    '    '.Append(" set Remarks = '受信処理エラー'")
+    '    '    If _Msg.Trim = String.Empty Then
+    '    '        .Append(" set Remarks = '受信処理エラー'")
+    '    '    ElseIf System.Text.Encoding.GetEncoding("Shift_JIS").GetByteCount(_Msg.Trim) > 100 Then
+    '    '        .Append(" set Remarks = '受信処理エラー " & Strings.Left(_Msg.Trim, 50) & "'")
+    '    '    Else
+    '    '        .Append(" set Remarks = '" & _Msg.Trim & "'")
+    '    '    End If
+    '    '    '2012/10/16 Upd-E Yuasa
+    '    '    .Append(" where TokuteiPreFix = '").Append(c_TokuteiPreFix).Append("'")
+    '    '    .Append(" and TokuteiSeq = ").Append(c_TokuteiSeq)
+    '    'End With
+    '    'fgExecSQL(sbSQL.ToString, c_ConctSV.SXGW)
+    '    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    'End Sub
+
+    '''' <summary>
+    '''' NaxT_TokuteiテーブルのRemarkをクリアする
+    '''' </summary>
+    '''' <remarks>再処理にて処理が正常終了した際に「受信処理エラー」と表示しないようにする為に追加</remarks>
+    'Public Shared Sub sgUpdErrRemarkClear()
+
+    '    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+    '    'Dim sbSQL As New StringBuilder
+
+    '    'With sbSQL
+    '    '    .Length = 0
+    '    '    .Append("update NaxT_Tokutei")
+    '    '    .Append(" set Remarks = ''")
+    '    '    .Append(" where TokuteiPreFix = '").Append(c_TokuteiPreFix).Append("'")
+    '    '    .Append(" and TokuteiSeq = ").Append(c_TokuteiSeq)
+    '    'End With
+    '    'fgExecSQL(sbSQL.ToString, c_ConctSV.SXGW)
+    '    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    'End Sub
+
+#End Region
+
+    Public Shared Function fgSQLEncode(ByVal strSQL) As String
+        Return Replace(strSQL, "'", "''")
+    End Function
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    '''  Null文字列を""にして返す
+    ''' </summary>
+    ''' <param name="objString">変換対象オブジェクト</param >
+    ''' <remarks>変換後文字列</remarks>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Function fgNullToStr(ByVal objString As Object) As String
+        Try
+            'オブジェクトをチェック
+            If IsDBNull(objString) = True Then
+                'NULLの場合、空文字を返す
+                Return ""
+            ElseIf IsNothing(objString) = True Then
+                'Nothingの場合、空文字を返す
+                Return ""
+            Else
+                'その他の場合、Stringに型変換して返す
+                Return Convert.ToString(objString).Trim
+            End If
+        Catch ex As Exception
+            '親にエラーを返す
+            Throw ex
+        End Try
+    End Function
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' '→''変換
+    ''' </summary>
+    ''' <param name="strInText">変換する文字列</param >
+    ''' <remarks> 変換後の文字列</remarks>
+    ''' <history>
+    ''' 	[Konagawa]  2006/10/20	Created
+    ''' </history>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Function fgReplaceSingleQuote(ByVal strInText As String) As String
+        Try
+            '"'"を"''"に置き換える
+            Return strInText.Replace("'", "''")
+        Catch ex As Exception
+            '親にエラーを返す
+            Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' バイト単位でのLEFT
+    ''' </summary>
+    ''' <param name="strMoji">対象文字列</param>
+    ''' <param name="intLength">文字列長</param>
+    ''' <returns>バイト単位でLEFTした文字列</returns>
+    ''' <remarks></remarks>
+    Public Shared Function LEFTB(ByVal strMoji As String, ByVal intLength As Integer) As String
+        '内部コードをShiftJISのバイト配列にする        
+        Dim bytSJIS As Byte()
+        Try
+            'バイト文字列に変換
+            bytSJIS = System.Text.Encoding.GetEncoding("Shift_JIS").GetBytes(strMoji.ToString)
+            If bytSJIS.Length > intLength Then
+                strMoji = System.Text.Encoding.Default.GetString(bytSJIS, 0, intLength)
+            End If
+
+            Return strMoji
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' Null文字列を0にして返す※第二引数の重量単位が指定されている場合は重量をKGM変換した値を返す。
+    ''' </summary>
+    ''' <param name="objNumber">変換対象オブジェクト</param>
+    ''' <param name="_WeightType">KGM:Kg→Kg、TNE:ﾒﾄﾘｯｸﾄﾝ→Kg、LBR:ﾎﾟﾝﾄﾞ→Kg</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgNullToZeroWithConvWeight(ByVal objNumber As Object, Optional ByVal _WeightType As String = "") As Double
+        Try
+            'オブジェクトをチェック
+            If IsDBNull(objNumber) = True Then
+                'NULLの場合、0を返す
+                Return 0
+            ElseIf IsNothing(objNumber) = True Then
+                'Nothingの場合、0を返す
+                Return 0
+            ElseIf IsNumeric(objNumber) = False Then
+                '数値として扱えない場合、0を返す
+                Return 0
+            Else
+                'その他の場合
+                If _WeightType = String.Empty Then
+                    'Decimal型に型変換して返す
+                    Return Convert.ToDecimal(objNumber)
+                Else
+                    Select Case _WeightType
+                        Case "KGM"  'キログラム
+                            Return Convert.ToDecimal(objNumber)
+                        Case "TNE"  'メトリックトン　１メトリックトンは1000KG
+                            Return fgRound((Convert.ToDecimal(objNumber) * 1000), 1, c_RoundType.Round)
+                        Case "LBR"  'ポンド '1ポンドは0.454KG
+                            Return fgRound((Convert.ToDecimal(objNumber) * 0.454), 1, c_RoundType.Round)
+                    End Select
+                End If
+            End If
+
+        Catch ex As Exception
+            '親にエラーを返す
+            Throw ex
+        End Try
+    End Function
+
+#Region "コンテナ情報メッセージ系の処理"
+
+    Public Const AUTONUM_TYPCODE_NACCS As String = "CA" ' CN通信対NACCS送信(ファイル名の連番用)
+    Public Const TYPECODE_NS As String = "NS"           ' 入力情報特定番号
+    Public Const TYPECODE_NC As String = "NC"           ' 予約番号
+    Public Const TYPECODE_RS As String = "RS"           ' 予約管理番号号
+
+    '''' <summary>
+    '''' コンテナ情報メッセージのSeqNo採番処理
+    '''' </summary>
+    '''' <param name="_PGID">UpdateProgramID</param>
+    '''' <param name="_TMNL">UpdateTerminalName</param>
+    '''' <returns>コンテナ情報メッセージテーブルにセットするSeqNo</returns>
+    '''' <remarks>
+    '''' 2012/08/01 新規作成
+    '''' mAutoNumber(自動採番テーブル)を参照して制御する
+    '''' 【仕様】
+    '''' ①TypeCode='QC' のレコードをロックする
+    '''' ②UpdtTimeの yyyy/MM/dd がシステムの年月日と同一である場合 CurrentVal=CurrentVal+1で更新
+    '''' ③上記②の判定で、年月日が異なる場合CurrentVal=InitVal(初期値)で更新
+    '''' ④TypeCode='QC' のレコードロックを開放する
+    '''' ⑤上記②or③で更新後のCurrentValをSeqNoとして使用する。
+    '''' </remarks>
+    'Public Shared Function fgGetCntnrMsgSeq(ByVal _PGID As String, ByVal _TMNL As String) As String
+
+    '    Return fgGetAutoNumber("QC", _PGID, _TMNL)
+
+    'End Function
+
+    ''' <summary>
+    ''' 予約管理番号発番
+    ''' </summary>
+    ''' <param name="resultNumber"></param>
+    ''' <returns></returns>
+    Public Shared Function fgGetRsvCtrlNo(ByRef resultNumber As String) As Boolean
+
+        Try
+
+            ' 初期化
+            resultNumber = ""
+
+            Dim newNumber As String = fgGetAutoNumber(TYPECODE_RS, True, c_PgID, MachineName)
+            If newNumber.Trim = String.Empty Then
+                Return False
+            End If
+
+            ' 予約番号
+            resultNumber = DateTime.Now.ToString("yyyyMMdd") & Format(Val(newNumber), "00000")
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "予約番号発番処理に失敗しました。" & vbCrLf & ex.Message)
+            Return False
+
+        End Try
+
+
+    End Function
+
+    ''' <summary>
+    ''' コンテナ情報メッセージのSeqNo採番処理
+    ''' </summary>
+    ''' <param name="_PGID">UpdateProgramID</param>
+    ''' <param name="_TMNL">UpdateTerminalName</param>
+    ''' <returns>コンテナ情報メッセージテーブルにセットするSeqNo</returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgGetNaccsSeqNo(ByVal _PGID As String, ByVal _TMNL As String) As String
+
+        '☆☆☆ Modify 2018/11/19 Start M.Hayashi 日毎にリセットされていた不具合を対応
+        'Dim newNumber As String = fgGetAutoNumber(AUTONUM_TYPCODE_NACCS, _PGID, _TMNL)
+        '☆☆☆
+        Dim newNumber As String = fgGetAutoNumber(AUTONUM_TYPCODE_NACCS, True, _PGID, _TMNL)
+        '☆☆☆ Modify 2018/11/19 End   M.Hayashi 日毎にリセットされていた不具合を対応
+        If newNumber.Trim = String.Empty Then
+            Return String.Empty
+        End If
+
+        ' NACCS送信ﾌｧｲﾙ名の連番用
+        newNumber = Format(Val(newNumber), "00000")
+
+        Return newNumber
+
+    End Function
+
+    ''' <summary>
+    ''' 入力情報特定番号採番処理
+    ''' </summary>
+    ''' <param name="_PGID">UpdateProgramID</param>
+    ''' <param name="_TMNL">UpdateTerminalName</param>
+    ''' <returns>入力情報特定番号</returns>
+    ''' <remarks>
+    ''' </remarks>
+    Public Shared Function fgGetNCTokuteiNum(ByVal _PGID As String, ByVal _TMNL As String) As String
+
+        '☆☆☆ Modify 2018/11/19 Start M.Hayashi 日毎にリセットされていた不具合を対応
+        'Dim newNumber As String = fgGetAutoNumber(TYPECODE_NS, _PGID, _TMNL)
+        '☆☆☆
+        Dim newNumber As String = fgGetAutoNumber(TYPECODE_NS, False, _PGID, _TMNL)
+        '☆☆☆ Modify 2018/11/19 End   M.Hayashi 日毎にリセットされていた不具合を対応
+        If newNumber.Trim = String.Empty Then
+            Return String.Empty
+        End If
+
+        ' 入力情報特定番号
+        newNumber = Format(Val(newNumber), "0000000000")
+
+        Return newNumber
+
+    End Function
+
+    ''' <summary>
+    ''' 予約番号発番処理
+    ''' </summary>
+    ''' <param name="TypeCode">自動発番区分</param>
+    ''' <param name="resultNumber">発番結果</param>
+    ''' <returns>処理結果</returns>
+    ''' <remarks>
+    ''' </remarks>
+    Public Shared Function fgGetReserveNum(ByVal TypeCode As String, ByRef resultNumber As String) As Boolean
+
+        Try
+
+            ' 初期化
+            resultNumber = ""
+
+            If TypeCode.Trim = "" Then Return False
+
+            '☆☆☆ Modify 2018/11/19 Start M.Hayashi 日毎にリセットされていた不具合を対応
+            'Dim newNumber As String = fgGetAutoNumber(TypeCode, c_PgID, MachineName)
+            '☆☆☆
+            Dim newNumber As String = fgGetAutoNumber(TypeCode, False, c_PgID, MachineName)
+            '☆☆☆ Modify 2018/11/19 End   M.Hayashi 日毎にリセットされていた不具合を対応
+            If newNumber.Trim = String.Empty Then
+                Return False
+            End If
+
+            ' 予約番号
+            resultNumber = Format(Val(newNumber), "0000")
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "予約番号発番処理に失敗しました。" & vbCrLf & ex.Message)
+            Return False
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' コンテナ情報メッセージのSeqNo採番処理
+    ''' </summary>
+    ''' <param name="TypeCode">TypeCode</param>
+    ''' <param name="_PGID">UpdateProgramID</param>
+    ''' <param name="_TMNL">UpdateTerminalName</param>
+    ''' <returns>コンテナ情報メッセージテーブルにセットするSeqNo</returns>
+    ''' <remarks>
+    ''' 2012/08/01 新規作成
+    ''' mAutoNumber(自動採番テーブル)を参照して制御する
+    ''' 【仕様】
+    ''' ①TypeCode のレコードをロックする
+    ''' ②UpdtTimeの yyyy/MM/dd がシステムの年月日と同一である場合 CurrentVal=CurrentVal+1で更新
+    ''' ③上記②の判定で、年月日が異なる場合CurrentVal=InitVal(初期値)で更新
+    ''' ④TypeCode のレコードロックを開放する
+    ''' ⑤上記②or③で更新後のCurrentValをSeqNoとして使用する。
+    ''' </remarks>
+    Public Shared Function fgGetAutoNumber(ByVal TypeCode As String, ByVal DailyResetFlg As Boolean, ByVal _PGID As String, ByVal _TMNL As String) As String
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drData As DataRow = Nothing
+
+        Dim strSeqNo As String = String.Empty
+
+        Try
+            fgGetAutoNumber = String.Empty
+
+            'DBオープン
+            fgConnectDB(C_ConctSV_FOR_LOCK)
+
+            'トランザクション開始
+            fgBiginTrans(C_ConctSV_FOR_LOCK)
+
+            ''①TypeCode のレコードをロックする
+            'With sbSQL
+            '    .Length = 0
+            '    .Append("SET LOCK_TIMEOUT 0 ")
+            '    .Append(" SELECT CurrentVal ")
+            '    .Append("       ,CONVERT(CHAR(10),UpdtTime,111)  AS UpdtDate ")
+            '    .Append("       ,CONVERT(CHAR(10),GETDATE(),111) AS CurDate ")
+            '    .Append(" FROM mAutoNumber WITH (XLOCK,HOLDLOCK) ")
+            '    .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+            'End With
+            ''データ取得
+            'If fgSelectSQL(dsData, sbSQL.ToString, "mAutoNumber", C_ConctSV_FOR_LOCK) <> c_DBRslt.OK Then
+            '    'ロールバック
+            '    fgRoleBackTrans(C_ConctSV_FOR_LOCK)
+            '    'DBクローズ
+            '    fgCloseDB(C_ConctSV_FOR_LOCK)
+            '    Return String.Empty
+            'End If
+
+            ''②UpdtTimeの yyyy/MM/dd がシステムの年月日と同一であるか判定
+            'drData = dsData.Tables(0).Rows(0)
+            'If fgNullToStr(drData("UpdtDate")).Trim = fgNullToStr(drData("CurDate")).Trim Then
+            '    '②同一である場合
+            '    With sbSQL
+            '        .Length = 0
+            '        .Append("UPDATE mAutoNumber ")
+            '        .Append(" SET CurrentVal = CurrentVal + 1 ")
+            '        .Append("    ,UpdtTime = GETDATE() ")
+            '        .Append("    ,UpdtPgCd = '").Append(_PGID).Append("'")
+            '        .Append("    ,UpdtTmnl = '").Append(_TMNL).Append("'")
+            '        .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+            '    End With
+            'Else
+            '    '③異なる場合
+            '    With sbSQL
+            '        .Length = 0
+            '        .Append("UPDATE mAutoNumber ")
+            '        .Append(" SET CurrentVal = InitVal ")
+            '        .Append("    ,UpdtTime = GETDATE() ")
+            '        .Append("    ,UpdtPgCd = '").Append(_PGID).Append("'")
+            '        .Append("    ,UpdtTmnl = '").Append(_TMNL).Append("'")
+            '        .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+            '    End With
+            'End If
+
+            '▼▼▼SELECT文発行による行ロックは他のトランザクションに対する排他が不安定▼▼▼
+            '      であるため、判定と更新処理を一本化し、UPDATE文発行による行ロックにて
+            '      仕様を実現する。※この間が①～③に値する
+            '☆☆☆ Modify 2018/11/19 Start M.Hayashi 日毎にリセットされていた不具合を対応
+            'With sbSQL
+            '    .Length = 0
+            '    .Append("UPDATE mAutoNumber ")
+            '    .Append(" SET CurrentVal = CASE WHEN CONVERT(CHAR(10),UpdtTime,111) = CONVERT(CHAR(10),GETDATE(),111) ")
+            '    .Append("                       THEN CurrentVal + 1 ")
+            '    .Append("                       ELSE InitVal ")
+            '    .Append("                  END ")
+            '    .Append("    ,UpdtTime = GETDATE() ")
+            '    .Append("    ,UpdtPgCd = '").Append(_PGID).Append("'")
+            '    .Append("    ,UpdtTmnl = '").Append(_TMNL).Append("'")
+            '    .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+            '    .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+            'End With
+            '☆☆☆
+            If DailyResetFlg Then
+                With sbSQL
+                    .Length = 0
+                    .Append("UPDATE mAutoNumber ")
+                    .Append(" SET CurrentVal = CASE WHEN CONVERT(CHAR(10),UpdtTime,111) <> CONVERT(CHAR(10),GETDATE(),111) ")
+                    .Append("                            THEN InitVal ")
+                    .Append("                       WHEN CurrentVal >= MaxVal ")
+                    .Append("                            THEN InitVal ")
+                    .Append("                       ELSE CurrentVal + 1 ")
+                    .Append("                  END ")
+                    .Append("    ,UpdtTime = GETDATE() ")
+                    .Append("    ,UpdtPgCd = '").Append(_PGID).Append("'")
+                    .Append("    ,UpdtTmnl = '").Append(_TMNL).Append("'")
+                    .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+                    .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+                End With
+            Else
+                With sbSQL
+                    .Length = 0
+                    .Append("UPDATE mAutoNumber ")
+                    .Append(" SET CurrentVal = CASE WHEN CurrentVal >= MaxVal ")
+                    .Append("                       THEN InitVal ")
+                    .Append("                       ELSE CurrentVal + 1 ")
+                    .Append("                  END ")
+                    .Append("    ,UpdtTime = GETDATE() ")
+                    .Append("    ,UpdtPgCd = '").Append(_PGID).Append("'")
+                    .Append("    ,UpdtTmnl = '").Append(_TMNL).Append("'")
+                    .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+                    .Append(" WHERE TypeCode = '" & TypeCode & "' ")
+                End With
+            End If
+            '☆☆☆ Modify 2018/11/19 End   M.Hayashi 日毎にリセットされていた不具合を対応
+            '▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+            'SQL実行
+            If fgExecSQLTrans(sbSQL.ToString, C_ConctSV_FOR_LOCK) = False Then
+                'ロールバック
+                fgRoleBackTrans(C_ConctSV_FOR_LOCK)
+                'DBクローズ
+                fgCloseDB(C_ConctSV_FOR_LOCK)
+                Return String.Empty
+            End If
+
+            '⑤更新後の(使用する)シーケンス番号を取得
+            '※④→⑤の順だと、正しいSeqNoが取得できない可能性がある為、⑤→④の順で処理する
+            With sbSQL
+                .Length = 0
+                .Append(" SELECT CurrentVal FROM mAutoNumber WHERE TypeCode = '" & TypeCode & "' ")
+            End With
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "mAutoNumber", C_ConctSV_FOR_LOCK) <> c_DBRslt.OK Then
+                'ロールバック
+                fgRoleBackTrans(C_ConctSV_FOR_LOCK)
+                'DBクローズ
+                fgCloseDB(C_ConctSV_FOR_LOCK)
+                Return String.Empty
+            End If
+
+            'シーケンス番号を変数に格納
+            strSeqNo = fgNullToStr(dsData.Tables(0).Rows(0)("CurrentVal")).Trim
+
+            '④レコードロックの開放
+            'SQL正常終了の場合はコミット
+            fgCommitTrans(C_ConctSV_FOR_LOCK)
+            'DBクローズ
+            fgCloseDB(C_ConctSV_FOR_LOCK)
+
+            Return strSeqNo
+
+            Exit Function
+        Catch ex As Exception
+            'ロールバック
+            fgRoleBackTrans(C_ConctSV_FOR_LOCK)
+            'DBクローズ
+            fgCloseDB(C_ConctSV_FOR_LOCK)
+            sgOutputLog(LOGKBN_ERR, "コンテナ情報メッセージのシーケンス番号取得処理に失敗しました。" & vbCrLf & ex.Message)
+            Return String.Empty
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' コンテナ情報メッセージテーブルのレコード追加処理
+    ''' </summary>
+    ''' <param name="_PGID">更新PGID</param>
+    ''' <param name="_TMNL">更新端末名</param>
+    ''' <param name="_USRID">更新ユーザーID</param>
+    ''' <param name="_ProcCls">ProcCls "R":登録/更新 "D":削除</param>
+    ''' <param name="_WhereString">cBLCntnrの対象データ抽出時の条件(WHERE句)※WHERE ･･･ 形式で記述</param>
+    ''' <returns>True:正常終了、False:異常終了</returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgInsertCntnrMsg(ByVal _PGID As String, ByVal _TMNL As String, ByVal _USRID As String _
+                                          , ByVal _ProcCls As String, ByVal _WhereString As String) As Boolean
+        Dim sbSql As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim strSeqNo As String = String.Empty
+        Try
+
+            '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+            ' WEB側はないので登録処理を行わない
+            ''更新対象となったBLコンテナのレコードを取得
+            'With sbSql
+            '    .Length = 0
+            '    .Append("SELECT VslCode,VoyCtrl,CntnrNo,CntnrSiz,CntnrTyp,CntnrHgh,Operator,CntnrLine,BLNo,CtStatus")
+            '    .Append("      ,ICOLTFlg,OLTDateFrom,OLTDateTo,DOPrmFlg,BLPrmFlg,FRPrmFlg,DMPrmFlg,StopFlg,CntnrGW")
+            '    '2012/10/22 Add-S Yuasa ※三宅氏からの指示により、判定項目を追加
+            '    .Append("      ,ImpPrmNo,ICOLTPrmNo")
+            '    '2012/10/22 Add-E Yuasa
+            '    '2012/12/19 Add-S Yuasa ※三宅氏からの指示により、データ取得項目を追加
+            '    .Append("      ,ImpPrmDate")
+            '    '2012/12/19 Add-E Yuasa
+            '    .Append(" FROM cBLCntnr ")
+            '    .Append(_WhereString)
+            'End With
+            ''データ取得
+            'If fgSelectSQL(dsData, sbSql.ToString, "cBLCntnr", c_ConctSV.YPCS) = c_DBRslt.Err Then
+            '    Return False
+            'End If
+
+            ''取得したBLコンテナ全件についてレコード生成
+            'For Each drBLCntnr As DataRow In dsData.Tables(0).Rows
+            '    '①シーケンスNoの取得してDataRowに値を格納
+            '    strSeqNo = fgGetCntnrMsgSeq(_PGID, _TMNL)
+            '    If strSeqNo.Trim = String.Empty Then
+            '        Return False
+            '    End If
+
+            '    'コンテナ情報メッセージテーブルの登録用SQLを生成
+            '    With sbSql
+            '        .Length = 0
+            '        .Append("INSERT INTO cMsgQueueCnt(")
+            '        .Append(" InsertTime,SeqNo,UpdtTime,UpdtPgCd,UpdtTmnl,UpdtUsrId,CmpFlg,ProcCls,VslCode,VoyCtrl")
+            '        .Append(",XIE,CntnrNo,CntnrSiz,CntnrTyp,CntnrHgh,Operator,CntnrLine,BLNo,CntnrBStat,CstmPrmFlg")
+            '        .Append(",CstmPrmDtFm,CstmPrmDtTo,DOPrmFlg,BLPrmFlg,FRPrmFlg,DMPrmFlg,StopFlg,CntnrGW,CntnrGWUnt")
+            '        .Append(")VALUES(")
+            '        .Append("GETDATE()")
+            '        .Append(",").Append(strSeqNo)
+            '        .Append(",GETDATE()")
+            '        .Append(",'").Append(_PGID).Append("'")
+            '        .Append(",'").Append(_TMNL).Append("'")
+            '        .Append(",'").Append(_USRID).Append("'")
+            '        .Append(",' '")
+            '        .Append(",'").Append(_ProcCls).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("VslCode"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("VoyCtrl"))).Trim).Append("'")
+            '        .Append(",'I'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrNo"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrSiz"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrTyp"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrHgh"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("Operator"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrLine"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("BLNo"))).Trim).Append("'")
+            '        '2012/09/04 Upd-S Yuasa
+            '        '.Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CtStatus"))).Trim).Append("'")
+            '        '.Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("ICOLTFlg"))).Trim).Append("'")
+            '        Select Case fgNullToStr(drBLCntnr("CtStatus")).Trim
+            '            Case "0" : .Append(",'5'")
+            '            Case "2", "3" : .Append(",'0'")
+            '            Case "5", "7" : .Append(",'7'")
+            '            Case Else : .Append(",'1'")
+            '        End Select
+            '        Select Case fgNullToStr(drBLCntnr("ICOLTFlg")).Trim
+            '            '2012/10/22 Upd-S Yuasa ※三宅氏からの指示により、判定項目を追加
+            '            'Case "I", "O" : .Append(",'0'")
+            '            Case "I" '※ICOLTFlg='I'で、ImpPrmNoがブランクじゃない場合'0' ブランクの場合はCtStatusにて判定する
+            '                If fgNullToStr(drBLCntnr("ImpPrmNo")).Trim = String.Empty Then
+            '                    Select Case fgNullToStr(drBLCntnr("CtStatus")).Trim
+            '                        Case "0" : .Append(",'2'")
+            '                        Case "2", "3" : .Append(",'9'")
+            '                        Case Else : .Append(",'1'")
+            '                    End Select
+            '                Else
+            '                    .Append(",'0'")
+            '                End If
+            '            Case "O" '※ICOLTFlg='O'で、ICOLTPrmNoがブランクじゃない場合'0' ブランクの場合はCtStatusにて判定する
+            '                If fgNullToStr(drBLCntnr("ICOLTPrmNo")).Trim = String.Empty Then
+            '                    Select Case fgNullToStr(drBLCntnr("CtStatus")).Trim
+            '                        Case "0" : .Append(",'2'")
+            '                        Case "2", "3" : .Append(",'9'")
+            '                        Case Else : .Append(",'1'")
+            '                    End Select
+            '                Else
+            '                    .Append(",'0'")
+            '                End If
+            '                '2012/10/22 Upd-E Yuasa
+            '            Case Else
+            '                Select Case fgNullToStr(drBLCntnr("CtStatus")).Trim
+            '                    Case "0" : .Append(",'2'")
+            '                    Case "2", "3" : .Append(",'9'")
+            '                    Case Else : .Append(",'1'")
+            '                End Select
+            '        End Select
+            '        '2012/09/04 Upd-E Yuasa
+
+            '        '2012/12/19 Upd-S Yuasa ※三宅氏からの指示により、ICOLTFlgに応じてセットする値を変更
+            '        '▼▼▼変更前▼▼▼
+            '        'If fgNullToStr(drBLCntnr("OLTDateFrom")) = String.Empty Then
+            '        '    .Append(",NULL")
+            '        'Else
+            '        '    .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("OLTDateFrom"))).Trim).Append("'")
+            '        'End If
+            '        'If fgNullToStr(drBLCntnr("OLTDateTo")) = String.Empty Then
+            '        '    .Append(",NULL")
+            '        'Else
+            '        '    .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("OLTDateTo"))).Trim).Append("'")
+            '        'End If
+            '        '▲▲▲変更前▲▲▲
+            '        Select Case fgNullToStr(drBLCntnr("ICOLTFlg")).Trim
+            '            Case "I"    'CstmPrmDtFm＝ImpPrmDate [輸入許可日]、CstmPrmDtTo＝NULL
+            '                If fgNullToStr(drBLCntnr("ImpPrmDate")) = String.Empty Then
+            '                    .Append(",NULL")
+            '                Else
+            '                    .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("ImpPrmDate"))).Trim).Append("'")
+            '                End If
+            '                .Append(",NULL")
+            '            Case "O"    'CstmPrmDtFm＝OLTDateFrom [OLT運送From]、CstmPrmDtTo＝OLTDateTo [OLT運送To]
+            '                If fgNullToStr(drBLCntnr("OLTDateFrom")) = String.Empty Then
+            '                    .Append(",NULL")
+            '                Else
+            '                    .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("OLTDateFrom"))).Trim).Append("'")
+            '                End If
+            '                If fgNullToStr(drBLCntnr("OLTDateTo")) = String.Empty Then
+            '                    .Append(",NULL")
+            '                Else
+            '                    .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("OLTDateTo"))).Trim).Append("'")
+            '                End If
+            '            Case Else   'CstmPrmDtFm＝NULL、CstmPrmDtTo＝NULL
+            '                .Append(",NULL")
+            '                .Append(",NULL")
+            '        End Select
+
+            '        '2012/12/19 Upd-E Yuasa
+
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("DOPrmFlg"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("BLPrmFlg"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("FRPrmFlg"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("DMPrmFlg"))).Trim).Append("'")
+            '        .Append(",'").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("StopFlg"))).Trim).Append("'")
+            '        .Append(",").Append(fgReplaceSingleQuote(fgNullToStr(drBLCntnr("CntnrGW"))).Trim)
+            '        .Append(",'KG'")
+            '        .Append(")")
+            '    End With
+
+            '    'コンテナ情報メッセージテーブルのレコード追加
+            '    If fgExecSQLTrans(sbSql.ToString, c_ConctSV.YPCS) = False Then
+            '        Return False
+            '    End If
+            'Next
+            '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+            Return True
+
+        Catch ex As Exception
+            Return False
+        End Try
+
+    End Function
+#End Region
+
+#Region "NISMAIL関連の処理"
+
+    '☆☆☆ Modify 2014/08/02 Start M.Hayashi 水島CTMS対応
+
+    ' 文字コード
+    Public Const ENCODEING_SHIFT_JIS As String = "Shift_JIS"                    ' Shift_JIS
+
+    ''' <summary>
+    ''' ﾊﾞｯﾁ型ｱﾌﾟﾘｹｰｼｮﾝのｼﾞｮﾌﾞ登録を行います
+    ''' </summary>
+    ''' <param name="ApName">ｱﾌﾟﾘｹｰｼｮﾝ名</param>
+    ''' <param name="MailboxName">ｱﾌﾟﾘｹｰｼｮﾝが定義されているﾒｰﾙﾎﾞｯｸｽ名</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgNmbJobEntry(ByVal ApName As String, ByVal MailboxName As String) As Boolean
+
+        Try
+
+            ' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+            If C_DEBUGMODE Then Return True
+
+            Dim ipDetal1 As Integer = 0
+            Dim ipDetal2 As Integer = 0
+            Dim ipDetal3 As Integer = 0
+
+            Dim sNo As New StringBuilder
+
+            ' ｼﾞｮﾌﾞ登録
+            'sgOutputLog(LOGKBN_ERR, "[fgNmbJobEntry]ｼﾞｮﾌﾞ登録 " & ApName & " " & MailboxName & " " & c_SNO & vbCrLf)
+            Dim rtn As Integer = WinNmbJobEntry(ApName, MailboxName, sNo, ipDetal1, ipDetal2, ipDetal3)
+            If rtn <> NMAPI_NORMAL Then
+                sgOutputLog(LOGKBN_ERR, "[fgNmbJobEntry]ｼﾞｮﾌﾞ登録 ｴﾗｰ[" & rtn.ToString & "]" & vbCrLf)
+                Return False
+            End If
+
+            c_SNO = sNo.ToString
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GATIUS関連処理で例外処理が発生しました。[fgNmbJobEntry][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 起動型ｱﾌﾟﾘｹｰｼｮﾝ実行時の初期設定を行います
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgNmeJobInitialize() As Boolean
+
+        Try
+
+            ' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+            If C_DEBUGMODE Then Return True
+
+            Dim ipDetal1 As Integer = 0
+            Dim ipDetal2 As Integer = 0
+            Dim ipDetal3 As Integer = 0
+
+            ' 初期設定
+            'sgOutputLog(LOGKBN_ERR, "[fgNmeJobInitialize]初期設定 " & c_SNO & " " & c_MailboxName & " " & c_ApName & vbCrLf)
+            Dim rtn As Integer = WinNmeJobInitialize(c_SNO, c_MailboxName, c_ApName, ipDetal1, ipDetal2, ipDetal3)
+            If rtn <> NMAPI_NORMAL Then
+                sgOutputLog(LOGKBN_ERR, "[fgNmeJobInitialize]初期設定 ｴﾗｰ[" & rtn.ToString & "]" & vbCrLf)
+                Return False
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GATIUS関連処理で例外処理が発生しました。[fgNmeJobInitialize][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' ｼﾞｮﾌﾞの終了をNISMAILに通知します
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <param name="JobStatus">ｼﾞｮﾌﾞの終了状態</param>
+    ''' <remarks></remarks>
+    Public Shared Function fgNmaJobEnd(ByVal JobStatus As String) As Boolean
+
+        Try
+
+            ' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+            If C_DEBUGMODE Then Return True
+
+            Dim ipDetal1 As Integer = 0
+            Dim ipDetal2 As Integer = 0
+            Dim ipDetal3 As Integer = 0
+
+            ' ｼﾞｮﾌﾞの終了を通知する
+            'sgOutputLog(LOGKBN_ERR, "[fgNmaJobEnd]ｼﾞｮﾌﾞの終了を通知する " & c_SNO & " " & JobStatus & vbCrLf)
+            Dim rtn As Integer = WinNmaJobEnd(c_SNO, JobStatus, ipDetal1, ipDetal2, ipDetal3)
+            If rtn <> NMAPI_NORMAL Then
+                sgOutputLog(LOGKBN_ERR, "[fgNmaJobEnd]ｼﾞｮﾌﾞの終了を通知する ｴﾗｰ[" & rtn.ToString & "]" & vbCrLf)
+                Return False
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GATIUS関連処理で例外処理が発生しました。[fgNmaJobEnd][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 使用ﾒｰﾙﾎﾞｯｸｽに届いているﾌｧｲﾙを、任意に指定したﾃﾝﾎﾟﾗﾘﾌｧｲﾙに書き出します
+    ''' </summary>
+    ''' <param name="UserFileName">ﾃﾝﾎﾟﾗﾘﾌｧｲﾙ名</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgNmaGetUseFile(ByVal UserFileName As String) As Boolean
+
+        Try
+
+            ' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+            If C_DEBUGMODE Then Return True
+
+            Dim ipDetal1 As Integer = 0
+            Dim ipDetal2 As Integer = 0
+            Dim ipDetal3 As Integer = 0
+
+            ' ﾃﾝﾎﾟﾗﾘﾌｧｲﾙに書き出す
+            'sgOutputLog(LOGKBN_ERR, "[fgNmaGetUseFile]ﾃﾝﾎﾟﾗﾘﾌｧｲﾙに書き出す " & c_SNO & " " & UserFileName & " " & NMA_GET_REPLACE & vbCrLf)
+            Dim rtn As Integer = WinNmaGetUseFile(c_SNO, UserFileName, NMA_GET_REPLACE, ipDetal1, ipDetal2, ipDetal3)
+            If rtn <> NMAPI_NORMAL Then
+                sgOutputLog(LOGKBN_ERR, "[fgNmaGetUseFile]ﾃﾝﾎﾟﾗﾘﾌｧｲﾙに書き出す ｴﾗｰ[" & rtn.ToString & "]" & vbCrLf)
+                Return False
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GATIUS関連処理で例外処理が発生しました。[fgNmaGetUseFile][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 任意のﾃﾞｰﾀﾌｧｲﾙを指定したﾒｰﾙﾎﾞｯｸｽ宛に送信します
+    ''' </summary>
+    ''' <param name="LogicalFileName">論理ﾌｧｲﾙ名</param>
+    ''' <param name="DistinationMailboxName">使用ﾒｰﾙﾎﾞｯｸｽ名</param>
+    ''' <param name="UserFileName">ﾃﾝﾎﾟﾗﾘﾌｧｲﾙ名</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function fgNmaPutFile(ByVal LogicalFileName As String, ByVal DistinationMailboxName As String, ByVal UserFileName As String) As Boolean
+
+        Try
+
+            ' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+            If C_DEBUGMODE Then Return True
+
+            Dim ipDetal1 As Integer = 0
+            Dim ipDetal2 As Integer = 0
+            Dim ipDetal3 As Integer = 0
+
+            ' ﾃﾞｰﾀﾌｧｲﾙを送信する
+            'sgOutputLog(LOGKBN_ERR, "[fgNmaPutFile]ﾃﾞｰﾀﾌｧｲﾙを送信する " & c_SNO & " " & NMA_PF_NO_MODE & " " & LogicalFileName & " " & DistinationMailboxName & " " & UserFileName & vbCrLf)
+            Dim rtn As Integer = WinNmaPutFile(c_SNO, NMA_PF_NO_MODE, LogicalFileName, DistinationMailboxName, UserFileName, ipDetal1, ipDetal2, ipDetal3)
+            If rtn <> NMAPI_NORMAL Then
+                sgOutputLog(LOGKBN_ERR, "[fgNmaPutFile]ﾃﾞｰﾀﾌｧｲﾙを送信する ｴﾗｰ[" & rtn.ToString & "]" & vbCrLf)
+                Return False
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GATIUS関連処理で例外処理が発生しました。[fgNmaPutFile][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 受信ﾌｧｲﾙ読み込み
+    ''' </summary>
+    ''' <param name="FileName">受信ﾌｧｲﾙ名</param>
+    ''' <param name="strLineLists">ﾌｧｲﾙﾃﾞｰﾀ</param>
+    ''' <returns>結果 [ true - 正常 / false - ｴﾗｰ ]</returns>
+    ''' <remarks></remarks>
+    Public Shared Function ReadRcvFile(ByVal FileName As String, ByRef strLineLists() As String) As Boolean
+
+        Try
+
+            ' ﾌｧｲﾙをｵｰﾌﾟﾝする
+            Using strmReader As New IO.StreamReader(FileName, Encoding.Default)
+
+                Dim strFileData As String
+                Dim al As New System.Collections.ArrayList
+
+                ' ﾌｧｲﾙ読込(先頭２行は読み飛ばす)
+                strFileData = strmReader.ReadLine()
+                strFileData = strmReader.ReadLine()
+
+                ' ﾌｧｲﾙ読込
+                strFileData = strmReader.ReadLine()
+                Do Until strFileData Is Nothing
+                    al.Add(strFileData)
+                    strFileData = strmReader.ReadLine()
+                Loop
+
+                ' 最終行は取り除く
+                al.RemoveAt(al.Count - 1)
+
+                ' 取得した内容をString配列に格納する
+                ReDim strLineLists(al.Count - 1)
+                For i As Integer = 0 To al.Count - 1
+                    strLineLists(i) = al(i)
+                Next
+
+                strmReader.Close()
+
+            End Using
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "NACCS受信ﾌｧｲﾙの読込処理で例外処理が発生しました。[ReadRcvFile][" & ex.Message & "]")
+            'Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 受信ﾌｧｲﾙ読み込み（ﾌｫﾙﾀﾞ指定の受信時に使用する）
+    ''' </summary>
+    ''' <param name="c_FileName">受信ﾌｧｲﾙ名</param>
+    ''' <param name="strLineLists">ﾌｧｲﾙﾃﾞｰﾀ</param>
+    ''' <returns>結果 [ true - 正常 / false - ｴﾗｰ ]</returns>
+    ''' <remarks></remarks>
+    Public Shared Function ReadRcvFileRcvFolder(ByVal c_FileName As String, ByRef strLineLists() As String) As Boolean
+
+        Try
+
+            Dim strmReader As IO.StreamReader
+            Dim strFileData As String
+
+            strmReader = New IO.StreamReader(c_FileName, Encoding.Default)
+            strFileData = strmReader.ReadToEnd()    'ファイル全体を取得
+            strmReader.Close()
+            strLineLists = Split(strFileData, vbCrLf)   '1行ずつ配列に格納
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "NACCS受信ﾌｧｲﾙの読込処理で例外処理が発生しました。[ReadRcvFileRcvFolder][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' NACCS送信ﾌｧｲﾙ出力
+    ''' </summary>
+    ''' <param name="FileNameFullPath">出力ﾌｧｲﾙﾌﾙﾊﾟｽ</param>
+    ''' <param name="NaccsFileNameFullPath">NACCS送信用ﾌｧｲﾙﾌﾙﾊﾟｽ</param>
+    ''' <param name="_PGID">ﾌﾟﾛｸﾞﾗﾑID</param>
+    ''' <param name="_TMNL">端末名</param>
+    ''' <returns>結果[true - 正常 / false - ｴﾗｰ]</returns>
+    ''' <remarks></remarks>
+    Public Shared Function WriteSndFile(ByVal FileNameFullPath As String, ByRef NaccsFileNameFullPath As String, ByVal _PGID As String, ByVal _TMNL As String) As Boolean
+
+        Try
+
+            ' 初期化
+            NaccsFileNameFullPath = ""
+
+            Dim inpComm As String = ""  ' 出力共通項目
+            Dim MsgData As String = ""  ' ﾌｧｲﾙ内容
+
+            ' 先頭行(出力共通項目)を取得する
+            ReadFile(1, FileNameFullPath, inpComm)
+
+            ' ﾌｧｲﾙ内容を取得する
+            ReadFile(2, FileNameFullPath, MsgData)
+
+            ' 自動発番取得
+            Dim Number As String = fgGetNaccsSeqNo(_PGID, _TMNL)   ' 自動発番用
+            If Number.Trim = String.Empty Then
+                sgOutputLog(LOGKBN_ERR, "NACCS送信ﾌｧｲﾙの自動発番処理に失敗しました")
+                Return False
+            End If
+
+            ' NACCS送信用ﾌｧｲﾙ名を編集する
+            NaccsFileNameFullPath = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(FileNameFullPath),
+                                                                        "NC_" & System.IO.Path.GetFileName(FileNameFullPath))
+
+            '' ﾊﾞｯｸｱｯﾌﾟﾌｧｲﾙ名に変更する
+            'System.IO.File.Move(FileNameFullPath, bkFileNameFullPath)
+
+            'NACCS用ﾌｧｲﾙ出力
+            If Not WriteNACCSFile(NaccsFileNameFullPath, MsgData, Number, inpComm) Then
+                sgOutputLog(LOGKBN_ERR, "NACCS送信ﾌｧｲﾙの作成に失敗しました[" & FileNameFullPath & "]")
+                ''ﾌｧｲﾙ名を元に戻す
+                'System.IO.File.Move(bkFileNameFullPath, FileNameFullPath)
+                Return False
+            End If
+
+            '' ﾊﾞｯｸｱｯﾌﾟﾌｧｲﾙを削除する
+            'System.IO.File.Delete(bkFileNameFullPath)
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "NACCS送信ﾌｧｲﾙの作成処理で例外処理が発生しました。[WriteSndFile][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' ﾌｧｲﾙ読込処理
+    ''' </summary>
+    ''' <param name="mode">読込ﾓｰﾄﾞ [ 1 - 先頭行 / 2 - ﾌｧｲﾙ内容 ]</param>
+    ''' <param name="FileName">読込ﾌｧｲﾙ名</param>
+    ''' <param name="buff">読込内容</param>
+    ''' <remarks></remarks>
+    Public Shared Sub ReadFile(ByVal mode As Integer, ByVal FileName As String, ByRef buff As String)
+
+        ' 初期化
+        buff = ""
+
+        Using strmReader As New IO.StreamReader(FileName, Encoding.Default)
+
+            Select Case mode
+                Case 1
+
+                    ' 先頭行(出力共通項目)を取得する
+                    buff = strmReader.ReadLine()
+
+                Case 2
+
+                    ' ﾌｧｲﾙ内容を取得する
+                    buff = strmReader.ReadToEnd()
+
+                    ' 改行ｺｰﾄﾞは取り除く
+                    If buff.Length >= 2 Then
+                        If buff.Substring(buff.Length - 2) = vbCrLf Then
+                            buff = buff.Substring(0, buff.Length - 2)
+                        End If
+                    End If
+
+            End Select
+
+        End Using
+
+    End Sub
+
+    ''' <summary>
+    ''' NACCS用ﾌｧｲﾙ出力関数
+    ''' </summary>
+    ''' <param name="FileFullPath">ﾌﾙﾊﾟｽ</param>
+    ''' <param name="Contents">出力情報</param>
+    ''' <returns>結果[true - 正常 / false - ｴﾗｰ]</returns>
+    ''' <remarks>NACCS(CYA/CYO)用ﾌｧｲﾙ出力関数</remarks>
+    Public Shared Function WriteNACCSFile(ByVal FileFullPath As String, ByVal Contents As String, ByVal Number As String, ByVal inpComm As String) As Boolean
+
+        Dim bContents As Byte() 'ﾒｲﾝの出力内容
+        Dim bF0F0F0 As Byte()   '「F0F0F0」
+        Dim bAllData As Byte()  '最終的な出力内容
+
+        Try
+
+            Dim iNumber As Integer
+            If Number.Length < 5 OrElse Not Integer.TryParse(Number.Substring(Number.Length - 5), iNumber) Then
+                sgOutputLog(LOGKBN_ERR, "発生SEQが不正です[" & Number & "]")
+                Return False
+            End If
+
+            ''UTF-8として変換
+            'bAllData = System.Text.Encoding.UTF8.GetBytes(COMSTR_CYACYO & Commonness.text & vbCrLf)
+            'bContents = System.Text.Encoding.UTF8.GetBytes(Contents & vbCrLf)
+            'Shift-JISとして変換
+            bAllData = System.Text.Encoding.GetEncoding(ENCODEING_SHIFT_JIS).GetBytes("//COM" & iNumber.ToString("000000") & inpComm & vbCrLf)
+            bContents = System.Text.Encoding.GetEncoding(ENCODEING_SHIFT_JIS).GetBytes(Contents & vbCrLf)
+            ReDim bF0F0F0(4)
+            bF0F0F0(0) = &HF0
+            bF0F0F0(1) = &HF0
+            bF0F0F0(2) = &HF0
+            bF0F0F0(3) = 13
+            bF0F0F0(4) = 10
+            'ﾊﾞｲﾄ配列を結合
+            JoinByte(bAllData, bF0F0F0)
+            JoinByte(bAllData, bContents)
+            JoinByte(bAllData, bF0F0F0)
+
+            'ﾊﾞｲﾄ配列をファイルに書き出す
+            System.IO.File.WriteAllBytes(FileFullPath.Trim, bAllData)
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "NACCS送信ﾌｧｲﾙの作成処理で例外処理が発生しました。[WriteNACCSFile][" & ex.Message & "]")
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' byte配列結合
+    ''' </summary>
+    ''' <param name="Values1">結合先配列</param>
+    ''' <param name="Values2">Values1に結合する配列</param>
+    ''' <remarks>Values1にValues2の内容を結合する</remarks>
+    Public Shared Sub JoinByte(ByRef Values1 As Byte(), ByVal Values2 As Byte())
+
+        '配列を結合
+        Dim Length As Integer = Values1.Length
+        ReDim Preserve Values1(Length + Values2.Length - 1)
+
+        Values2.CopyTo(Values1, Length)
+
+    End Sub
+
+    '☆☆☆ Modify 2014/08/02 End   M.Hayashi 水島CTMS対応
+
+    ''' <summary>
+    ''' GATIUSへの送信
+    ''' </summary>
+    ''' <param name="NcWkCd">業務ｺｰﾄﾞ</param>
+    ''' <param name="SendFileName">送信ﾌｧｲﾙ名</param>
+    ''' <param name="NaccsFileNameFullPath">NACCS送信ﾌｧｲﾙ名</param>
+    ''' <returns></returns>
+    Public Shared Function GatiusSendFile(ByVal NcWkCd As String, ByVal SendFileName As String, ByRef NaccsFileNameFullPath As String) As Boolean
+
+        Try
+
+            GatiusSendFile = False
+
+            ' GATIUS送信ﾌｧｲﾙを作成する
+            If WriteSndFile(SendFileName, NaccsFileNameFullPath, c_PgID, MachineName) = False Then
+                Exit Function
+            End If
+
+            ' ﾊﾞｯﾁ型ｱﾌﾟﾘｹｰｼｮﾝのｼﾞｮﾌﾞ登録を行う
+            If fgNmbJobEntry(NcWkCd, C_SndMailBoxName) = False Then
+                sgOutputLog(LOGKBN_ERR, "[Main(fgNmbJobEntry)]ﾊﾞｯﾁ型ｱﾌﾟﾘｹｰｼｮﾝのｼﾞｮﾌﾞ登録に失敗しました。")
+                Exit Function
+            End If
+
+            ' 任意のﾃﾞｰﾀﾌｧｲﾙを指定したﾒｰﾙﾎﾞｯｸｽ宛に送信します
+            If fgNmaPutFile(NcWkCd, C_DISTINATIONMAILBOXNAME, NaccsFileNameFullPath) = False Then
+                sgOutputLog(LOGKBN_ERR, "[Main(fgNmaPutFile)]任意のﾃﾞｰﾀﾌｧｲﾙを指定したﾒｰﾙﾎﾞｯｸｽ宛に送信するのに失敗しました。")
+                Exit Function
+            End If
+
+            GatiusSendFile = True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' GATIUS処理終了
+    ''' </summary>
+    ''' <param name="JobStatus">ｼﾞｮﾌﾞｽﾃｰﾀｽ</param>
+    ''' <param name="NaccsFileNameFullPath">NACCS送信ﾌｧｲﾙ名</param>
+    ''' <returns></returns>
+    Public Shared Function GatiusEndJob(ByVal JobStatus As String, ByVal NaccsFileNameFullPath As String) As Boolean
+
+        Try
+
+            GatiusEndJob = False
+
+            ' ｼﾞｮﾌﾞの終了をNISMAILに通知する
+            If fgNmaJobEnd(JobStatus) = False Then
+                sgOutputLog(LOGKBN_ERR, "[Main(fgNmaJobEnd)]ｼﾞｮﾌﾞの終了をNISMAILに通知するのに失敗しました。")
+            End If
+
+            ' NACCS送信ﾌｧｲﾙを削除する
+            If System.IO.File.Exists(NaccsFileNameFullPath) Then
+                System.IO.File.Delete(NaccsFileNameFullPath)
+            End If
+
+            GatiusEndJob = True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+#End Region
+
+    '☆☆☆ Modify 2014/08/04 Start Y.Irie 出力先を取得する
+#Region "出力先を取得する"
+    ''' <summary>
+    ''' 送信フォルダーセット
+    ''' </summary>
+    ''' <param name="strOperator">オペレータ</param>
+    ''' <param name="SndFlg">送信要否ﾌﾗｸﾞ</param>
+    ''' <param name="strPgName">プログラム名</param>
+    ''' <returns>True：正常　False：異常</returns>
+    ''' <remarks></remarks>
+    Public Shared Function SetSendFolder(ByVal strOperator As String, ByVal SndFlg As String, ByVal strPgName As String) As Boolean
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+
+        Try
+            'NACCS送受信管理を検索する。
+
+            SetSendFolder = False
+
+            '対象データの取得
+            With sbSQL
+                .Length = 0
+                .Append("SELECT OP.Operator ")
+                .Append("      ,OP.NCSndFlg ")
+                .Append("      ,OP.NCSndFolder ")
+                .Append("      ,OP.OpSndFolder ")
+                .Append("      ,OP.NCSndBupFolder ")
+                .Append(" FROM nOpeSndRcvCtrl AS OP ")
+                .Append(" WHERE OP.Operator ='").Append(fgReplaceSingleQuote(fgNullToStr(strOperator))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "nOpeSndRcvCtrl") = c_DBRslt.Err Then
+                sgOutputLog(LOGKBN_ERR, strPgName & "[SetSendFolder]システムエラー nOpeSndRcvCtrlの取得に失敗しました。" & vbCrLf)
+                Exit Function
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合はエラー
+                sgOutputLog(LOGKBN_ERR, strPgName & "[SetSendFolder]nOpeSndRcvCtrlに処理対象データが存在しません。" & vbCrLf)
+                Exit Function
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            Select Case fgNullToStr(drRow("NCSndFlg"))
+                Case C_NCSNDFLG_SOUSHIN, C_NCSNDFLG_FORUDSYUTURYOKU
+
+                    If SndFlg = C_NCSNDFLG_SOUSHIN Then
+
+                        'NACCS送受信管理．NACCS送信データフォルダ名を送信先とする。
+                        C_PATH_SENDFOLDER = fgNullToStr(drRow("NCSndFolder"))
+
+                    ElseIf SndFlg = C_NCSNDFLG_FORUDSYUTURYOKU Then
+
+                        'NACCS送受信管理．港運送信データフォルダ名を送信先とする。
+                        C_PATH_SENDFOLDER = fgNullToStr(drRow("OpSndFolder"))
+
+                    Else
+
+                        'NACCS指示情報．処理済ﾌﾗｸﾞに9を設定しプログラムを終了する。
+                        sgOutputLog(LOGKBN_ERR, strPgName & "[SetSendFolder]送信要否ﾌﾗｸﾞが送信不要のため処理を終了する。" & vbCrLf)
+                        Exit Function
+
+                    End If
+
+                Case C_NCSNDFLG_SOUSHIN_HUYOU
+
+                    'NACCS指示情報．処理済ﾌﾗｸﾞに9を設定しプログラムを終了する。
+                    sgOutputLog(LOGKBN_ERR, strPgName & "[SetSendFolder]NACCS送信ﾌﾗｸﾞが送信不要のため処理を終了する。" & vbCrLf)
+                    Exit Function
+
+                Case Else
+
+                    sgOutputLog(LOGKBN_ERR, strPgName & "[SetSendFolder]システムエラー 設定値 NCSndFlgにあやまりがあります。" & fgNullToStr(drRow("NCSndFlg")) & vbCrLf)
+                    Exit Function
+
+            End Select
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' NACCS送信要否を検索する。
+    ''' </summary>
+    ''' <param name="strOperator">オペレータ</param>
+    ''' <param name="strNcWkCd">NACCS業務コード</param>
+    ''' <param name="SndFlg">送信要否ﾌﾗｸﾞ</param>
+    ''' <param name="strPgName">プログラム名</param>
+    ''' <returns>True：正常　False：異常</returns>
+    ''' <remarks></remarks>
+    Public Shared Function SeaSndSwitch(ByVal strOperator As String, ByVal strNcWkCd As String, ByRef SndFlg As String, ByVal strPgName As String) As Boolean
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+
+        Try
+            'NACCS送信要否を検索する。
+
+            SeaSndSwitch = False
+
+            '対象データの取得
+            With sbSQL
+                .Length = 0
+                .Append("SELECT SS.Operator ")
+                .Append("      ,SS.SndFlg ")
+                .Append(" FROM nSndSwitch AS SS ")
+                .Append(" WHERE SS.Operator ='").Append(fgReplaceSingleQuote(fgNullToStr(strOperator))).Append("' ")
+                .Append(" AND   SS.NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(strNcWkCd))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "nSndSwitch") = c_DBRslt.Err Then
+                sgOutputLog(LOGKBN_ERR, strPgName & "[SeaSndSwitch]システムエラー nSndSwitchの取得に失敗しました。" & vbCrLf)
+                Exit Function
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合、送信は不可
+                sgOutputLog(LOGKBN_ERR, strPgName & "[SeaSndSwitch]nSndSwitchに処理対象データが存在しません。" & vbCrLf)
+                Exit Function
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            Select Case fgNullToStr(drRow("SndFlg"))
+                Case C_SNDFLG_SOUSHIN
+                    '送信のとき
+                    SndFlg = fgNullToStr(drRow("SndFlg"))
+                Case C_SNDFLG_FORUDSYUTURYOKU
+                    'フォルダ出力のとき
+                    SndFlg = fgNullToStr(drRow("SndFlg"))
+                Case C_SNDFLG_SOUSHIN_HUYOU
+                    '送信不要のとき
+                    sgOutputLog(LOGKBN_ERR, strPgName & "[SeaSndSwitch]送信要否ﾌﾗｸﾞが送信不要のため処理を終了する。" & vbCrLf)
+                    Exit Function
+                Case Else
+                    sgOutputLog(LOGKBN_ERR, strPgName & "[SeaSndSwitch]システムエラー 設定値 SndFlgにあやまりがあります。" & fgNullToStr(drRow("SndFlg")) & vbCrLf)
+                    Exit Function
+            End Select
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+#End Region
+    '☆☆☆ Modify 2014/08/04 End   Y.Irie 出力先を取得する
+
+    '☆☆☆ Modify 2014/08/04 Start Y.Irie 港運毎の利用者コード設定
+#Region "港運毎の利用者コード設定"
+    ''' <summary>
+    ''' 使用者コード・識別番号・パスワードを取得する
+    ''' </summary>
+    ''' <param name="strOperator">オペレータ</param>
+    ''' <param name="strPgName">プログラム名</param>
+    ''' <param name="CyFlg">CYﾌﾗｸﾞ [ true - CY / false - 代理店 ]</param>
+    ''' <returns>True：正常　False：異常</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetNacRiyouData(ByVal strOperator As String, ByVal strPgName As String, ByVal CyFlg As Boolean) As Boolean
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+
+        Try
+            '「固定値」を検索する。
+
+            GetNacRiyouData = False
+
+            '対象データの取得
+            With sbSQL
+                .Length = 0
+                .Append("SELECT CT.Operator ")
+                .Append("      ,CT.NcUsrCd ")
+                .Append("      ,CT.NcPasswd ")
+                .Append("      ,CT.NcIdNo ")
+                .Append("      ,CT.GWMB ")
+                .Append("      ,CT.NcUsrCdAg ")
+                .Append("      ,CT.NcPasswdAg ")
+                .Append("      ,CT.NcBthCdDefAg ")
+                .Append("      ,CT.GWMBD ")
+                .Append(" FROM mConstant AS CT ")
+                .Append(" WHERE CT.Operator ='").Append(fgReplaceSingleQuote(fgNullToStr(strOperator))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "mConstant") = c_DBRslt.Err Then
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetNacRiyouData]システムエラー mConstantの取得に失敗しました。" & vbCrLf)
+                Exit Function
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合はエラー
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetNacRiyouData]mConstantに処理対象データが存在しません。" & vbCrLf)
+                Exit Function
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            If CyFlg Then
+
+                'NACCS利用者コード = 利用者コード(5桁未満はスペースを設定) ＋ 識別番号(3桁未満はスペースを設定)
+                C_NacRiyouID = LEFTB(fgNullToStr(drRow("NcUsrCd")), 5).PadRight(5, " ") &
+                                LEFTB(fgNullToStr(drRow("NcIdNo")), 3).PadRight(3, " ")
+
+                'NACCS利用者パスワード = パスワード
+                C_NacRiyouPW = fgNullToStr(drRow("NcPasswd"))
+
+                'ﾒｰﾙﾎﾞｯｸｽを取得する。
+                C_SndMailBoxName = fgNullToStr(drRow("GWMB"))
+
+            Else
+
+                '☆☆☆ Add 2014/10/27 Start M.Hayashi ﾊﾞｰｽﾌﾟﾗﾝEDI対応
+
+                'NACCS利用者コード = 利用者コード(5桁未満はスペースを設定) ＋ 識別番号(3桁未満はスペースを設定)
+                C_NacRiyouID = LEFTB(fgNullToStr(drRow("NcUsrCdAg")), 5).PadRight(5, " ") &
+                                LEFTB(fgNullToStr(drRow("NcBthCdDefAg")), 3).PadRight(3, " ")
+
+                'NACCS利用者パスワード = パスワード
+                C_NacRiyouPW = fgNullToStr(drRow("NcPasswdAg"))
+
+                'ﾒｰﾙﾎﾞｯｸｽを取得する。
+                C_SndMailBoxName = fgNullToStr(drRow("GWMBD"))
+
+                '☆☆☆ Add 2014/10/27 End   M.Hayashi ﾊﾞｰｽﾌﾟﾗﾝEDI対応
+
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' CYﾌﾗｸﾞ取得
+    ''' </summary>
+    ''' <param name="NcWkCd">NACCS業務ｺｰﾄﾞ</param>
+    ''' <returns>CYﾌﾗｸﾞ</returns>
+    Public Shared Function GetCyFlg(ByVal NcWkCd As String) As Boolean
+
+        Try
+
+            ' 初期化
+            GetCyFlg = True    ' ﾃﾞﾌｫﾙﾄはNACCS利用者(CY)とする。
+
+            If Not IsNothing(fgGetIni("NACCSUSERCD", NcWkCd)) Then
+
+                Dim wk As String = fgGetIni("NACCSUSERCD", NcWkCd).ToUpper.Trim
+
+                ' NcUsrCdAgが指定されている場合はNACCS利用者(代理店)とする
+                If wk = C_NACCSUSERCD_NCUSRCDAG Then GetCyFlg = False
+
+            End If
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' オペレータを取得する
+    ''' </summary>
+    ''' <param name="strNcUsrCd">NACCS利用者コード</param>
+    ''' <param name="strOperator">オペレータ</param>
+    ''' <param name="strPgName">ﾌﾟﾛｸﾞﾗﾑ名</param>
+    ''' <returns>True：正常　False：異常</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetOperator(ByVal strNcUsrCd As String, ByRef strOperator As String, ByVal strPgName As String) As Boolean
+
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+
+        Try
+
+            ' 初期化
+            strOperator = ""
+
+            GetOperator = False
+
+            '対象データの取得
+            With sbSQL
+                .Length = 0
+                .Append("SELECT CT.Operator ")
+                .Append(" FROM mConstant AS CT ")
+                .Append(" WHERE CT.NcUsrCd ='").Append(fgReplaceSingleQuote(fgNullToStr(strNcUsrCd))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "mConstant") = c_DBRslt.Err Then
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetOperator]システムエラー mConstantの取得に失敗しました。" & vbCrLf)
+                Exit Function
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合はエラー
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetOperator]mConstantに処理対象データが存在しません。" & vbCrLf)
+                Exit Function
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            C_NacRiyouID = fgNullToStr(drRow("Operator"))
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    '☆☆☆ Modify 2019/01/08 Start M.Hayashi 送信元に送信するようにする
+
+    ''' <summary>
+    ''' 使用者コード・識別番号・パスワードを取得する
+    ''' </summary>
+    ''' <param name="strOperator">オペレータ</param>
+    ''' <param name="strNcUsrCd">利用者ｺｰﾄﾞ</param>
+    ''' <param name="strPgName">プログラム名</param>
+    ''' <returns>True：正常　False：異常</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetNacRiyouDataByNcUsrCd(ByVal strOperator As String, ByVal strNcUsrCd As String, ByVal strPgName As String) As Boolean
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+
+        Try
+            '「固定値」を検索する。
+
+            GetNacRiyouDataByNcUsrCd = False
+
+            '対象データの取得
+            With sbSQL
+                .Length = 0
+                .Append("SELECT CT.Operator ")
+                .Append("      ,CT.NcUsrCd ")
+                .Append("      ,CT.NcPasswd ")
+                .Append("      ,CT.NcIdNo ")
+                .Append("      ,CT.GWMB ")
+                .Append("      ,CT.NcUsrCdAg ")
+                .Append("      ,CT.NcPasswdAg ")
+                .Append("      ,CT.NcBthCdDefAg ")
+                .Append("      ,CT.GWMBD ")
+                .Append(" FROM mConstant AS CT ")
+                .Append(" WHERE CT.Operator ='").Append(fgReplaceSingleQuote(fgNullToStr(strOperator))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "mConstant") = c_DBRslt.Err Then
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetNacRiyouData]システムエラー mConstantの取得に失敗しました。" & vbCrLf)
+                Exit Function
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合はエラー
+                sgOutputLog(LOGKBN_ERR, strPgName & "[GetNacRiyouData]mConstantに処理対象データが存在しません。" & vbCrLf)
+                Exit Function
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            If fgNullToStr(drRow("NcUsrCd")).Trim = strNcUsrCd.Trim Then
+
+                'NACCS利用者コード = 利用者コード(5桁未満はスペースを設定) ＋ 識別番号(3桁未満はスペースを設定)
+                C_NacRiyouID = LEFTB(fgNullToStr(drRow("NcUsrCd")), 5).PadRight(5, " ") &
+                                LEFTB(fgNullToStr(drRow("NcIdNo")), 3).PadRight(3, " ")
+
+                'NACCS利用者パスワード = パスワード
+                C_NacRiyouPW = fgNullToStr(drRow("NcPasswd"))
+
+                'ﾒｰﾙﾎﾞｯｸｽを取得する。
+                C_SndMailBoxName = fgNullToStr(drRow("GWMB"))
+
+            Else
+
+                'NACCS利用者コード = 利用者コード(5桁未満はスペースを設定) ＋ 識別番号(3桁未満はスペースを設定)
+                C_NacRiyouID = LEFTB(fgNullToStr(drRow("NcUsrCdAg")), 5).PadRight(5, " ") &
+                                LEFTB(fgNullToStr(drRow("NcBthCdDefAg")), 3).PadRight(3, " ")
+
+                'NACCS利用者パスワード = パスワード
+                C_NacRiyouPW = fgNullToStr(drRow("NcPasswdAg"))
+
+                'ﾒｰﾙﾎﾞｯｸｽを取得する。
+                C_SndMailBoxName = fgNullToStr(drRow("GWMBD"))
+
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    '☆☆☆ Modify 2019/01/08 End   M.Hayashi 送信元に送信するようにする
+
+#End Region
+    '☆☆☆ Modify 2014/08/04 End   Y.Irie 港運毎の利用者コード設定
+
+    '☆☆☆ Modify 2014/11/20 Start Muroyama 入庫前申請送信対応
+#Region "入庫前申請送信用"
+    ''' <summary>
+    ''' 日付型変換
+    ''' </summary>
+    ''' <param name="oValue">DBﾃﾞｰﾀ</param>
+    ''' <returns>日付型</returns>
+    ''' <remarks>DBの値がNULLでなければ日付型に変換、NULLならばnothingを返す</remarks>
+    Public Shared Function fCnvDate(ByRef oValue As Object) As Nullable(Of Date)
+
+        Try
+
+            ' DBの値がNULLでなければ、日付型に変換する
+            If Not IsDBNull(oValue) Then
+                Return CDate(oValue)
+            End If
+
+            ' NULLﾃﾞｰﾀの場合
+            Return Nothing
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 文字列のﾊﾞｲﾄ数取得
+    ''' </summary>
+    ''' <param name="sStr">文字列</param>
+    ''' <returns>ﾊﾞｲﾄ数</returns>
+    ''' <remarks>Shift-JISで対象文字列のﾊﾞｲﾄ数を取得します</remarks>
+    Public Shared Function fiLenB(ByVal sStr As String) As Integer
+        Try
+
+            'Shift(-JIS変換後のﾊﾞｲﾄ数取得)
+            Return System.Text.Encoding.GetEncoding(932).GetByteCount(sStr)
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' ﾊﾞｲﾄ数文字列編集
+    ''' </summary>
+    ''' <param name="str">文字列</param>
+    ''' <param name="byteLen">指定ﾊﾞｲﾄ数</param>
+    ''' <returns>指定ﾊﾞｲﾄ数の文字列</returns>
+    ''' <remarks>指定されたﾊﾞｲﾄ数の文字列を編集する</remarks>
+    Public Shared Function EditStrByte(ByVal str As String, ByVal byteLen As Integer) As String
+
+        Try
+
+            ' ﾊﾟﾗﾒｰﾀﾁｪｯｸ
+
+            ' ﾊﾞｲﾄ数が0以下の時は空文字列を返す
+            If byteLen <= 0 Then Return ""
+
+            Dim buff As String = str                ' 編集文字列
+            Dim strLen As Integer = fiLenB(buff)   ' 文字列のﾊﾞｲﾄ長
+
+            ' 指定ﾊﾞｲﾄ数になるまで編集する
+            While strLen <> byteLen
+
+                If strLen < byteLen Then
+
+                    ' 指定ﾊﾞｲﾄ数より小さい時はｽﾍﾟｰｽを付加する
+                    buff &= " "
+
+                ElseIf strLen > byteLen Then
+
+                    ' 指定ﾊﾞｲﾄ数より大きい時は最後の一文字を取り除く
+                    buff = buff.Substring(0, buff.Length - 1)
+
+                End If
+
+                strLen = fiLenB(buff)
+
+            End While
+
+            Return buff
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 接岸方向変換
+    ''' </summary>
+    ''' <param name="BerthDir"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function ConvBerthDir(ByVal BerthDir As String) As String
+
+        Try
+
+            Select Case BerthDir.Trim
+                Case C_BERTHDIR_CTMS_L        '左舷
+                    Return C_BERTHDIR_L
+                Case C_BERTHDIR_CTMS_R        '右舷
+                    Return C_BERTHDIR_R
+            End Select
+
+            Return C_BERTHDIR_O               'その他
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+#End Region
+    '☆☆☆ Modify 2014/11/20 End   Muroyama 入庫前申請送信対応
+
+#Region "NACCSﾌｧｲﾙ処理"
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' NACCSﾌｧｲﾙｺﾋﾟｰ処理
+    ''' </summary>
+    ''' <param name="NaccsFileName">NACCSﾌｧｲﾙ名</param >
+    ''' <param name="strFilePath">移動先格納パス（省略時はアプリケーションパス）</param >
+    ''' <remarks></remarks>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Sub sgNACCSFileToLog(ByVal NaccsFileName As String, Optional ByVal strFilePath As String = "")
+
+        Dim sbMoveToFile As New StringBuilder
+
+        '' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+        'If C_DEBUGMODE Then Return
+
+        'ログの格納パスの取得
+        If strFilePath = "" Then
+            strFilePath = Application.StartupPath.ToString & "\BackUp"
+        End If
+
+        ''30日超えのNACCSファイルを削除
+        'sgDelNACCSFile(strFilePath)
+
+        '出力用フォルダが存在しない場合は作成する
+        slMakeDir(strFilePath)
+
+        ' 移動元ﾌｧｲﾙが存在しないときは処理しない
+        If Not System.IO.File.Exists(NaccsFileName) Then
+            Exit Sub
+        End If
+
+        ' 移動先のﾌｧｲﾙ名を編集する
+        sbMoveToFile.Append(strFilePath)
+        If Strings.Right(strFilePath, 1) <> "\" Then
+            sbMoveToFile.Append("\")
+        End If
+        sbMoveToFile.Append(DateTime.Now.ToString("yyyyMMddHHmmss") & "_" & System.IO.Path.GetFileName(NaccsFileName))
+
+        Try
+
+            ' ﾌｧｲﾙｺﾋﾟｰ
+            System.IO.File.Copy(NaccsFileName, sbMoveToFile.ToString)
+
+        Catch ex As Exception
+
+            ' ｼｽﾃﾑｴﾗｰ
+            sgOutputLog(LOGKBN_ERR, "ﾌｧｲﾙｺﾋﾟｰｴﾗｰ[" & NaccsFileName & "]->[" & sbMoveToFile.ToString & "] " & ex.Message)
+
+        End Try
+
+    End Sub
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' NACCSﾌｧｲﾙ移動処理
+    ''' </summary>
+    ''' <param name="NaccsFileName">NACCSﾌｧｲﾙ名</param >
+    ''' <remarks></remarks>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Sub sgNACCSFileToBackup(ByVal SendRecv As c_SendRecv, ByVal NaccsFileName As String)
+
+        sgNACCSFileToBackup(SendRecv, c_FileOperate.Move, NaccsFileName)
+
+    End Sub
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' NACCSﾌｧｲﾙｺﾋﾟｰ移動処理
+    ''' </summary>
+    ''' <param name="NaccsFileName">NACCSﾌｧｲﾙ名</param >
+    ''' <remarks></remarks>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Sub sgNACCSFileToBackup(ByVal SendRecv As c_SendRecv, ByVal FileOpe As c_FileOperate, ByVal NaccsFileName As String)
+
+        Dim sbMoveToFile As New StringBuilder
+
+        '' ﾃﾞﾊﾞｯｸﾞﾓｰﾄﾞのときは処理しない
+        'If C_DEBUGMODE Then Return
+
+        Dim NCSndRcvBupFolder As String = ""    ' 送受信ﾊﾞｯｸｱｯﾌﾟﾌｫﾙﾀﾞ
+
+        '☆☆☆ Modify 2019/02/27 Start M.Hayashi Tempﾌｫﾙﾀﾞに移動させるように修正
+        '' NACCS受信バックアップフォルダ名を取得する
+        'If Not GetNCRcvBupFolder(SendRecv, NCSndRcvBupFolder) Then
+        '    sgOutputLog(LOGKBN_ERR, "NACCS送受信バックアップフォルダ名の取得に失敗しました。")
+        '    Exit Sub
+        'End If
+        '☆☆☆
+        ' NACCS送受信Tempフォルダ名を取得する
+        Select Case SendRecv
+            Case c_SendRecv.Recv
+                NCSndRcvBupFolder = fgGetIni("TEMPFOLDER", "RCV")
+            Case c_SendRecv.Send
+                NCSndRcvBupFolder = fgGetIni("TEMPFOLDER", "SND")
+            Case Else
+                Exit Sub
+        End Select
+        '☆☆☆ Modify 2019/02/27 Start M.Hayashi Tempﾌｫﾙﾀﾞに移動させるように修正
+
+        'ログの格納パスが未指定の時は処理しない
+        If NCSndRcvBupFolder = "" Then
+            Exit Sub
+        End If
+
+        '出力用フォルダが存在しない場合は作成する
+        slMakeDir(NCSndRcvBupFolder)
+
+        ' 移動元ﾌｧｲﾙが存在しないときは処理しない
+        If Not System.IO.File.Exists(NaccsFileName) Then
+            Exit Sub
+        End If
+
+        ' 移動先のﾌｧｲﾙ名を編集する
+        sbMoveToFile.Append(NCSndRcvBupFolder)
+        If Strings.Right(NCSndRcvBupFolder, 1) <> "\" Then
+            sbMoveToFile.Append("\")
+        End If
+        sbMoveToFile.Append(System.IO.Path.GetFileName(NaccsFileName))
+
+        Try
+
+            ' 送信先に同名のﾌｧｲﾙがある場合は削除する
+            If System.IO.File.Exists(sbMoveToFile.ToString) Then
+                System.IO.File.Delete(sbMoveToFile.ToString)
+            End If
+
+            Select Case FileOpe
+                Case c_FileOperate.Move
+
+                    ' ﾌｧｲﾙ移動
+                    'System.IO.File.Move(NaccsFileName, sbMoveToFile.ToString)
+                    System.IO.File.Copy(NaccsFileName, sbMoveToFile.ToString)
+                    System.IO.File.Delete(NaccsFileName)
+
+                Case c_FileOperate.Copy
+
+                    ' ﾌｧｲﾙ移動
+                    System.IO.File.Copy(NaccsFileName, sbMoveToFile.ToString)
+
+            End Select
+
+        Catch ex As Exception
+
+            ' ｼｽﾃﾑｴﾗｰ
+            sgOutputLog(LOGKBN_ERR, "ﾌｧｲﾙ移動ｴﾗｰ[" & NaccsFileName & "]->[" & sbMoveToFile.ToString & "] " & ex.Message)
+
+        End Try
+
+    End Sub
+
+    ''' -----------------------------------------------------------------------------
+    ''' <summary>
+    ''' NACCSファイル削除
+    ''' </summary>
+    ''' -----------------------------------------------------------------------------
+    Public Shared Sub sgDelNACCSFile(ByVal strPath As String)
+        Dim datDelDate As Date
+        Dim strFiles As String()
+        Dim strName As String
+        Try
+            If System.IO.Directory.Exists(strPath) = False Then
+                Exit Sub
+            End If
+
+            datDelDate = Now.AddDays(-30)   '30日間保持
+            strFiles = System.IO.Directory.GetFiles(strPath, "*.*")
+
+            For Each strName In strFiles
+                If System.IO.File.GetLastWriteTime(strName) < datDelDate Then
+                    System.IO.File.Delete(strName)
+                End If
+            Next
+        Catch ex As Exception
+            '☆☆☆ Modify 2019/03/25 Start M.Hayashi 例外ｴﾗｰの内容を出力する
+            sgOutputLog(LOGKBN_ERR, "NACCSファイル削除(sgDelNACCSFile:" & strPath & ") " & ex.Message)
+            '☆☆☆ Modify 2019/03/25 End   M.Hayashi 例外ｴﾗｰの内容を出力する
+            Throw ex
+        End Try
+    End Sub
+#End Region
+
+    '☆☆☆ Modify Start M.Hayashi 住友倉庫
+
+    Public Shared Function gfGetFileName(ByVal _SendFile As String) As String
+
+        ' ﾌｧｲﾙ名を抽出する
+        Dim fileName As String = ""
+        If _SendFile.Trim <> "" Then
+            fileName = System.IO.Path.GetFileName(_SendFile)
+        End If
+
+        Return fileName
+
+    End Function
+    ''' <summary>
+    ''' NACCS指示情報テーブル(nNcInstruct)のCmpFlgを更新
+    ''' </summary>
+    ''' <param name="_ProcFlg">処理済ﾌﾗｸﾞ</param>
+    ''' <param name="_SendFile">送信ﾌｧｲﾙ</param>
+    ''' <param name="_NcTokuteiNum"></param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function UpdatenNcInstruct(ByVal _ProcFlg As String, ByVal _SendFile As String, ByVal _NCTokuteiNum As String) As Boolean
+
+        Dim sbSQL As New StringBuilder
+        Try
+
+            'NACCS指示情報フラグ更新SQL文字列を生成
+            With sbSQL
+                .Length = 0
+                .Append("UPDATE nNcInstruct ")
+                .Append(" SET CmpFlg = '").Append(_ProcFlg).Append("' ")
+                .Append("    ,SendFile = '").Append(_SendFile).Append("' ")
+                .Append("    ,NCTokuteiNum = '").Append(_NCTokuteiNum).Append("' ")
+                .Append("    ,UpdtTime = GETDATE() ")
+                .Append("    ,UpdtPgCd = '").Append(c_PgID).Append("' ")
+                .Append("    ,UpdtTmnl = '").Append(MachineName).Append("' ")
+                .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+                .Append(" WHERE InsertTime ='").Append(c_MngKey1).Append("' ")
+                .Append("   AND NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey2))).Append("' ")
+                .Append("   AND VslCode ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey3))).Append("' ")
+                .Append("   AND VoyCtrl ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey4))).Append("' ")
+                .Append("   AND CntnrNo ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey5))).Append("' ")
+            End With
+
+            'トランザクション開始
+            fgBiginTrans(c_ConctSV.YPCS)
+            If fgExecSQLTrans(sbSQL.ToString) = False Then
+                'SQLエラーの場合はロールバック
+                fgRoleBackTrans(c_ConctSV.YPCS)
+            Else
+                'SQL正常終了の場合はコミット
+                fgCommitTrans(c_ConctSV.YPCS)
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            fgRoleBackTrans(c_ConctSV.YPCS)
+            Return False
+        End Try
+
+    End Function
+
+    '☆☆☆ Modify End   M.Hayashi 住友倉庫
+
+    '☆☆☆ Modify 2015/02/04 Start M.Hayashi IMI取込対応（特定番号を使用しない）
+
+    ''' <summary>
+    ''' CallSignからYPCSのVslCodeを取得する
+    ''' </summary>
+    ''' <returns>True:VslCode取得OK、False:VslCode取得NG</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetVslCode(ByRef CallSign As String, ByRef VslCode As String) As Boolean
+
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+
+        Try
+
+            GetVslCode = False
+
+            With sbSQL
+                .Length = 0
+                .Append(" SELECT VslCode ")
+                .Append(" FROM mVessel ")
+                .Append(" WHERE CallSign = '").Append(fgReplaceSingleQuote(fgNullToStr(CallSign))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "mVessel") <> c_DBRslt.OK Then
+                sgOutputLog(LOGKBN_ERR, "[GetVslCode]本船ﾏｽﾀの検査に失敗しました。")
+                Return False
+            End If
+
+            'データが存在する場合
+            If dsData.Tables(0).Rows.Count <> 0 Then
+                VslCode = fgNullToStr(dsData.Tables(0).Rows(0).Item("VslCode")).Trim
+            Else
+                sgOutputLog(LOGKBN_ERR, "[GetVslCode]本船ﾏｽﾀに該当ﾃﾞｰﾀがありせん。CallSign[" & CallSign & "]")
+                Return False
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            GetVslCode = False
+            Throw ex
+        End Try
+
+    End Function
+
+    '☆☆☆ Modify 2015/02/04 End   M.Hayashi IMI取込対応（特定番号を使用しない）
+
+    ''' <summary>
+    ''' NACCS受信履歴(nNcRcvHist)の登録
+    ''' </summary>
+    ''' <param name="DatRcvTime"></param>
+    ''' <param name="NcWkCd"></param>
+    ''' <param name="NcOutWkCd"></param>
+    ''' <param name="RcvFile"></param>
+    ''' <param name="NcRecvHist">NACCS受信履歴</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function ReadNcRcvHist(ByVal DatRcvTime As String, ByVal NcWkCd As String, ByVal NcOutWkCd As String, ByVal RcvFile As String, ByRef NcRecvHist As RecvHistType) As c_DBRslt
+
+        Dim dsData As DataSet = Nothing
+        Dim sbSQL As New StringBuilder
+
+        Try
+
+            ' 初期化
+            NcRecvHist.Init()
+
+            With sbSQL
+                .Length = 0
+                .Append("SELECT * FROM nNcRecvHist ")
+                .Append(" WHERE DatRcvTime ='").Append(DatRcvTime).Append("' ")
+                .Append("   AND NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(NcWkCd))).Append("' ")
+                .Append("   AND NcOutWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(NcOutWkCd))).Append("' ")
+                .Append("   AND RcvFile ='").Append(fgReplaceSingleQuote(fgNullToStr(RcvFile))).Append("' ")
+            End With
+
+            Select Case fgSelectSQL(dsData, sbSQL.ToString, "nNcRecvHist", c_ConctSV.YPCS)
+                Case c_DBRslt.OK
+
+                    For Each drRow As DataRow In dsData.Tables(0).Rows
+                        With NcRecvHist
+                            .DatRcvTime = drRow("DatRcvTime")
+                            .strNcWkCd = fgNullToStr(drRow("NcWkCd")).Trim()
+                            .strNcOutWkCd = fgNullToStr(drRow("NcOutWkCd")).Trim()
+                            .strRcvFile = fgNullToStr(drRow("RcvFile")).Trim()
+                            .strCallSign = fgNullToStr(drRow("CallSign")).Trim()
+                            .strInVoyage = fgNullToStr(drRow("InVoyage")).Trim()
+                            .strExVoyage = fgNullToStr(drRow("ExVoyage")).Trim()
+                            .strBLNo = fgNullToStr(drRow("BLNo")).Trim()
+                            .strBookNo = fgNullToStr(drRow("BookNo")).Trim()
+                            .strCmpFlg = fgNullToStr(drRow("CmpFlg")).Trim()
+                            .strMessage = fgNullToStr(drRow("Message")).Trim()
+                        End With
+                        Exit For
+                    Next
+
+                Case c_DBRslt.NoRec
+
+                    ' 該当ﾃﾞｰﾀ
+                    Return c_DBRslt.NoRec
+
+                Case Else
+
+                    ' ｼｽﾃﾑｴﾗｰ
+                    Return c_DBRslt.Err
+
+            End Select
+
+            Return c_DBRslt.OK
+
+        Catch ex As Exception
+            Return c_DBRslt.Err
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' NACCS受信履歴(nNcRcvHist)の登録
+    ''' </summary>
+    ''' <param name="SaveMode">処理済ﾌﾗｸﾞ</param>
+    ''' <param name="NcRecvHist">NACCS受信履歴</param>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function RegistNcRcvHist(ByVal SaveMode As c_SaveMode, ByRef NcRecvHist As RecvHistType) As Boolean
+
+        Dim sbSQL As New StringBuilder
+        Try
+
+            ' SQL
+            Select Case SaveMode
+                Case c_SaveMode.Insert
+
+                    With sbSQL
+                        .Length = 0
+                        ' ☆☆☆ 2019/02/14 Mod Start Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+                        '.Append("Insert Into nNcRcvHist (DatRcvTime,NcWkCd,NcOutWkCd,RcvFile,UpdtTime,UpdtPgCd,UpdtTmnl,UpdtUsrId,CallSign,ImVoyage,ExVoyage,BLNo,BookNo,CmpFlg,Message) Values (")
+                        ' ☆☆☆
+                        .Append("Insert Into nNcRcvHist (DatRcvTime,NcWkCd,NcOutWkCd,RcvFile,UpdtTime,UpdtPgCd,UpdtTmnl,UpdtUsrId,CallSign,ImVoyage,ExVoyage,BLNo,BookNo,CmpFlg,Message,CntnrNo) Values (")
+                        ' ☆☆☆ 2019/02/14 Mod End Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+                        .Append("  '").Append(NcRecvHist.DatRcvTime).Append("' ")
+                        .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strNcWkCd))).Append("' ")
+                        .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strNcOutWkCd))).Append("' ")
+                        .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strRcvFile))).Append("' ")
+                        .Append(" ,GETDATE() ")
+                        .Append(" ,'").Append(c_PgID).Append("' ")
+                        .Append(" ,'").Append(MachineName).Append("' ")
+                        .Append(" ,'").Append(C_UPDTUSERID).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strCallSign).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strInVoyage).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strExVoyage).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strBLNo).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strBookNo).Append("' ")
+                        .Append(" ,'").Append(NcRecvHist.strCmpFlg).Append("' ")
+                        .Append(" ,'").Append(gfConvSingleQuoteNoTrim(GetStrByte(NcRecvHist.strMessage, 200))).Append("' ")
+                        ' ☆☆☆ 2019/02/14 Add Start Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+                        .Append(" ,'").Append(NcRecvHist.strCntnrNo).Append("' ")
+                        ' ☆☆☆ 2019/02/14 Add End Fukumoto NACCS受信履歴にコンテナ番号を登録するように修正
+                        .Append(" ) ")
+                    End With
+
+                Case c_SaveMode.Update
+
+                    With sbSQL
+                        .Length = 0
+                        .Append("UPDATE nNcRcvHist ")
+                        '.Append(" SET CallSign = '").Append(NcRecvHist.strCallSign).Append("' ")
+                        '.Append("    ,ImVoyage = '").Append(NcRecvHist.strInVoyage).Append("' ")
+                        '.Append("    ,ExVoyage = '").Append(NcRecvHist.strExVoyage).Append("' ")
+                        '.Append("    ,BLNo = '").Append(NcRecvHist.strBLNo).Append("' ")
+                        '.Append("    ,BookNo = '").Append(NcRecvHist.strBookNo).Append("' ")
+                        '.Append("    ,CmpFlg = '").Append(NcRecvHist.strCmpFlg).Append("' ")
+                        '.Append("    ,Message = '").Append(NcRecvHist.strMessage).Append("' ")
+                        .Append(" SET CmpFlg = '").Append(NcRecvHist.strCmpFlg).Append("' ")
+                        .Append("    ,Message = '").Append(gfConvSingleQuoteNoTrim(GetStrByte(NcRecvHist.strMessage, 200))).Append("' ")
+                        .Append("    ,UpdtTime = GETDATE() ")
+                        .Append("    ,UpdtPgCd = '").Append(c_PgID).Append("' ")
+                        .Append("    ,UpdtTmnl = '").Append(MachineName).Append("' ")
+                        .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+                        .Append(" WHERE DatRcvTime ='").Append(NcRecvHist.DatRcvTime).Append("' ")
+                        .Append("   AND NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strNcWkCd))).Append("' ")
+                        .Append("   AND NcOutWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strNcOutWkCd))).Append("' ")
+                        .Append("   AND RcvFile ='").Append(fgReplaceSingleQuote(fgNullToStr(NcRecvHist.strRcvFile))).Append("' ")
+                    End With
+
+                Case Else
+
+                    ' 上記以外は処理しない
+                    Return True
+
+            End Select
+
+            'トランザクション開始
+            fgBiginTrans(c_ConctSV.YPCS)
+            If fgExecSQLTrans(sbSQL.ToString) = False Then
+                'SQLエラーの場合はロールバック
+                fgRoleBackTrans(c_ConctSV.YPCS)
+            Else
+                'SQL正常終了の場合はコミット
+                fgCommitTrans(c_ConctSV.YPCS)
+            End If
+
+            Return True
+
+        Catch ex As Exception
+            fgRoleBackTrans(c_ConctSV.YPCS)
+            Return False
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' NACCS受信バックアップフォルダ名取得処理
+    ''' </summary>
+    ''' <returns></returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetNCRcvBupFolder(ByVal SendRecv As c_SendRecv, ByRef NCBupFolder As String) As Boolean
+
+        Dim dsData As DataSet = Nothing
+        Dim strSQL As String = String.Empty 'SQL文字列格納用ワーク変数
+
+        Try
+
+            ' 初期化
+            NCBupFolder = ""
+
+            '処理対象JOBデータ取得
+            strSQL = " SELECT NCSndBupFolder, NCRcvBupFolder "
+            strSQL += "  FROM nOpeSndRcvCtrl "
+            strSQL += " ORDER BY Operator"
+
+            Select Case fgSelectSQL(dsData, strSQL, "nOpeSndRcvCtrl", c_ConctSV.YPCS)
+                Case c_DBRslt.OK
+
+                    ' 先頭ﾃﾞｰﾀから取得する
+                    For Each drRow As DataRow In dsData.Tables(0).Rows
+                        If SendRecv = c_SendRecv.Recv Then
+                            NCBupFolder = fgNullToStr(drRow("NCRcvBupFolder")).Trim
+                        Else
+                            NCBupFolder = fgNullToStr(drRow("NCSndBupFolder")).Trim
+                        End If
+
+                        Exit For
+                    Next
+
+                Case c_DBRslt.NoRec
+
+                    ' 該当ﾃﾞｰﾀなし
+
+                Case Else
+
+                    ' ｼｽﾃﾑｴﾗｰ
+                    Return False
+
+            End Select
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GetNCRcvBupFolder Exception[" & ex.Message & "]")
+            Return False
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 出力共通項目取得
+    ''' </summary>
+    ''' <param name="strLine">出力共通情報</param>
+    ''' <param name="NcWkCd">業務ｺｰﾄﾞ</param>
+    ''' <param name="OutputCd">出力情報ｺｰﾄﾞ</param>
+    ''' <param name="NcUsrCd">利用者ｺｰﾄﾞ</param>
+    ''' <returns>結果 [ true - 正常 / false - ｴﾗｰ ]</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetOutputCommonItemFromLine(ByVal strLine As String, ByRef NcWkCd As String, ByRef OutputCd As String, ByRef NcUsrCd As String) As Boolean
+
+        Try
+
+            ' 初期化
+            NcWkCd = ""
+            OutputCd = ""
+            NcUsrCd = ""
+
+            ' 出力共通項目を取得する
+            If strLine.Length >= 29 + 5 Then
+
+                ' 業務ｺｰﾄﾞ
+                NcWkCd = GetItem(strLine, 3, 5).Trim
+
+                ' 出力情報ｺｰﾄﾞ
+                OutputCd = GetItem(strLine, 8, 7).Trim
+
+                ' 利用者ｺｰﾄﾞ
+                NcUsrCd = GetItem(strLine, 29, 5).Trim
+
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GetOutputCommonItemFromLine Exception[" & ex.Message & "]")
+            Return False
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 入力共通項目取得
+    ''' </summary>
+    ''' <param name="strLine">出力共通情報</param>
+    ''' <param name="NcWkCd">業務ｺｰﾄﾞ</param>
+    ''' <param name="DataLen">ﾃﾞｰﾀ長</param>
+    ''' <returns>結果 [ true - 正常 / false - ｴﾗｰ ]</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetInputCommonItemFromLine(ByVal strLine As String, ByRef NcWkCd As String, ByRef DataLen As String) As Boolean
+
+        Try
+
+            ' 初期化
+            NcWkCd = ""
+            DataLen = ""
+
+            ' 出力共通項目を取得する
+
+            If strLine.Length >= 3 + 5 Then
+
+                ' 業務ｺｰﾄﾞ
+                NcWkCd = GetItem(strLine, 3, 5).Trim
+
+            End If
+
+            If strLine.Length >= 392 + 6 Then
+
+                ' ﾃﾞｰﾀ長
+                DataLen = GetItem(strLine, 392, 6).Trim
+
+            End If
+
+            Return True
+
+        Catch ex As Exception
+
+            sgOutputLog(LOGKBN_ERR, "GetInputCommonItemFromLine Exception[" & ex.Message & "]")
+            Return False
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' 文字列取得
+    ''' </summary>
+    ''' <param name="str">取得元文字列</param>
+    ''' <param name="StartIndex">開始ｲﾝﾃﾞｯｸｽ</param>
+    ''' <param name="Length">取得長さ</param>
+    ''' <returns>取得した文字列</returns>
+    ''' <remarks></remarks>
+    Public Shared Function GetItem(ByVal str As String, ByVal StartIndex As Integer, ByVal Length As Integer) As String
+
+        If str.Length < StartIndex + 1 Then
+            Return ""
+        Else
+            If str.Length < StartIndex + Length + 1 Then
+                Return str.Substring(StartIndex)
+            Else
+                Return str.Substring(StartIndex, Length)
+            End If
+        End If
+
+    End Function
+
+    ''' <summary>
+    ''' NACCS指示情報取得
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Shared Function ReadNcInstruct(ByRef OpeCode As String, ByRef SendFile As String) As Boolean
+        Dim sbSQL As New StringBuilder
+        Dim dsData As DataSet = Nothing
+        Dim drRow As DataRow = Nothing
+        Try
+
+            ' 初期化
+            OpeCode = ""
+            SendFile = ""
+
+            'NACCS指示情報フラグ更新SQL文字列を生成
+            With sbSQL
+                .Length = 0
+                .Append("SELECT SendFile, ")
+                .Append("       Operator ")
+                .Append("  FROM nNcInstruct ")
+                .Append(" WHERE InsertTime ='").Append(c_MngKey1).Append("' ")
+                .Append("   AND NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey2))).Append("' ")
+                .Append("   AND VslCode ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey3))).Append("' ")
+                .Append("   AND VoyCtrl ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey4))).Append("' ")
+                .Append("   AND CntnrNo ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey5))).Append("' ")
+            End With
+
+            'データ取得
+            If fgSelectSQL(dsData, sbSQL.ToString, "nNcInstruct") = c_DBRslt.Err Then
+                Return False
+            End If
+
+            'データの存在確認
+            If dsData.Tables(0).Rows.Count = 0 Then
+                'データが存在しない場合はエラー
+                sgOutputLog(LOGKBN_ERR, c_PgName & "[DataCheck]nNcInstructに処理対象データが存在しません。" & vbCrLf)
+                Return False
+            Else
+                'データが存在する場合、取得した結果をDataRowへ格納
+                drRow = dsData.Tables(0).Rows(0)
+            End If
+
+            ' 送信電文ファイル名
+            SendFile = fgNullToStr(drRow("SendFile")).Trim()
+
+            ' ｵﾍﾟﾚｰﾀ
+            OpeCode = fgNullToStr(drRow("Operator")).Trim()
+
+            Return True
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' nNcInstructを処理中状態に更新
+    ''' </summary>
+    ''' <remarks></remarks>
+    Public Shared Function UpdateInstructNow() As Boolean
+        Dim sbSQL As New StringBuilder
+        Try
+
+            'NACCS指示情報フラグ更新SQL文字列を生成
+            With sbSQL
+                .Length = 0
+                .Append("UPDATE nNcInstruct ")
+                .Append(" SET CmpFlg = '").Append(C_PROCFLG_NOW).Append("' ")
+                .Append("    ,UpdtTime = GETDATE() ")
+                .Append("    ,UpdtPgCd = '").Append(c_PgID).Append("' ")
+                .Append("    ,UpdtTmnl = '").Append(MachineName).Append("' ")
+                .Append("    ,UpdtUsrId = '" & C_UPDTUSERID & "' ")
+                .Append(" WHERE InsertTime ='").Append(c_MngKey1).Append("' ")
+                .Append("   AND NcWkCd ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey2))).Append("' ")
+                .Append("   AND VslCode ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey3))).Append("' ")
+                .Append("   AND VoyCtrl ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey4))).Append("' ")
+                .Append("   AND CntnrNo ='").Append(fgReplaceSingleQuote(fgNullToStr(c_MngKey5))).Append("' ")
+            End With
+
+            Return fgExecSQL(sbSQL.ToString, c_ConctSV.YPCS)
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' BL情報、ﾌﾞｯｷﾝｸﾞｺﾝﾃﾅ輸出許可情報のどちらにデータが存在するかで、輸出入を判定する。
+    ''' </summary>
+    ''' <param name="CallSign">本船コード</param>
+    ''' <param name="CgoCtrlNo">貨物管理番号</param>
+    ''' <returns>"I" - 輸入/仮陸　"X" - 輸出</returns>
+    Public Shared Function GetXIE(ByRef CallSign As String, ByRef CgoCtrlNo As String) As String
+        Try
+            Dim sbSQL As New StringBuilder
+            Dim dsData As DataSet = Nothing
+            'Dim XIE_I As String = "I"
+            'Dim XIE_X As String = "X"
+
+            '戻り値に初期値を設定する。
+            GetXIE = ""
+
+            '輸入/仮陸であるかをBL情報の有無で判定する。
+            'データ取得
+            With sbSQL
+                .Length = 0
+                .Append(" SELECT BLNo ")
+                .Append(" FROM cBL bl")
+                .Append(" Left Outer Join cSchedule cs")
+                .Append(" On  cs.VslCode = bl.VslCode")
+                .Append(" And cs.VoyCtrl = bl.VoyCtrl")
+                .Append(" WHERE bl.BLNo = '").Append(fgReplaceSingleQuote(fgNullToStr(CgoCtrlNo))).Append("' ")
+                .Append(" And bl.VslCode = '").Append(fgReplaceSingleQuote(fgNullToStr(CallSign))).Append("' ")
+                '☆☆☆ Modify 2019/02/13 Start M.Hayashi ETAの条件は削除
+                '.Append(" And cs.ETA > getdate()")
+                '☆☆☆ Modify 2019/02/13 End   M.Hayashi ETAの条件は削除
+            End With
+
+            Dim dbresult As c_DBRslt = fgSelectSQL(dsData, sbSQL.ToString, "cBL")
+            '処理結果の判定
+            '戻り値＝c_DBRslt.OK の場合
+            If dbresult = c_DBRslt.OK Then
+                GetXIE = XIE_I
+
+                '処理を中断する。
+                Exit Function
+            End If
+
+            '上記以外の場合
+            If dbresult = c_DBRslt.Err Then
+                '処理を中断する。
+                Exit Function
+            End If
+
+            '輸出であるかをﾌﾞｯｷﾝｸﾞｺﾝﾃﾅ輸出許可情報の有無で判定する。
+            'データ取得
+            With sbSQL
+                .Length = 0
+                .Append(" SELECT ExpCgoCtrlNo ")
+                .Append(" FROM cBookCntnrExPermit  bcep")
+                .Append(" Left Outer Join cSchedule cs")
+                .Append(" On  cs.VslCode = bcep.VslCode")
+                .Append(" And cs.VoyCtrl = bcep.VoyCtrl")
+                .Append(" WHERE bcep.ExpCgoCtrlNo = '").Append(fgReplaceSingleQuote(fgNullToStr(CgoCtrlNo))).Append("' ")
+                .Append(" And bcep.VslCode = '").Append(fgReplaceSingleQuote(fgNullToStr(CallSign))).Append("' ")
+                '☆☆☆ Modify 2019/02/13 Start M.Hayashi ETAの条件は削除
+                '.Append(" And cs.ETA > getdate()")
+                '☆☆☆ Modify 2019/02/13 End   M.Hayashi ETAの条件は削除
+            End With
+
+            dbresult = fgSelectSQL(dsData, sbSQL.ToString, "cBookCntnrExPermit")
+
+            '処理結果の判定
+            '戻り値＝c_DBRslt.OK の場合
+            If dbresult = c_DBRslt.OK Then
+                GetXIE = XIE_X
+
+                '処理を中断する。
+                Exit Function
+            End If
+
+            '上記以外の場合
+            If dbresult = c_DBRslt.Err Then
+                '処理を中断する。
+                Exit Function
+            End If
+
+        Catch ex As Exception
+            GetXIE = ""
+            Throw ex
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' ﾊﾞｲﾄ数文字列取得
+    ''' </summary>
+    ''' <param name="str">文字列</param>
+    ''' <param name="byteLen">指定ﾊﾞｲﾄ数</param>
+    ''' <returns>指定ﾊﾞｲﾄ数の文字列</returns>
+    ''' <remarks>指定されたﾊﾞｲﾄ数の文字列を取得し元の文字列から削除する</remarks>
+    Public Shared Function CutStrByte(ByRef str As String, ByVal byteLen As Integer) As String
+
+        Try
+
+            ' ﾊﾟﾗﾒｰﾀﾁｪｯｸ
+
+            ' ﾊﾞｲﾄ数が0以下の時は空文字列を返す
+            If byteLen <= 0 Then Return ""
+
+            Dim buff As String = ""                 ' 編集文字列
+
+            While gfiLenB(buff) < byteLen
+
+                If str.Length > 0 Then
+
+                    ' 先頭一文字を取得する
+                    Dim wk As String = str.Substring(0, 1)
+
+                    If gfiLenB(buff & wk) <= byteLen Then
+
+                        ' 取得した文字を加算する
+                        buff &= wk
+
+                        ' 2文字目からをｾｯﾄする
+                        str = str.Substring(1)
+
+                    Else
+
+                        ' 文字を付加した時ﾊﾞｲﾄ数をｵｰﾊﾞする時は半角ｽﾍﾟｰｽを付加する
+                        buff &= " "
+
+                    End If
+
+                Else
+
+                    ' 取得元の文字列がなくなった場合はｽﾍﾟｰｽを半角ｽﾍﾟｰｽを付加する
+                    buff &= " "
+
+                End If
+
+            End While
+
+            Return buff
+
+        Catch ex As Exception
+
+            Throw ex
+
+        End Try
+
+    End Function
+
+    ''' <summary>
+    ''' ﾊﾞｲﾄ数文字列取得
+    ''' </summary>
+    ''' <param name="str">文字列</param>
+    ''' <param name="byteLen">指定ﾊﾞｲﾄ数</param>
+    ''' <returns>指定ﾊﾞｲﾄ数の文字列</returns>
+    ''' <remarks>指定されたﾊﾞｲﾄ数の文字列を取得する</remarks>
+    Public Shared Function GetStrByte(ByVal str As String, ByVal byteLen As Integer) As String
+
+        Try
+
+            Dim buff As String = str
+
+            Return CutStrByte(buff, byteLen)
+
+        Catch ex As Exception
+
+            Throw ex
+
+        End Try
+
+    End Function
+
+    '
+    ' @(f)
+    '
+    ' 機能      : 文字列のﾊﾞｲﾄ数取得
+    '
+    ' 返り値    : ﾊﾞｲﾄ数
+    '
+    ' 引き数    : sStr 文字列
+    '
+    ' 機能説明  : Shift-JISで対象文字列のﾊﾞｲﾄ数を取得します
+    '
+    ' 備考      : 
+    Public Shared Function gfiLenB(ByVal sStr As String) As Integer
+        Try
+
+            'Shift(-JIS変換後のﾊﾞｲﾄ数取得)
+            Return System.Text.Encoding.GetEncoding(932).GetByteCount(sStr)
+
+        Catch ex As Exception
+
+            Throw ex
+
+        End Try
+
+    End Function
+
+    '☆☆☆ 2019/02/06 Mod Start Muroyama 
+    ''' <summary>
+    ''' 通関ﾌﾗｸﾞ更新要求ﾛｸﾞ登録
+    ''' </summary>
+    ''' <param name="VslCode"></param>
+    ''' <param name="VoyCtrl"></param>
+    ''' <param name="CntnrNo"></param>
+    ''' <returns></returns>
+    Public Shared Function RegistcCstmFlgUpdtLog(ByVal VslCode As String, ByVal VoyCtrl As String, ByVal CntnrNo As String) As Boolean
+
+        Dim sbSQL As New StringBuilder
+        ' ☆☆☆ 2019/02/07 Ins.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+        Dim CstmFlgUpdtLogKey As String
+        ' ☆☆☆ 2019/02/07 Ins.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+        Try
+
+            ' ☆☆☆ 2019/02/07 Ins.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+            ' キーテーブルをチェックする
+            CstmFlgUpdtLogKey = gfMakeKeyCstmFlgUpdtLog(VslCode.Trim, VoyCtrl.Trim, CntnrNo.Trim)
+            If c_CstmFlgUpdtLogTbl.Contains(CstmFlgUpdtLogKey) Then
+                ' 既に登録済みの場合はスキップする
+                Return True
+            End If
+            c_CstmFlgUpdtLogTbl.Add(CstmFlgUpdtLogKey, "")
+            ' ☆☆☆ 2019/02/07 Ins.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+
+            ' SQL
+            With sbSQL
+                .Length = 0
+                ' ☆☆☆ 2019/02/08 Mod.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+                ' .Append("Insert Into cCstmFlgUpdtLog (InsertTime,VslCode,VoyCtrl,CntnrNo,UpdtTime,UpdtPgCd,UpdtTmnl,UpdtUsrId) Values (")
+                ' ☆☆☆
+                .Append("Insert Into cCstmFlgUpdtLog (InsertTime,VslCode,VoyCtrl,CntnrNo,UpdtTime,UpdtPgCd,UpdtTmnl,UpdtUsrId,CmpFlg) Values (")
+                ' ☆☆☆ 2019/02/08 Mod.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+                .Append("  GETDATE() ")
+                .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(VslCode))).Append("' ")
+                .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(VoyCtrl))).Append("' ")
+                If Trim(CntnrNo) = "" Then
+                    .Append(" ,' ' ")
+                Else
+                    .Append(" ,'").Append(fgReplaceSingleQuote(fgNullToStr(CntnrNo))).Append("' ")
+                End If
+                .Append(" ,GETDATE() ")
+                .Append(" ,'").Append(c_PgID).Append("' ")
+                .Append(" ,'").Append(MachineName).Append("' ")
+                .Append(" ,'").Append(C_UPDTUSERID).Append("' ")
+                ' ☆☆☆ 2019/02/08 Ins.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+                .Append(" ,' ' ")
+                ' ☆☆☆ 2019/02/08 Ins.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+                .Append(" ) ")
+            End With
+
+            Return fgExecSQLTrans(sbSQL.ToString)
+
+        Catch ex As Exception
+            fgRoleBackTrans(c_ConctSV.YPCS)
+            Return False
+        End Try
+
+    End Function
+    '☆☆☆ 2019/02/06 Mod End   Muroyama 
+
+    ' ☆☆☆ 2019/02/07 Ins.Start Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+    ''' <summary>
+    ''' 通関フラグ更新要求ログのキー生成
+    ''' </summary>
+    ''' <param name="VslCode"></param>
+    ''' <param name="VoyCtrl"></param>
+    ''' <param name="CntnrNo"></param>
+    ''' <returns></returns>
+    Public Shared Function gfMakeKeyCstmFlgUpdtLog(ByVal VslCode As String, ByVal VoyCtrl As String, ByVal CntnrNo As String) As String
+        gfMakeKeyCstmFlgUpdtLog = ""
+        Try
+
+            gfMakeKeyCstmFlgUpdtLog = Trim(VslCode).PadRight(5) & Trim(VoyCtrl).PadRight(12) & Trim(CntnrNo).PadRight(12)
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+    End Function
+    ' ☆☆☆ 2019/02/07 Ins.End   Y.Moriwake 通関フラグ更新要求ログの登録処理を追加
+
+    ' @(f)
+    '
+    ' 機能      : シングルクオート(')を含んだ文字列をSQL命令用に編集する
+    '             (Insert, Update 文を自分で組み立てる場合)
+    '
+    ' 返り値    : [ True = 正常 / False = エラー ]
+    '
+    ' 引き数    : ARG1 - 入力文字列
+    '             ARG2 - 編集後の文字列
+    '
+    ' 機能説明  :　ただしすでに編集済の場合は何もしない
+    ' 　　　　  :　2005/06/01変更:編集済かどうかのチェックはコメントアウトしました。
+    '
+    ' 備考      :
+    '
+    Public Shared Function gfConvSingleQuoteNoTrim(ByVal sInText As String) As String
+
+        Try
+
+            Const STR_QUOTE As String = "'"
+
+            Dim sText As String
+            Dim sOutText As String
+            Dim i As Integer
+            Dim j As Integer
+            Dim iPointer As Integer
+
+            sText = sInText
+
+            iPointer = 1
+            Do
+                '---シングルクオートの位置を求める---
+                i = InStr(iPointer, sText, STR_QUOTE)
+                If i = 0 Then
+                    If iPointer = 1 Then
+                        sOutText = sInText
+                    End If
+                Else
+                    j = Len(sText) - i
+                    '---シングルクオートを一つ追加-----------
+                    sText = Mid$(sText, 1, i) & STR_QUOTE & Mid$(sText, i + 1, j)
+                    iPointer = i + 2
+                End If
+            Loop Until (i = 0)
+            sOutText = sText
+
+            Return sOutText
+
+        Catch ex As Exception
+            Throw ex
+        End Try
+
+    End Function
+
+End Class

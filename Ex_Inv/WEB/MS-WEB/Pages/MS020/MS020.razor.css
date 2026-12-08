@@ -1,0 +1,105 @@
+﻿/* 検索エリア */
+.search-card {
+    margin: 2px;
+}
+
+.search-card-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-grp,
+.total-number-of-containers-grp {
+    display: flex;
+}
+
+.search-items {
+    display: flex;
+    margin: 4px;
+}
+
+.total-number-of-containers-items {
+    display: flex;
+    margin: 2px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.vessel-cd-label,
+.booking-no-label {
+    width: 85px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label,
+.g-ttl-label,
+.unarrived-label {
+    width: 55px;
+}
+
+.voyage-no-label,
+.etd-label,
+.empty20-label,
+.empty40-label,
+.empty-ttl-label {
+    width: 45px;
+    text-align: center;
+}
+
+.select-item {
+    width: 250px;
+    margin-right: 10px;
+}
+
+.vessel-cd-name-jpn,
+.voyage-no,
+.etd-item,
+.booking-no {
+    width: 250px;
+}
+
+.container-item {
+    width: 70px;
+    text-align: right;
+}
+
+.search-btn-area {
+    margin-top: auto;
+}
+
+.search-btn,
+.detail-btn {
+    min-width: 150px;
+    min-height: 38px;
+}
+
+/* 船社リスト、Bookingリスト,コンテナリスト */
+.shipping-list-card,
+.booking-list-card,
+.container-list-card {
+    margin: 2px;
+    overflow: hidden;
+}
+
+/* 未着コンテナリスト */
+.unarrived-container-card {
+    margin: 4px;
+}
+
+.unarrived-container-list {
+    height: 350px;
+    white-space: nowrap;
+}
+
+.close-btn-area {
+    margin: 2px;
+    text-align: right;
+}
+
+.close-btn {
+    min-width: 150px;
+}

@@ -1,0 +1,262 @@
+﻿@page "/192"
+@using MS_WEB.Shared.DefaultValues;
+
+@if (HidePdf())
+{
+    <h1 class="display-title">CONTAINER - 管理者変更画面</h1>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS192_CarryOutDate" class="msw-sz-4">搬出日</label>
+                    <input id="MS192_CarryOutDateFrom" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_carryOutFromDate" />
+                    <label class="arrow-mark-label">～</label>
+                    <input id="MS192_CarryOutDateTo" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_carryOutToDate" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS192_ContainerNo" class="msw-sz-4">コンテナNo.</label>
+                    <input id="MS192_ContainerNo" class="form-control msw-sz-7" type="text" maxlength="14" @bind="@_containerNo" style="background-color: @_inputContainerNoBackColor" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS192_Status" class="msw-sz-4">ステータス</label>
+                    <select id="MS192_Status" class="form-select msw-combo msw-sz-7" style="background-color: @_inputStatusBackColor" @onchange="StatusSelectBox_OnChange">
+                        <option value="">指定なし</option>
+                        @foreach (var status in _statusList)
+                        {
+                            <option style=@($"background-color: {DefaultColor.BackColor};") value="@status">@status</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS192_ShippingCd" class="msw-sz-4">船社</label>
+                    <select id="MS192_ShippingCd" class="form-select msw-combo msw-sz-7"
+                            style="@(string.IsNullOrWhiteSpace(_shippingCd) ? $"background-color : {_inputShippingCdBackColor}": _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd))"
+                            @onchange="ShippingLineSelectBox_OnChange">
+                        <option value="">指定なし</option>
+                        @foreach (var _msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(_msmShippingLine.ShippingCd))
+                            {
+                                <option value="@_msmShippingLine.ShippingCd" style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;">@_msmShippingLine.ShippingCd : @_msmShippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                    <input id="MS192_ShippingCdName" class="form-control msw-sz-7" inert style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="14" @bind="_shippingNmEng" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">POD</label>
+                    <input list="MS192_POD" class="pod-input-item" type="text" @bind="_pod" />
+                    <datalist id="MS192_POD">
+                        @foreach (var msmPort in _msmPorts)
+                        {
+                            <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                        }
+                    </datalist>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS192_NextTerminalCd" class="msw-sz-4 label-name">行先</label>
+                    <select id="MS192_NextTerminalCd" class="form-select msw-combo msw-sz-7" @bind="@_nextTerminalCd">
+                        <option value="">指定なし</option>
+                        @foreach (var terminal in _msmTerminals)
+                        {
+                            <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-area msw-area-actbtn">
+                    <button id="MS192_BtnSearch" class="btn btn-primary msw-actbtn" @onclick="SearchButton_OnClickAsync">
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                        検索
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS192_BtnOutput" class="btn btn-primary msw-actbtn msw-output" @onclick="OutputButton_OnClickAsync">出力</button>
+    </div>
+
+    <div class="msw-area card">
+        <div class="card-header">コンテナリスト</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item msw-margin">
+                    <div class="msw-area msw-area-actbtn">
+                        <button id="MS192_BtnChange_Delivery_Date" class="btn btn-primary msw-actbtn" @onclick="InputDeliveryDateButton_OnClickAsync">引渡日変更</button>
+                        <button id="MS192_BtnBulk-Change_Delivery_Date" class="btn btn-primary msw-actbtn" @onclick="InputBulkDeliveryDateButton_OnClickAsync">引渡日一括変更</button>
+                        <button id="MS192_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync">保存</button>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="table-area">
+                    <MudDataGrid Items="_containerList" @bind-SelectedItems="_selectedContainerList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <SelectColumn />
+                            <PropertyColumn Property="container => container.RowNumber" Title="No." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                            <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ConsigneeNm" Title="CONSIGNEE" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.PermitTariffNm" Title="輸入許可税関" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.PermissionDsListDate" Title="許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.PermissionDsListNo" Title="許可番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ReExportPeriodFrom" Title="再輸出期間From" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ReExportPeriodTo" Title="再輸出期間To" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.WorkEndDate" Title="搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.DeliveryDate" Title="引渡日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.IsSoc" Title="SOC" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.Pod" Title="揚港" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.NotificationNo" Title="通知番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.OutputDate" Title="出力日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+                <div class="msw-grp-item">
+                </div>
+            </div>
+        </div>
+    </div>
+}
+@if (ShowPdf())
+{
+    <MS192Print ContainerList="@_selectedContainerList" AdminChangeRequest="@_adminChangeRequest" HideConsignee="@_adminChangeRequest.MemoFlg" @bind-DisplayPage="@_pdfDisplayPage" OnClose="ClosePdf"></MS192Print>
+}
+
+<ModalComponent @bind-IsDisplayed="_showInputDeliveryDateModal" Size="ModalSize.Medium">
+    <Header>
+        <div class="message-header">
+            引渡日入力画面
+        </div>
+    </Header>
+    <Body>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS192_DeliveryDate" class="msw-sz-4">引渡日</label>
+                        <input class="to-date-item select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_deliveryDate" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer-contents">
+            <div class="msw-area msw-area-actbtn">
+                <button id="MS192_BtnOutput" class="btn btn-primary msw-actbtn" @onclick="@OkButton_OnClickAsync">OK</button>
+                <button id="MS192_BtnOutput" class="btn btn-secondary msw-actbtn" @onclick="@CancelButton_OnClickAsync">キャンセル</button>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showOutputModal" Size="ModalSize.Large" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            管理者変更申請リスト出力画面
+        </div>
+    </Header>
+    <Body>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="card-title">変更前の管理者</div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item msw-padding">
+                        <label for="MS192_Address" class="msw-sz-4m">住所</label>
+                        <input id="MS192_Address" class="form-control msw-sz-7" @bind="_adminChangeRequest.Address" type="text" maxlength="200" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item msw-padding">
+                        <label for="MS192_Name" class="msw-sz-4m">氏名又は名称</label>
+                        <input id="MS192_Name" class="form-control msw-sz-7" @bind="_adminChangeRequest.Name" type="text" maxlength="50" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item msw-padding">
+                        <label for="MS192_NotificationNo" class="msw-sz-4m">通知番号</label>
+                        <input id="MS192_NotificationNo" class="form-control msw-sz-7" @bind="_adminChangeRequest.NotificationNo" type="text" maxlength="11" />
+                    </div>
+                </div>
+                <div class="msw-grp vertical-align-checkbox">
+                    <div class="msw-grp-item msw-padding">
+                        <label for="MS192_Consignee" class="msw-sz-4m">CONSIGNEE出力</label>
+                    </div>
+                    <div class="checkbox-inline-div">
+                        <input id="MS192_Memo_Flg" type="checkbox" @bind="_adminChangeRequest.MemoFlg" />
+                        <label for="MS192_Detail_InnerFlg" class="msw-sz-4m">出力しない</label>
+                    </div>
+                </div>
+                <div class="msw-grp vertical-align-radiobtn">
+                    <div class="msw-grp-item msw-padding">
+                        <label for="MS192_OutputForm" class="msw-sz-4m">出力形式</label>
+                    </div>
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center;" @bind-Value="_outPutForm">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="Excel" Value="0" />
+                            <RadzenRadioButtonListItem Text="Pdf" Value="1" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="modal-footer-contents msw-output">
+                <div class="msw-area msw-area-actbtn">
+                    <button id="MS192_BtnOutput" class="btn btn-primary msw-actbtn" @onclick="ExportButton_OnClickAsync">出力</button>
+                </div>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseDialog">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDialog">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
