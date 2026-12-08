@@ -1,0 +1,126 @@
+﻿@page "/184Container"
+
+<h1 class="display-title">REPORT - アクティビティ管理画面(コンテナ)</h1>
+<div class="container-display-mode">
+    <div class="search-area card">
+        <div class="card-body">
+            <div class="search-grp">
+                <label class="from-date-label">期間</label>
+                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_searchSettings?.FromDate?.ToString("yyyy-MM-dd")" @onchange="FromDate_OnChangeAsync" style="color:@_fromDateTextColor;" />
+                <label class="mark-label">～</label>
+                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_searchSettings?.ToDate?.ToString("yyyy-MM-dd")" @onchange="ToDate_OnChangeAsync" style="color:@_toDateTextColor;" />
+                <label class="cy-label">CY</label>
+                <select class="form-select cy-select-item" @bind="_searchSettings.Cy">
+                    <option value="@string.Empty">指定なし</option>
+                    @foreach (var terminal in _terminals)
+                    {
+                        <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                    }
+                </select>
+                <label class="status-label">ステータス</label>
+                <input class="form-select status-select-item" type="text" readonly @bind="_selectedInventoryStatusCodes" @onclick="ShowSelectInventoryStatusModalButton_OnClick" />
+                <label class="shipping-label">船社</label>
+                <input class="form-select shipping-select-item" type="text" readonly @bind="_selectedShippingCodes" @onclick="ShowSelectShippingLineModalButton_OnClick" />
+                <label class="container-no-label">コンテナNo.</label>
+                <input class="form-control container-no-text-field" type="text" @bind="_searchSettings.Container" />
+                <label class="filter-label">抽出条件</label>
+                <select class="form-select filter-select-item" @bind="@_searchSettings.FilterCode">
+                    @foreach (var filter in FilterEnum.Filters)
+                    {
+                        <option value="@filter.Code">@filter.DisplayName</option>
+                    }
+                </select>
+            </div>
+            <div class="btn-area">
+                <button class="btn btn-primary search-btn" @onclick="SearchButton_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+                <button class="btn btn-primary update-btn" @onclick="UpdateButton_OnClickAsync">ダメージランク変更</button>
+                <button class="btn btn-primary excel-export-btn" @onclick="ExcelExportButton_OnClickAsync">Excel出力</button>
+                <button class="btn btn-primary csv-export-btn" @onclick="CsvExportButton_OnClickAsync">CSV出力</button>
+                <button class="btn btn-primary detention-export-btn" @onclick="DetentionExportButton_OnClickAsync">ディテンション出力</button>
+                <button class="btn btn-primary send-btn" @onclick="SendButton_OnClickAsync">COARRI送信</button>
+            </div>
+        </div>
+    </div>
+    <div class="list-area card">
+        <div class="container-list card-body">
+            <MudDataGrid Items="_workingcontainers" @bind-SelectedItems="_selectedContainers" Height="595px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true">
+                <ToolBarContent>
+                    <MudText>@_currentSelectedContainerCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="container => container.InventoryStatusTo" CellStyleFunc="InventoryStatusCellStyleFunc" Title="ステータス" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.WorkEndDate" Format="yyyy/MM/dd hh:mm" Title="作業実績日時" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ContainerSize" Title="SZ" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.ContainerType" Title="TP" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.FreightformCode" Title="F/E" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.VesselCode" Title="本船" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.CallSign" Title="CALLSIGN" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ImpVoyageNo" Title="輸入VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.ExpVoyageNo" Title="輸出VOY" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.Eta" Format="yyyy/MM/dd" Title="ETA" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.YardBlockId" Title="CY" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.OperatorCode" Title="港運業者" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.ShippingCode" Title="船社" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="container => container.BlNo" Title="B/L No." CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="container => container.BookingNo" Title="Booking No." CellStyle="@ListStyle.Cell.TextCenter" />
+                    @if (_showDateColumn)
+                    {
+                        <PropertyColumn Property="container => container.WorkEndDateDs" Format="yyyy/MM/dd" Title="DATE_DS" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.DaysInCy" Title="CY日数" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.WorkEndDateGo" Format="yyyy/MM/dd" Title="DATE_GO" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ReturnPlaceCode" Title="返却先" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ReceiptPlaceCode" Title="搬入CY" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.WorkEndDateGi" Format="yyyy/MM/dd" Title="DATE_GI" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.DaysOfDetention" Title="DT日数" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.WorkEndDateLd" Format="yyyy/MM/dd" Title="DATE_LD" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDatePi" Format="yyyy/MM/dd" Title="DATE_PI" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDatePo" Format="yyyy/MM/dd" Title="DATE_PO" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.RankCode" Title="ランク" CellStyle="@ListStyle.Cell.TextCenter" />
+                    }
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ChangeDamageRankModal @bind-ShowsChangeDamageRankModal="_showsChangeDamageRankModal"
+                       User="_user" SelectedContainers="_selectedContainers.ToList()" SaveDamageRankModalChanged="@ShowsChangeDamageRankModalChanged" />
+
+<ModalComponent @bind-IsDisplayed="_showsSendedMessageModal" OnClose="CloseSendedMessageModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">送信しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSendedMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<MultiSelectInventoryStatusModal User="_user" @bind-ShowsSelectModal="_showsSelectInventoryStatusModal" CurrentSelectedInventoryStatusList="_searchSettings.InventoryStatuses" OnClose="ChangeSelectedInventoryStatusList"></MultiSelectInventoryStatusModal>
+
+<MultiSelectShippingLineModal User="_user" @bind-ShowsSelectModal="_showsSelectShippingLineModal" CurrentSelectedShippingLineList="_searchSettings.ShippingLines" OnClose="ChangeSelectedShippingLineList"></MultiSelectShippingLineModal>

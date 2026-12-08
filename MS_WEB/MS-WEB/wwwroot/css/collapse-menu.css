@@ -1,0 +1,9 @@
+﻿@media print {
+    header {
+        display: none !important;
+    }
+
+    .mud-main-content {
+        padding: 0 !important;
+    }
+}

@@ -1,0 +1,9 @@
+﻿.select-column, .select-all-column {
+    width: 86px;
+    text-align: center;
+}
+
+.select-state-checkbox {
+    margin-left: 27px;
+    transform: scale(1.4);
+}

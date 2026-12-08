@@ -1,0 +1,90 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-block;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: bolder;
+    font-size: 14px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.rdo-lbl {
+    margin-top: 15px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.radio-inline-div {
+    display: inline-block;
+    vertical-align: central;
+}
+
+.table-heading {
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    background-color: #f5f5f5;
+}
+

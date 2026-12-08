@@ -1,0 +1,27 @@
+﻿<div class="berth-bits">
+
+    <div class="berth-bit-numbers">
+        <div class="berth-bit-number-label">Bit</div>
+        <div class="berth-bit-number-contents" style="@($"width:{_totalBerthLength}px;")">
+            @foreach (var bit in Bits)
+            {
+                <div class="bit-distance" style="@($"width:{bit.DistanceFromPreviousBit}px;")">
+                    <span class="bit-number" style="@CalculateBitNumberPosition(bit)">@bit.BitNo</span>
+                </div>
+            }
+        </div>
+    </div>
+
+    <dit class="berth-bit-intervals">
+        <div class="berth-bit-interval-label">Interval</div>
+        <div class="berth-bit-interval-contents" style="@($"width:{_totalBerthLength}px;")">
+            @foreach (var bit in Bits)
+            {
+                <div class="bit-distance-value" style="@($"width:{bit.DistanceFromPreviousBit}px;")">
+                    <span>@bit.DistanceFromPreviousBit</span>
+                </div>
+            }
+        </div>
+    </dit>
+
+</div>

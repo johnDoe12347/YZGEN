@@ -1,0 +1,12 @@
+﻿<HeadContent>
+    <link href="css/print-frame.css" rel="stylesheet" />
+</HeadContent>
+
+<div class="print-review">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment ChildContent { get; set; }
+}

@@ -1,0 +1,553 @@
+﻿@page "/GT004"
+
+<div class="msw-gate">
+    <div class="msw-area msw-area-menubtn">
+        <button id="GT004_BtnShowContainerDamageRegistScreen" class="btn btn-primary msw-menubtn" @onclick="ShowContainerDamageRegisterScreenButton_OnClickAsync">コンテナダメージ登録</button>
+    </div>
+
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <RadzenRadioButtonList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Change=@((args) => NewOrReprint_OnChangeAsync(args))>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="新規" Value="0" />
+                            <RadzenRadioButtonListItem Text="再印刷" Value="1" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="GT004_ContainerNoSearch" class="msw-sz-4">コンテナ番号</label>
+                    <input id="GT004_ContainerNoSearch" @ref="@_focusContainerNo" class="form-control msw-sz-7" type="text" maxlength="14" style="background-color:@_inputContainerNoBackColor" @bind="_inputContainerNo" />
+                    <button id="GT004_BtnClearContainer" class="btn btn-primary" @onclick="ClearContainerButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                    <button id="GT004_BtnInquireContainer" class="btn btn-primary msw-actbtn" @onclick="InquireContainerButton_OnClickAsync">照会</button>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="GT004_PlacardNoSearch" class="msw-sz-5">プラカード番号</label>
+                    <input id="GT004_PlacardNoSearch" class="form-control msw-sz-7" type="text" maxlength="4" style="background-color:@_inputPlacardNoBackColor" @bind="_inputPlacardNo" />
+                    <button id="GT004_BtnClearPlacard" class="btn btn-primary" @onclick="ClearPlacardButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                    <button id="GT004_BtnInquirePlacard" class="btn btn-primary msw-actbtn" @onclick="InquirePlacardButton_OnClickAsync">照会</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_OperatorCd" class="msw-sz-44">港運</label>
+                        <input id="GT004_OperatorCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.OperatorCd" />
+                        <input id="GT004_OperatorNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.OperatorNmJpn" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_Eta" class="msw-sz-3">ETA</label>
+                        <input id="GT004_Eta" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.Eta" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_ShippingCd" class="msw-sz-44">船社</label>
+                        <input id="GT004_ShippingCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.ShippingCd" />
+                        <input id="GT004_ShippingNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.ShippingNmJpn" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_Por" class="msw-sz-3">荷受地</label>
+                        <input id="GT004_Por" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.Pot" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_Pol" class="msw-sz-3">積港</label>
+                        <input id="GT004_Pol" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.Pol" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_VesselCd" class="msw-sz-44">本船</label>
+                        <input id="GT004_VesselCd" class="form-control msw-sz-4" type="text" maxlength="10" readonly @bind="@_fgGateOutConfirmContainer.VesselCd" />
+                        <input id="GT004_VesselNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.VesselNmJpn" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_Pod" class="msw-sz-3">揚港</label>
+                        <input id="GT004_Pod" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.Pod" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_FinalDestinationCd" class="msw-sz-3">最終仕向地</label>
+                        <input id="GT004_FinalDestinationCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.FinalDestinationCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_ConsigneeNm" class="msw-sz-44">SHIPPER/CONSIGNEE</label>
+                        <input id="GT004_ConsigneeNm" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.ConsigneeNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_BlNo" class="msw-sz-44">BL番号</label>
+                        <input id="GT004_BlNo" class="form-control msw-sz-444m" type="text" readonly @bind="@_fgGateOutConfirmContainer.BLNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_BookingNo" class="msw-sz-44">BOOKING番号</label>
+                        <input id="GT004_BookingNo" class="form-control msw-sz-444m" type="text" readonly @bind="@_fgGateOutConfirmContainer.BookingNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_Destination" class="msw-sz-44">搬出先</label>
+                        <input id="GT004_Destination" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.FinalDestinationCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_CommodityNmJpn" class="msw-sz-44">品名</label>
+                        <input id="GT004_CommodityNmJpn" class="form-control msw-sz-444m" type="text" maxlength="100" readonly @bind="@_fgGateOutConfirmContainer.CommodityNmJpn" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_PackageCd" class="msw-sz-4">荷姿</label>
+                        <input id="GT004_PackageCd" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="@_fgGateOutConfirmContainer.PackageCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_FreightformCd" class="msw-sz-44">実/空</label>
+                        <input id="GT004_FreightformCd" class="form-control msw-sz-4" type="text" maxlength="3" readonly @bind="@_fgGateOutConfirmContainer.FreightformCd" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_ContainerSize" class="msw-sz-4">サイズ</label>
+                        <input id="GT004_ContainerSize" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="@_fgGateOutConfirmContainer.ContainerSize" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_ContainerType" class="msw-sz-4">タイプ</label>
+                        <input id="GT004_ContainerType" class="form-control msw-sz-4" type="text" maxlength="4" readonly @bind="@_fgGateOutConfirmContainer.ContainerType" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_ContainerHeight" class="msw-sz-4">高さ</label>
+                        <input id="GT004_ContainerHeight" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="@_fgGateOutConfirmContainer.ContainerHeight" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_GrossWeight" class="msw-sz-44">G/W(KG)</label>
+                        <input id="GT004_GrossWeight" class="form-control msw-sz-4 msw-right" type="text" maxlength="10" readonly @bind="@_fgGateOutConfirmContainer.GrossWeight" />
+                    </div>
+                </div>
+                <div class="msw-grp vertical-align-radiobtn">
+                    <div class="msw-grp-item">
+                        <label for="GT004_SetReeferTemp" class="msw-sz-44">REF温度</label>
+                        <input id="GT004_SetReeferTemp" class="form-control msw-sz-4 msw-right" type="text" maxlength="2" readonly @bind="@_fgGateOutConfirmContainer.SetReeferTemp" />
+                    </div>
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="℃" Value="0" Disabled />
+                            <RadzenRadioButtonListItem Text="F" Value="1" Disabled />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_AmountOfVentilation" class="msw-sz-44">ベンチレータ</label>
+                        <input id="GT004_AmountOfVentilation" class="form-control msw-sz-4" type="text" maxlength="1" readonly @bind="@_fgGateOutConfirmContainer.AmountOfVentilation" />
+                        <select id="GT004_AmountOfVentilation" class="form-select msw-combo msw-sz-4" @bind="@_fgGateOutConfirmContainer.VentilatorOpeningDiv" disabled>
+                            <option value="%">@("%")</option>
+                            <option value="CMH">@("CMH")</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-multi-columns msw-multi-columns-margin">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_ReceptionDt" class="msw-sz-5">引取受付時間</label>
+                        <input id="GT004_ReceptionDt" class="form-control msw-sz-5" type="text" maxlength="11" readonly @bind="@_fgGateOutConfirmContainer.ReceptionDt" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_VoyageNo" class="msw-sz-5">VOY</label>
+                        <input id="GT004_VoyageNo" class="form-control msw-sz-5" type="text" maxlength="11" readonly @bind="@_fgGateOutConfirmContainer.VoyageNo" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_RoutesCd" class="msw-sz-2">LINE</label>
+                        <input id="GT004_RoutesCd" class="form-control msw-sz-5" type="text" maxlength="5" readonly @bind="@_fgGateOutConfirmContainer.RoutesCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_ReturnPreplace" class="msw-sz-5">返却予定場所</label>
+                        <input id="GT004_ReturnPreplace" class="form-control msw-sz-9" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.ReturnPreplace" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS137_DangerImdg" class="msw-sz-5">IMDG</label>
+                        <select id="MS137_DangerImdg1" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerImdg1 != null ? _fgGateOutConfirmContainer.DangerImdg1 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerImdg2" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerImdg2 != null ? _fgGateOutConfirmContainer.DangerImdg2 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerImdg3" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerImdg3 != null ? _fgGateOutConfirmContainer.DangerImdg3 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerImdg4" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerImdg4 != null ? _fgGateOutConfirmContainer.DangerImdg4 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerImdg5" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerImdg5 != null ? _fgGateOutConfirmContainer.DangerImdg5 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS137_DangerUn" class="msw-sz-5">UN</label>
+                        <select id="MS137_DangerUn1" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerUn1 != null ? _fgGateOutConfirmContainer.DangerUn1 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerUn2" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerUn2 != null ? _fgGateOutConfirmContainer.DangerUn2 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerUn3" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerUn3 != null ? _fgGateOutConfirmContainer.DangerUn3 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerUn4" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerUn4 != null ? _fgGateOutConfirmContainer.DangerUn4 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS137_DangerUn5" class="form-select msw-combo msw-sz-4" disabled>
+                            <option hidden>@(_fgGateOutConfirmContainer.DangerUn5 != null ? _fgGateOutConfirmContainer.DangerUn5 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_LdCy" class="msw-sz-5">搬入CY</label>
+                        <input id="GT004_LdCy" class="form-control msw-sz-9" type="text" maxlength="50" readonly @bind="@_fgGateOutConfirmContainer.LdCy" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item vertical-align-checkbox">
+                        <RadzenCheckBox Value=1 Name="_fgEmptyVanContainer.AsDryFlg" Disabled />
+                        <RadzenLabel Text=" AS DRY" Component="_fgEmptyVanContainer.AsDryFlg" Style="width: 80px;" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <RadzenCheckBox Value=1 Name="_fgEmptyVanContainer.Precool" Disabled />
+                        <RadzenLabel Text="プレクーリング" Component="_fgEmptyVanContainer.Precool" Style="width: 150px;" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_Remarks" class="msw-sz-5">REMARKS</label>
+                        <textarea id="GT004_Remarks" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="@_fgGateOutConfirmContainer.Remarks"></textarea>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_RemarksAdd" class="msw-sz-5">REMARKS(追加情報)</label>
+                        <textarea id="GT004_RemarksAdd" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="@_fgGateOutConfirmContainer.RemarksAdd"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-multi-columns msw-card-width">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_ContainerNo" class="msw-sz-4">コンテナ番号</label>
+                        <input id="GT004_ContainerNo" class="form-control msw-sz-9" type="text" maxlength="14" readonly @bind="@_fgGateOutConfirmContainer.ContainerNo" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_RankCd" class="msw-sz-4">ランク</label>
+                        <input id="GT004_RankCd" class="form-control msw-sz-4" type="text" readonly @bind="@_fgGateOutConfirmContainer.RankCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_DamageCleanDiv" class="msw-sz-4">クリーニング</label>
+                        <input id="GT004_DamageCleanDiv" class="form-control msw-sz-4 msw-center" type="text" readonly @bind="@_fgGateOutConfirmContainer.DamageCleanDiv" />
+                    </div>
+                    <div class="msw-grp-item damage-info-list">
+                        <MudDataGrid Items="_fgImportContainerDamageList" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                            <Columns>
+                                <PropertyColumn Property="container => container.DamagePointDtlCd" Title="ダメージ場所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageSplitCd" Title="コンテナ分割コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamagePartsCd" Title="ダメージ部品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageContentsCd" Title="ダメージ内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="container => container.DamageRemark" Title="Remark" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                <PropertyColumn Property="container => container.DamageRepairName" Title="仮修理区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                <PropertyColumn Property="container => container.DamageRepairCostName" Title="修理費用負担先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_GateRemark" class="msw-sz-4 gate-remark">REMARKS(ゲートアウト)</label>
+                        <input id="GT004_GateRemark" class="form-control msw-sz-9" type="text" maxlength="80" style="background-color:@_gateRemarkBackColor" @bind="@_fgGateOutConfirmContainer.GateRemark" disabled="@_hidesNewButton" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_Destination" class="msw-sz-4">搬出先</label>
+                        <input id="GT004_Destination" class="form-control msw-sz-9" type="text" maxlength="50" @bind="@_fgGateOutConfirmContainer.FinalDestinationCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_Seal" class="msw-sz-4">SEAL</label>
+                        <input id="GT004_Seal1" class="form-control msw-sz-6" style="background-color:@_seal1BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Seal1" disabled="@_hidesNewButton" />
+                        <input id="GT004_Seal2" class="form-control msw-sz-6" style="background-color:@_seal2BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Seal2" disabled="@_hidesNewButton" />
+                        <input id="GT004_Seal3" class="form-control msw-sz-6" style="background-color:@_seal3BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Seal3" disabled="@_hidesNewButton" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_Reseal" class="msw-sz-4">RESEAL</label>
+                        <input id="GT004_Seal1" class="form-control msw-sz-6" style="background-color:@_reseal1BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Reseal1" disabled="@_hidesNewButton" />
+                        <input id="GT004_Seal2" class="form-control msw-sz-6" style="background-color:@_reseal2BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Reseal2" disabled="@_hidesNewButton" />
+                        <input id="GT004_Seal3" class="form-control msw-sz-6" style="background-color:@_reseal3BackColor" type="text" maxlength="15" @bind="@_fgGateOutConfirmContainer.Reseal3" disabled="@_hidesNewButton" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_OverTop" class="msw-sz-4">O/H(cm)</label>
+                        <input id="GT004_OverTop" class="form-control msw-sz-4 msw-right" style="background-color:@_overTopBackColor" type="text" maxlength="5" @bind="@_fgGateOutConfirmContainer.OverTop" disabled="@_hidesNewButton" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_UserNm" class="msw-sz-4 margin-left-user-nm">担当者</label>
+                        <input id="GT004_UserNm" class="form-control msw-sz-6" style="background-color:@_inputUserNameBackColor" type="text" maxlength="30" @bind="@_fgGateOutConfirmContainer.UserNm" disabled="@_hidesNewButton" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_OverWideLeft" class="msw-sz-4">O/W(L,R) (cm)</label>
+                        <input id="GT004_OverWideLeft" class="form-control msw-sz-4 msw-right" style="background-color:@_overWideLeftBackColor" type="text" maxlength="5" @bind="@_fgGateOutConfirmContainer.OverWideLeft" disabled="@_hidesNewButton" />
+                        <input id="GT004_OverWideRight" class="form-control msw-sz-4 msw-right" style="background-color:@_overWideRightBackColor" type="text" maxlength="5" @bind="@_fgGateOutConfirmContainer.OverWideRight" disabled="@_hidesNewButton" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_PlacardNo" class="msw-sz-4 margin-left-placard-no">プラカード</label>
+                        <input id="GT004_PlacardNo" class="form-control msw-sz-6" type="text" @bind="@_fgGateOutConfirmContainer.PlacardNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT004_OverLengthFront" class="msw-sz-4">O/L(F,R) (cm)</label>
+                        <input id="GT004_OverLengthFront" class="form-control msw-sz-4 msw-right" style="background-color:@_overLengthFrontBackColor" type="text" maxlength="5" @bind="@_fgGateOutConfirmContainer.OverLengthFront" disabled="@_hidesNewButton" />
+                        <input id="GT004_OverLengthAfter" class="form-control msw-sz-4 msw-right" style="background-color:@_overLengthAfterBackColor" type="text" maxlength="5" @bind="@_fgGateOutConfirmContainer.OverLengthAfter" disabled="@_hidesNewButton" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT004_Address" class="msw-sz-4 margin-left-address">アドレス</label>
+                        <input id="GT004_Address" class="form-control msw-sz-6" type="text" @bind="@_fgGateOutConfirmContainer.Address" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="msw-area msw-area-actbtn">
+        <button id="GT004_BtnDelete" class="btn btn-primary msw-actbtn" @onclick="ChangeContainerButton_OnClickAsync" hidden="@_hidesNewButton">引取実績削除</button>
+        <button id="GT004_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync" hidden="@_hidesNewButton">保存</button>
+        <button id="GT004_BtnReprint" class="btn btn-primary msw-actbtn" @onclick="ReprintEirButton_OnClickAsync" hidden="@_hidesReprintButton">EIR再印刷</button>
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <h4>引取実績削除</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="ms137-emptyvan-detail">
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT004_Detail_ContainerNo" class="msw-sz-5">コンテナ番号</label>
+                            <input id="GT004_Detail_ContainerNo" class="form-control msw-sz-8" type="text" readonly maxlength="14" value="@_fgChangedContainer.ContainerNo" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT004_Detail_PlacardNo" class="msw-sz-5">プラカード番号</label>
+                            <input id="GT004_Detail_PlacardNo" class="form-control msw-sz-8" type="text" readonly maxlength="4" value="@_fgChangedContainer.PlacardNo" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT004_Detail_UserNm" class="msw-sz-5">担当者</label>
+                            <input id="GT004_Detail_UserNm" class="form-control msw-sz-8" type="text" readonly maxlength="30" value="@_fgChangedContainer.UserNm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="card-heading">戻し場所指定</div>
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT004_Detail_LocationTo" class="msw-sz-5">Y.LOC</label>
+                            <input id="GT004_Detail_LocationTo" class="form-control msw-sz-8" type="text" maxlength="12" @bind="@_fgChangedContainer.LocationTo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <label for="GT004_Detail_NumberOfPlacard" id="GT004_Detail_NumberOfPlacardLbl" class="msw-sz-5">プラカード印刷</label>
+            <RadzenRadioButtonList TValue="int" @bind-Value=@_noOfplacardPrint Style="display: flex; justify-content: center; height: 38px; margin-right:170px;">
+                <Items>
+                    <RadzenRadioButtonListItem Text="0枚" Value="0" />
+                    <RadzenRadioButtonListItem Text="1枚" Value="1" />
+                </Items>
+            </RadzenRadioButtonList>
+            <button id="GT004_Detail_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveChangedContainerAsync">保存</button>
+            <button id="GT004_Detail_BtnClear" class="btn btn-secondary msw-actbtn" @onclick="CloseModalButton_OnClickAsync">クリア</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDamageRegistModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナダメージ登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS032 RequestContainerInfoId="@Convert.ToInt32(_fgGateOutConfirmContainer.ContainerInfoId)"></MS032>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>@_errorTitle</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_isNotError)
+        {
+            <div class="message-footer">
+                <button @ref="@_focusYesContinueButton" class="btn btn-primary yes-btn" @onclick="YesContinueButton_OnClickAsync">YES</button>
+                <button class="btn btn-secondary" @onclick="CloseContinueModalButton_OnClickAsync">NO</button>
+            </div>
+        }
+        else
+        {
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        }
+    </Footer>
+</ModalComponent>

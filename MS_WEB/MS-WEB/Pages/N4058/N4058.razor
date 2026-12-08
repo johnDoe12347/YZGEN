@@ -1,0 +1,482 @@
+﻿<div class="msw-area">
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp msw-combo msw-js-bt">
+                <div class="msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_BLNo" class="msw-sz-3 ">Ｂ／Ｌ番号＊</label>
+                        <input id="N4058_BLNo" tabindex="1" value="@_n4058ViewModel.BlNo" maxlength="35" class="form-control msw-sz-6m" style="background-color:@_blNoBackColor" type="text" readonly />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_CorrectionReasonCode" class="ms-16 msw-sz-2mm">訂正理由＊</label>
+                        <select id="N4058_CorrectionReasonCode" tabindex="2" value="@_n4058ViewModel.Rsn" disabled="@_isDisableItem" class="form-select msw-sz-2m"
+                                style="background-color:@_correctionReasonCodeBackColor" @onchange="SelectCorrectionReasonCode_OnChange">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_n4058ViewModel.Rsn) ? "選択してください" : _n4058ViewModel.Rsn)</option>
+                            <option value="S1">S1</option>
+                            <option value="S2">S2</option>
+                            <option value="S3">S3</option>
+                            <option value="S4">S4</option>
+                            <option value="S5">S5</option>
+                            <option value="S6">S6</option>
+                        </select>
+                        <label for="N4058_CorrectionReasonCode" disabled="@_isDisableItem" class="msw-sz-6 ms-2">@_correctionReason</label>
+                    </div>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_SentDateTime" class="msw-sz-2m">送信日時</label>
+                    <input id="N4058_SentDateTime" value="@_exportDateTime" maxlength="19" class="form-control msw-sz-5" type="text" readonly />
+                </div>
+            </div>
+            <div class="msw-grp msw-combo">
+                <div class="msw-grp-item">
+                    <label for="N4058_IcoltPermissionNo" class="msw-sz-4mm">保税運送承認番号</label>
+                    <input id="N4058_IcoltPermissionNo" tabindex="3" maxlength="30" disabled="@_isDisableItem" @bind="@_n4058ViewModel.IcoltPermissionNo" class="form-control msw-sz-6s" type="text" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_CallSign" class="msw-sz-2m msw-ml-1mmm">船舶</label>
+                    <input id="N4058_CallSign" tabindex="6" maxlength="9" @bind="@_n4058ViewModel.CallSign" disabled="@_isDisableItem" class="form-control msw-sz-4mm" type="text" />
+                    <span class="icon-size">-</span>
+                    <input id="N4058_VesselNmEng" tabindex="7" maxlength="35" @bind="@_n4058ViewModel.VesselNmEng" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_DateOfArrival" class="msw-sz-2m ms-16">入港日＊</label>
+                    <input id="N4058_DateOfArrival" tabindex="8" min="1900-01-01" max="2999-12-31" value="@_n4058ViewModel?.Eta?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem" class="form-control msw-sz-4mm" style="color:@_dateOfArrivalTextColor;background-color:@_dateOfArrivalBackColor" type="date" @onchange="EtaDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp msw-combo">
+                <div class="msw-grp-item">
+                    <label for="N4058_DeliveryDate" class="msw-sz-4mm">搬入日時</label>
+                    <input id="N4058_DeliveryDate" tabindex="4" min="1900-01-01" max="2999-12-31" value="@_n4058ViewModel?.Dtm?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem" class="form-control msw-sz-4mm" style="color:@_dtmTextColor;" type="date" @onchange="DtmDate_OnChangeAsync" />
+                    <label class="icon-size">-</label>
+                    <input id="N4058_DeliveryTime" tabindex="5" value="@_n4058ViewModel.Tim.ToString("HH:mm")" disabled="@_isDisableItem" class="form-control msw-sz-4m" style="color:@_timTextColor;" type="time" @onchange="TimTime_OnChangeAsync" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_VesselUnloadingPortCd" class="msw-sz-2m msw-ml-1mmmm">船卸港</label>
+                    <input id="N4058_VesselUnloadingPortCd" tabindex="9" maxlength="5" @bind="@_n4058ViewModel.Dpr" disabled="@_isDisableItem"
+                           style="background-color:@_vesselUnloadingPortCodeBackColor" class="form-control msw-sz-3mm" type="text" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_ShippingPortCd" class="msw-sz-2m ms-8">船積港</label>
+                    <input id="N4058_ShippingPortCd" tabindex="10" maxlength="5" @bind="@_n4058ViewModel.Pol" disabled="@_isDisableItem" class="form-control msw-sz-3mm" type="text" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4058_FinalDestinationCode" class="msw-sz-3 ms-3">最終仕向地</label>
+                    <input id="N4058_FinalDestinationCode" tabindex="11" @bind="@_n4058ViewModel.FinalDestinationCd" disabled="@_isDisableItem" maxlength="5" class="form-control msw-sz-3mm" type="text" />
+                    <span class="icon-size">-</span>
+                    <input id="N4058_FinalDestinationName" tabindex="12" @bind="@_n4058ViewModel.FinalDestinationNm" disabled="@_isDisableItem" maxlength="20" class="form-control msw-sz-6" type="text" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-combo">
+        <div class="card msw-col">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperCode" class="msw-sz-3">荷送人</label>
+                        <input id="N4058_ShipperCode" @bind="@_n4058ViewModel.Shs" disabled="@_isDisableItem" maxlength="17" class="form-control msw-sz-5mm" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperName" class="msw-sz-3">名称</label>
+                        <textarea id="N4058_ShipperName" @bind="@_n4058ViewModel.ShipperNm" disabled="@_isDisableItem" maxlength="175" style="background-color:@_shipperNmBackColor" class="form-control msw-sz-9" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperAddress" class="msw-sz-3">住所</label>
+                        <textarea id="N4058_ShipperAddress" @bind="@_n4058ViewModel.ShipperAddr" disabled="@_isDisableItem" maxlength="175" class="form-control msw-sz-9" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="msw-sz-1m">住所</label>
+                        <label for="N4058_ShipperAddressStreet1" class="msw-sz-1m msw-ml-1s">St.1</label>
+                        <input id="N4058_ShipperAddressStreet1" @bind="@_n4058ViewModel.Sh1" disabled="@_isDisableItem" maxlength="70" class="form-control msw-sz-9" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperAddressStreet2" class="msw-sz-1m msw-ml-1mm">St.2</label>
+                        <input id="N4058_ShipperAddressStreet2" @bind="@_n4058ViewModel.Sh2" disabled="@_isDisableItem" maxlength="35" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperPostCode" class="ms-7 msw-sz-2m">Postcode</label>
+                        <input id="N4058_ShipperPostCode" @bind="@_n4058ViewModel.Shp" maxlength="9" disabled="@_isDisableItem" class="form-control msw-sz-4mmm" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperCountry" class="ms-3 msw-sz-2m">Country</label>
+                        <input id="N4058_ShipperCountry" @bind="@_n4058ViewModel.Shc" maxlength="2" disabled="@_isDisableItem" class="form-control msw-sz-2" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperCity" class="msw-sz-1m msw-ml-1mm">City</label>
+                        <input id="N4058_ShipperCity" @bind="@_n4058ViewModel.Sh3" maxlength="35" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperPhoneNumber" class="ms-7 msw-sz-2m">電話番号</label>
+                        <input id="N4058_ShipperPhoneNumber" @bind="@_n4058ViewModel.Sht" style="background-color:@_shipperPhNoBackColor" maxlength="14" disabled="@_isDisableItem" class="form-control msw-sz-4mmm" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ShipperCountrySub" class="msw-sz-3">Country-sub</label>
+                        <input id="N4058_ShipperCountrySub" @bind="@_n4058ViewModel.Sh4" maxlength="35" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card msw-col">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeCode" class="msw-sz-3">荷受人</label>
+                        <input id="N4058_ConsigneeCode" @bind="@_n4058ViewModel.Cns" maxlength="17" disabled="@_isDisableItem" class="form-control msw-sz-5mm" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeName" class="msw-sz-3">名称</label>
+                        <textarea id="N4058_ConsigneeName" @bind="@_n4058ViewModel.ConsigneeNm" disabled="@_isDisableItem" maxlength="175" style="background-color:@_consigneeNmBackColor" class="form-control msw-sz-9" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeAddress" class="msw-sz-3">住所</label>
+                        <textarea id="N4058_ConsigneeAddress" @bind="@_n4058ViewModel.ConsigneeAddr" disabled="@_isDisableItem" maxlength="105" class="form-control msw-sz-9" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeAddress1" class="msw-sz-1m">住所</label>
+                        <label for="N4058_ConsigneeStreet1" class="msw-sz-1m msw-ml-1s">St.1</label>
+                        <input id="N4058_ConsigneeStreet1" @bind="@_n4058ViewModel.Cn1" maxlength="70" disabled="@_isDisableItem" class="form-control msw-sz-9" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeStreet2" class="msw-sz-1m msw-ml-1mm">St.2</label>
+                        <input id="N4058_ConsigneeStreet2" @bind="@_n4058ViewModel.Cn2" maxlength="35" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneePostCode" class="ms-7 msw-sz-2m">Postcode</label>
+                        <input id="N4058_ConsigneePostCode" @bind="@_n4058ViewModel.Cnp" maxlength="9" disabled="@_isDisableItem" class="form-control msw-sz-4mmm" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeCountry" class="ms-3 msw-sz-2m">Country</label>
+                        <input id="N4058_ConsigneeCountry" @bind="@_n4058ViewModel.Cnc" maxlength="2" disabled="@_isDisableItem" class="form-control msw-sz-2" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneeCity" class="msw-sz-1m msw-ml-1mm">City</label>
+                        <input id="N4058_ConsigneeCity" @bind="@_n4058ViewModel.Cn3" maxlength="35" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_ConsigneePhoneNumber" class="ms-7 msw-sz-2m">電話番号</label>
+                        <input id="N4058_ConsigneePhoneNumber" @bind="@_n4058ViewModel.Ctl" maxlength="14" style="background-color:@_consigneePhNoBackColor" disabled="@_isDisableItem" class="form-control msw-sz-4mmm" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_CountrySub" class="msw-sz-3">Country-sub</label>
+                        <input id="N4058_CountrySub" @bind="@_n4058ViewModel.Cn4" maxlength="35" disabled="@_isDisableItem" class="form-control msw-sz-6m" type="text" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body msw-combo">
+            <div class="msw-col">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_CommodityNmEng" class="msw-sz-3">品名</label>
+                        <textarea id="N4058_CommodityNmEng" @bind="@_n4058ViewModel.CommodityNmEng" disabled="@_isDisableItem" maxlength="70" class="form-control msw-sz-9"
+                                  style="background-color:@_commodityNmEngBackColor" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_HsCd" class="msw-sz-3">品目番号</label>
+                        <input id="N4058_HsCd" @bind="@_n4058ViewModel.HsCd" maxlength="4" disabled="@_isDisableItem" class="form-control msw-sz-4m" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4058_MarkNo" class="msw-sz-3">記号番号</label>
+                        <textarea id="N4058_MarkNo" @bind="@_n4058ViewModel.MarkNo" style="background-color:@_markNoBackColor" disabled="@_isDisableItem" maxlength="140" class="form-control msw-sz-9" type="text" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-col">
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_Quantity" class="msw-sz-2">個数＊</label>
+                        <input id="N4058_Quantity" min="1" @bind="@_n4058ViewModel.Quantity" disabled="@_isDisableItem" class="form-control msw-sz-4m msw-right" type="number" style="background-color:@_quantityBackColor" />
+                        <label class="icon-size">-</label>
+                        <select id="N4058_PackageCd" @bind="@_n4058ViewModel.PackageCd" disabled="@_isDisableItem" style="background-color:@_packageCdBackColor" class="form-select msw-sz-3">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_n4058ViewModel.PackageCd) ? "選択してください" : _n4058ViewModel.PackageCd)</option>
+                            @foreach (var packageCd in _packageCdList)
+                            {
+                                <option value="@packageCd.CommonCd">@packageCd.CommonCd</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_GrossWeight" class="me-1 msw-sz-2 msw-tx-alr">重量＊</label>
+                        <input id="N4058_GrossWeight" @bind="@_n4058ViewModel.GrossWeight" disabled="@_isDisableItem" class="form-control msw-sz-4m msw-right" style="background-color:@_grossWeightBackColor" type="number" />
+                        <label class="icon-size">-</label>
+                        <select id="N4058_GrossWeightUnit" @bind="@_n4058ViewModel.GrossWeightUnit" disabled="@_isDisableItem" style="background-color:@_grossWeightUnitBackColor" class="form-select msw-sz-3">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_n4058ViewModel.GrossWeightUnit) ? "選択してください" : _n4058ViewModel.GrossWeightUnit)</option>
+                            <option value="KGM">KGM : キログラム</option>
+                            <option value="TNE">TNE : メトリックトン</option>
+                            <option value="LBR">LBR : ポンド</option>
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_CargoWeight" class="ms-2 msw-sz-2mms me-1 msw-tx-alr">ネット重量</label>
+                        <input id="N4058_CargoWeight" @bind="@_n4058ViewModel.CargoWeight" disabled="@_isDisableItem" style="background-color:@_cargoWeightBackColor" class="form-control msw-sz-4m msw-right" type="number" />
+                        <label class="icon-size">-</label>
+                        <select id="N4058_CargoWeightUnit" @bind="@_n4058ViewModel.CargoWeightUnit" style="background-color:@_cargoWeightUnitBackColor" class="form-select msw-sz-3" disabled="@_isDisableItem">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_n4058ViewModel.CargoWeightUnit) ? "選択してください" : _n4058ViewModel.CargoWeightUnit)</option>
+                            <option value="KGM">KGM : キログラム</option>
+                            <option value="TNE">TNE : メトリックトン</option>
+                            <option value="LBR">LBR : ポンド</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_Measurement" class="msw-sz-2">容積</label>
+                        <input id="N4058_Measurement" @bind="@_n4058ViewModel.Measurement" style="background-color:@_measurementBackColor" class="form-control msw-sz-4m msw-right" type="number" />
+                        <label class="icon-size">-</label>
+                        <select id="N4058_MeasurementUnit" @bind="@_n4058ViewModel.MeasurementUnit" style="background-color:@_measurementUnitBackColor" class="form-select msw-sz-3" disabled="@_isDisableItem">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_n4058ViewModel.MeasurementUnit) ? "選択してください" : _n4058ViewModel.MeasurementUnit)</option>
+                            <option value="MTQ">MTQ : 立方メートル</option>
+                            <option value="FTQ">FTQ : 立方フート</option>
+                            <option value="BFT">BFT : フートボードメジュアー（木材）</option>
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_TempDsFlg" class="ms-3 msw-sz-2mm">仮陸揚識別</label>
+                        <select id="N4058_TempDsFlg" class="form-select msw-sz-2m" @bind="@_n4058ViewModel.TempDsFlg" disabled="@_isDisableItem">
+                            <option value="28">28</option>
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_TemporaryLandingCode" class="ms-3 msw-sz-2mm">仮陸揚事由</label>
+                        <select id="N4058_TemporaryLandingCode" @bind="@_n4058ViewModel.Krs" class="form-select msw-sz-3" disabled>
+                            <option value=""></option>
+                            <option value="TRT">TRT ： 他の外国貿易船（機）への積換え（運送有り）</option>
+                            <option value="TRS">TRS ： 他の外国貿易船（機）への積換え（運送無し）</option>
+                            <option value="POS">POS ： 同一本船での荷繰り</option>
+                            <option value="REV">REV ： コンテナ詰め替え</option>
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_TemporaryLandingPeriod" class="ms-3 msw-sz-2mm">仮陸揚期間</label>
+                        <input id="N4058_TemporaryLandingPeriod" @bind="@_n4058ViewModel.Krd" maxlength="2" class="form-control msw-sz-2" type="number" readonly />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="N4058_PlaceOfOrigin" class="ms-3 me-1 msw-sz-2 msw-tx-alr">原産地</label>
+                        <input id="N4058_PlaceOfOrigin" @bind="@_n4058ViewModel.Org" disabled="@_isDisableItem" maxlength="2" class="form-control msw-sz-2" type="text" />
+                    </div>
+                </div>
+                <div class="msw-grp msw-combo">
+                    <div class="msw-grp-item">
+                        <label for="N4058_Article" class="msw-sz-2">記事</label>
+                        <textarea id="N4058_Article" disabled="@_isDisableItem" @bind="@_n4058ViewModel.Article" maxlength="140" class="form-control msw-sz-9m" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp msw-show-hide-btn-area">
+        <div class="msw-grp-item">
+            <button id="N2027_BtnShowHide" class="btn btn-primary msw-show-hide-actbtn" @onclick="ShowHideButton_OnClickAsync">
+                @_isDisplayName
+            </button>
+        </div>
+    </div>
+
+    @if (!_isShow)
+    {
+        <div class="card msw-ov-fl">
+            @if (_n4058ViewModel.ContainerInformationList.Count > 0)
+            {
+                SetInitSrno();
+                for (int index = 0; index < _pageSize / 2; index++)
+                {
+                    <div class="flex-container">
+                        @foreach (var containerInfo in _n4058ViewModel.ContainerInformationList.Skip((index * 2) + (_currentPgNo - 1) * 10).Take(2))
+                        {
+                            <div class="card-body msw-col">
+                                <div class="msw-grp">
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_ContainerNo" class="msw-sz-1m">@_lblsrno</label>
+                                        <label for="N4058_ContainerNo" class="msw-sz-4">コンテナ番号</label>
+                                        <input id="N4058_ContainerNo" value="@containerInfo.ContainerNo" maxlength="12" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                </div>
+                                <div class="msw-grp msw-ml-1 msw-combo">
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo" class="msw-sz-3">シール番号</label>
+                                        <label for="N4058_SealNo1" class="msw-sz-1 msw-tx-alr">1</label>
+                                        <input id="N4058_SealNo1" value="@containerInfo.Seal1" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo2" class="msw-sz-1 msw-tx-alr">2</label>
+                                        <input id="N4058_SealNo2" value="@containerInfo.Seal2" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo3" class="msw-sz-1 msw-tx-alr">3</label>
+                                        <input id="N4058_SealNo3" value="@containerInfo.Seal3" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                </div>
+                                <div class="msw-grp msw-ml-1ms msw-combo">
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo4" class="msw-sz-1 msw-tx-alr">4</label>
+                                        <input id="N4058_SealNo4" value="@containerInfo.Seal4" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo5" class="msw-sz-1 msw-tx-alr">5</label>
+                                        <input id="N4058_SealNo5" value="@containerInfo.Seal5" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_SealNo6" class="msw-sz-1 msw-tx-alr">6</label>
+                                        <input id="N4058_SealNo6" value="@containerInfo.Seal6" maxlength="15" class="form-control msw-sz-5" type="text" readonly />
+                                    </div>
+                                </div>
+                                <div class="msw-grp msw-ml-1mm msw-combo">
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_ContainerSize" class="msw-sz-3  msw-tx-alr">サイズ</label>
+                                        <input id="N4058_ContainerSize" value="@containerInfo.NaccsContainerSizeCd" maxlength="2" class="form-control msw-sz-2" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_ContainerType" class="msw-sz-2 msw-tx-alr">タイプ</label>
+                                        <input id="N4058_ContainerType" value="@containerInfo.NaccsContainerTypeCd" maxlength="2" class="form-control msw-sz-2" type="text" readonly />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_DsServiceCd" class="msw-sz-2s msw-tx-alr">荷渡形態</label>
+                                        <select id="N4058_DsServiceCd" disabled="@_isDisableItem" @bind="@containerInfo.DsServiceCd" class="form-select msw-sz-2m">
+                                            <option value=""></option>
+                                            <option value="51">51 ： CY荷渡</option>
+                                            <option value="52">52 ： CFS荷渡</option>
+                                            <option value="53">53 ： DOOR荷渡</option>
+                                        </select>
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_ContainerOwnershipCd" class="msw-sz-2s msw-tx-alr">所有形態</label>
+                                        <select id="N4058_ContainerOwnershipCd" disabled="@_isDisableItem" @bind="@containerInfo.ContainerOwnershipCd" class="form-select msw-sz-2m">
+                                            <option value=""></option>
+                                            <option value="1">&nbsp;&nbsp;1 : Shipper supplied</option>
+                                            <option value="2">&nbsp;&nbsp;2 : Carrier supplied</option>
+                                            <option value="3">&nbsp;&nbsp;3 : Consolidator supplied</option>
+                                            <option value="4">&nbsp;&nbsp;4 : Deconsolidator supplied</option>
+                                            <option value="5">&nbsp;&nbsp;5 : Third party supplied</option>
+                                        </select>
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_VanningForm" class="msw-sz-2s msw-tx-alr">パン形態</label>
+                                        <select id="N4058_VanningForm" disabled="@_isDisableItem" @bind="@containerInfo.VanningForm" class="form-select msw-sz-2m">
+                                            <option value=""></option>
+                                            <option value="1">&nbsp;&nbsp;1 : Carrier loads</option>
+                                            <option value="4">&nbsp;&nbsp;4 : Shipper loads</option>
+                                            <option value="16">16 : Consignee loads</option>
+                                        </select>
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="N4058_ContainerApplicableTreatyCd" class="msw-sz-2s msw-tx-alr">条約識別</label>
+                                        <select id="N4058_ContainerApplicableTreatyCd" disabled="@_isDisableItem" @bind="@containerInfo.ContainerApplicableTreatyCd" class="form-select msw-sz-2m">
+                                            <option value=""></option>
+                                            <option value="1">&nbsp;&nbsp;1 ： コンテナ条約適用コンテナでコンテナ条約特例法第８条（国産コンテナ等の特例）に該当しない場合）</option>
+                                            <option value="2">&nbsp;&nbsp;2 ： コンテナ条約適用コンテナでコンテナ条約特例法第８条（国産コンテナ等の特例）に該当する場合）</option>
+                                            <option value="3">&nbsp;&nbsp;3 ： コンテナ条約適用外のコンテナの場合</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            _srno++;
+                        }
+                    </div>
+                }
+            }
+        </div>
+    }
+
+    <div class="modal-footer-contents mt-2">
+        <div class="pagination">
+
+            @if (!_isShow)
+            {
+                <button class="btn btn-primary w-auto mr-1 pag-btn-height @(!_showFirst? "disabled" :"")" @onclick="FirstBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipPrevious"></MudIcon>
+                </button>
+                <button class="btn btn-primary mr-1 previous-btn @(!_showPrevious? "disabled":"")" @onclick="PreviousBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowLeft" Style="font-size:30px;"></MudIcon>
+                </button>
+                <input type="number" class="form-control text-center pagination-input-item" @bind="@_currentPgNo" readonly>
+                <label class="fs-xl">/</label>
+                <input type="text" class="form-control text-center me-1 pagination-input-item" @bind="@_totalPgCnt" readonly />
+                <button class="btn btn-primary mr-1 next-btn @(!_showNext? "disabled" :"")" @onclick="NextBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowRight" Style="font-size:30px;"></MudIcon>
+                </button>
+                <button class="btn btn-primary pag-btn-height @(!_showLast? "disabled":"")" w-auto @onclick="LastBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipNext"></MudIcon>
+                </button>
+            }
+
+        </div>
+        <div class="msw-grp msw-combo">
+            <button class="btn btn-primary msw-sendbtn" disabled="@_isDisableItem" @onclick="SendButton_OnClickAsync">送信</button>
+            <button class="btn btn-secondary msw-closebtn" @onclick="CancelModalButton_OnClickAsync">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

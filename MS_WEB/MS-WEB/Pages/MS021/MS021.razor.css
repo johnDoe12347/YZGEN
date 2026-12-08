@@ -1,0 +1,144 @@
+﻿label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    margin-top: 10px;
+    display: inline-flex;
+    float: right;
+}
+
+.column-booking-no {
+    min-width: 300px;
+}
+
+.column-container-no {
+    min-width: 140px;
+}
+
+.column-van-number,
+.column-acl-number,
+.column-in-kind-weight,
+.column-van-weight,
+.column-acl-weight,
+.column-van-volume,
+.column-acl-volume {
+    min-width: 120px;
+}
+
+.column-is-ep-permit {
+    min-width: 60px;
+}
+
+.column-start-permitdt {
+    min-width: 150px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-block;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+    margin-bottom: 16px;
+    margin-left: 5px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-3 {
+    width: 80px;
+    text-align: center;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-4m {
+    width: 139px;
+}
+
+.msw-sz-5 {
+    width: 150px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.msw-sz-9 {
+    width: 400px;
+}
+
+.permission-list {
+    overflow: auto;
+}
+
+.header-title {
+    text-align: center;
+}
+
+.context-right {
+    text-align: right;
+}
+
+.context-center {
+    text-align: center;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.select-date-time {
+    height: 38px;
+    margin-left: 2px;
+    width: 250px;
+    border-radius: 3px;
+}

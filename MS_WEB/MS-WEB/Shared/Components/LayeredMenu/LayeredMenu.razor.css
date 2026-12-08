@@ -1,0 +1,44 @@
+﻿.layered-menu {
+    width: 120px;
+    color: whitesmoke;
+    position: relative;
+}
+
+    .layered-menu:hover {
+        background-color: #339736;
+    }
+
+    .layered-menu:not(:hover) .sub-menus {
+        display: none;
+    }
+
+.layered-menu-name, .sub-menu {
+    min-width: 120px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+}
+
+.layered-menu-name {
+    justify-content: center;
+}
+
+.sub-menus {
+    position: absolute;
+    width: max-content;
+    filter: drop-shadow(0px 0px 5px #808080);
+}
+
+    .sub-menus ::deep a {
+        text-decoration: none;
+        color: #404040;
+    }
+
+.sub-menu {
+    background-color: white;
+    padding: 1rem;
+}
+
+    .sub-menu:hover {
+        background-color: lightgray;
+    }

@@ -1,0 +1,171 @@
+﻿<div class="msw-grp">
+    <div class="booking-vessel-change-area">
+        <div class="msw-grp-item whole-vessel">
+            <label>
+                <input id="MS020_WholeVessel" type="radio" name="booking-vessel-change" checked="_isInitialCheck" value="@((int)SelectRange.All)" @onchange="RadioBtnClick">
+                本船一括
+            </label>
+        </div>
+        <div class="msw-grp-item shipping-line">
+            <label>
+                <input id="MS020_ShippingCd" type="radio" name="booking-vessel-change" value="@((int)SelectRange.SameShippingCode)" @onchange="RadioBtnClick">
+                船社指定
+            </label>
+            @if (_selectRange == SelectRange.SameShippingCode)
+            {
+                <select id="MS020_ShippingCd_SelVal" class="form-select shipping-cd-select-item" @bind="@_inputShippingCd">
+                    <option hidden>選択してください</option>
+                    @foreach (var item in _shippingCdList)
+                    {
+                        <option value="@item.ShippingCd">@item.ShippingCd</option>
+                    }
+                </select>
+            }
+            else
+            {
+                <input class="form-select shipping-cd-select-item" disabled />
+            }
+        </div>
+        <div class="msw-grp-item booking-setting">
+            <label>
+                <input id="MS020_BookingSetting" type="radio" name="booking-vessel-change" value="@((int)SelectRange.OneBooking)" @onchange="RadioBtnClick">
+                Booking指定
+            </label>
+            @if (_selectRange == SelectRange.OneBooking)
+            {
+                <select id="MS020_BookingNo_SelVal" class="form-select booking-no-setting" @onchange="BookingNoSelectBox_OnChange">
+                    <option hidden>@(!string.IsNullOrWhiteSpace(_bookingNo) ? _bookingNo : "選択してください")</option>
+                    @foreach (var item in _mstBookingList.OrderBy(m => m.BookingNo))
+                    {
+                        <option value="@item.BookingId">@item.BookingNo</option>
+                    }
+                </select>
+            }
+            else
+            {
+                <input class="form-select booking-no-setting" disabled />
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">変更前</div>
+        <div class="card body">
+            <div class="msw-grp-item">
+                <label for="MS020_OldVesselCd" class="vessel-cd-label">本船</label>
+                <select id="MS020_OldVesselCd_SelVal" class="form-select vessel-cd-select-item" disabled>
+                    <option>@_mstPortSchedule.VesselCd</option>
+                </select>
+                <input id="MS020_OldVesselNmJpn" class="form-control shipping-code-text" type="text" maxlength="35" @bind="@_msmVessel.VesselNmJpn" disabled />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS020_OldExpVoyage" class="exp-voyage-label">輸出VOY</label>
+                <input id="MS020_OldExpVoyage" class="form-control voy-code-text" type="text" maxlength="35" @bind="_mstPortSchedule.ExpVoyageNo" disabled />
+            </div>
+        </div>
+    </div>
+
+    <div class="card margin-top">
+        <div class="card-header">変更後</div>
+        <div class="card body">
+            <div class="msw-grp-item">
+                <label for="MS020_NewVesselCd" class="vessel-cd-label">本船</label>
+                <select id="MS020_NewVesselCd_SelVal" class="form-select vessel-cd-select-item" @onchange="VesselVoyageSelectBox_OnChange">
+                    <option hidden>選択してください</option>
+                    @foreach (var item in _mstPortScheduleList.DistinctBy(x => x.VesselCd))
+                    {
+                        <option style="@( _msmVesselList.GetSelectedVesselColor(item.VesselCd))" value="@item.VesselCd">@(item.VesselCd)</option>
+                    }
+                </select>
+                <input id="MS020_NewVesselNmJpn" class="form-control shipping-code-text" type="text" maxlength="35" @bind="_selectVessel.VesselNmJpn" readonly />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS020_NewExpVoyage" class="exp-voyage-label">輸出VOY</label>
+                <select id="MS020_NewExpVoyage_SelVal" class="form-select exp-voyage-select-item" @onchange="ExpVoyageSelectBox_OnChange">
+                    <option hidden>選択してください</option>
+                    @foreach (var item in _expVoyageList)
+                    {
+                        <option style="@( _msmVesselList.GetSelectedVesselColor(item.VesselCd))" value="@item.ExpVoyageNo">@(item.ExpVoyageNo)</option>
+                    }
+                </select>
+            </div>
+            <div class="msw-grp-item">
+                <input id="MS020_CreateNewBookingNoCheck" class="booking-check-box" type="checkbox" @bind="@_inputBookingCheck" disabled="@(_selectRange != SelectRange.OneBooking)" />
+                <label for="MS020_CreateNewBookingNoCheck">新規Booking番号作成</label>
+            </div>
+            <div class="msw-grp-item">
+                <label id="MS020_Booking" class="booking-label">Booking</label>
+                @if (_selectRange == SelectRange.OneBooking)
+                {
+                    <input id="MS020_OldBookingNo" class="form-control old-booking-no" type="text" @bind="@_bookingNo" maxlength="35" disabled />
+                }
+                else
+                {
+                    <input class="form-control old-booking-no" type="text" disabled />
+                }
+                <label class="arrow-mark-label">></label>
+                @if (_selectRange == SelectRange.OneBooking && _inputBookingCheck)
+                {
+                    <input id="MS020_NewBookingNo" class="form-control new-booking-no" type="text" @bind="@_inputBookingNo" maxlength="35" />
+                }
+                else
+                {
+                    <input class="form-control new-booking-no" type="text" disabled />
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS020_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+        <button id="MS020_BtnCancel" class="btn btn-secondary msw-actbtn" @onclick="@CancelModalButton_OnClickAsync">キャンセル</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSaveModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSaveModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

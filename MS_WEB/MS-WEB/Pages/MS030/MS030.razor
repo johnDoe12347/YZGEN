@@ -1,0 +1,816 @@
+﻿@page "/030/{RequestContainerInfoId:int?}"
+@using MS_WEB.Shared.DefaultValues;
+
+<!-- メニューバーから遷移してきた場合のみ、表示 --!>
+@if (RequestContainerInfoId == 0)
+{
+    <h1 class="display-title">CONTAINER - コンテナ情報画面(属性)</h1>
+}
+
+<div class="ms030">
+    <div class="msw-area msw-area-menubtn" hidden="@_hidesContainerMenuButton">
+        <button id="MS030_BtnShowContainerInfoHistScreen" class="btn btn-primary msw-menubtn" @onclick="@NavigateContainerInfoHistoryScreen_OnClickAsync">コンテナ情報（履歴）</button>
+        <button id="MS030_BtnShowContainerBasicInfoScreen" class="btn btn-primary msw-menubtn" @onclick="@NavigateContainerBasicInfoScreen_OnClickAsync">コンテナ基礎情報</button>
+        <button id="MS030_BtnShowContainerDamageRegistScreen" class="btn btn-primary msw-menubtn" @onclick="@NavigateContainerDamageUpdateScreen_OnClickAsync">コンテナダメージ登録</button>
+    </div>
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel1-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS030_ContainerNo" class="msw-sz-3">コンテナNo.</label>
+                    <input class="form-control ms030-txt-sz-ml msw-font-1" type="text" style="background-color:@_containerNoBackColor;" @bind=@RequestContainerNo @oninput="ContainerNo_OnInputAsync" />
+                </div>
+                <div class="msw-grp-item">
+                    <select id="MS030_ContainerSize" class="form-select msw-sz-3" @bind="_mstContainer.ContainerSize" TabIndex="-1">
+                            <option hidden>@(_mstContainer.ContainerSize != null ? _mstContainer.ContainerSize : "選択してください")</option>
+                            @foreach (var msmCommonContainerSize in _msmCommonContainerSizeList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmCommonContainerSize.CommonCd))
+                                {
+                                    <option value="@msmCommonContainerSize.CommonCd">@msmCommonContainerSize.CommonCd</option>
+                                }
+                            }
+                     </select>
+                     <select id="MS030_ContainerType" class="form-select msw-sz-3" @bind="_mstContainer.ContainerType" TabIndex="-1">
+                            <option hidden>@(_mstContainer.ContainerType != null ? _mstContainer.ContainerType : "選択してください")</option>
+                            @foreach (var msmCommonContainerType in _msmCommonContainerTypeList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmCommonContainerType.CommonCd))
+                                {
+                                    <option value="@msmCommonContainerType.CommonCd">@msmCommonContainerType.CommonCd</option>
+                                }
+                            }
+                     </select>
+                     <select id="MS030_ContainerHeight" class="form-select msw-sz-3" @bind="_mstContainer.ContainerHeight" TabIndex="-1">
+                            <option hidden>@(_mstContainer.ContainerHeight != null ? _mstContainer.ContainerHeight : "選択してください")</option>
+                            @foreach (var msmCommonContainerHeight in _msmCommonContainerHeightList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmCommonContainerHeight.CommonCd))
+                                {
+                                    <option value="@msmCommonContainerHeight.CommonCd">@msmCommonContainerHeight.CommonCd</option>
+                                }
+                            }
+                    </select>
+                </div>                
+                <div class="msw-grp-item">
+                    <label for="MS030_TareWeight" class="msw-sz-3">T/W</label>
+                    <input id="MS030_TareWeight" class="form-control ms030-txt-sz-sl msw-right" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_msmContainer.TareWeight" />
+                    <input id="MS030_MarukanFlg" type="checkbox" disabled checked="@(_editedContainer.MarukanFlg == 1 ? "checked" : null)" />
+                    <label for="MS030_MarukanFlg" class="msw-sz-4">マル関</label>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS030_YardLocation" class="msw-sz-4">ロケーション</label>
+                    <input id="MS030_YardLocation" class="form-control ms030-txt-sz-sl" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_editedContainer.YardLocation" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS030_VesselCd" class="msw-sz-3">本船</label>
+                    <input id="MS030_VesselCd" class="form-control msw-sz-4" disabled style="color: @_msmVessel.TextColor; background-color: @_msmVessel.BackColor;" type="text" value="@_msmVessel.VesselCd" />
+                    <input id="MS030_VesselNmJpn" class="form-control msw-sz-4" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_msmVessel.VesselNmJpn" />
+                    <input id="MS030_VoyageNo" class="form-control msw-sz-5" disabled style="color: @_mstPortSchedule.TextColorImp; background-color: @_mstPortSchedule.BackColorImp;" type="text" value="@_mstContainer.VoyageNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS030_InventoryStatus" class="msw-sz-3">ステータス</label>
+                    <input id="MS030_InventoryStatus_SelCnts" class="form-control msw-sz-5" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_inventoryStatusType />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS030_ShippingCd" class="msw-sz-3">船社</label>
+                    <input id="MS030_ShippingCd" class="form-control msw-sz-4" type="text" disabled style="color: @_msmShippingLine.TextColor; background-color: @_msmShippingLine.BackColor;" value="@_mstContainer.ShippingCd" />
+                    <input id="MS030_ShippingNmJpn" class="form-control msw-sz-45" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_mstContainer.ShippingNmJpn" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS030_OperatorNmJpn" class="msw-sz-3">港運業者</label>
+                    <input id="MS030_OperatorNmJpn" class="form-control msw-sz-8" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_mstContainer.OperatorNmJpn" />
+                </div>
+                <button class="btn btn-primary  msw-actbtn" @onclick="@SearchButton_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label class="msw-sz-3">F/E</label>
+                            <select class="form-select select-item msw-sz-4" @bind="_mstContainer.FreightformCd">
+                            <option hidden>選択してください</option>
+                                @foreach (var freightForm in FreightFormEnum.AllFreightForms)
+                                {
+                                        <option value="@freightForm.Code">@freightForm.DisplayName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item padding-top-2">
+                            <label for="MS030_GrossWeight" class="msw-sz-3">G/W</label>
+                            <input id="MS030_GrossWeight" class="form-control msw-sz-4 msw-right" style="background-color:@_editedContainer.GrossWeightBackgroundColor" type="text" maxlength="9" @bind="_mstContainer.GrossWeight" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item padding-top-2">
+                            <label for="MS030_RankCd" class="msw-sz-3">ランク</label>
+                            <select id="MS030_RankCd_SelVal" class="form-select select-item msw-sz-4"
+                            @bind=_mstContainer.RankCd>
+                            <option hidden>@(_mstContainer.RankCd != null ? _mstContainer.RankCd : "選択してください")</option>
+                                @foreach (var msmCommonRank in _msmCommonRankCdList)
+                                {
+                                        if (!string.IsNullOrWhiteSpace(msmCommonRank.CommonCd))
+                                        {
+                                                <option value="@msmCommonRank.CommonCd">@msmCommonRank.CommonCd</option>
+                                        }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item padding-top-2">
+                        <label for="MS030_ForwardingNo" class="msw-sz-3">回送番号</label>
+                        <input id="MS030_ForwardingNo" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_editedContainer.ForwardingNo" />
+                    </div>
+                </div>
+                </div>
+                <div class="col-md-2 card msw-area-1 panel-padding-top-20">
+                    <div class="msw-grp-item">
+                    <h6 class="label-top-panel msw-sz-2">特殊</h6>
+                        <div class="form-check">
+                            <input id="MS030_DangerFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_mstContainer.DangerFlg))" />
+                            <label for="MS030_DangerFlg" class="msw-sz-2">危険品</label>
+                        </div>
+                        <div class="form-check">
+                            <input id="MS030_RefFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_mstContainer.RefFlg))" />
+                            <label for="MS030_RefFlg" class="msw-sz-2">Reefer</label>
+                        </div>
+                        <div class="form-check">
+                            <input id="MS030_AsDryFlg" type="checkbox" @bind="IsAsDry" />
+                            <label for="MS030_AsDryFlg" class="msw-sz-2">As Dry</label>
+                        </div>
+                        <div class="form-check">
+                            <input id="MS030_InspectionFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_editedContainer.InspectionFlg))" />
+                            <label for="MS030_InspectionFlg" class="msw-sz-2">検査</label>
+                    </div>
+                </div>
+                </div>
+                <div class="msw-grp-item">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS030_Pod" class="msw-sz-3">SEAL</label>
+                            <input id="MS030_SEAL1" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal1BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal1" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal1"))"/>
+                            <input id="MS030_SEAL2" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal2BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal2" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal2"))" />
+                            <input id="MS030_SEAL3" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal3BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal3" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal3"))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS030_Pod" class="msw-sz-3"></label>
+                            <input id="MS030_SEAL4" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal4BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal4" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal4"))"/>
+                            <input id="MS030_SEAL5" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal5BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal5" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal5"))" />
+                            <input id="MS030_SEAL6" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Seal6BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Seal6" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Seal6"))" />
+                        </div>
+                    </div> 
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS030_Pod" class="msw-sz-3">RESEAL</label>
+                            <input id="MS030_RESEAL1" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal1BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal1" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal1"))" />
+                            <input id="MS030_RESEAL2" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal2BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal2" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal2"))" />
+                            <input id="MS030_RESEAL3" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal3BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal3" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal3"))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS030_Pod" class="msw-sz-3"></label>
+                            <input id="MS030_RESEAL4" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal4BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal4" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal4"))" />
+                            <input id="MS030_RESEAL5" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal5BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal5" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal5"))" />
+                            <input id="MS030_RESEAL6" class="form-control ms030-txt-sz-sl" style="background-color:@_editedContainer.Reseal6BackgroundColor" type="text" maxlength="15" @bind="_mstContainer.Reseal6" @oninput="@((e) => SealTextBox_OnChangeAsync(e, "Reseal6"))" />
+                        </div>
+                    </div>
+                 </div>
+                 </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_Eta" class="msw-sz-3">ETA</label>
+                        <input id="MS030_Eta" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_editedContainer.EtaDateStr" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_Etb" class="msw-sz-3">ETB</label>
+                        <input id="MS030_Etb" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_editedContainer.EtbDateStr" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_Etd" class="msw-sz-3">ETD</label>
+                        <input id="MS030_Etd" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_editedContainer.EtdDateStr" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ApplicationDate" class="msw-sz-3">申請日</label>
+                        <input id="MS030_ApplicationDate" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_editedContainer.ApplicationDateStr" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_FreetimeTo" class="msw-sz-3">FREETIME期限</label>
+                        <input id="MS030_FreetimeTo" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value=" @_editedContainer.FreetimeToDateStr" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="msw-sz-2">許可</label>
+                        <input id="MS030_IcPermitFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_editedContainer.IcPermitFlg))" />
+                        <label for="MS030_IcPermitFlg" class="msw-sz-1">I/C</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS030_OltPermitFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_editedContainer.OltPermitFlg))" />
+                        <label for="MS030_OltPermitFlg" class="msw-sz-1">OLT</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS030_DesignationVote" type="checkbox" disabled checked="@(IsCheckBoxChecked(_editedContainer.IcoltDiv))" />
+                        <label for="MS030_DesignationVote" class="msw-sz-2">指定票</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS030_DoPermitFlg" type="checkbox" disabled checked="@(IsCheckBoxChecked(_editedContainer.DoPermitFlg))" />
+                        <label for="MS030_DoPermitFlg" class="msw-sz-1">D/O</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_BlNo" class="msw-sz-3">B/L No.</label>
+                        <input id="MS030_BlNo" class="form-control ms030-txt-sz-ml" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" @bind=_mstBl.BlNo />
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS030_ManagementFlg" type="checkbox" checked="@(IsCheckBoxChecked(_mstContainer.ManagementFlg))" @onchange="CheckManagementFlg_OnChange" disabled />
+                        <label for="MS030_ManagementFlg" class="msw-sz-3">管理切れ</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ImpConsigneeNm" class="msw-sz-3">荷主</label>
+                        <input id="MS030_ImpConsigneeNm" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBl.ConsigneeNm />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ImpHsCd" class="msw-sz-3">品名</label>
+                        <input id="MS030_ImpHsCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBl.CommodityNmJpn />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ImpForwarderNm" class="msw-sz-3">海貨</label>
+                        <input id="MS030_ImpForwarderNm" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="50" @bind=_mstBl.ForwarderNm />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_Pol" class="msw-sz-3">POL</label>
+                        <input id="MS030_Pol" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBl.Pol />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_FinalDestinationCd" class="msw-sz-3">F.DEST</label>
+                        <input id="MS030_FinalDestinationCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBl.FinalDestinationCd />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ImpMovement" class="msw-sz-3">搬出先</label>
+                        <input id="MS030_ImpMovement" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstContainer.Movement />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ReturnPlaceCd" class="msw-sz-3">返却先</label>
+                        <input id="MS030_ReturnPlaceCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstContainer.ReturnPlaceCd />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_BookingNo" class="msw-sz-3">Booking No.</label>
+                        <input id="MS030_BookingNo" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.BookingNo />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpSpecialRemarksCd" class="msw-sz-3">貨物種類 (SRC)</label>
+                        <input id="MS030_ExpSpecialRemarksCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.SpecialRemarksCd />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpConsigneeNm" class="msw-sz-3">荷主</label>
+                        <input id="MS030_ExpConsigneeNm" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.ConsigneeNm />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpHsCd" class="msw-sz-3">品名</label>
+                        <input id="MS030_ExpHsCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="10" @bind=_mstBooking.CommodityNmJpn />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpForwarderNm" class="msw-sz-3">海貨</label>
+                        <input id="MS030_ExpForwarderNm" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.ForwarderNm />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_Pot" class="msw-sz-3">POT</label>
+                        <input id="MS030_Pot" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.Pot />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_Pod" class="msw-sz-3">POD</label>
+                        <input id="MS030_Pod" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstBooking.Pod />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpPickupPlaceCd" class="msw-sz-3">ピック場所</label>
+                        <input id="MS030_ExpPickupPlaceCd" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_pickupPlaceCd />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_ExpMovement" class="msw-sz-3">搬出先</label>
+                        <input id="MS030_ExpMovement" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstContainer.MovementPlaceCd />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_LdCy" class="msw-sz-3">搬入CY</label>
+                        <input id="MS030_LdCy" class="form-control ms030-txt-sz-ml" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind=_mstContainer.LdCy />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_SetReeferTemp" class="msw-sz-4">設定温度</label>
+                        <input id="MS030_SetReeferTemp" class="form-control msw-sz-4 msw-right" style="background-color:@_editedContainer.SetReeferTempBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.SetReeferTemp @oninput="@((e) => TempTextBox_OnChangeAsync(e, "SET"))" />
+                        <label class="msw-sz-1" />
+                    </div>
+                    <div class="msw-sz-5">
+                        <RadzenRadioButtonList @bind-Value=@_editedContainer.RadioSetReeferUnit TValue="int" Change=@((args) => CheckSetReeFerUnit_OnChange(args))>
+                            <Items>
+                                <RadzenRadioButtonListItem Text="℃" Value="1" />
+                                <RadzenRadioButtonListItem Text="F" Value="2" />
+                            </Items>
+                        </RadzenRadioButtonList>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_CurrentReeferTemp" class="msw-sz-4">現在温度</label>
+                        <input id="MS030_CurrentReeferTemp" class="form-control msw-sz-4 msw-right" style="background-color:@_editedContainer.CurrentReeferTempBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.CurrentReeferTemp @oninput="@((e) => TempTextBox_OnChangeAsync(e, "CURRENT"))" />
+                        <label class="msw-sz-1" />
+                    </div>
+                    <div class="msw-sz-5">
+                        <RadzenRadioButtonList @bind-Value=@_editedContainer.RadioCurReeferUnit TValue="int" Change=@((args) => CheckCurrentReeFerUnit_OnChange(args))>
+                            <Items>
+                                <RadzenRadioButtonListItem Text="℃" Value="1" />
+                                <RadzenRadioButtonListItem Text="F" Value="2" />
+                            </Items>
+                        </RadzenRadioButtonList>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_VentOpenRate" class="msw-sz-4">開度</label>
+                        <input id="MS030_VentOpenRate" class="form-control msw-sz-4 msw-right" type="number" min="0" max="100" style="background-color:@_editedContainer.VentOpenRateBackgroundColor" @bind=_mstContainer.VentOpenRate />
+                    </div>
+                    <div class="msw-sz-5">
+                        <label class="msw-sz-4 padding-top-10 padding-left-10">%</label>
+                    </div>
+                    <div class="msw-grp-item margin-left-54">
+                        <label for="MS030_AmountOfVentilation" class="msw-sz-4">換気量</label>
+                        <input id="MS030_AmountOfVentilation" class="form-control msw-sz-4 msw-right" type="number" min="0" max="9999" style="background-color:@_editedContainer.AmountOfVentilationBackgroundColor" maxlength="4" @bind=_mstContainer.AmountOfVentilation />
+                    </div>
+                    <div class="msw-sz-5">
+                        <label class="msw-sz-4 padding-top-10 padding-left-10">CMH</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_PtiDate" class="msw-sz-4">PTI</label>
+                        <input id="MS030_PtiDate" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_ptiDateTextColor" value="@_mstContainer?.PtiDate?.ToString("yyyy-MM-dd")" @onchange="PtiDate_OnChangeAsync" placeholder="yyyy/mm/dd" />
+                    </div>
+                    <div class="msw-grp-item  padding-top-10">
+                        <input id="MS030_Precool" type="checkbox" checked="@(IsCheckBoxChecked(_mstContainer.Precool))" disabled />
+                        <label for="MS030_Precool" class="msw-sz-4">プレクーリング</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_DangerImdg" class="msw-sz-4">IMDG</label>
+                        <select id="MS030_DangerImdg1" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG1"))">
+                            <option hidden>@(_mstContainer.DangerImdg1 != null ? _mstContainer.DangerImdg1 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg2" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG2"))">
+                            <option hidden>@(_mstContainer.DangerImdg2 != null ? _mstContainer.DangerImdg2 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg3" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG3"))">
+                            <option hidden>@(_mstContainer.DangerImdg3 != null ? _mstContainer.DangerImdg3 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg4" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG4"))">
+                            <option hidden>@(_mstContainer.DangerImdg4 != null ? _mstContainer.DangerImdg4 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg5" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG5"))">
+                            <option hidden>@(_mstContainer.DangerImdg5 != null ? _mstContainer.DangerImdg5 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_DangerImdg" class="msw-sz-4"></label>
+                        <select id="MS030_DangerImdg6" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG6"))">
+                            <option hidden>@(_mstContainer.DangerImdg6 != null ? _mstContainer.DangerImdg6 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg7" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG7"))">
+                            <option hidden>@(_mstContainer.DangerImdg7 != null ? _mstContainer.DangerImdg7 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                     <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg8" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG8"))">
+                            <option hidden>@(_mstContainer.DangerImdg8 != null ? _mstContainer.DangerImdg8 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg9" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG9"))">
+                            <option hidden>@(_mstContainer.DangerImdg9 != null ? _mstContainer.DangerImdg9 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerImdg10" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG10"))">
+                            <option hidden>@(_mstContainer.DangerImdg10 != null ? _mstContainer.DangerImdg10 : "選択してください")</option>
+                            @foreach (var msmImdg in _msmImdgList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                                {
+                                    <option>@msmImdg.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_DangerUn" class="msw-sz-4">UN</label>
+                        <select id="MS030_DangerUn1" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN1"))">
+                            <option hidden>@(_mstContainer.DangerUn1 != null ? _mstContainer.DangerUn1 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn2" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN2"))">
+                            <option hidden>@(_mstContainer.DangerUn2 != null ? _mstContainer.DangerUn2 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn3" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN3"))">
+                            <option hidden>@(_mstContainer.DangerUn3 != null ? _mstContainer.DangerUn3 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn4" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN4"))">
+                            <option hidden>@(_mstContainer.DangerUn4 != null ? _mstContainer.DangerUn4 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn5" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN5"))">
+                            <option hidden>@(_mstContainer.DangerUn5 != null ? _mstContainer.DangerUn5 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_DangerUn" class="msw-sz-4"></label>
+                        <select id="MS030_DangerUn6" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN6"))">
+                            <option hidden>@(_mstContainer.DangerUn6 != null ? _mstContainer.DangerUn6 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn7" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN7"))">
+                            <option hidden>@(_mstContainer.DangerUn7 != null ? _mstContainer.DangerUn7 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn8" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN8"))">
+                            <option hidden>@(_mstContainer.DangerUn8 != null ? _mstContainer.DangerUn8 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn9" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN9"))">
+                            <option hidden>@(_mstContainer.DangerUn9 != null ? _mstContainer.DangerUn9 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                        <select id="MS030_DangerUn10" class="form-select select-item msw-sz-4"
+                                @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN10"))">
+                            <option hidden>@(_mstContainer.DangerUn10 != null ? _mstContainer.DangerUn10 : "選択してください")</option>
+                            @foreach (var msmUn in _msmUnList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmUn.ImdgUnCd))
+                                {
+                                    <option>@msmUn.ImdgUnCd</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="msw-sz-4">オーバーサイズ</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_OverTop" class="msw-sz-3">O/H</label>
+                        <input id="MS030_OverTop" class="form-control ms030-txt-sz-ss msw-txt-dsp-block" style="background-color:@_editedContainer.OverTopBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.OverTop />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_OverWideLeft" class="msw-sz-3">O/W左</label>
+                        <input id="MS030_OverWideLeft" class="form-control ms030-txt-sz-ss msw-txt-dsp-block" style="background-color:@_editedContainer.OverWideLeftBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.OverWideLeft />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_OverWideRight" class="msw-sz-3">O/W右</label>
+                        <input id="MS030_OverWideRight" class="form-control ms030-txt-sz-ss msw-txt-dsp-block" style="background-color:@_editedContainer.OverWideRightBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.OverWideRight />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_OverLengthFront" class="msw-sz-3">O/L前</label>
+                        <input id="MS030_OverLengthFront" class="form-control ms030-txt-sz-ss msw-txt-dsp-block" style="background-color:@_editedContainer.OverLengthFrontBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.OverLengthFront />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS030_OverLengthAfter" class="msw-sz-3">O/L後</label>
+                        <input id="MS030_OverLengthAfter" class="form-control ms030-txt-sz-ss msw-txt-dsp-block" style="background-color:@_editedContainer.OverLengthAfterBackgroundColor" type="text" maxlength="5" @bind=_mstContainer.OverLengthAfter />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS030_Remarks" class="msw-sz-3">Remarks</label>
+                        <textarea id="MS030_Remarks" class="form-control msw-sz-7" maxlength="100" rows="2" @bind=_mstContainer.Remarks />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area panel-group panel panel-default">
+            <div class="panel-body">
+                <div class="msw-grp-gate">
+                    <div class="msw-grp-gate-item">
+                        <label for="MS030_FullGateOutPlanDate" class="msw-sz-4">実搬出完了</label>
+                        <input id="MS030_FullGateOutPlanDate" class="form-control ms030-txt-sz-sl" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_editedContainer.FullGateOutDate" />
+                    </div>
+                </div>
+                <div class="msw-grp-gate">
+                    <div class="msw-grp-gate-item">
+                        <label for="MS030_EmptyGateInPlanDate" class="msw-sz-4">空搬入完了</label>
+                        <input id="MS030_EmptyGateInPlanDate" class="form-control ms030-txt-sz-sl" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_editedContainer.EmptyGateInDate" />
+                    </div>
+                </div>
+                <div class="msw-grp-gate">
+                    <div class="msw-grp-gate-item">
+                        <label for="MS030_EmptyGateOutPlanDate" class="msw-sz-4">空搬出完了</label>
+                        <input id="MS030_EmptyGateOutPlanDate" class="form-control ms030-txt-sz-sl" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_editedContainer.EmptyGateOutDate" />
+                    </div>
+                </div>
+                <div class="msw-grp-gate">
+                    <div class="msw-grp-gate-item">
+                        <label for="MS030_FullGateInPlanDate" class="msw-sz-4">実搬入完了</label>
+                        <input id="MS030_FullGateInPlanDate" class="form-control ms030-txt-sz-sl" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_editedContainer.FullGateInDate" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS030_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_ShowsContainerHistoryUpdateModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナ情報（履歴）</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS031 RequestContainerNo="@_mstContainer.ContainerNo"></MS031>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerBasicInfoModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナ基礎情報</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS179 RequestContainerNo="@_mstContainer.ContainerNo"></MS179>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDamageUpdateModal" Size="ModalSize.Ex2Large" IsScrollable="false">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナダメージ登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS032 RequestContainerInfoId="@RequestContainerInfoId"></MS032>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

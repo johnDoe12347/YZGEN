@@ -1,0 +1,256 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+<div class="msw-area">
+    <div class="msw-grp msw-alignment">
+        <div class="msw-grp-item msw-pt-1">
+            <label>積コンテナ.船積区分/処理区分</label>
+        </div>
+        <div class="msw-grp-item">
+            <label for="N2027_SendDateTime" class="msw-sz-1m">送信日時</label>
+            <input type="text" id="N2027_SendDateTime" class="form-control msw-sz-4 msw-form-h1" value=@_exportDateTime readonly />
+        </div>
+    </div>
+    <div class="card msw-grp">
+        <div class="card-body msw-display-flex">
+            <div class="msw-column3">
+                <div class="msw-grp-item">
+                    <input type="radio" id="N2027_LoadingContainerListSubmissionAndLoadingProcess" checked="@(_n2027DataGridView.Lfd == PROCESS_ONE)" @onchange="@(async () => await ProcessRadioBtn_OnchangeAsync(PROCESS_ONE))" disabled>
+                    <label for="N2027_LoadingContainerListSubmissionAndLoadingProcess"> A : 積コンテナリスト提出/船積処理</label>
+                </div>
+                <div class="msw-sub-grp">
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingContainerInfoRegistrationAndSubmission" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_ONE)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_ONE))" disabled>
+                        <label for="N2027_LoadingContainerInfoRegistrationAndSubmission">未 : 積コンテナ情報登録・提出</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="msw-ml-1" for="N2027_LoadingContainerInfoRegistrationAndSubmission">+ 船積処理（併せ処理）</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingContainerInfoRegistrationAndFinishing" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_TWO)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_TWO))" disabled>
+                        <label for="N2027_LoadingContainerInfoRegistrationAndFinishing">E : 積コンテナ情報登録・提出</label>
+                        <div class="msw-grp-item">
+                            <label for="N2027_LoadingContainerInfoRegistrationAndFinishing" class="msw-ml-1">+ 船積登録・終了（併せ処理）</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-column2">
+                <div class="msw-grp-item">
+                    <input id="N2027_LoadingContainerListSubmissionProcess" type="radio" checked="@(_n2027DataGridView.Lfd == PROCESS_TWO)" @onchange="@(async () => await ProcessRadioBtn_OnchangeAsync(PROCESS_TWO))" disabled=@_isDisableItem>
+                    <label for="N2027_LoadingContainerListSubmissionProcess">B : 積コンテナリスト提出処理</label>
+                </div>
+                <div class="msw-sub-grp">
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingContainerInfoRegistration" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_THREE)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_THREE))" disabled=@_isDisableItem>
+                        <label for="N2027_LoadingContainerInfoRegistration" class="text-primary"> 9 : 積コンテナ情報登録</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_AddingLoadingContainerInfomation" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_FOUR)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_FOUR))" disabled>
+                        <label for="N2027_AddingLoadingContainerInfomation"> 2 : 積コンテナ情報追加</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_DeletingLoadingContainerInfomation" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_FIVE)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_FIVE))" disabled>
+                        <label for="N2027_DeletingLoadingContainerInfomation"> 3 : 積コンテナ情報削除</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingContainerInfoRegistrationAndSubmission" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_SIX)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_SIX))" disabled>
+                        <label for="N2027_LoadingContainerInfoRegistrationAndSubmission"> E : 積コンテナ情報登録・提出</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_SubmittingLoadingContainerInfo" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_SEVEN)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_SEVEN))" disabled=@_isDisableItem>
+                        <label for="N2027_SubmittingLoadingContainerInfo" class="text-primary"> E : 積コンテナ情報提出</label>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-column1">
+                <div class="msw-grp-item">
+                    <input type="radio" id="N2027_LoadingProcess" checked="@(_n2027DataGridView.Lfd == PROCESS_THREE)" @onclick="@(async () => await ProcessRadioBtn_OnchangeAsync(PROCESS_THREE))" disabled=@_isDisableItem>
+                    <label for="N2027_LoadingProcess"> C : 船積処理</label>
+                </div>
+                <div class="msw-sub-grp">
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingRegistration" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_EIGHT)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_EIGHT))" disabled>
+                        <label for="N2027_LoadingRegistration"> 未 : 船積登録</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingRegistrationAndFinished" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_NINE)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_NINE))" disabled=@_isDisableItem>
+                        <label for="N2027_LoadingRegistrationAndFinished" class="text-primary"> E : 船積登録・終了</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input type="radio" id="N2027_LoadingRegistration" checked="@(_n2027DataGridView.ProcessingDivision == PROCESS_DIVISION_TEN)" @onchange="@(async () => await ProcessDivisionRadioBtn_OnchangeAsync(PROCESS_DIVISION_TEN))" disabled>
+                        <label for="N2027_LoadingRegistration"> E : 船積登録</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card msw-grp">
+        <div class="card-body">
+            <div class="msw-grp-item">
+                <label for="N2027_SubmissionNumber" class="msw-sz-3">提出番号</label>
+                <input type="text" id="N2027_SubmissionNumber" style="background-color:@_submissionNumberBackColor" maxlength="11" class="form-control msw-sz-3" @bind=@_n2027DataGridView.LdListNo readonly=@_isDisableItem />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_LoadingDate" class="msw-sz-3">船積年月日</label>
+                <input type="date" id="N2027_LoadingDate" class="form-control msw-sz-2s" style="background-color:@_loadingDateBackColor;color:@_loadingDateTextColor;" value=@_n2027DataGridView.WorkEndDt?.ToString("yyyy-MM-dd") @onchange="LoadingTime_OnChangeAsync" readonly=@_isDisableItem />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_CallSign" class="msw-sz-3">積載予定船舶</label>
+                <input type="text" id="N2027_CallSign" class="form-control msw-sz-2s" style="background-color:@_callSignBackColor;" maxlength="9" value=@_n2027DataGridView.CallSign @onchange=@CallSign_OnchangeAsync readonly=@_isDisableItem />
+                <label for="N2027_VesselName">-</label>
+                <input type="text" id="N2027_VesselName" class="form-control msw-sz-7" style="background-color:@_vesselNameBackColor" maxlength="35" @bind=@_n2027DataGridView.VesselName readonly="@_isDisableVesselName" />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_PortCd" class="msw-sz-3">積出港</label>
+                <input type="text" id="N2027_PortCd" class="form-control msw-sz-2" style="background-color:@_portCdBackColor;" maxlength="5" @bind=@_n2027DataGridView.PortCd readonly=@_isDisableItem />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_ExpVoyageNo" class="msw-sz-3">航海番号</label>
+                <input type="text" id="N2027_ExpVoyageNo" class="form-control msw-sz-2s" style="background-color:@_expVoyageNoBackColor;" maxlength="10" @bind=@_n2027DataGridView.ExpVoyageNo readonly=@_isDisableItem />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_BondedAreaCd" class="msw-sz-3">保税地域</label>
+                <input type="text" id="N2027_BondedAreaCd" class="form-control msw-sz-2" maxlength="5" readonly value=@_n2027DataGridView.BondedAreaCode />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_BerthCd" class="msw-sz-3">バース</label>
+                <input type="text" id="N2027_BerthCd" class="form-control msw-sz-2" style="background-color:@_berthCdBackColor;" maxlength="5" @bind=@_n2027DataGridView.BerthName readonly=@_isDisableItem />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_ContainerAdministratorCd" class="msw-sz-3">コンテナ管理者</label>
+                <input type="text" id="N2027_ContainerAdministratorCd" class="form-control msw-sz-4s" maxlength="17" readonly value=@_n2027DataGridView.ContainerAdministratorCd />
+                <label for="N2027_ContainerAdministratorNm">-</label>
+                <textarea id="N2027_ContainerAdministratorNm" class="form-control msw-sz-7" rows="2" maxlength="70" readonly value=@_n2027DataGridView.ContainerAdministratorNm />
+            </div>
+            <div class="msw-grp-item">
+                <label for="N2027_ContainerAdministratorAdd" class="msw-sz-1mm msw-ml-1s">住所</label>
+                <textarea type="text" id="N2027_ContainerAdministratorAdd" class="form-control msw-sz-8" rows="2" maxlength="105" readonly value=@_n2027DataGridView.ContainerAdministratorAdd />
+            </div>
+            <div class="msw-area-actbtn">
+                <div class="msw-grp-item">
+                    <label for="N2027_IdentifyOvertime" class="msw-sz-3">時間外執務悪請識別</label>
+                    <input type="text" id="N2027_IdentifyOvertime" class="form-control msw-sz-1s" style="background-color:@_ovrBackColor" maxlength="1" @bind=@_n2027DataGridView.Ovr readonly=@_isDisableItem />
+                    <label for="N2027_IdentifyOvertime" class="ms-3"> (A : 時間外執務要請届出済   B : 併け時間外執務要請届)</label>
+                </div>
+                <div class="msw-grp-item">
+                    <button id="N2027_BtnShowHide" class="btn btn-primary msw-show-hide-actbtn" @onclick="ShowHideButton_OnClickAsync">
+                        @_isDisplayName
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!_isShow)
+    {
+        <div class="card msw-grp">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    @if (_n2027DataGridView.ContainerInformationList.Count > 0)
+                    {
+                        SetInitSrno();
+                        @foreach (var containerInfo in _n2027DataGridView.ContainerInformationList.Skip((_currentPgNo - 1) * 5).Take(5))
+                        {
+                            <div class="card msw-grp">
+                                <div class="card-body">
+                                    <div class="msw-grp-item">
+                                        <label class="msw-mr-1">@_lblsrno</label>
+                                        <label for="N2027_ContainerNumber1" class="msw-mr-1">コンテナ番号または貨物管理番号</label>
+                                        <input type="text" id="N2027_ContainerNumber" class="form-control msw-sz-7 msw-mr-2" maxlength="12" value=@containerInfo.ContainerNo readonly />
+                                        <label for="N2027_CargoConvention" class="msw-mr-1">在来貨物</label>
+                                        <input type="text" id="N2027_CargoConvention" class="form-control msw-sz-1 msw-mr-1" maxlength="1" value=@containerInfo.CargoConvention readonly />
+                                        <label for="N2027_NoRegistrationRequired" class="me-4">登録不要</label>
+                                        <input type="text" id="N2027_NoRegistrationRequired" class="form-control msw-sz-1" maxlength="1" @bind=@containerInfo.RegistrationNotRequired readonly=@_isDisableItem />
+                                    </div>
+                                    <div class="msw-grp-item msw-ml-1s">
+                                        <label for="N2027_FullEmpty1" class="msw-mr-1">空/実入</label>
+                                        <input type="text" id="N2027_FullEmpty" class="form-control msw-sz-1 msw-mr-2" maxlength="3" value=@containerInfo.FreightformCd readonly />
+                                        <label for="N2027_ContainerSize" class="msw-mr-1">サイズ</label>
+                                        <input type="text" id="N2027_ContainerSize" class="form-control msw-sz-1 msw-mr-2" maxlength="2" value=@containerInfo.NaccsContainerSizeCd readonly />
+                                        <label for="N2027_ContainerType" class="msw-mr-1">タイプ</label>
+                                        <input type="text" id="N2027_ContainerType" class="form-control msw-sz-1 msw-mr-2" maxlength="2" value=@containerInfo.NaccsContainerSizeCd readonly />
+                                        <label for="N2027_CircleDisplay" class="msw-mr-1">マル関表示</label>
+                                        <input type="text" id="N2027_CircleDisplay" class="form-control msw-sz-1 msw-mr-1" maxlength="1" value=@containerInfo.Marukan readonly />
+                                        <label for="N2027_ContainerAdministrator" class="msw-mr-1">コンテナ管理者</label>
+                                        <input type="text" id="N2027_ContainerAdministrator" class="form-control msw-sz-4" maxlength="17" value=@containerInfo.ContainerAdministrator readonly />
+                                    </div>
+                                </div>
+                            </div>
+                            _srno++;
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="msw-grp mt-2 msw-area-actbtn">
+        <div class="pagination">
+            @if (!_isShow)
+            {
+                <button class="btn btn-primary w-auto mr-1 pag-btn-height @(!_showFirst? "disabled" :"")" @onclick="FirstBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipPrevious"></MudIcon>
+                </button>
+                <button class="btn btn-primary mr-1 previous-btn @(!_showPrevious? "disabled":"")" @onclick="PreviousBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowLeft" Style="font-size:30px;"></MudIcon>
+                </button>
+                <input type="text" class="form-control text-center pagination-input-item" @bind="@_currentPgNo" readonly />
+                <label class="fs-xl">/</label>
+                <input type="text" class="form-control text-center me-1 pagination-input-item" @bind="@_totalPgCnt" readonly />
+                <button class="btn btn-primary mr-1 next-btn @(!_showNext? "disabled" :"")" @onclick="NextBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowRight" Style="font-size:30px;"></MudIcon>
+                </button>
+                <button class="btn btn-primary pag-btn-height @(!_showLast? "disabled":"")" w-auto @onclick="LastBtn_OnClickAsync">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipNext"></MudIcon>
+                </button>
+            }
+        </div>
+        <div>
+            <button id="N2027_BtnSend" class="btn btn-primary msw-sendbtn" @onclick="SendButton_OnClickAsync" disabled="@(DisabledIf(_isSendBtnDisable || string.IsNullOrWhiteSpace(_n2027DataGridView.Lfd) || string.IsNullOrWhiteSpace(_n2027DataGridView.Knd)))">送信</button>
+            <button id="N2027_BtnClose" class="btn btn-secondary msw-closebtn" @onclick="CloseModalButton_OnClickAsync">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-nmessage">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

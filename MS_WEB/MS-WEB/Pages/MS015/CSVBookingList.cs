@@ -1,0 +1,53 @@
+﻿namespace MS_WEB.Pages.MS015
+{
+    internal record CSVBookingList(
+         string DownloadDate,
+         string VesselNm,
+         string VoyageNo,
+         string Eta,
+         string Etd,
+         string CyCutDate,
+         string ShippingCd,
+         string BookingNo,
+         string FreightformCd,
+         string ConsigneeNm,
+         string CommodityNmJpn,
+         string LdServiceCd,
+         string ForwarderNm,
+         string Por,
+         string Pol,
+         string Pot,
+         string Pod,
+         string FinalDestinationCd,
+         string Remarks,
+         string ContainerNo,
+         string ContainerSize,
+         string ContainerType,
+         string ContainerHeight)
+    {
+        internal static CSVBookingList GenerateHeader =>
+            new(DownloadDate: "出力日",
+                VesselNm: "本船名",
+                VoyageNo: "VOY",
+                Eta: "ETA",
+                Etd: "ETD",
+                CyCutDate: "CYカット日",
+                ShippingCd: "船社",
+                BookingNo: "Booking No.",
+                FreightformCd: "ステータス",
+                ConsigneeNm: "荷主名",
+                CommodityNmJpn: "品名",
+                LdServiceCd: "サービス",
+                ForwarderNm: "海貨業者",
+                Por: "POR",
+                Pol: "POL",
+                Pot: "T/S",
+                Pod: "POD",
+                FinalDestinationCd: "仕向地",
+                Remarks: "Remarks",
+                ContainerNo: "コンテナNo.",
+                ContainerSize: "SZ",
+                ContainerType: "TP",
+                ContainerHeight: "高さ");
+    }
+}

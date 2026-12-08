@@ -1,0 +1,63 @@
+﻿.demurrage-price-setting-area {
+    margin: 4px;
+}
+
+.card-body {
+    overflow: auto;
+}
+
+.demurrage-price-setting-grp {
+    display: flex;
+    margin: 5px;
+}
+
+.demurrage-price-setting-item {
+    display: flex;
+    margin-right: 20px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 5px;
+}
+
+.container-size-label,
+.container-type-label,
+.applicable-limit-days-label,
+.unit-price-label,
+.shipping-code-label,
+.preset-name-label {
+    width: 120px;
+}
+
+.preset-name-input {
+    width: 250px;
+}
+
+.form-select,
+.form-control {
+    margin-left: 20px;
+}
+
+.select-container-size-item,
+.select-container-type-item,
+.shipping-code,
+.applicable-limit-days-input,
+.unit-price-input {
+    width: 100px;
+}
+
+.shipping-code-name {
+    margin-left: 5px !important;
+    width: 350px;
+}
+
+.applicable-limit-days-input,
+.unit-price-input {
+    text-align: right;
+}
+
+.registration-btn,
+.cancel-btn {
+    width: 120px;
+}

@@ -1,0 +1,100 @@
+﻿.msw-area {
+    margin: 0px 10px 10px 10px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-flex;
+    align-items: center;
+}
+
+    .msw-grp-item > input, select, label {
+        margin-right: 10px;
+    }
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-multi-columns-margin > .msw-grp > .msw-grp-item {
+    margin-left: 60px;
+}
+
+.card {
+    width: 540px;
+    margin-top: 5px;
+}
+
+.msw-sz-1 {
+    width: 40px;
+}
+
+.msw-sz-1m {
+    width: 50px;
+}
+
+.msw-sz-2 {
+    width: 70px;
+}
+
+.msw-sz-3 {
+    width: 105px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-5 {
+    width: 135px;
+}
+
+.msw-sz-5m {
+    width: 160px;
+}
+
+.msw-sz-6 {
+    width: 240px;
+}
+
+.msw-sz-6m {
+    width: 185px;
+}
+
+.msw-sz-7 {
+    width: 270px;
+}
+
+.msw-ml-1 {
+    margin-left: 490px;
+}
+
+.icon-size {
+    font-size: 30px;
+    margin-left: -9px;
+}
+
+.send-btn,
+.close-btn {
+    min-width: 120px;
+}
+
+.send-btn {
+    margin-right: 10px;
+}
+
+.msw-area-actbtn {
+    display: flex;
+    margin-top: 10px;
+    margin-left: 510px;
+}
+
+input[type="time"]::-webkit-datetime-edit-ampm-field {
+    display: none;
+}

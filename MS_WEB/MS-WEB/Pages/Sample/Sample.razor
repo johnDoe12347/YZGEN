@@ -1,0 +1,74 @@
+﻿@page "/sample/{PortScheduleId:int?}"
+
+<h3>Sample</h3>
+<div>ユーザー名：@_userName</div>
+@if (_userIsAdministrator)
+{
+    <div class="user-is-administrator">あなたは管理者です</div>
+}
+else
+{
+    <div>あなたは管理者ではありません</div>
+}
+<div>内容：@_contents</div>
+<button class="btn btn-primary" @onclick="ExecuteButton_OnClickAsync">Execute</button>
+
+<div>
+    <input type="number" class="form-control" @bind="_inputContainer.GrossWeight">GrossWeight</input>
+    <select class="form-select" @bind="_inputContainer.ContainerSize">
+        <option value="">選択無し</option>
+        <option value="20">20</option>
+        <option value="40">40</option>
+    </select>
+</div>
+
+<button class="btn btn-primary" @onclick="OpenModalButton_OnClick">Open modal</button>
+<button class="btn btn-primary" @onclick="OpenNewTabButton_OnClick">Open new tab</button>
+<ModalComponent @bind-IsDisplayed="_showsModal" OnClose="CloseModalButton_OnClick">
+    <Header>
+        <span>Modal sample</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-title">Next Task</div>
+            <div class="modal-contents-message">Closing this modal</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClick">Close</button>
+    </Footer>
+</ModalComponent>
+
+@*
+<SelectableTable Source="_portschedules" @bind-SelectedItemList="_selectedPortschedules" RowSelectionMode="RowSelectionMode.Multiple">
+    <Header>
+    <tr>
+        <th colspan="6">本船情報</th>
+    </tr>
+    <tr>
+        <th>本船Code</th>
+        <th>輸入VOY</th>
+        <th>輸出VOY</th>
+        <th>E.T.A.</th>
+        <th>E.T.B.</th>
+        <th>E.T.D.</th>
+    </tr>
+    </Header>
+    <RowTemplate>
+        <td>@context.VesselCd</td>
+        <td>@context.ImpVoyageNo</td>
+        <td>@context.ExpVoyageNo</td>
+        <td>@context.Eta</td>
+        <td>@context.Etb</td>
+        <td>@context.Etd</td>
+    </RowTemplate>
+</SelectableTable>
+<div>
+    <div>Selected：</div>
+    @foreach (var data in _selectedPortschedules)
+    {
+        <div>@data.VesselCd</div>
+    }
+</div>
+*@
+

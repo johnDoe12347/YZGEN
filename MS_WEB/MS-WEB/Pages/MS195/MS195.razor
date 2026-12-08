@@ -1,0 +1,139 @@
+﻿<div class="msw-area card ms195-OriginalBlList">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS195_BlNo" class="msw-sz-3">B/L No.</label>
+                <input id="MS195_BlNo" class="form-control ms195-txt-sz-e-xl" type="text" readonly value="@_originalBlData.BlNo" />
+            </div>
+        </div>
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                @if (_originalBlData.FGContainerList == null)
+                {
+                    <p><em>Loading...</em></p>
+                }
+                else
+                {
+                    <MudDataGrid Items="_originalBlData.FGContainerList" @bind-SelectedItems="_selectedOriginalContainerList" Height="180px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <SelectColumn />
+                            <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        </Columns>
+                    </MudDataGrid>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer-contents">
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS195_BtnSelect" class="btn btn-primary msw-actbtn" disabled="@(!IsSelectingContainerInformation())" @onclick="SplitContainerForSplitedBl_OnClick">追加</button>
+        </div>
+    </div>
+</div>
+<div class="ms195-BLSplitList">
+    @foreach (var splitedBl in _splitedBlList)
+    {
+        <div id="MS195_BLSplitListItem" class="msw-area card ms195-BLSplitListItem" @onclick="() => SelectBlPanel_OnClick(splitedBl.Id)">
+            <div class="card-body @(splitedBl.Id == _currentSelectedIdForSplitedBl ? "div-selected" : "div-unselected")">
+                <div class="msw-grp" onselect="true">
+                    <div class="msw-grp-splitBl">
+                        <label for="MS195_BlNo" class="msw-sz-3">B/L No.</label>
+                    </div>
+                    <div class="msw-grp-splitBl">
+                        <input id="MS195_BlNo" class="form-control MS195-txt-sz-e-xl" style="background-color:@splitedBl.BlNoBackgroundColor" type="text" maxlength="35" @bind=@splitedBl.BlNo />
+                    </div>
+                    <div class="msw-grp-item">
+                        @if (_splitedBlList == null)
+                        {
+                            <p><em>Loading...</em></p>
+                        }
+                        else
+                        {
+                            <MudDataGrid Items="splitedBl.FGContainerList" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                <Columns>
+                                    <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNo." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                    <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                </Columns>
+                            </MudDataGrid>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div class="msw-grp">
+    <div class="msw-grp-item">
+        <button id="MS195_BtnPlus" type="button" class="btn btn-primary plus-btn" @onclick="AddSplitedBlButton_OnClick"><MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon></button>
+        <button id="MS195_BtnMinus" type="button" class="btn btn-primary minus" @onclick="DeleteSplitedBlButton_OnClick" disabled="@(!IsSplitCountGreaterThanOne() || !IsBlSplitNotChosen())"><MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon></button>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                入力した内容で保存しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

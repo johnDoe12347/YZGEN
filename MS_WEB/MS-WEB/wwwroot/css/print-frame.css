@@ -1,0 +1,18 @@
+﻿.sidebar {
+    display: none;
+}
+
+.auth {
+    display: none !important;
+}
+
+.content {
+    background: lightgrey;
+}
+
+@media print {
+    .content {
+        background: white;
+        padding: 0 !important;
+    }
+}

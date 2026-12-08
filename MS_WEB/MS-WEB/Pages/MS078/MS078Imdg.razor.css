@@ -1,0 +1,43 @@
+﻿.msw-actbtn {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.imdg-change-list {
+    height: 500px;
+    overflow: auto;
+}
+
+.imdg-code-item,
+.imdg-name-item {
+    width: 250px;
+}
+
+.reload-btn,
+.regist-btn,
+.update-btn,
+.remove-btn {
+    width: 120px;
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.msw-grp-item {
+    margin: 2px;
+    display: flex;
+}
+
+.imdg-code-label,
+.imdg-name-label {
+    width: 200px;
+    padding: 6px;
+}
+
+.imdg-code-item,
+.imdg-name-item {
+    width: 400px;
+}
+
+label {
+    font-weight: bolder;
+}

@@ -1,0 +1,293 @@
+﻿@page "/"
+
+<h1 class="display-title">VESSEL - 本船管理画面</h1>
+<div class="ms025">
+    <div class="menu-btn-body">
+        <div class="msw-area msw-area-menubtn">
+            <button id="MS025_BtnShowCooperativeShipOperationScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowCooperativeShipOperationScreen_OnClick">共同配船船社登録</button>
+            <button id="MS025_BtnShowPortScheduleList" class="btn btn-primary msw-menubtn" @onclick="BtnShowPortScheduleList_OnClickAsync">本船入港予定リスト</button>
+            <button id="MS025_BtnShowBLListScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowBLListScreen_OnClick">B/Lリスト画面</button>
+            <button id="MS025_BtnShowBLProgressScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowBLProgressScreen_OnClick">B/L進捗画面</button>
+            <button id="MS025_BtnShowBookingListScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowBookingListScreen_OnClick">Bookingリスト画面</button>
+            <button id="MS025_BtnShowBookingProgressScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowBookingProgressScreen_OnClick">Booking進捗画面</button>
+            <button id="MS025_BtnShowStatusChangeScreen" class="btn btn-primary msw-menubtn" @onclick="BtnShowStatusChangeScreen_OnClick">ステータス変更画面</button>
+        </div>
+        <div class="msw-area msw-area-menubtn">
+            <label for="MS025_Naccs" class="naccs-label">NACCS</label>
+            <select id="MS025_Naccs_SelVal" class="form-select naccs-code-select-item" @bind="_naccsCodeValue">
+                <option value="">@(string.IsNullOrWhiteSpace(_naccsCodeValue) ? "指定無し" : "")</option>
+                <option value="CCL">CCL</option>
+                <option value="DCA">DCA</option>
+                <option value="PID">PID</option>
+                <option value="OVS">OVS</option>
+            </select>
+            <button id="MS001_BtnOpen" class="btn btn-primary naccs-btn" @onclick="NaccsCodeSelectBox_OnClickAsync">
+                開く
+            </button>
+        </div>
+    </div>
+
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">表示範囲</label>
+                    <input id="MS025_DisplayScope1" type="radio" name="MS025_DisplayScope" @onchange="DisplayScope_OnChangeAsync" value=@((int)InnerFlg.All) checked="checked" />
+                    <label for="MS025_DisplayScope1" class="msw-sz-2">ALL</label>
+                    <input id="MS025_DisplayScope2" type="radio" name="MS025_DisplayScope" @onchange="DisplayScope_OnChangeAsync" value=@((int)InnerFlg.OnDock) />
+                    <label for="MS025_DisplayScope2" class="msw-sz-4">オンドック</label>
+                    <input id="MS025_DisplayScope3" type="radio" name="MS025_DisplayScope" @onchange="DisplayScope_OnChangeAsync" value=@((int)InnerFlg.OffDock) />
+                    <label for="MS025_DisplayScope3" class="msw-sz-4">オフドック</label>
+                    <input id="MS025_DisplayScope4" type="radio" name="MS025_DisplayScope" @onchange="DisplayScope_OnChangeAsync" value=@((int)InnerFlg.Inner) />
+                    <label for="MS025_DisplayScope4" class="msw-sz-4">内航船</label>
+                    <div class="msw-area-operator">
+                        <label for="MS025_OperatorName" class="operatorName-label">港運業者</label>
+                        <select id="MS025_OperatorName" class="form-select operatorName-select-item" @onchange="DisplayOperatorName_OnChangeAsync" value="@_operatorCd" disabled="@_isDisabled">
+                            @foreach (var operatorName in _msmOperatorListItems)
+                            {
+                                <option value="@operatorName.OperatorCd">@operatorName.OperatorNmJpn</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS025_VesselCd" class="vessel-code-label">本船</label>
+                    <input type="text" list="MS025_VesselCd" class="select-vessel-code"
+                           style="color: @(_selectedVessel.TextColor ?? COLORCODE_BLACK); background-color: @(_selectedVessel.BackColor ?? COLORCODE_WHITE);"
+                           placeholder="@_noVesselCodeSelected"
+                           @onchange="VesselSelectBox_OnChange" />
+                    <datalist id="MS025_VesselCd">
+                        <option value="@_noVesselCodeSelected"></option>
+                        @foreach (var vessel in _vessels)
+                        {
+                            <option style="color: @(vessel.TextColor ?? COLORCODE_BLACK); background-color: @(vessel.BackColor ?? COLORCODE_WHITE);"
+                                    value="@vessel.VesselCd">
+                                @vessel.VesselCd
+                            </option>
+                        }
+                    </datalist>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS025_Date" class="eta-label">ETA</label>
+                    <input id="MS025_Date" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_selectedDate?.ToString("yyyy-MM-dd")" style="color:@_selectedDateTextColor" @onchange="SelectedDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-area-actbtn">
+                <button id="MS025_BtnSearch" class="btn btn-primary search-btn" @onclick="BtnSearch_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="menu-btn-body menu-icon">
+                <div class="msw-ds-flex">
+                    <button class="btn btn-1 border-btn" type="button" @onclick="BtnShowVesselRegistScreen_OnClick">
+                        <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                    </button>
+                    <button class="btn btn-1 border-btn" type="button" disabled="@(!_selectPortscheduleListItem.Any())" @onclick="BtnRemove_OnClick">
+                        <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                    </button>
+                    <button class="btn btn-1 border-btn mr-5 update-btn" type="button" disabled="@(_selectPortscheduleListItem?.Count != 1)" @onclick="BtnShowVesselUpdateScreen_OnClick">
+                        <MudIcon Icon="@Icons.Material.Filled.ArrowDropUp" Style="font-size:30px;"></MudIcon>
+                    </button>
+                    <MudText Style="padding-top: 8px;">@CurrentSelectedPortScheduleCountLabel</MudText>
+                </div>
+                <div class="msw-ds-flex">
+                    <button class="btn btn-1 border-btn" type="button" @onclick="NavigateDownloadMstPortscheduleButton_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.Download"></MudIcon>
+                    </button>
+                    <button class="btn btn-1 border-btn" @onclick="TriggerPortScheduleColoumnsPanelBtn_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.Settings"></MudIcon>
+                    </button>
+                </div>
+            </div>
+            <MudDataGrid @ref="_portscheduleListItemForReordering" ColumnsPanelReordering="true" DragDropColumnReordering="true" Items="ShowTable" HeaderClass="table-head-bordered" @bind-SelectedItems="_selectPortscheduleListItem" Height="597px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <Header>
+                    <MudTHeadRow>
+                        <MudTh colspan="14" Style="@ListStyle.Cell.TextCenter">入港船スケジュール</MudTh>
+                        <MudTh colspan="4" Style="@ListStyle.Cell.TextCenter">陸揚</MudTh>
+                        <MudTh colspan="4" Style="@ListStyle.Cell.TextCenter">船積</MudTh>
+                        <MudTh colspan="1" Style="@MudFirstHeaderLastColumn">G</MudTh>
+                        <MudTh colspan="1" Style="@MudFirstHeaderLastColumn"></MudTh>
+                    </MudTHeadRow>
+                </Header>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.IsFinished" Title="完了" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft">
+                        <CellTemplate>
+                            <MudCheckBox Style="@ListStyle.Cell.CheckBox" Checked="context.Item.IsFinished" Disabled />
+                        </CellTemplate>
+                    </PropertyColumn>
+                    <PropertyColumn Property="scheduleItem => scheduleItem.OperatorNmJpn" Title="港運業者" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.VesselCd" Title="本船" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_vesselCdCellStyleFunc" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.VesselName" Title="本船名" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.SmallAuto}")" CellStyle="@($"{ListStyle.Column.Small} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.CallSign" Title="CallSign" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.ImpVoyageNo" Title="輸入VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_impVoyageNoCellStyleFunc" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.ExpVoyageNo" Title="輸出VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_expVoyageNoCellStyleFunc" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.RoutesCd" Title="航路" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.EtaStr" SortBy="new Func<PortscheduleListItem, object>(x => x.Eta)" Title="ETA" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.EtdStr" SortBy="new Func<PortscheduleListItem, object>(x => x.Etd)" Title="ETD" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.CyOpenDateStr" SortBy="new Func<PortscheduleListItem, object>(x => x.CyOpenDate)" Title="CYオープン" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.ReeferCyOpenDateStr" SortBy="new Func<PortscheduleListItem, object>(x => x.ReeferCyOpenDate)" Title="RFオープン" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.HazardCyOpenDateStr" SortBy="new Func<PortscheduleListItem, object>(x => x.HazardCyOpenDate)" Title="危険品オープン" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Imp40e" Title="40E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Imp40f" Title="40F" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Imp20e" Title="20E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Imp20f" Title="20F" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Exp40e" Title="40E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Exp40f" Title="40F" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Exp20e" Title="20E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Exp20f" Title="20F" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Total" Title="TTL" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="scheduleItem => scheduleItem.Remarks" Title="Remarks" HeaderStyle="@($"{MudSecondHeaderLastRowSpan} {ListStyle.Column.LargeAuto}")" CellStyle="@($"{ListStyle.Column.Large} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                </Columns>
+            </MudDataGrid>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsOvsScreenModal" IsCentered="false" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>OVS 時間外貨物積卸届</h4>
+        </div>
+    </Header>
+    <Body>
+        <N7035 PortScheduleId="_selectPortscheduleListItem.First().PortScheduleId"
+               CancelButtonCallBack="async () => CancelButtonCallBack()"></N7035>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDcaScreenModel" IsCentered="false" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>DCA 内国貨物運送到着確認</h4>
+        </div>
+    </Header>
+    <Body>
+        <N4910 PortScheduleIdList="_portscheduleIdList"
+               CancelButtonCallBack="async () => CancelButtonCallBack()"></N4910>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCclScreenModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>CCL 船積確認登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <N2030 PortScheduleId="_selectPortscheduleListItem.First().PortScheduleId"
+               CancelButtonCallBack="async () => CancelButtonCallBack()"></N2030>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsPidScreenModal" Size="ModalSize.Large" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            <h4>PID 到着確認登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <N4026 PortScheduleId="@_selectPortscheduleListItem.First().PortScheduleId"
+               CancelButtonCallBack="async() => CancelButtonCallBack()"></N4026>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCreateModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>本船新規</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS027 PortScheduleId="0" OnSaved="@(async () => await FetchPortscheduleListAsync())"
+               CloseCreateModal="@(async () => await CloseCreateModal())"></MS027>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsEditModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>本船編集</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS027 PortScheduleId="_editedPortScheduleId" OnSaved="@(async () => await FetchPortscheduleListAsync())"
+               CloseCreateModal="@(async () => await CloseCreateModal())"></MS027>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCooperativeShipOperationModal" Size=ModalSize.Large IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>共同配船船社登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS194 MasterPortSchedule="_selectPortscheduleListItem.FirstOrDefault()"
+               User="_user"
+               OnAfterSaved="@(async () => await FetchPortscheduleListAsync())">
+        </MS194>
+    </Body>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsStatusChangeModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>ステータス変更画面</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS182 PortScheduleId="_editedPortScheduleId"></MS182>
+    </Body>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                選択した行を削除します。<br />
+                <br />
+                よろしいですか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsDeletedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">削除しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

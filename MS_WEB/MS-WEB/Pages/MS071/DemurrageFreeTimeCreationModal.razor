@@ -1,0 +1,119 @@
+﻿<ModalComponent Size="ModalSize.Large" IsDisplayed="ShowsDemurrageFreeTimeCreationModal" OnClose="CloseDemurrageFreeTimeCreationModalButton_OnClick">
+    <Header>
+        <h4>フリータイム登録</h4>
+    </Header>
+    <Body>
+        <div class="ms071-demurrage-free-time">
+            <div class="demurrage-free-time-setting-area card">
+                <div class="card-body">
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_ShippingCd" class="shipping-code-label">船社コード</label>
+                            <input id="MS071_Demurrage_Free_Time_ShippingCd" class="form-control shipping-code" type="text" readonly
+                                   @bind="@ShippingLine.ShippingCd" />
+                            <input id="MS071_Demurrage_Free_Time_ShippingCd" class="form-control shipping-code-name" type="text" readonly
+                                   @bind="@ShippingLine.ShippingNmEng" />
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_PresetName" class="preset-name-label">プリセット名</label>
+                            <input id="MS071_Demurrage_Free_Time_PresetName" class="form-control preset-name-input" type="text" maxlength="10"
+                                   @bind="@_inputDemurrageFreeTime.PresetName" />
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_Container_Type" class="container-type-label">タイプ</label>
+                            <select id="MS071_Demurrage_Free_Time_Container_Type" class="form-select select-container-type-item"
+                                    style="background-color:@_containerTypeBackColor;" @bind="@_inputDemurrageFreeTime.ContainerType">
+                                <option hidden> </option>
+                                @foreach (var containerType in _msmCommonContainerTypes)
+                                {
+                                    <option value="@containerType.CommonCd">@containerType.CommonCd</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_Days" class="days-label">設定日数</label>
+                            <input id="MS071_Demurrage_Free_Time_Days" class="form-control days-input" type="text"
+                                   @bind="@_inputDemurrageFreeTime.Days" />
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_Applicable_Limit_Count" class="applicable-limit-count-label">適用上限本数</label>
+                            <input id="MS071_Demurrage_Free_Time_Applicable_Limit_Count" class="form-control applicable-limit-count-input" type="text"
+                                   style="background-color:@_applicableLimitCountBackColor;" @bind="@_inputDemurrageFreeTime.ApplicableLimitCount" />
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <label for="MS071_Demurrage_Free_Time_CountSetting" class="count-setting-label">カウント設定</label>
+                        </div>
+                    </div>
+                    <div class="demurrage-free-time-setting-grp">
+                        <div class="demurrage-free-time-setting-item">
+                            <input id="saturday_checkbox" class="saturday-checkbox" type="checkbox" @bind="@_inputDemurrageFreeTime.CountsSaturdays" />
+                            <label for="saturday_checkbox" class="saturday-flg-label">土曜を含む</label>
+                            <input id="sunday_checkbox" class="sunday-checkbox" type="checkbox" @bind="@_inputDemurrageFreeTime.CountsSundays" />
+                            <label for="sunday_checkbox" class="sunday-flg-label">日曜を含む</label>
+                            <input id="holiday_checkbox" class="holiday-checkbox" type="checkbox" @bind="@_inputDemurrageFreeTime.CountsHolidays" />
+                            <label for="holiday_checkbox" class="holiday-flg-label">祝日を含む</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary registration-btn" @onclick="OpenConfirmationModalButton_OnClickAsync">保存</button>
+        <button class="btn btn-secondary cancel-btn" @onclick="CloseDemurrageFreeTimeCreationModalButton_OnClick">キャンセル</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CreateDemurrageFreeTimeButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

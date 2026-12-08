@@ -1,0 +1,151 @@
+﻿.search-area,
+.list-area {
+    margin: 4px;
+}
+
+.card {
+}
+
+.card-body {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.search-grp {
+    display: flex;
+    margin: 10px;
+}
+
+.btn-area {
+    display: flex;
+    margin: 10px;
+    justify-content: flex-end;
+}
+
+label {
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.vessel-label,
+.import-voy-label,
+.export-voy-label,
+.bl-no-label,
+.from-date-label,
+.mark-label,
+.cy-label,
+.status-label,
+.shipping-label,
+.filter-label {
+    width: 80px;
+}
+
+.booking-no-label,
+.container-no-label {
+    width: 110px;
+}
+
+.vessel-select-item,
+.import-voy-text-field,
+.export-voy-text-field,
+.bl-no-text-field,
+.booking-no-text-field,
+.cy-select-item,
+.status-select-item,
+.shipping-select-item,
+.container-no-text-field,
+.filter-select-item {
+    width: 150px;
+}
+
+.vessel-name-field {
+    width: 150px;
+    margin-left: 5px;
+}
+
+.search-btn,
+.update-btn,
+.send-btn,
+.detention-export-btn {
+    width: 200px;
+    margin-right: 5px;
+}
+
+.search-btn,
+.excel-export-btn,
+.csv-export-btn {
+    width: 100px;
+    margin-right: 5px;
+}
+
+.work-end-date {
+    background-color: #fff2cc;
+}
+
+.terminal-activity-info {
+    background-color: #ccffcc;
+}
+
+.inventory-status-import {
+    background-color: #99ff66;
+}
+
+.inventory-status-export {
+    background-color: #ffccff;
+}
+
+.inventory-status-vanpool {
+    background-color: #ffff00;
+}
+
+.container-list {
+    height: 700px;
+    overflow: auto;
+}
+
+/*
+    中央：DB桁数6文字以下、ヘッダー
+*/
+.inventory-status-to,
+.container-size,
+.container-type,
+.freight-form-code,
+.vessel-code,
+.yard-block-id,
+.operator-code,
+.shipping-code,
+.days-in-cy,
+.return-place-code,
+.receipt-place-code,
+.days-of-detention,
+.rank-code {
+    text-align: center;
+}
+
+/*
+    左寄せ：DB桁数7文字以上/日付
+*/
+.container-no,
+.call-sign,
+.imp-voy-no,
+.exp-voy-no,
+.eta,
+.bl-no,
+.booking-no,
+.work-end-date {
+    text-align: left;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 170px;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

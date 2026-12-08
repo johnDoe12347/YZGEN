@@ -1,0 +1,218 @@
+﻿/* 検索エリア */
+.search-card {
+    margin: 4px;
+}
+
+.search-card-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-btn-area {
+    margin-top: auto;
+}
+
+.search-btn-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    z-index: 200;
+    right: 0;
+    top: 320px;
+    margin-right: 21px !important;
+}
+
+.search-grp,
+.total-number-of-containers-grp {
+    display: flex;
+}
+
+.search-items {
+    display: flex;
+    margin: 4px;
+}
+
+.total-number-of-containers-items {
+    display: flex;
+    margin: 4px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.operator-cd-label {
+    width: 70px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.route-label {
+    width: 95px;
+    margin-left: 21px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label,
+.full-label {
+    width: 30px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label {
+    text-align: right;
+}
+
+.g-ttl-label {
+    width: 55px;
+}
+
+.ttl-margin-left {
+    margin-left: 10px;
+}
+
+.empty20-label,
+.empty40-label,
+.empty-ttl-label {
+    width: 45px;
+    text-align: center;
+}
+
+.eta-label,
+.etd-label {
+    width: 70px;
+    text-align: center;
+}
+
+.vessel-cd-label,
+.voyage-no-label {
+    width: 70px;
+}
+
+.remark-label,
+.cy-open-date-label,
+.cy-cut-date-label {
+    width: 95px;
+    margin-left: 20px;
+}
+
+.route-cd-item {
+    width: 90px;
+    margin-right: 3px;
+}
+
+.route-nm-item {
+    width: 200px;
+}
+
+.operator-cd-item {
+    width: 170px;
+}
+
+.voyage-select-item {
+    width: 120px;
+    margin-right: 3px;
+}
+
+.remark-item {
+    width: 540px;
+}
+
+.vessel-cd-select-item {
+    width: 100px;
+    margin-right: 3px;
+}
+
+.vessel-cd-name-jpn {
+    width: 200px;
+    margin-left: 5px;
+}
+
+.voyage-no-item {
+    width: 250px;
+}
+
+.eta-item,
+.etd-item {
+    width: 160px;
+    text-align: center;
+}
+
+.cy-open-date-item,
+.cy-cut-date-item {
+    width: 120px;
+    text-align: center;
+}
+
+.completion_flag_checkbox {
+    margin: 0px 5px 0px 120px;
+}
+
+.container-item {
+    width: 70px;
+    text-align: right;
+}
+
+.msw-select-btn {
+    float: right;
+    min-width: 100px
+}
+
+.search-btn {
+    min-width: 75px;
+    margin-left: 339px;
+    bottom: 122px;
+}
+
+/* 船社リスト、BLリスト,コンテナリスト */
+.shipping-list-card,
+.bl-list-card,
+.container-list-card {
+    margin: 2px;
+}
+
+.msw-actbtn {
+    min-width: 150px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.icon-button {
+    padding: 6px;
+    width: 50px;
+    height: 38px;
+    margin-left: 3px;
+}
+
+::deep .mud-table-root {
+    border: 1px solid var(--mud-palette-lines-default) !important;
+}
+
+.msw-area {
+    display: block;
+    margin: 4px 4px 4px 4px;
+}
+
+::deep .mud-table thead.mud-table-head tr {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+    ::deep .mud-table thead.mud-table-head tr:nth-child(2) {
+        position: sticky !important;
+        top: 32px;
+        z-index: 11;
+    }
+
+.card-footer {
+    height: 55px !important;
+}

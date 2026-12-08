@@ -1,0 +1,38 @@
+﻿<ModalComponent @bind-IsDisplayed="IsDisplayed">
+    <Header>ユーザー削除</Header>
+    <Body>
+        <div>選択した行を削除します。</div>
+        <div>よろしいですか？</div>
+    </Body>
+    <Footer>
+        <div class="button-area">
+            <button class="btn btn-primary" @onclick="UserDeleteButton_OnClick" disabled="@_deactivatesDeleteButton">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_showsDeleteCompletionModal">
+    <Header>削除</Header>
+    <Body>
+        <div>削除しました。</div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SaveSuccessModalCloseButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="ShowsErrorModal()" OnClose="ErrorModalCloseButton_OnClick">
+    <Header>エラー</Header>
+    <Body>
+        <div class="error-messages">
+            @foreach (var message in _errorMessages)
+            {
+                <div>@message</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="ErrorModalCloseButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

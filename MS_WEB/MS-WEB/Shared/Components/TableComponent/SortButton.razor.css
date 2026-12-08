@@ -1,0 +1,12 @@
+﻿button {
+    width: 24px;
+    height: 24px;
+    border: none;
+    padding: unset;
+    background-color: transparent;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+}

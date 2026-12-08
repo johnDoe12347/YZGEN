@@ -1,0 +1,7 @@
+﻿<div class="berth-area-map">
+    @foreach (var berth in Berths)
+    {
+        <div class="berth" style="@($"height:{_mapHeight}px; width:{berth.Length}px;")">
+        </div>
+    }
+</div>

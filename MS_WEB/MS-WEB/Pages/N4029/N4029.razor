@@ -1,0 +1,168 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="msw-area">
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4029_DischargeContainerListNo" class="msw-sz-3m">卸コンテナリスト提出番号</label>
+                    <input id="N4029_DischargeContainerListNo" class="form-control msw-sz-3s" type="text" maxlength="9" @bind="@_n4029DataGridView.DsListNo" readonly />
+                </div>
+                <div class="msw-grp-item text-display">
+                    <label for="N4029_SentDateTime" class="msw-sz-1mm">送信日時</label>
+                    <input id="N4029_SentDateTime" type="text" class="form-control msw-sz-4" maxlength="14" value="@_exportDateTime" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4029_Vessel" class="msw-sz-2m">船 　舶＊</label>
+                    <input id="N4029_Vessel" class="form-control msw-sz-3s" style="background-color:@DefaultColor.BackgroundColor;" type="text" maxlength="9" readonly value="@_n4029DataGridView.CallSign" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4029_DischargePort" class="msw-sz-1mm msw-ml-1">船卸港＊</label>
+                    <input id="N4029_DischargePort" class="form-control msw-sz-2" style="background-color:@DefaultColor.BackgroundColor;" type="text" maxlength="5" value="@_n4029DataGridView.Dpr" readonly />
+                    <label>-</label>
+                    <input id="N4029_DischargePort" class="form-control msw-sz-1mm" type="number" style="background-color:@_edaBackColor" @bind="@_n4029DataGridView.Eda" disabled="@_isDisabled" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4029_ShippingLines" class="msw-sz-1mm msw-ml-1">船会社＊</label>
+                    <input id="N4029_ShippingLines" class="form-control msw-sz-2s" style="background-color:@DefaultColor.BackgroundColor;" type="text" maxlength="4" readonly @bind="@_n4029DataGridView.NaccsCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4029_Cy" class="msw-sz-2m">C　　Y＊</label>
+                    <input id="N4029_Cy" class="form-control msw-sz-2" style="background-color:@_cyBackColor" type="text" maxlength="5" @bind="@_n4029DataGridView.NaccsCyUser" disabled="@_isDisabled" />
+                </div>
+                <div class="msw-grp-item pad-l">
+                    <label for="N4029_Berth" class="msw-sz-1mm msw-ml-1">バース</label>
+                    <select id="N4029_Berth" class="form-select msw-sz-2" maxlength="5" @bind="@_n4029DataGridView.BerthCdName" disabled="@_isDisabled">
+                        <option value="">@("選択してください")</option>
+                        @if (!string.IsNullOrWhiteSpace(_n4029DataGridView.BerthCd))
+                        {
+                            <option value="@_n4029DataGridView.BerthCd">@_n4029DataGridView.BerthCd</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4029_ContainerAdministrator" class="msw-sz-2m">コンテナ管理者</label>
+                    <input id="N4029_ContainerAdministrator" class="form-control msw-sz-4m" type="text" maxlength="17" @bind="@_n4029DataGridView.Cmc" disabled="@_isDisabled" />
+                    <span>-</span>
+                    <input id="N4029_ContainerAdministrator" class="form-control msw-sz-6m" type="text" maxlength="70" @bind="@_n4029DataGridView.Cmn" disabled="@_isDisabled" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4029_Address" class="msw-sz-2m">住所</label>
+                    <textarea id="N4029_Address" rows="3" class="form-control msw-sz-6" style="resize : none;" maxlength="105" @bind="@_n4029DataGridView.Cma" disabled="@_isDisabled" />
+                </div>
+                <div class="msw-grp-item text-display">
+                    <button id="N4029_BtnShowHide" class="btn btn-primary msw-show-hide-actbtn" @onclick="ShowHideButton_OnClickAsync">
+                        @_isDisplayName
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!_isShow)
+    {
+        <div class="card container-card bl-container-card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4029_ContainerNo" class="ml-13 msw-sz-4">コンテナ番号</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item gap-3 align-items-center">
+                        @if (ContainerInfoDataList.Count > 0)
+                        {
+                            SetInitSrno();
+                            @for (var i = 0; i < _pageSize; i++)
+                            {
+                                <label for="N4029_Number" class="msw-sz-1s">@_lblsrno</label>
+                                <input id="N4029_ContainerNo" class="form-control msw-sz-3 msw-ht-1" maxlength="12" type="text" readonly style="background-color:@DefaultColor.BackgroundColor;" @bind="@ContainerInfoDataList[_srno].ContainerNo" />
+                                _srno++;
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="msw-grp mt-2">
+        @if (!_isShow)
+        {
+            <div class="msw-grp-item">
+                <div class="pagination">
+                    <button class="btn btn-primary w-auto mr-1 pag-btn-height nowrap @(!_showFirst? "disabled":"")" @onclick="FirstBtn_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.SkipPrevious"></MudIcon>
+                    </button>
+                    <button class="btn btn-primary mr-1 previous-btn nowrap @(!_showPrevious? "disabled":"")" @onclick="PreviousBtn_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowLeft" Style="font-size:30px;"></MudIcon>
+                    </button>
+                    <input type="text" class="form-control text-center pagination-input-item" @bind-value="@_currentPgNo" readonly />
+                    <label class="fs-xl">/</label>
+                    <input type="text" class="form-control text-center me-1 pagination-input-item" value="@_totalPgCnt" readonly />
+                    <button class="btn btn-primary mr-1 next-btn nowrap @(!_showNext? "disabled":"")" w-auto @onclick="NextBtn_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowRight" Style="font-size:30px;"></MudIcon>
+                    </button>
+                    <button class="btn btn-primary pag-btn-height nowrap @(!_showLast? "disabled":"")" w-auto @onclick="LastBtn_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.SkipNext"></MudIcon>
+                    </button>
+                </div>
+            </div>
+        }
+        <div class="msw-grp-item msw-area-actbtn">
+            <button id="N4029_BtnSend" class="btn btn-primary send-btn" @onclick="SendButton_OnClickAsync" disabled="@_isDisabled">送信</button>
+            <button id="N4029_BtnClose" class="btn btn-secondary close-btn" @onclick="CloseModalButton_OnClickAsync">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

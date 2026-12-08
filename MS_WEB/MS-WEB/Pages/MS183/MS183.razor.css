@@ -1,0 +1,129 @@
+﻿.table-contents {
+    width: inherit;
+    overflow: scroll;
+    white-space: nowrap;
+}
+
+/* --- 再輸出期間画面 --- */
+.search-area,
+.container-list-area {
+    margin: 4px;
+}
+
+.search-grp,
+.container-list-grp {
+    display: flex;
+    margin: 10px;
+    margin-left: 0px;
+}
+
+.search-grp-item,
+.container-list-item {
+    display: flex;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 6px;
+    vertical-align: middle;
+}
+
+.export-period-label,
+.excel-labe,
+.pdf-label {
+    width: 110px;
+}
+
+.shipping-cd-label {
+    width: 65px;
+    margin-left: 20px;
+}
+
+.mark-label {
+    width: 110px;
+    text-align: center;
+}
+
+.form-select,
+.from-date-item,
+.to-date-item,
+.export-period-from-date-item,
+.export-period-to-date-item,
+.address-text-field,
+.name-text-field,
+.export-plan-date-item,
+.olt-combined-permission-no-text-field,
+.export-plan-location-text-field,
+.reason-for-extension-text-field {
+    width: 200px;
+}
+
+/* --- 再輸出期間入力画面 --- */
+.export-period-item {
+    display: flex;
+    margin: 10px
+}
+
+.export-period-from-date-label,
+.export-period-to-date-label {
+    width: 180px;
+}
+
+/* --- 再輸出期間延長申請書出力画面 --- */
+.application-form-export-body {
+    display: flex;
+}
+
+.application-form-export-item {
+    display: flex;
+    margin: 6px;
+}
+
+.applicant-label,
+.address-label,
+.name-label,
+.olt-combined-permission-no-label,
+.export-plan-date-label,
+.export-plan-location-label,
+.extension-period-from-label,
+.extension-period-to-label,
+.reason-for-extension-label,
+.export-type-label {
+    width: 140px;
+}
+
+.excel-radiobtn,
+.pdf-radiobtn {
+    margin: 12px
+}
+
+/* --- 各ボタン --- */
+.btn-area {
+    margin: 10px;
+    text-align: right;
+}
+
+.export-btn {
+    width: 120px;
+    margin-right: 32px;
+}
+
+.search-btn,
+.clear-btn,
+.save-btn,
+.application-form-export-btn {
+    width: 120px;
+    margin-right: 10px;
+}
+
+.clear-btn {
+    width: 120px;
+    margin: 10px;
+}
+
+.export-period-update-btn {
+    width: 140px;
+    margin-right: 15px;
+}

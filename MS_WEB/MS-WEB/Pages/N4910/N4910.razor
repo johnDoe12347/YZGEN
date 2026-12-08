@@ -1,0 +1,277 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="msw-area1 msw-js-end">
+    <div class="msw-sub-grp">
+        <label for="N4910_SentDateTime" class="msw-mr-4">送信日時</label>
+        <input id="N4910_SentDateTime" class="form-control msw-sz-3" type="text" readonly maxlength="19" value="@_exportDateTime" />
+    </div>
+</div>
+<div class="msw-area">
+    <div class="msw-grp">
+        <div class="card msw-grp-item">
+            <div class="card-body dis-flex">
+                <div class="msw-sub-col1">
+                    <label class="msw-mr-1">01</label>
+                </div>
+                <div class="msw-sub-col2">
+                    <div class="msw-sub-grp">
+                        <label for="N4910_DomesticCargoTransportDeclarationNo1" class="msw-mr-1">内国貨物運送申告番号＊</label>
+                        <input id="N4910_DomesticCargoTransportDeclarationNo1" maxlength="11" @bind="@_n4910DataGridView.Rno1" disabled="@_isDisableItem" class="form-control msw-sz-2m"
+                               style="background-color:@_domesticCargoTransportDeclarationNo1BackColor" type="text" />
+                    </div>
+                    <RadzenFieldset>
+                        <HeaderTemplate>
+                            <label class="legend-cl">到着地</label>
+                        </HeaderTemplate>
+                        <ChildContent>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalDate1" class="msw-mr-1">到着日＊</label>
+                                    <input id="N4910_ArrivalDate1" maxlength="8" min="1900-01-01" max="2999-12-31" value="@_n4910DataGridView?.Ard1?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem" class="form-control msw-sz-2"
+                                           style="color:@_arrivalDate1TextColor;background-color:@_arrivalDate1BackColor" type="date" @onchange="ArrivalDate1_OnChangeAsync" />
+                                </div>
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalPortCode1" class="msw-mr-1">港＊</label>
+                                    <input id="N4910_ArrivalPortCode1" maxlength="5" @bind="@_n4910DataGridView.Arh1" disabled="@_isDisableItem" class="form-control msw-sz-1s" style="background-color:@_arrivalPortCode1BackColor"
+                                           type="text" />
+                                </div>
+                            </div>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalBoundedArea1" class="msw-mr-2">保税地域</label>
+                                    <input id="N4910_ArrivalBoundedArea1" maxlength="5" @bind="@_n4910DataGridView.Arw1" disabled="@_isDisableItem" class="form-control msw-sz-1s" type="text" />
+                                </div>
+                                <div class="msw-sub-grp msw-mr-3">
+                                    <label for="N4910_ArrivalPlaceCustomsOfficeCode1" class="msw-mr-1">管轄税関官署</label>
+                                    <input id="N4910_ArrivalPlaceCustomsOfficeCode1" maxlength="2" @bind="@_n4910DataGridView.Acc1" disabled="@_isDisableItem" class="form-control msw-sz-1ss" type="text" />
+                                </div>
+                            </div>
+                        </ChildContent>
+                    </RadzenFieldset>
+                </div>
+            </div>
+        </div>
+        <div class="card msw-grp-item">
+            <div class="card-body dis-flex">
+                <div class="msw-sub-col1">
+                    <label class="msw-mr-1">02</label>
+                </div>
+                <div class="msw-sub-col2"
+                    <div class="msw-sub-grp">
+                        <label for="N4910_DomesticCargoTransportDeclarationNo2" class="msw-mr-1">内国貨物運送申告番号＊</label>
+                        <input id="N4910_DomesticCargoTransportDeclarationNo2" maxlength="11" @bind="@_n4910DataGridView.Rno2" disabled="@_isDisableItem" class="form-control msw-sz-2m" type="text"
+                               style="background-color:@_domesticCargoTransportDeclarationNo2BackColor" @oninput="DomesticCargoTransportDeclarationNo2_OnInputAsync"/>
+                    </div>
+                    <RadzenFieldset>
+                        <HeaderTemplate>
+                            <label class="legend-cl">到着地</label>
+                        </HeaderTemplate>
+                        <ChildContent>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalDate2" class="msw-mr-1">到着日＊</label>
+                                    <input id="N4910_ArrivalDate2" style="color:@_arrivalDate2TextColor;background-color:@_arrivalDate2BackColor" maxlength="8" value="@_n4910DataGridView?.Ard2?.ToString("yyyy-MM-dd")" min="1900-01-01" max="2999-12-31" disabled="@_isDisableItem2"
+                                    class="form-control msw-sz-2" type="date" @onchange="ArrivalDate2_OnChangeAsync"/>
+                                </div>
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalPortCode2" class="msw-mr-1">港＊</label>
+                                    <input id="N4910_ArrivalPortCode2" style="background-color:@_arrivalPortCode2BackColor" maxlength="5" @bind="@_n4910DataGridView.Arh2" disabled="@_isDisableItem2"
+                                    class="form-control msw-sz-1s" type="text" />
+                                </div>
+                            </div>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalBoundedArea2" class="msw-mr-2">保税地域</label>
+                                    <input id="N4910_ArrivalBoundedArea2" maxlength="5" @bind="@_n4910DataGridView.Arw2" disabled="@_isDisableItem2" class="form-control msw-sz-1s" type="text" />
+                                </div>
+                                <div class="msw-sub-grp msw-mr-3">
+                                    <label for="N4910_ArrivalPlaceCustomsOfficeCode2" class="msw-mr-1">管轄税関官署</label>
+                                    <input id="N4910_ArrivalPlaceCustomsOfficeCode2" maxlength="2" @bind="@_n4910DataGridView.Acc2" disabled="@_isDisableItem2" class="form-control msw-sz-1ss" type="text" />
+                                </div>
+                            </div>
+                        </ChildContent>
+                    </RadzenFieldset>
+                </div>
+            </div>
+        </div>
+        <div class="card msw-grp-item">
+            <div class="card-body dis-flex">
+                <div class="msw-sub-col1">
+                    <label class="msw-mr-1">03</label>
+                </div>
+                <div class="msw-sub-col2">
+                    <div class="msw-sub-grp">
+                        <label for="N4910_DomesticCargoTransportDeclarationNo3" class="msw-mr-1">内国貨物運送申告番号＊</label>
+                        <input id="N4910_DomesticCargoTransportDeclarationNo3" maxlength="11" @bind="@_n4910DataGridView.Rno3" disabled="@_isDisableItem" class="form-control msw-sz-2m" type="text"
+                               style="background-color:@_domesticCargoTransportDeclarationNo3BackColor" @oninput="DomesticCargoTransportDeclarationNo3_OnInputAsync" />
+                    </div>
+                    <RadzenFieldset>
+                        <HeaderTemplate>
+                            <labek class="legend-cl">到着地</labek>
+                        </HeaderTemplate>
+                        <ChildContent>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalDate3" class="msw-mr-1">到着日＊</label>
+                                    <input id="N4910_ArrivalDate3" style="color:@_arrivalDate3TextColor;background-color:@_arrivalDate3BackColor" maxlength="8" value="@_n4910DataGridView?.Ard3?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem3"
+                                           min="1900-01-01" max="2999-12-31" class="form-control msw-sz-2" type="date" @onchange="ArrivalDate3_OnChangeAsync"/>
+                                </div>
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalPortCode3" class="msw-mr-1">港＊</label>
+                                    <input id="N4910_ArrivalPortCode3" style="background-color:@_arrivalPortCode3BackColor" maxlength="5" @bind="@_n4910DataGridView.Arh3" disabled="@_isDisableItem3"
+                                           class="form-control msw-sz-1s" type="text" />
+                                </div>
+                            </div>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalBoundedArea3" class="msw-mr-2">保税地域</label>
+                                    <input id="N4910_ArrivalBoundedArea3" maxlength="5" @bind="@_n4910DataGridView.Arw3" disabled="@_isDisableItem3" class="form-control msw-sz-1s" type="text" />
+                                </div>
+                                <div class="msw-sub-grp msw-mr-3">
+                                    <label for="N4910_ArrivalPlaceCustomsOfficeCode3" class="msw-mr-1">管轄税関官署</label>
+                                    <input id="N4910_ArrivalPlaceCustomsOfficeCode3" maxlength="2" @bind="@_n4910DataGridView.Acc3" disabled="@_isDisableItem3" class="form-control msw-sz-1ss" type="text" />
+                                </div>
+                            </div>
+                        </ChildContent>
+                    </RadzenFieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="card msw-grp-item">
+            <div class="card-body dis-flex">
+                <div class="msw-sub-col1">
+                    <label class="msw-mr-1">04</label>
+                </div>
+                <div class="msw-sub-col2">
+                    <div class="msw-sub-grp">
+                        <label for="N4910_DomesticCargoTransportDeclarationNo4" class="msw-mr-1">内国貨物運送申告番号＊</label>
+                        <input id="N4910_DomesticCargoTransportDeclarationNo4" maxlength="11" @bind="@_n4910DataGridView.Rno4" disabled="@_isDisableItem" class="form-control msw-sz-2m" type="text"
+                               style="background-color:@_domesticCargoTransportDeclarationNo4BackColor" @oninput="DomesticCargoTransportDeclarationNo4_OnInputAsync" />
+                    </div>
+                    <RadzenFieldset>
+                        <HeaderTemplate>
+                            <label class="legend-cl">到着地</label>
+                        </HeaderTemplate>
+                        <ChildContent>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalDate4" class="msw-mr-1">到着日＊</label>
+                                    <input id="N4910_ArrivalDate4" style="color:@_arrivalDate4TextColor;background-color:@_arrivalDate4BackColor" maxlength="8" value="@_n4910DataGridView?.Ard4?.ToString("yyyy-MM-dd")" min="1900-01-01" max="2999-12-31"
+                                           disabled="@_isDisableItem4" class="form-control msw-sz-2" type="date" @onchange="ArrivalDate4_OnChangeAsync"/>
+                                </div>
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalPortCode4" class="msw-mr-1">港＊</label>
+                                    <input id="N4910_ArrivalPortCode4" style="background-color:@_arrivalPortCode4BackColor" maxlength="5" @bind="@_n4910DataGridView.Arh4" disabled="@_isDisableItem4"
+                                           class="form-control msw-sz-1s" type="text" />
+                                </div>
+                            </div>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalBoundedArea4" class="msw-mr-2">保税地域</label>
+                                    <input id="N4910_ArrivalBoundedArea4" maxlength="5" @bind="@_n4910DataGridView.Arw4" disabled="@_isDisableItem4" class="form-control msw-sz-1s" type="text" />
+                                </div>
+                                <div class="msw-sub-grp msw-mr-3">
+                                    <label for="N4910_ArrivalPlaceCustomsOfficeCode4" class="msw-mr-1">管轄税関官署</label>
+                                    <input id="N4910_ArrivalPlaceCustomsOfficeCode4" maxlength="2" @bind="@_n4910DataGridView.Acc4" disabled="@_isDisableItem4" class="form-control msw-sz-1ss" type="text" />
+                                </div>
+                            </div>
+                        </ChildContent>
+                    </RadzenFieldset>
+                </div>
+            </div>
+        </div>
+        <div class="card msw-grp-item">
+            <div class="card-body dis-flex">
+                <div class="msw-sub-col1">
+                    <label class="msw-mr-1">05</label>
+                </div>
+                <div class="msw-sub-col2">
+                    <div class="msw-sub-grp">
+                        <label for="N4910_DomesticCargoTransportDeclarationNo5" class="msw-mr-1">内国貨物運送申告番号＊</label>
+                        <input id="N4910_DomesticCargoTransportDeclarationNo5" maxlength="11" @bind="@_n4910DataGridView.Rno5" disabled="@_isDisableItem" class="form-control msw-sz-2m" type="text"
+                               style="background-color:@_domesticCargoTransportDeclarationNo5BackColor" @oninput="DomesticCargoTransportDeclarationNo5_OnInputAsync" />
+                    </div>
+                    <RadzenFieldset>
+                        <HeaderTemplate>
+                            <label class="legend-cl">到着地</label>
+                        </HeaderTemplate>
+                        <ChildContent>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalDate5" class="msw-mr-1">到着日＊</label>
+                                    <input id="N4910_ArrivalDate5" style="color:@_arrivalDate5TextColor;background-color:@_arrivalDate5BackColor" maxlength="8" value="@_n4910DataGridView?.Ard5?.ToString("yyyy-MM-dd")" min="1900-01-01" max="2999-12-31"
+                                           disabled="@_isDisableItem5" class="form-control msw-sz-2" type="date" @onchange="ArrivalDate5_OnChangeAsync" />
+                                </div>
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalPortCode5" class="msw-mr-1">港＊</label>
+                                    <input id="N4910_ArrivalPortCode5" style="background-color:@_arrivalPortCode5BackColor" maxlength="5" @bind="@_n4910DataGridView.Arh5" disabled="@_isDisableItem5"
+                                           class="form-control msw-sz-1s" type="text" />
+                                </div>
+                            </div>
+                            <div class="dis-flex msw-sub-item">
+                                <div class="msw-sub-grp">
+                                    <label for="N4910_ArrivalBoundedArea5" class="msw-mr-2">保税地域</label>
+                                    <input id="N4910_ArrivalBoundedArea5" maxlength="5" @bind="@_n4910DataGridView.Arw5" disabled="@_isDisableItem5" class="form-control msw-sz-1s" type="text" />
+                                </div>
+                                <div class="msw-sub-grp msw-mr-3">
+                                    <label for="N4910_ArrivalPlaceCustomsOfficeCode5" class="msw-mr-1">管轄税関官署</label>
+                                    <input id="N4910_ArrivalPlaceCustomsOfficeCode5" maxlength="2" @bind="@_n4910DataGridView.Acc5" disabled="@_isDisableItem5" class="form-control msw-sz-1ss" type="text" />
+                                </div>
+                            </div>
+                        </ChildContent>
+                    </RadzenFieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="menu-btn-area fl-r">
+    <button id="N4910_BtnSend" class="btn btn-primary naccs-btn" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信 </button>
+    <button id="N4910_BtnClose" class="btn btn-secondary naccs-btn" @onclick="@CancelModalButton_OnClickAsync">終了</button>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

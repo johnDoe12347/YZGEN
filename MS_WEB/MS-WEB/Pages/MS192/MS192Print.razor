@@ -1,0 +1,221 @@
+﻿@page "/192print"
+
+<PrintPreview>
+    <PrintPage>
+        <div style="height:64px;">
+            <button class="close-icon btn btn-outline-secondary" @onclick="CloseButton_OnClick"><MudIcon Icon="@Icons.Material.Outlined.Close"></MudIcon></button>
+
+        </div>
+
+        <div class="ms192">
+            <div class="msw-area">
+                <div class="pdf-group-item">
+                    <div class="msw-sz-4 ms192-sz field-margin-left">通知番号</div>
+                    <div class="msw-sz-5 ms192-sz field-margin-right">税関様式Ａ第1080号</div>
+                </div>
+                <div class="msw-sz-5 ms192-sz input-field-margin">@AdminChangeRequest.NotificationNo</div>
+                <div class="msw-sz-5 ms192-sz field-margin-center">免税コンテナー等の管理者変更通知書</div>
+                <div class="pdf-group-item">
+                    <br />
+                    <div class="msw-sz-5 ms192-sz field-margin-left">（変更後の管理者）</div>
+                    <div class="msw-sz-5 ms192-sz field-margin-right">@_printingDate.ToString("ggyy年MM月dd日", _culture)</div>
+                </div>
+                <div class="pdf-group-item">
+                    <div class="textarea-field margin-left">
+                    </div>
+                    <div class="textarea-field margin-right">
+                    </div>
+                </div>
+                <div class="pdf-group-item">
+                    <div class="label-person">殿</div>
+                </div>
+                <div class="pdf-group-item">
+                    <div class="label-agent ms192-sz">代理人</div>
+                </div>
+                <div class="pdf-group-item">
+                    <span class="label-field ms192-sz">
+                        <label>変更前の管理者　</label><br />
+                        <label>住　　　所　</label><br />
+                        <label>氏名（名称及び代表権者の氏名）　</label>
+                    </span>
+                    <span class="label-field2 ms192-sz ms192w margin-right">
+                        <label>@(ContainerList.First().ShippingName)代理</label><br />
+                        <label>@AdminChangeRequest.Address</label><br />
+                        <label>@AdminChangeRequest.Name</label>
+                    </span>
+                </div>
+                <div class="custom-notification ms192-sz">
+                    <div class="ms192-custom-notification">
+                        &nbsp;&nbsp;免税コンテナー等の管理者の変更について、コンテナーに関する通関条約<br />
+                        及び国際道路運送手帳による担保の下で行なう貨物の国際運送に関する通関<br />
+                        条約（TIR条約）の実施に伴う関税法等の特例に関する法律第7条規定により<br />
+                        下記のとおり通知します。
+                    </div>
+                </div>
+                <div class="pdf-group-item">
+                    <div class="label-note">記</div>
+                </div>
+                <div>
+                    <table class="content-table table-bordered">
+                        <tr class="row-height44 ms192-sz">
+                            <th colspan="4">
+                                免税コンテナーの種類、記号及び番号<br />
+                                （免税部分品の場合には品名）
+                            </th>
+                            <th>数　　　量</th>
+                        </tr>
+                        <tr class="row-height102 ms192-sz">
+                            <td colspan="4">
+                                @(ShowsAttachedSheet() ? "AS PER ATTACHED SHEET" : ContainerList.Single().ContainerNo + ContainerList.Single().ContainerSize + ContainerList.Single().ContainerType + "(" + ContainerList.Single().ContainerHeight + ")")
+                            </td>
+                            <td>
+                                @ContainerList.Count() UNIT(S)
+                            </td>
+                        </tr>
+                        <tr class="row-height54 ms192-sz">
+                            <th>輸入許可税関</th>
+                            <td colspan="4"> @(ShowsAttachedSheet() ? "AS PER ATTACHED SHEET" : ContainerList.Single().PermitTariffNm)</td>
+                        </tr>
+                        <tr class="row-height54 ms192-sz">
+                            <th>輸入許可の年月日</th>
+                            <td colspan="2" style="min-width: 240px;">@(ShowsAttachedSheet() ? "AS PER ATTACHED SHEET" : $"{ContainerList.Single().PermitDate:yyyy/MM/dd}")</td>
+                            <th>輸入許可書等の番号</th>
+                            <td>@(ShowsAttachedSheet() ? "AS PER ATTACHED SHEET" : ContainerList.Single().PermitNo)</td>
+                        </tr>
+                        @if (ShowsAttachedSheet())
+                        {
+                            <tr class="row-height68 ms192-sz">
+                                <th>再輸出期間</th>
+                                <td colspan="4">@("AS PER ATTACHED SHEET")</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr class="row-height34 ms192-sz">
+                                <th rowspan="2">再輸出期間</th>
+                                <th style="width: 82px;">自</th>
+                                <td colspan="3">@($"{ContainerList.Single().ReExportPeriodFrom:yyyy/MM/dd}")</td>
+                            </tr>
+                            <tr class="row-height34 ms192-sz">
+                                <th>至</th>
+                                <td colspan="3"> @($"{ContainerList.Single().ReExportPeriodTo:yyyy/MM/dd}")</td>
+                            </tr>
+                        }
+                        <tr class="row-height54 ms192-sz">
+                            <th>引渡年月日</th>
+                            <td colspan="4">@(ShowsAttachedSheet() ? "AS PER ATTACHED SHEET" : $"{ContainerList.Single().DeliveryDateJpn}")</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="change-notification">
+                    (注) 1. 変更前の管理者欄には、法人においては、法人の住所及び名称並びにその代表権者の氏名を記載してください。 <br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2. 免税コンテナー等の変更前の管理者は、当該免税コンテナー等の引渡しの日から 5日を経過する日までに、<br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;この通知書 2 通を変更後の管理者に送達し、うち 1 通を受領書として返付を受けて下さい。
+                </div>
+            </div>
+        </div>
+    </PrintPage>
+    @if (ShowsAttachedSheet())
+    {
+        _rowNumber = 1;
+        foreach (var containerList in _containerListChunks)
+        {
+            <PrintPage>
+                <div style="height:64px;"></div>
+
+                <div class="ms192">
+                    <div class="card-content">
+                        <div class="attached-sheet-header">免税コンテナー等の管理者変更通知書（別紙）</div>
+                        <br />
+                        <div class="container-list table-bordered">
+                            <SelectableTable Source="containerList" RowSelectionMode="RowSelectionMode.Multiple">
+                                <Header>
+                                <tr class="changed-notification-list">
+                                    <th rowspan="2" class="column-row-number">
+                                        No.
+                                    </th>
+                                    <th rowspan="2" class="column-container-info">
+                                        免税コンテナーの種類、記号<br>
+                                        及び番号
+                                    </th>
+                                    <th rowspan="2" class="column-container-size">
+                                        サイズ
+                                    </th>
+                                    <th rowspan="2" class="column-container-type">
+                                        タイプ
+                                    </th>
+                                    <th rowspan="2" class="column-permit-tariff-nm">
+                                        輸入許可税関
+                                    </th>
+                                    <th rowspan="2" class="column-permit-date">
+                                        輸入許可<br />
+                                        の年月日
+                                    </th>
+                                    <th rowspan="2" class="column-permit-no">
+                                        輸入許可書<br />
+                                        等の番号
+                                    </th>
+                                    <th colspan="2">
+                                        再輸出期間
+                                    </th>
+                                    <th rowspan="2" class="column-deliver-date">
+                                        引渡年月日
+                                    </th>
+                                    <th rowspan="2" class="column-is-domestic-transported">
+                                        国内運送した<br />事実の有無
+                                    </th>
+                                    <th rowspan="2">
+                                        MEMO
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th class="column-reexport-period-from">
+                                        自
+                                    </th>
+                                    <th class="column-reexport-period-to">
+                                        至
+                                    </th>
+                                </tr>
+                                </Header>
+                                <RowTemplate>
+                                    <td class="context-data">@(_rowNumber++)</td>
+                                    <td class="context-data">@context.ContainerNo</td>
+                                    <td class="context-data">@context.ContainerSize</td>
+                                    <td class="context-data">@context.ContainerType</td>
+                                    @*<td class="context-data">@(context.Container.ContainerNo + " " + context.Container.ContainerSize + "'" + context.Container.ContainerType + "(" + context.Container.ContainerHeight + ")")</td>*@
+                                    <td class="context-data">@context.PermitTariffNm</td>
+                                    <td class="context-data">@($"{context.PermitDate:yyyy/MM/dd}")</td>
+                                    <td class="context-data">@context.PermitNo</td>
+                                    <td class="context-data">@($"{context.ReExportPeriodFrom:yyyy/MM/dd}")</td>
+                                    <td class="context-data">@($"{context.ReExportPeriodTo:yyyy/MM/dd}")</td>
+                                    <td class="context-data">@($"{context.DeliveryDate:yyyy/MM/dd}")</td>
+                                    <td class="context-data">@(context.FactsOfDomesticTransportExists)</td>
+                                    <td class="context-data">@(HideConsignee ? "" : context.ConsigneeNm)</td>
+                                </RowTemplate>
+                            </SelectableTable>
+                        </div>
+                    </div>
+                </div>
+            </PrintPage>
+        }
+    }
+</PrintPreview>
+
+<ModalComponent IsDisplayed="ShowsErrorModal()" OnClose="CloseErrorModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClick">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

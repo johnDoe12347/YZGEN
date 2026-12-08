@@ -1,0 +1,295 @@
+﻿@page "/193"
+@using MS_WEB.Shared;
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - YML EDI請求マスタ保守画面</h1>
+<div class="ms193 card">
+    <div class="edi-cost-list card-body">
+        @if (_ediCostGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid Items="_ediCostGridViewDataList" @bind-SelectedItems="_selectedEdiCostList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedEDICostDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="ediCostData => ediCostData.DocumentKind" Title="請求区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="ediCostData => ediCostData.CostCode" Title="コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="ediCostData => ediCostData.Price" Title="単価" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="ediCostData => ediCostData.Description" Title="説明" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="ediCostData => ediCostData.ContainerSize" Title="サイズ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.ContainerType" Title="タイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.FreightFormCd" Title="Full/Empty" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.IsReefer" Title="リーファ" HeaderStyle="@ListStyle.Column.Minimum">
+                        <CellTemplate>
+                            <MudCheckBox Style="@ListStyle.Cell.CheckBox" Disabled="true" Checked="context.Item.IsReefer" />
+                        </CellTemplate>
+                    </PropertyColumn>
+                    <PropertyColumn Property="ediCostData => ediCostData.InventoryStatus" Title="ステータス" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.Delivery" Title="DELIVERY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.Yard" Title="ターミナル" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="ediCostData => ediCostData.Destination" Title="仕向地" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS193_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS193_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS193_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingEDICost())">編集</button>
+            <button id="MS193_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeleteModalButton_OnClickAsync" disabled="@(!IsSelectingEDICost())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="EditCancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">YML EDI請求マスタ登録画面</h4>
+        }
+        else
+        {
+            <h4 class="tital">YML EDI請求マスタ編集画面</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Document_Kind" class="label-name">請求区分</label>
+                    <select id="MS193_Document_Kind_SelVal" class="form-select select-item" inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _documentKindBackColor);"
+                            @bind="_editEDICostData.DocumentKind">
+                        <option hidden>@(_editEDICostData.DocumentKind != null ? _editEDICostData.DocumentKind : "選択してください")</option>
+                        @foreach (var msmEdiCost in _ediCostGridViewDataList.OrderByDocumentKind())
+                        {
+                            if (msmEdiCost.DocumentKind != null)
+                            {
+                                <option value="@msmEdiCost.DocumentKind">@msmEdiCost.DocumentKind</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Cost_Code" class="label-name">コード</label>
+                    <input id="MS193_Cost_Code" class="form-control input-field" type="text" maxlength="8" style="background-color:@_costCodeBackColor" @bind="_editEDICostData.CostCode" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS193_Price" class="label-name column-price">単価</label>
+                    <input id="MS193_Price" class="form-control input-field" type="number" maxlength="6" style="background-color:@_priceBackColor" @bind="_editEDICostData.Price" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Description" class="label-name">説明</label>
+                    <textarea id="MS193_Description" class="form-control input-field-textarea" rows="2" style="background-color:@_descriptionBackColor" maxlength="64" @bind="_editEDICostData.Description"></textarea>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Container_Size" class="label-name">サイズ</label>
+                    <select id="MS193_Container_Size_SelVal" class="form-select msw-sz-4"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _containerSizeBackColor);"
+                            @bind="_editEDICostData.ContainerSize">
+                        <option hidden>@(_editEDICostData.ContainerSize != null ? _editEDICostData.ContainerSize : "選択してください")</option>
+                        @foreach (var size in _containerSizes.FindOrderByCommonCd())
+                        {
+                            <option value="@size.CommonCd">@size.CommonCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS193_Container_Type" class="label-name column-type">タイプ</label>
+                    <select id="MS193_Container_Type_SelVal" class="form-select msw-sz-4"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _containerTypeBackColor);"
+                            @bind="_editEDICostData.ContainerType">
+                        <option hidden>@(_editEDICostData.ContainerType != null ? _editEDICostData.ContainerType : "選択してください")</option>
+                        @foreach (var type in _containerTypes.FindOrderByCommonCd())
+                        {
+                            <option value="@type.CommonCd">@type.CommonCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS193_Full_Empty" class="label-name">F/E</label>
+                    <select id="MS193_Full_Empty_SelVal" class="form-select msw-sz-4"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _fullEmptyBackColor);"
+                            @bind="_editEDICostData.FreightFormCd">
+                        <option hidden>@(_editEDICostData.FreightFormCd != null ? _editEDICostData.FreightFormCd : "選択してください")</option>
+                        <option value="F">F</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="MS193_Is_Reefer" type="checkbox" class="input-field-checkbox"
+                           inert="@(_crudMode == CrudMode.Update)" @bind="_editEDICostData.IsReefer" />
+                    <label for="MS193_Is_Reefer" class="label-name column-reefer">リーファ―</label>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS193_Inventory_Status" class="label-name column-status">ステータス</label>
+                    <select id="MS193_Inventory_Status_SelVal" class="form-select msw-sz-5"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _statusBackColor);"
+                            @bind="_editEDICostData.InventoryStatus">
+                        <option hidden>@(_editEDICostData.InventoryStatus != null ? _editEDICostData.InventoryStatus : "選択してください")</option>
+                        @foreach (var inventoryStatus in _inventoryStatusList)
+                        {
+                            <option value="@inventoryStatus.Code">@inventoryStatus.Code</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Delivery" class="label-name">DELIVERY</label>
+                    <input list="MS193_Delivery" class="delivery-input-item" type="text" maxlength="5"
+                           inert="@(_crudMode == CrudMode.Update)"
+                           style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _deliveryBackColor);"
+                           @bind="_editEDICostData.Delivery" />
+                    <datalist id="MS193_Delivery">
+                        @foreach (var port in _msmPortList)
+                        {
+                            if (!String.IsNullOrWhiteSpace(port.PortCd))
+                            {
+                                <option value="@port.PortCd">@port.PortCd</option>
+                            }
+                        }
+                    </datalist>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS193_Yard" class="label-name column-yard">ターミナル</label>
+                    <select id="MS193_Yard_SelVal" class="form-select select-item" maxlength="5"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _yardBackColor);"
+                            @bind="_editEDICostData.Yard">
+                        <option value="">選択してください</option>
+                        @foreach (var terminal in _msmTerminalList)
+                        {
+                            if (terminal.TerminalCd != null)
+                            {
+                                <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS193_Destination" class="label-name">仕向地</label>
+                    <select id="MS193_Destination_SelVal" class="form-select select-item" maxlength="5"
+                            inert="@(_crudMode == CrudMode.Update)"
+                            style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _destinationBackColor);"
+                            @bind="_editEDICostData.Destination">
+                        <option value="">選択してください</option>
+                        @foreach (var terminal in _msmTerminalList)
+                        {
+                            if (terminal.TerminalCd != null)
+                            {
+                                <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS193_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS193_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedEdiCostList.Count())件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

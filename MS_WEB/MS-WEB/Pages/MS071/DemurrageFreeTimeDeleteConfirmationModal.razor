@@ -1,0 +1,45 @@
+﻿<ModalComponent IsDisplayed="ShowsDemurrageFreeTimeDeleteConfirmationModal" OnClose="CloseDemurrageFreeTimeDeleteConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                選択したフリータイムを削除します。<br />よろしいですか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DeleteDemurrageFreeTimesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseDemurrageFreeTimeDeleteConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeletedMessageModal" OnClose="CloseDeletedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">削除しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDeletedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

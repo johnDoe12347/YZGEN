@@ -1,0 +1,503 @@
+﻿@page "/027/{PortScheduleId:int?}"
+@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms027">
+    <div class="msw-area card">
+        <div class="card-header">
+            <span>本船</span>
+            <span class="text-align-right">
+                <input id="MS027_OutofPort" type="checkbox" @bind="@(_portSchedule.IsCanceled)" />&nbsp;&nbsp;&nbsp; 抜港
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_VesselCd" class="label-name">本船</label>
+                        <select id="MS027_VesselCd_SelVal" class="form-select select-item-cardheader" style="@SetVesselCodeColor()" @onchange="VesselSelectBox_OnChange">
+                            <option hidden>@(IsEditMode() && _portSchedule.VesselCd != null ? _portSchedule.VesselCd : "選択してください")</option>
+                            @foreach (var msmVessel in _msmVessels)
+                            {
+                                <option style=@($"{(msmVessel.TextColor == null ? $"color: {DefaultColor.TextColor};" : $"color: {msmVessel.TextColor};")} " +
+                                    $"{(msmVessel.BackColor == null ? $"background-color: {DefaultColor.BackColor};" : $"background-color: {msmVessel.BackColor};")}")
+                                        value="@msmVessel.VesselCd">
+                                    @msmVessel.VesselCd
+                                </option>
+                            }
+                        </select>
+                        <input id="MS027_VesselNmJpn" class="form-control vessel-cd-text-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(string.IsNullOrWhiteSpace(_selectedVessel.VesselNmEng) ? _selectedVessel.VesselNmJpn : _selectedVessel.VesselNmEng)" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_CallSign" class="label-name">コールサイン</label>
+                        <input id="MS027_CallSign" class="form-control input-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="_selectedVessel.CallSign" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ShippingCd" class="label-name">運航船社</label>
+                        <select id="MS027_ShippingCd" class="form-select select-item-cardheader" style="@SetShippingCodeColor()" @onchange="ShippingSelectBox_OnChange" value="@_selectedShippingLine.ShippingCd">
+                            <option hidden>@(IsEditMode() && _selectedVessel.ShippingCd != null ? _selectedVessel.ShippingCd : "選択してください")</option>
+                            @foreach (var msmShipingLine in _msmShippingLines)
+                            {
+                                <option style=@($"{(msmShipingLine.TextColor == null ? $"color: {DefaultColor.TextColor};" : $"color: {msmShipingLine.TextColor};")} " +
+                                    $"{(msmShipingLine.BackColor == null ? $"background-color: {DefaultColor.BackColor};" : $"background-color: {msmShipingLine.BackColor};")}")
+                                        value="@msmShipingLine.ShippingCd">
+                                    @msmShipingLine.ShippingCd
+                                </option>
+                            }
+                        </select>
+                        <input id="MS027_ShippingNmJpn" class="form-control shipping-cd-text-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(string.IsNullOrWhiteSpace(_selectedShippingLine.ShippingNmEng) ? _selectedShippingLine.ShippingNmJpn : _selectedShippingLine.ShippingNmEng)" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ImpVoyageNo" class="label-name">輸入VOY</label>
+                        <input id="MS027_ImpVoyageNo" class="form-control input-field" type="text" maxlength="11" style="@(_portSchedule.TextColorImp == null && _portSchedule.TextColorExp == null ? $"background-color : {_impVoyageNoBackColor}" : $"color : {_portSchedule.TextColorImp}; background-color : {_portSchedule.BackColorImp};")"
+                               disabled="@(IsEditMode())" @bind="@_portSchedule.ImpVoyageNo" />
+                        @*テキストカラー*@
+                        <input id="MS027_TextColorImp" class="form-control-color" type="color" @bind="_portSchedule.TextColorImp" />
+                        <button id="MS027_BtnImpTextColor" class="btn btn-primary text-color-btn" type="button" onclick="document.getElementById('MS027_TextColorImp').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorText" /></button>
+                        @*バックカラー*@
+                        <input id="MS027_BackColorImp" class="form-control-color" type="color" @bind="_portSchedule.BackColorImp" />
+                        <button id="MS027_BtnImpBackColor" class="btn btn-primary back-color-btn" type="button" onclick="document.getElementById('MS027_BackColorImp').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorFill" /></button>
+                        <label for="MS027_ExpVoyageNo" class="label-exp-voyage">輸出VOY</label>
+                        <input id="MS027_ExpVoyageNo" class="form-control input-field" type="text" maxlength="11" style="@(_portSchedule.TextColorExp == null &&_portSchedule.BackColorExp == null ? $"background-color : {_expVoyageNoBackColor}" : $"color : {_portSchedule.TextColorExp}; background-color : {_portSchedule.BackColorExp};")"
+                               disabled="@(IsEditMode())" @bind="@_portSchedule.ExpVoyageNo" />
+                        @*テキストカラー*@
+                        <input id="MS027_TextColorExp" class="form-control-color" type="color" @bind="_portSchedule.TextColorExp" />
+                        <button id="MS027_BtnExpTextColor" class="btn btn-primary text-color-btn2" type="button" onclick="document.getElementById('MS027_TextColorExp').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorText" /></button>
+                        @*バックカラー*@
+                        <input id="MS027_BackColorExp" class="form-control-color" type="color" @bind="_portSchedule.BackColorExp" />
+                        <button id="MS027_BtnExpBackColor" class="btn btn-primary back-color-btn2" type="button" onclick="document.getElementById('MS027_BackColorExp').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorFill" /></button>
+                    </div>
+                </div>
+                <div class="msw-grp" hidden="@_hiddenDkVoyDiv">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ShippingLineDkVoyage" class="label-name">DK VOY</label>
+                        <input id="MS027_ShippingLineDkVoyage" class="form-control input-field" type="text" maxlength="11" @bind="_portSchedule.OriginalVoyNo" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_RoutesCd" class="label-name-routes-cd">航路</label>
+                        <select id="MS027_RoutesCd_SelVal" class="form-select select-item-cardheader" @onchange="@RouteSelectBox_OnChange" value="@_portSchedule.RoutesCd">
+                            <option hidden>@(!string.IsNullOrWhiteSpace(_portSchedule.RoutesCd) ? _portSchedule.RoutesCd : "選択してください")</option>
+                            @foreach (var msmRoute in _msmRoutes)
+                            {
+                                <option value="@msmRoute.RoutesCd">@msmRoute.RoutesCd</option>
+                            }
+                        </select>
+                        <input id="MS027_RoutesCd_SelCnts" class="form-control input-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="@_selectedRoute.RoutesNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_PriorPortCd" class="label-name-prior-port-cd">前港</label>
+                        <select id="MS027_PriorPortCd_SelVal" class="form-select select-item-cardheader" maxlength="5" style="background-color:@_priorPortCdBackColor" @onchange="@PriorPortSelectBox_OnChange">
+                            <option hidden>@(IsEditMode() && _portSchedule.PriorPortCd != null ? _portSchedule.PriorPortCd : "選択してください")</option>
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </select>
+                        <input id="MS027_PriorPortCd_SelCnts" class="form-control input-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="@_selectedPriorPort.PortNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_NextPortCd" class="label-name-next-port-cd">次港</label>
+                        <select id="MS027_NextPortCd_SelVal" class="form-select select-item-cardheader" maxlength="5" style="background-color:@_nextPortCdBackColor" @onchange="@NextPortSelectBox_OnChange">
+                            <option hidden>@(IsEditMode() && _portSchedule.NextPortCd != null ? _portSchedule.NextPortCd : "選択してください")</option>
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </select>
+                        <input id="MS027_NextPortCd_SelCnts" class="form-control input-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="@_selectedNextPort.PortNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_PortOfCallCd" class="label-name-port-call-cd">寄港地</label>
+                        <select id="MS027_PortOfCallCd_SelVal" class="form-select select-item-cardheader" maxlength="5" style="background-color:@_portOfCallCdBackColor" @onchange="@PortOfCallSelectBox_OnChange">
+                            <option hidden>@(IsEditMode() && _portSchedule.PortOfCallCd != null ? _portSchedule.PortOfCallCd : "選択してください")</option>
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </select>
+                        <input id="MS027_PortOfCallCd_SelCnts" class="form-control input-field" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="@_selectedPortOfCall.PortNm" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS027_InnerFlg" type="checkbox" class="checkbox-inner-flg" checked=@(_portSchedule.InnerFlg == 1 ? true : false) @onchange="InnerFlgCheckbox_OnChange" />
+                        <label for="MS027_InnerFlg" class="label-name margin-left">内航船</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <input id="MS027_Off_Dock" type="checkbox" class="checkbox-off-dock" @bind="@_portSchedule.IsOffDock" />
+                        <label for="MS027_Off_Dock" class="label-name margin-left">オフドック</label>
+                    </div>
+                </div>
+                <div class="msw-grp-item">
+                    <input id="MS027_MasterCooperationPortScheduleId" type="checkbox" class="checkbox-master-cooperation-portschedule-id" @bind="_portSchedule.MasterCooperationPortScheduleId" disabled />
+                    <label for="MS027_MasterCooperationPortScheduleId" class="label-name master-cooperation-portschedule-id">共同運航</label>
+                </div>
+            </div>
+            <div class="msw-multi-columns">
+                <div class="msw-grp-item">
+                    <label for="MS027_OperatorCd" class="label-name">港運業者</label>
+                    <input id="MS027_OperatorCd" class="form-control operator-name-input-field" style="background-color:@(DefaultColor.DisabledColor);" type="text" @bind="@_msmOperator.OperatorNmJpn" />
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_Unloading_Location_temp" class="label-name">船卸場所</label>
+                        <input id="MS027_Unloading_Location_temp" type="text" class="form-control input-field" readonly @bind="@_msmOperator.BondedAreaCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_PodBranchNo" class="label-name">船卸港枝番</label>
+                        <input class="form-control input-field text-align-pod-branch-no" id="MS027_PodBranchNo_SelVal" type="text" min="1" max="9" oninput="this.value = this.value.replace(/[^1-9]/g, '').slice(0, 1);" style="background-color:@_podBranchNoBackColor" @bind="_portSchedule.PodBranchNo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">
+            <span>Schedule</span>
+            <span class="text-align-right">
+                <input id="MS027_Decision" type="checkbox" @bind="@(_portSchedule.IsFixed)" />&nbsp;&nbsp;&nbsp; 決定
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_BerthCd" class="label-schedule">バース</label>
+                        <select id="MS027_BerthCd_SelVal" class="form-select select-item" @bind="@_portSchedule.BerthCd">
+                            <option hidden>選択してください</option>
+                            @foreach (var msmBerth in _berthCds)
+                            {
+                                <option value="@msmBerth.Name">@msmBerth.Name : @msmBerth.NaccsName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_EstimatedTimeOfClearance" class="label-estimated-time-of-clearance">一括搬入日時(予定)</label>
+                        <input id="MS027_EstimatedTimeOfClearance" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_estimatedTimeOfClearanceTextColor" value="@_portSchedule?.EstimatedTimeOfClearance?.ToString("yyyy-MM-ddTHH:mm")" @onchange="EstimatedTimeOfClearance_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_Eta" class="label-schedule">ETA(＆アンカー)</label>
+                        <input id="MS027_Eta" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_etaTextColor; background-color:@_etaBackColor" value="@_portSchedule?.Eta?.ToString("yyyy-MM-ddTHH:mm")" @onchange="Eta_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_ActualTimeOfClearance" class="label-actual-time-of-clearance">一括搬入日時(実績)</label>
+                        <input id="MS027_ActualTimeOfClearance" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_actualTimeOfClearanceTextColor" value="@_portSchedule?.ActualTimeOfClearance?.ToString("yyyy-MM-ddTHH:mm")" @onchange="ActualTimeOfClearance_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_SignalDateTime" class="label-schedule-signal-time">信号時間<br /><span>(TOKYO SIGNAL)</span></label>
+                        <input id="MS027_SignalDateTime" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_signalDateTimeTextColor; background-color:@_signalDateTimeBackColor" value="@_portSchedule?.SignalDateTime.ToString("yyyy-MM-ddTHH:mm")" @onchange="SignalDateTime_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_BerthingDirection" class="label-berthing-direction">着岸方向</label>
+                        <select id="MS027_BerthingDirection_SelVal" class="form-select select-item" style="background-color:@_berthingDirectionBackColor" value="@_portSchedule.BerthingDirection" @onchange="BerthingDirectionSelectBox_OnChangeAsync">
+                            <option hidden>選択してください</option>
+                            <option value="0">右舷付け</option>
+                            <option value="1">左舷付け</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ETB" class="label-schedule">着岸時間(予定)</label>
+                        <input id="MS027_ETB" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_etbTextColor; background-color:@_etbBackColor" value="@_portSchedule?.Etb?.ToString("yyyy-MM-ddTHH:mm")" @onchange="Etb_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_CyOpen" class="label-cy-open">CYオープン</label>
+                        <input id="MS027_CyOpen" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_cyOpenDateTextColor" value="@_portSchedule?.CyOpenDate?.ToString("yyyy-MM-ddTHH:mm")" @onchange="CyOpenDate_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ATB" class="label-schedule">着岸時間(実績)</label>
+                        <input id="MS027_ATB" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_atbTextColor; background-color:@_atbBackColor" value="@_portSchedule?.Atb?.ToString("yyyy-MM-ddTHH:mm")" @onchange="Atb_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_RfOpen" class="label-rf-open">RFオープン</label>
+                        <input id="MS027_RfOpen" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_reeferCyOpenDateTextColor" value="@_portSchedule?.ReeferCyOpenDate?.ToString("yyyy-MM-ddTHH:mm")" @onchange="ReeferCyOpenDate_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_WorkStartDt" class="label-schedule">荷役開始時間</label>
+                        <input id="MS027_WorkStartDt" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_workStartDtTextColor; background-color:@_workStartDtBackColor" value="@_portSchedule?.WorkStartDt?.ToString("yyyy-MM-ddTHH:mm")" @onchange="WorkStartDt_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_HazardCyOpenDate" class="label-hazard-cy-open">危険品オープン</label>
+                        <input id="MS027_HazardCyOpenDate" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_hazardCyOpenDateTextColor" value="@_portSchedule?.HazardCyOpenDate?.ToString("yyyy-MM-ddTHH:mm")" @onchange="HazardCyOpenDate_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_WorkEndDt" class="label-schedule">荷役完了時間</label>
+                        <input id="MS027_WorkEndDt" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_workEndDtTextColor; background-color:@_workEndDtBackColor" value="@_portSchedule?.WorkEndDt?.ToString("yyyy-MM-ddTHH:mm")" @onchange="WorkEndDt_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_CyCut" class="label-cy-cut">CYカット</label>
+                        <input id="MS027_CyCut" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_cyCutDateTextColor" value="@_portSchedule?.CyCutDate?.ToString("yyyy-MM-ddTHH:mm")" @onchange="CyCutDate_OnChangeAsync" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ETD" class="label-schedule">ETD</label>
+                        <input id="MS027_ETD" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_etdTextColor; background-color:@_etdBackColor" value="@_portSchedule?.Etd?.ToString("yyyy-MM-ddTHH:mm")" @onchange="Etd_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_BIT" class="label-bits">付位置</label>
+                        <div class="bit-box">
+                            <span class="bit-title">開始</span>
+                            <input id="MS027_StartBit_SelVal" class="form-control select-item-num text-align-right bit-field no-spinner" type="number" min="0" max="99" style="background-color:@_startBitBackColor" @bind="_portSchedule.StartBit" list="startBits" @oninput="StartBit_OnInputAsync" />
+                            <datalist id="startBits">
+                                @foreach (var msmBit in _startBits.Take(5))
+                                {
+                                    <option value="@msmBit.BitNo">@msmBit.BitNo</option>
+                                }
+                            </datalist>
+                            <span class="bit-unit">Bit</span>
+                        </div>
+                        <span class="text-align-center">--></span>
+                        <div class="bit-box">
+                            <span class="bit-title">終了</span>
+                            <input id="MS027_EndBit_SelVal" class="form-control select-item-num text-align-right bit-field no-spinner" type="number" min="0" max="99" style="background-color:@_endBitBackColor" @bind="_portSchedule.EndBit" list="endBits" @oninput="EndBit_OnInputAsync" />
+                            <datalist id="endBits">
+                                @foreach (var msmBit in _endBits.Take(5))
+                                {
+                                    <option value="@msmBit.BitNo">@msmBit.BitNo</option>
+                                }
+                            </datalist>
+                            <span class="bit-unit">Bit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_EstimatedTimeOfUnberthing" class="label-schedule">離岸時間(予定)</label>
+                        <input id="MS027_EstimatedTimeOfUnberthing" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_estimatedTimeOfUnberthingTextColor; background-color:@_estimatedTimeOfUnberthingBackColor" value="@_portSchedule?.EstimatedTimeOfUnberthing?.ToString("yyyy-MM-ddTHH:mm")" @onchange="EstimatedTimeOfUnberthing_OnChangeAsync" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS027_Bridge" class="label-bridge">BRIDGE</label>
+                        <div class="bit-box">
+                            <span class="bit-title">基準</span>
+                            <input id="MS027_BitNo" class="form-control select-item-num text-align-right bit-field no-spinner" type="number" min="0" max="99" style="background-color:@_bitNoBackColor" @bind="_portSchedule.BitNo" list="bridgeBits" @oninput="BridgeBit_OnInputAsync" />
+                            <datalist id="bridgeBits">
+                                @foreach (var msmBit in _bridgeBits.Take(5))
+                                {
+                                    <option value="@msmBit.BitNo">@msmBit.BitNo</option>
+                                }
+                            </datalist>
+                            <span class="bit-unit">Bit</span>
+                        </div>
+                        <span class="text-align-center">--></span>
+                        <div class="bit-box">
+                            <span class="bit-title">調整</span>
+                            <input id="MS027_BridgeBitMovingDirectionBit" class="form-control select-item-num text-align-right bit-field no-spinner" type="number" min="0" max="99" style="background-color:@_bridgeBitMovingDirectionBitBackColor" @bind="_portSchedule.BridgeBitMovingDirectionBit" list="movingDirectionBits" @oninput="MovingDirectionBit_OnInputAsync" />
+                            <datalist id="movingDirectionBits">
+                                @foreach (var msmBit in _movingDirectionBits.Take(5))
+                                {
+                                    <option value="@msmBit.BitNo">@msmBit.BitNo</option>
+                                }
+                            </datalist>
+                            <span class="bit-unit">Bit</span>
+                            <input id="MS027_BridgeBitMovingDistance" style="margin-left:5px; background-color:@_bridgeBitMovingDistanceBackColor" class="form-control select-item-num bit-field text-align-right no-spinner" type="number" min="0" max="99" @bind="@_portSchedule.BridgeBitMovingDistance" />
+                            <span class="bit-unit">m</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_ActualTimeOfUnberthing" class="label-schedule">離岸時間(実績)</label>
+                        <input id="MS027_ActualTimeOfUnberthing_SelVal" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_actualTimeOfUnberthingTextColor; background-color:@_actualTimeOfUnberthingBackColor" value="@_portSchedule?.ActualTimeOfUnberthing?.ToString("yyyy-MM-ddTHH:mm")" @onchange="ActualTimeOfUnberthing_OnChangeAsync" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-multi-columns">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_GCNo" class="label-name-gc-no">G/C NO</label>
+                        <label for="MS027_Work_Start_Dt" class="label-name-work-start-dt">作業開始</label>
+                        <label for="MS027_Work_Ent_Dt" class="label-name-work-end-dt">作業終了</label>
+                        <label for="MS027_DeparturePosition" class="label-name-departure-position">出港位置</label>
+                    </div>
+                </div>
+                @foreach (var gantryCrane in _gantryCranes)
+                {
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <select id="MS027_GCNo_SelVal" class="form-select gantry-crane-select-item" @onchange="@(e => GantryCode_OnChangeAsync(e, gantryCrane.RowCount))">
+                                <option hidden>@(!string.IsNullOrWhiteSpace(gantryCrane.GantryCraneCode) ? gantryCrane.GantryCraneCode : "選択してください")</option>
+                                @foreach (var msmGantryCrane in _msmGantryCranes)
+                                {
+                                    <option value="@msmGantryCrane.Id">@msmGantryCrane.Code</option>
+                                }
+                            </select>
+                            <input id="MS027_WorkStartDt_SelVal" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@gantryCrane.WorkStartDateTimeTextColor; background-color:@gantryCrane.WorkStartDateTimeBackColor" value="@gantryCrane.WorkStartDateTime?.ToString("yyyy-MM-ddTHH:mm")" @onchange="@(e => WorkStartDtSelVal_OnChangeAsync(e, gantryCrane.RowCount))" />
+                            <input id="MS027_WorkEntDt_SelVal" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@gantryCrane.WorkEndDateTimeTextColor; background-color:@gantryCrane.WorkEndDateTimeBackColor" value="@gantryCrane.WorkEndDateTime?.ToString("yyyy-MM-ddTHH:mm")" @onchange="@(e => WorkEndDtSelVal_OnChangeAsync(e, gantryCrane.RowCount))" />
+                            <input id="MS027_DeparturePosition_SelVal" class="form-control departure-crane-bit text-align-right no-spinner" type="number" min="0" max="99" style="background-color:@gantryCrane.DepartureCraneBitBackColor" value="@gantryCrane.DepartureCraneBit" @onchange="@(e => BitNo_OnChangeAsync(e, gantryCrane.RowCount))" list="departureCraneBits" @oninput="DepartureCraneBit_OnInputAsync" />
+                            <datalist id="departureCraneBits">
+                                @foreach (var msmBit in _departureCraneBits.Take(5))
+                                {
+                                    <option value="@msmBit.BitNo">@msmBit.BitNo</option>
+                                }
+                            </datalist>
+                            <span class="text-align-center">Bit</span>
+                            <button id="MS027_BtnClear" type="button" class="btn btn-primary margin-left-clear" @onclick="@(e => RemoveRowCount(e, gantryCrane.RowCount))">
+                                <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                            </button>
+                        </div>
+                    </div>
+                }
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <button id="MS027_BtnAdd" type="button" class="btn btn-primary" @onclick="AddRowCount">
+                            <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row msw-area flex-row">
+        <div class="card1-width card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_WorkFinishDate" class="label-name">本船完了</label>
+                        <input id="MS027_WorkFinishDate_SelVal" class="form-control select-date-time" type="datetime-local" min="1900-01-01T00:00" max="2999-12-31T23:59" style="color:@_workFinishDateTextColor; background-color:@_workFinishDateBackColor" value="@_portSchedule?.WorkFinishDate?.ToString("yyyy-MM-ddTHH:mm")" @onchange="WorkFinishDate_OnChangeAsync" />
+                        <input id="MS027_Status" class="form-control input-field" type="text" readonly="@(IsEditMode())" disabled value="@(_portSchedule.WorkFinishDate == null ? "" : "完了")" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS027_Remarks" class="label-name">Remarks</label>
+                        <textarea id="MS027_Remarks" class="form-control remarks-text-area" maxlength="100" rows="2" @bind="_portSchedule.Remarks"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 card card2-width">
+            <div class="card-header">
+                <span>Gate</span>
+                <span class="text-align-right">
+                    <input id="MS027_Decision" type="checkbox" @bind="@(_portSchedule.GateIsFixed)" />&nbsp;&nbsp;&nbsp; 決定  &nbsp;&nbsp;&nbsp; @_portSchedule.FixedGateTime.ToString("yyyy/MM/dd HH:mm")
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="msw-grp right-align">
+                    <div class="msw-grp-item">
+                        <label class="label-name">ゲート</label>
+                        <input type="radio" id="MS027_Normal_A1" name="NormalGateId" value="1"
+                               @onchange="NormalGateIdRadio_OnChange" checked="@(_selectedValueNormalGateId == 1)" />
+                        <label for="MS027_Normal_A1" class="label-name-radio">A1</label>
+                        <input type="radio" id="MS027_Normal_A2" name="NormalGateId" value="2"
+                               @onchange="NormalGateIdRadio_OnChange" checked="@(_selectedValueNormalGateId == 2)" />
+                        <label for="MS027_Normal_A2" class="label-name-radio">A2</label>
+                        <input type="radio" id="MS027_Normal_A3" name="NormalGateId" value="3"
+                               @onchange="NormalGateIdRadio_OnChange" checked="@(_selectedValueNormalGateId == 3)" />
+                        <label for="MS027_Normal_A3" class="label-name-radio">A3</label>
+                        <button id="MS027_BtnDefault" class="btn btn-primary default-btn" @onclick="SetDefaultRadioButton">デフォルト</button>
+                    </div>
+                </div>
+                <div class="msw-grp right-align">
+                    <div class="msw-grp-item">
+                        <label for="MS027_Gate_ref" class="label-name">ゲート(REF)</label>
+                        <input type="radio" id="MS027_Reefer_A1" name="ReeferGateId" value="1"
+                               @onchange="ReeferGateIdRadio_OnChange" checked="@(_selectedValueReeferGateId == 1)" />
+                        <label for="MS027_Reefer_A1" class="label-name-radio">A1</label>
+                        <input type="radio" id="MS027_Reefer_A2" name="ReeferGateId" value="2"
+                               @onchange="ReeferGateIdRadio_OnChange" checked="@(_selectedValueReeferGateId == 2)" />
+                        <label for="MS027_Reefer_A2" class="label-name-radio">A2</label>
+                        <input type="radio" id="MS027_Reefer_A3" name="ReeferGateId" value="3"
+                               @onchange="ReeferGateIdRadio_OnChange" checked="@(_selectedValueReeferGateId == 3)" />
+                        <label for="MS027_Reefer_A3" class="label-name-radio">A3</label>
+                        <button id="MS027_BtnDefault" class="btn btn-primary default-btn" @onclick="SetClearRadioButton">クリア</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS027_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+        <button id="MS027_BtnDelete" class="btn btn-primary delete-btn" @onclick="@CancelModalButton_OnClickAsync">削除</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSaveMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSaveMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCancelModal " OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容をキャンセルします。<br />よろしいですか。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary save-btn" @onclick="CloseSaveMessageModalButton_OnClickAsync">OK</button>
+        <button class="btn btn-primary save-btn" @onclick="CloseModalButton_OnClickAsync">キャンセル</button>
+    </Footer>
+</ModalComponent>

@@ -1,0 +1,449 @@
+﻿@page "/GT01"
+@using MS_WEB.Shared.DefaultValues;
+
+<div class="GT01">
+    <h4 class="title-align text-style1">搬出受付</h4>
+    <div class="msw-multi-columns left-panel-width">
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT01_ContainerNoSearch" class="msw-sz-4 label-align">コンテナ番号</label>
+                        <input @ref="_focusContainerNo" id="GT01_ContainerNoSearch" class="form-control msw-sz-8 msw-font-2" type="text" maxlength="11" style="background-color:@_inputContainerNoBackColor" @bind-value="@_inputContainerNo" @oninput="ContainerNo_OnInputAsync" @onkeyup="EnterKey_OnKeyUpAsync" />
+                        <input class="msw-sz-6m msw-font-2 text-setting label-align-center" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_VesselCd" class="msw-sz-4 label-align">本船</label>
+                            <input id="GT01_VessedCd" class="form-control msw-sz-3" type="text" maxlength="5" readonly TabIndex="-1" />
+                            <input id="GT01_VessedName" class="form-control msw-sz-11" type="text" maxlength="50" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_ImpVoyage" class="msw-sz-4 label-align">輸入VOY</label>
+                            <input id="GT01_ImpVoyage" class="form-control msw-sz-5" type="text" maxlength="11" readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT01_Eta" class="msw-sz-2 label-align">ETA</label>
+                            <input id="GT01_Eta" class="form-control msw-sz-6m" type="text" style="color:@_etaTextColor" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_ExpVoyage" class="msw-sz-4 label-align">輸出VOY</label>
+                            <input id="GT01_ExpVoyage" class="form-control msw-sz-5" type="text" maxlength="11" readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT01_Etd" class="msw-sz-2 label-align">ETD</label>
+                            <input id="GT01_Etd" class="form-control msw-sz-6m" type="text" style="color:@_etdTextColor" readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT01_CyOpen" class="msw-sz-2 label-align">CY OPEN</label>
+                            <input id="GT01_CyOpen" class="form-control msw-sz-6m" type="text" style="color:@_cyOpenTextColor" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Gate" class="msw-sz-4 label-align">GATE</label>
+                            <input id="GT01_Gate" class="form-control msw-sz-2m" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_BlBookingNo" class="msw-sz-4 label-align">
+                                <span style="color:@_blNoTextColor">B/L NO</span><br>
+                                <span style="color:@_bookingNoTextColor">BOOKING NO</span>
+                            </label>
+                            <input id="GT01_BlBookingNo" class="form-control msw-sz-12 msw-font-1" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_ShippingCd" class="msw-sz-4 label-align">船社</label>
+                            <input id="GT01_ShippingCd" class="form-control msw-sz-3" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_ShippingCd" class="form-control msw-sz-11" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Pol" class="msw-sz-4 label-align">POL</label>
+                            <input id="GT01_Pol" class="form-control msw-sz-4m" type="text" readonly TabIndex="-1" />
+                            <label for="GT01_Pod" class="msw-sz-2 label-align">POD</label>
+                            <input id="GT01_Pod" class="form-control msw-sz-4m" type="text" readonly TabIndex="-1" />
+                            <label for="GT01_FDest" class="msw-sz-2 label-align">F.DEST</label>
+                            <input id="GT01_FDest" class="form-control msw-sz-4m" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Remarks" class="msw-sz-4 label-align msw-bottom">REMARKS</label>
+                            <textarea id="GT01_Remarks" class="form-control msw-sz-12" row="2" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Information" class="msw-sz-4 label-align msw-bottom">情報</label>
+                            <textarea id="GT01_Information" class="form-control msw-sz-12" row="2" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <MudDataGrid T="ContainerDataListItem" Items="_containerDataForGridViewsList" SelectOnRowClick="true" MultiSelection="false" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" Style="width:765px;height:430px;background-color:#C0C0C0;border-color:#FFFFFF;" RowStyle="background-color: #FFFFFF;">
+                            <ToolBarContent>
+                                <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                            </ToolBarContent>
+                            <Columns>
+                                <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNO" HeaderStyle="width: 160px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                                <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.FreightFormCd" Title="F/E" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.AsDryFlg" Title="AS DRY" HeaderStyle="width: 97px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.AsDryFlg" TabIndex="-1" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="context => context.BerthCd" Title="GATE" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                                <PropertyColumn Property="context => context.YardLocation" Title="アドレス" HeaderStyle="width: 147px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.CargoHandling" Title="荷繰" HeaderStyle="width: 95px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextRight" Sortable="false" />
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns msw-multi-columns-margin">
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT01_Container" class="msw-sz-4 label-align">コンテナ</label>
+                        <input id="GT01_Container" class="form-control msw-sz-8 msw-font-2" type="text" readonly TabIndex="-1" />
+                    </div>
+                    <div class="msw-grp-item mt-2 msw-mt-2">
+                        <label class="msw-sz-4 label-align">SIZE/TYPE</label>
+                        <input id="GT01_Size" class="form-control msw-sz-1" type="text" readonly TabIndex="-1" />
+                        <input id="GT01_Type" class="form-control msw-sz-1" type="text" readonly TabIndex="-1" />
+                        <input id="GT01_Height" class="form-control msw-sz-1" type="text" readonly TabIndex="-1" />
+                        <button class="btn btn-primary msw-sz-2m" disabled>修正</button>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT01_PlacardNo" class="msw-sz-3m label-align">プラカード</label>
+                        <input id="GT01_PlacardNo" type="text" class="form-control msw-sz-4 msw-font-2" maxlength="4" disabled="@_isDisabledItem" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_FE" class="msw-sz-4 label-align">F/E</label>
+                            <input id="GT01_FE" class="form-control msw-sz-1" type="text" readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item msw-ml-address">
+                            <label for="GT01_Address" class="msw-sz-4 label-align">アドレス</label>
+                            <input id="GT01_Address" class="form-control msw-sz-6mm" readonly type="text" TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_GrossWeight" class="msw-sz-4 label-align">G/W</label>
+                            <input id="GT01_GrossWeight" class="form-control msw-sz-5m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <label for="GT01_GrossWeightUnit" class="msw-sz-2">KG</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Seal" class="msw-sz-4 label-align">SEAL</label>
+                            <input id="GT01_Seal1" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Seal2" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Seal3" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_ReSeal" class="msw-sz-4 label-align">RE-SEAL</label>
+                            <input id="GT01_ReSeal1" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_ReSeal2" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_ReSeal3" class="form-control msw-sz-10" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_PermitInformation" class="msw-sz-4 label-align mt-1">許可情報</label>
+                            <input id="GT01_Do" type="checkbox" class="checkbox-width" disabled />
+                            <label for="GT01_Do" class="msw-sz-6 msw-checkbox">D/O</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT01_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_Ic" type="checkbox" class="checkbox-width" disabled />
+                            <label for="GT01_Ic" class="msw-sz-6 msw-checkbox">IC</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT01_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_Olt" type="checkbox" class="checkbox-width" disabled />
+                            <label for="GT01_Olt" class="msw-sz-6 msw-checkbox">OLT</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-5">
+                            <label for="GT01_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_FreeTime" type="checkbox" class="checkbox-width" disabled />
+                            <label for="GT01_FreeTime" class="msw-sz-6 msw-checkbox">フリータイム</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns msw-multi-columns-margin msw-pl-2">
+                    <div class="msw-grp mt-15">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Period" class="msw-sz-1 label-align-left">期間</label>
+                            <input id="GT01_Period" class="form-control msw-sz-6" type="text" style="color:@_periodStartTextColor" readonly TabIndex="-1" />
+                            <label for="GT01_Period" class="msw-sz-1s label-align-center">-</label>
+                            <input id="GT01_Period" class="form-control msw-sz-6" type="text" style="color:@_periodEndTextColor" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Deadline" class="msw-sz-1 label-align-left">期限</label>
+                            <input id="GT01_Deadline" class="form-control msw-sz-6" type="text" style="color:@_deadLineTextColor" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT01_SpecialInformation" class="msw-sz-4 label-align mt-1">特殊情報</label>
+                            <input id="GT01_Reefer" type="checkbox" class="checkbox-width" disabled />
+                            <label for="GT01_Reefer" class="msw-sz-6 msw-checkbox mt-1">REEFER</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-4">
+                            <label for="GT01_VentilatorOpeningDiv" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_VentilatorOpeningDiv" type="checkbox" class="checkbox-width" disabled />
+                            <label class="msw-sz-6 msw-checkbox">ベンチレーション</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-5">
+                            <label for="GT01_DangerousGoods" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_DangerousGoods" type="checkbox" class="checkbox-width" disabled />
+                            <label class="msw-sz-6 msw-checkbox">危険品</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-16">
+                            <label for="GT01_Oversize" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_Oversize" type="checkbox" class="checkbox-width" disabled />
+                            <label class="msw-sz-6 msw-checkbox">オーバーサイズ</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-8">
+                            <label for="GT01_Damage" class="msw-sz-4 label-align"></label>
+                            <input id="GT01_Damage" type="checkbox" class="msw-checkbox checkbox-width" disabled />
+                            <label class="msw-sz-2 msw-checkbox">ダメージ</label>
+                            <button id="GT01_Damage" class="btn btn-primary msw-sz-2m" TabIndex="-1" disabled>確認</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns msw-multi-columns-margin msw-pl-1">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Temperature" class="msw-sz-1 label-align-left">温度</label>
+                            <input id="GT01_Temperature" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <RadzenRadioButtonList Style="font-size:10px" TValue="int">
+                                <Items>
+                                    <RadzenRadioButtonListItem Text="℃" Value="1" Style="font-size:15px" />
+                                    <RadzenRadioButtonListItem Text="F" Value="2" Style="font-size:15px" />
+                                </Items>
+                            </RadzenRadioButtonList>
+                        </div>
+                        <div class="msw-grp-item">
+                            <input id="GT01_AsDry" type="checkbox" class="ml-10 checkbox-width" disabled />
+                            <label for="GT01_AsDry" class="msw-sz-2m msw-checkbox">AS DRY</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_VentOpenRate" class="msw-sz-1 label-align-left">開度</label>
+                            <input id="GT01_VentOpenRate" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <label class="msw-sz-2">%</label>
+                            <label for="GT01_AmountOfVentilation" class="msw-sz-1 label-align-left">換気量</label>
+                            <input id="GT01_AmountOfVentilation" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <label for="GT01_AmountOfVentilationUnit" class="msw-sz-2 msw-ml-2">CMH</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Imdg" class="msw-sz-1 label-align-left">IMDG</label>
+                            <input id="GT01_Imdg1" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg2" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg3" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg4" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg5" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg6" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg7" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg8" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg9" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Imdg10" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Un" class="msw-sz-1 label-align-left">UN</label>
+                            <input id="GT01_Un1" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un2" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un3" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un4" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un5" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un6" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un7" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un8" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un9" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_Un10" class="form-control msw-sz-1m" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_OH" class="msw-sz-1 label-align-left"></label>
+                            <input id="GT01_OH" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_OWLeft" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_OWRight" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_OLFront" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                            <input id="GT01_OLAfter" class="form-control msw-sz-2m msw-alignment-right" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_OH" class="msw-sz-1 msw-ml-4">O/H</label>
+                            <label for="GT01_OWLeft" class="msw-sz-2 msw-ml-3">0/W左</label>
+                            <label for="GT01_OWRight" class="msw-sz-2 msw-ml-2">O/W右</label>
+                            <label for="GT01_OLFront" class="msw-sz-2 msw-ml-1">O/L前</label>
+                            <label for="GT01_OLBack" class="msw-sz-2 msw-ml-1">O/L後</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_PlaceOfArrivalCd" class="msw-sz-4 label-align">搬出先</label>
+                            <input id="GT01_PlaceOfArrivalCd" class="form-control msw-sz-6" readonly type="text" TabIndex="-1" />
+                            <input id="GT01_PlaceOfArrivalNm" class="form-control msw-sz-10" readonly type="text" TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT01_PortCompany" class="msw-sz-10m label-align">港運会社</label>
+                            <input id="GT01_PortCompany" class="form-control msw-sz-9" type="text" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_ReturnPlaceCd" class="msw-sz-4 label-align">返却先</label>
+                            <input id="GT01_ReturnPlaceCd" class="form-control msw-sz-6" readonly type="text" TabIndex="-1" />
+                            <input id="GT01_ReturnPrePlace" class="form-control msw-sz-10" readonly type="text" TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT01_Remarks" class="msw-sz-4 label-align msw-bottom">REMARKS</label>
+                            <textarea id="GT01_Remarks" row="2" class="form-control msw-sz-13" maxlength="100" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item msw-display-flex">
+                            <label for="GT01_Printer" class="msw-sz-4 label-align msw-mt-1">プリンタ</label>
+                            <select id="GT01_Printer" class="form-select msw-sz-5mm" disabled>
+                            </select>
+                        </div>
+                        <div class="msw-grp-item btn-display-setting">
+                            <button class="btn btn-primary msw-okbtn" @ref="_focusOkButton" disabled="@_isDisabledOkBtn">OK</button>
+                            <button class="btn btn-primary msw-cancelbtn" @onclick="@CancelBtn_OnClickAsync">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="@CloseErrorMessageModalButton_OnClickAsync">
+    <Header>
+        @if (_isNotError)
+        {
+            <span>警告</span>
+        }
+        else
+        {
+            <span>エラー</span>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_isNotError)
+        {
+            <div class="message-footer">
+                <button @ref="@_focusYesContinueButton" class="btn btn-primary yes-btn" @onclick="YesContinueButton_OnClickAsync">YES</button>
+                <button class="btn btn-secondary" @onclick="CloseContinueModalButton_OnClickAsync">NO</button>
+            </div>
+        }
+        else
+        {
+            <button class="btn btn-primary" @onclick="@CloseErrorMessageModalButton_OnClickAsync" @ref="_focusErrorModalOkButton">OK</button>
+        }
+    </Footer>
+</ModalComponent>
+
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal" ContainerNumber="@_inputContainerNo" OnAfterClosed="async () => await YesContinueButton_OnClickAsync()" NoBtnClick="async () => await NoButton_OnClickAsync()" />

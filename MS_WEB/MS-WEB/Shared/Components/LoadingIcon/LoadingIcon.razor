@@ -1,0 +1,41 @@
+﻿@if (ShowsLoadingIcon)
+{
+    <div class="loading-icon">
+        <MudProgressCircular Style="@_circularStyle" Indeterminate="true"></MudProgressCircular>
+    </div>
+}
+
+
+@code {
+    [Parameter]
+    public bool ShowsLoadingIcon
+    {
+        get => _showsLoadingIcon;
+        set
+        {
+            if (_showsLoadingIcon == value) return;
+            _showsLoadingIcon = value;
+            ShowsLoadingIconChanged.InvokeAsync(value);
+        }
+    }
+    [Parameter]
+    public EventCallback<bool> ShowsLoadingIconChanged { get; set; }
+
+    private bool _showsLoadingIcon = false;
+
+    private string _circularStyle = "";
+    private static string _circularColor = $"color: {Colors.Shades.White};";
+    private static string _circularWidth = "width: 1rem;";
+    private static string _circularHeight = "height: 1rem;";
+
+    protected override void OnInitialized()
+    {
+        var circularStyles = new List<string>()
+        {
+            _circularColor,
+            _circularWidth,
+            _circularHeight
+        };
+        _circularStyle = string.Join(" ", circularStyles);
+    }
+}

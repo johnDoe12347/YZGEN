@@ -1,0 +1,159 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+<div class="n2024">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_ContainerNumber" class="msw-sz-1">コンテナ番号 ＊</label>
+                    <input id="N2024_ContainerNumber" type="text" class="form-control msw-sz-4m" maxlength="12" readonly value="@_cyaViewModel.ContainerNo" style="background-color:@_govermentOfficeBackColor" />
+                </div>
+                <div class="msw-grp-item send-date-time">
+                    <label for="N2024_SentDateAndTime" class="msw-sz-9">送信日時</label>
+                    <input id="N2024_SentDateAndTime" type="text" class="form-control msw-sz-3" maxlength="14" readonly value="@_exportDateTime" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_DeliveryDate" class="msw-sz-1">搬入日時 ＊</label>
+                    <input id="N2024_DeliveryDate" type="date" class="form-control msw-sz-4" min="1900-01-01" max="2999-12-31" maxlength="8" value="@_cyaViewModel.DeliveryDate?.ToString("yyyy-MM-dd")" style="color:@_deliveryDateTextColor;background-color:@_deliveryDateBackColor" disabled="@_isDisableItem" @onchange="DeliveryDate_OnChangeAsync" />
+                    <span class="icon-size">-</span>
+                    <input id="N2024_DeliveryTime" type="time" class="form-control msw-sz-1m" min="00:00" max="23:59" maxlength="4" value="@_cyaViewModel.DeliveryTime.ToString("HH:mm")" style="color:@_deliveryTimeTextColor;background-color:@(_isDisableItem ? DefaultColor.DisabledColor : _deliveryTimeBackColor);" @onchange="DeliveryTime_OnChangeAsync" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_BoatNote" class="msw-sz-1">ボートノート</label>
+                    <input id="N2024_BoatNote" type="text" class="form-control msw-sz-6m" maxlength="1" readonly value="@_cyaViewModel.BoatNote" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_CallSign" class="msw-sz-1">積載予定船舶</label>
+                    <input id="N2024_CallSign" type="text" class="form-control msw-sz-6" maxlength="9" style="background-color:@_loadingVesselBackColor" readonly value="@_cyaViewModel.CallSign" />
+                    <label for="N2024_VoyageNo" class="msw-sz-1 voy-no">航海番号</label>
+                    <input id="N2024_VoyageNo" type="text" class="form-control msw-sz-6" maxlength="10" style="background-color:@_voyageNumberBackColor" readonly value="@_cyaViewModel.VoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_FreightFormCd" class="msw-sz-1">空／実入表示</label>
+                    <select id="N2024_FreightFormCd" class="form-select msw-sz-6m" style="background-color:@_containerDisplayBackColor" disabled value="@_cyaViewModel.FreightFormCd">
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <label for="N2024_ContainerNo" class="msw-sz-1 container-identification">コンテナ識別＊</label>
+                    <select id="N2024_ContainerNo" class="form-select msw-sz-6m" style="background-color:@_containerIdentificationBackColor" @bind="_cyaViewModel.TempDsFlg" disabled="@_isDisableItem">
+                        @foreach (var tempDsFlg in _tempDsFlgList)
+                        {
+                            <option value="@tempDsFlg">@tempDsFlg</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_Size" class="msw-sz-1">コンテナサイズ</label>
+                    <input id="N2024_Size" type="text" class="form-control msw-sz-2" maxlength="2" readonly value="@_cyaViewModel.NaccsContainerSizeCd" />
+                    <label for="N2024_Type" class="msw-sz-1 container-type">コンテナタイプ</label>
+                    <input id="N2024_Type" type="text" class="form-control msw-sz-6m" maxlength="2" readonly value="@_cyaViewModel.NaccsContainerTypeCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_AccidentCode" class="msw-sz-1">事故税関通知</label>
+                    <input id="N2024_AccidentCode" type="text" class="form-control msw-sz-6m" maxlength="1" readonly value="@_cyaViewModel.Dch" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-6m">事故コード</label>
+                    <label for="N2024_AccidentCode1" class="msw-sz-1ms">1</label>
+                    <input id="N2024_AccidentCode1" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Dm1" />
+                    <label for="N2024_AccidentCode2" class="msw-sz-1ms">2</label>
+                    <input id="N2024_AccidentCode2" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Dm2" />
+                    <label for="N2024_AccidentCode3" class="msw-sz-1ms">3</label>
+                    <input id="N2024_AccidentCode3" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Dm3" />
+                    <label for="N2024_AccidentCode4" class="msw-sz-1ms">4</label>
+                    <input id="N2024_AccidentCode4" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Dm4" />
+                    <label for="N2024_AccidentCode5" class="msw-sz-1ms">5</label>
+                    <input id="N2024_AccidentCode5" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Dm5" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_ShipCompany" class="msw-sz-1">船会社</label>
+                    <input id="N2024_ShipCompany" type="text" class="form-control msw-sz-6m" maxlength="4" readonly value="@_cyaViewModel.NaccsCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2024_BookingNumber" class="msw-sz-1">ブッキング番号</label>
+                    <input id="N2024_BookingNumber" type="text" class="form-control msw-sz-3" maxlength="16" readonly value="@_cyaViewModel.BookingNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-6m">船卸港</label>
+                    <label for="N2024_DeparturePort1" class="msw-sz-1ms">1</label>
+                    <input id="N2024_DeparturePort1" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Pod" />
+                    <label for="N2024_DeparturePort2" class="msw-sz-1ms">2</label>
+                    <input id="N2024_DeparturePort2" type="text" class="form-control msw-sz-6m" maxlength="5" readonly />
+                    <label for="N2024_CargoOwner" class="msw-sz-8">荷受地</label>
+                    <input id="N2024_CargoOwner" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Por" />
+                    <label for="N2024_LoadingPort" class="msw-sz-8">積出港</label>
+                    <input id="N2024_LoadingPort" type="text" class="form-control msw-sz-6m" maxlength="5" readonly value="@_cyaViewModel.Pol" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area msw-area-actbtn">
+            <button id="N2024_BtnSend" class="btn btn-primary send-btn" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+            <button id="N2024_BtnClose" class="btn btn-secondary close-btn" @onclick="@CancelModalButton_OnClickAsync">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

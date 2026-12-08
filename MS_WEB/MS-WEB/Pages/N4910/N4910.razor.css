@@ -1,0 +1,111 @@
+﻿.msw-js-end {
+    justify-content: end;
+}
+
+.msw-area1 {
+    display: flex;
+    margin-right: 17px;
+}
+
+.msw-sub-grp > input {
+    display: inline;
+}
+
+.msw-mr-1 {
+    margin-top: 10px;
+}
+
+.msw-mr-1 {
+    margin-right: 10px;
+}
+
+.msw-mr-2 {
+    margin-right: 12px;
+}
+
+.msw-mr-3 {
+    margin-right: 30px;
+}
+
+.msw-mr-4 {
+    width: 70px;
+}
+
+.msw-area {
+    display: flex;
+    margin: 0px 10px 0px 10px;
+}
+
+.msw-grp {
+    width: 50%;
+}
+
+.msw-grp-item {
+    display: block;
+    clear: both;
+    margin: 9px;
+}
+
+.legend-cl {
+    color: #1E90FF;
+}
+
+.msw-sub-col1 {
+    width: 10%;
+}
+
+.msw-sub-col2 {
+    width: 90%;
+}
+
+.msw-sub-item {
+    margin: 5px 10px;
+    justify-content: space-between;
+}
+
+.dis-flex {
+    display: flex;
+}
+
+.label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.msw-sz-1ss {
+    width: 60px;
+}
+
+.msw-sz-1s {
+    width: 100px;
+}
+
+.msw-sz-2 {
+    width: 135px;
+}
+
+.msw-sz-2m {
+    width: 190px;
+}
+
+.msw-sz-3 {
+    width: 200px;
+}
+
+.menu-btn-area {
+    margin-right: 17px;
+    text-align: right;
+    justify-content: space-evenly;
+}
+
+.naccs-btn {
+    min-width: 120px;
+}
+
+.fl-r {
+    float: right;
+}
+
+.naccs-btn {
+    margin-right: 10px;
+}

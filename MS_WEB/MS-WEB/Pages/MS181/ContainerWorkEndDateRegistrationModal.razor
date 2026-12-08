@@ -1,0 +1,61 @@
+﻿<ModalComponent IsDisplayed="ShowsContainerWorkEndDateRegistrationModal" Size=ModalSize.Medium OnClose="CloseRegistrationModalButton_OnClick">
+    <Header>
+        <div>積コンテナ完了日登録</div>
+    </Header>
+    <Body>
+        <div class="card">
+            <div class="card-body">
+                <div class="work-end-date-register-grp">
+                    <label class="work-end-date-label">積完了日</label>
+                    <input class="form-control work-end-date-item" type="date" min="1900-01-01" max="2999-12-31" style="color:@_inputWorkEndDateTextColor; background-color:@_workEndDateBackColor;" value="@_inputWorkEndDate?.ToString("yyyy-MM-dd")" @onchange="InputWorkEndDate_OnChangeAsync" />
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary save-btn" @onclick="OpenConfirmationModalButton_OnClick">保存</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button class="btn btn-primary" @onclick="RegisterContainerWorkEndDateButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

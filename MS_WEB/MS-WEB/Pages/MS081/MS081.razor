@@ -1,0 +1,177 @@
+﻿@page "/081"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 拠点マスタ保守画面</h1>
+<div class="ms081">
+    <div class="terminal-list-area card">
+        <div class="card-body">
+            <div class="table-contents">
+                @if (_terminalListItems == null)
+                {
+                    <p><em>Loading...</em></p>
+                }
+                else
+                {
+                    <MudDataGrid Height="350px" T="TerminalListItem" Items="_terminalListItems" @bind-SelectedItems="_selectedTerminalListItems" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedTerminalRowStyle" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" Filterable="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedTerminalCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <SelectColumn />
+                            <PropertyColumn Property="context => context.TerminalCd" Title="拠点コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.OperatorCd" Title="港運業者コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.TerminalNmJpn" Title="拠点名（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="context => context.TerminalNmEng" Title="拠点名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="context => context.PortCode" Title="港コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.BondedAreaCd" Title="保税地域コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="context => context.IsReturnPlace" Title="返却先" HeaderStyle="@ListStyle.Column.Minimum">
+                                <CellTemplate>
+                                    <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsReturnPlace" />
+                                </CellTemplate>
+                            </PropertyColumn>
+                        </Columns>
+                    </MudDataGrid>
+                }
+            </div>
+        </div>
+        <div class="msw-actbtn card-footer">
+            <button id="MS081_BtnReload" class="btn btn-primary reload-btn" @onclick="@BtnReload_OnClickAsync">再表示</button>
+            @if (_user.IsAdministrator(this))
+            {
+                <button id="MS081_BtnRegist" class="btn btn-primary regist-btn" @onclick="@BtnRegist_OnClick">新規</button>
+                <button id="MS081_BtnEdit" class="btn btn-primary update-btn" @onclick="@BtnEdit_OnClick" disabled="@(NotSelectedAtMsmTerminalList())">編集</button>
+                <button id="MS081_BtnRemove" class="btn btn-primary remove-btn" @onclick="@BtnRemove_OnClick" disabled="@(NotSelectedAtMsmTerminalList())">削除</button>
+            }
+        </div>
+    </div>
+</div>
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsEditModal" OnClose="BtnCloseEditModal_OnClick">
+    <Header>
+        @if (_crudMode == CrudMode.Update)
+        {
+            <h4 class="tital">拠点マスタ編集</h4>
+        }
+        else
+        {
+            <h4 class="tital">拠点マスタ登録</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="terminal-setting-grp">
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_TerminalCd" class="terminal-code-label">拠点コード</label>
+                    <input id="MS081_Detail_TerminalCd" class="form-control input-terminal-code"
+                           inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _terminalCdBackColor);"
+                           type="text" maxlength="@MAXINT_TERMINAL_CD" @bind="@_editingTerminalListItem.TerminalCd" />
+                </div>
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_OperatorCd" class="operator-code-label">港運業者コード</label>
+                    <select id="MS081_Detail_OperatorCd" class="form-select select-operator-code-item" style="background-color: @_operatorBackColor;" @bind="@_editingTerminalListItem.OperatorCd">
+                        <option hidden>@(_editingTerminalListItem.OperatorCd ?? PLACEHOLDER_COMBO)</option>
+                        @foreach (var item in _msmOperators)
+                        {
+                            <option value="@item.OperatorCd">@item.OperatorCd</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="terminal-setting-grp">
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_TerminalNmJpn" class="terminal-name-jpn-label">拠点名（日）</label>
+                    <input id="MS081_Detail_TerminalNmJpn" class="form-control input-terminal-name-jpn" type="text" maxlength="@MAXINT_TERMINAL_NM_JPN" style="background-color: @_terminalNmJpnBackColor;" @bind="@_editingTerminalListItem.TerminalNmJpn" />
+                </div>
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_TerminalNmEng" class="terminal-name-eng-label">拠点名（英）</label>
+                    <input id="MS081_Detail_TerminalNmEng" class="form-control input-terminal-name-eng" type="text" maxlength="50" @bind="@_editingTerminalListItem.TerminalNmEng" />
+                </div>
+            </div>
+            <div class="terminal-setting-grp">
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_PortCd" class="port-code-label">港コード</label>
+                    <select id="MS081_Detail_PortCd" class="form-select select-port-code-item" style="background-color: @_portBackColor;" @bind="@_editingTerminalListItem.PortCode">
+                        <option hidden>@(_editingTerminalListItem.PortCode ?? PLACEHOLDER_COMBO)</option>
+                        @foreach (var item in _msmPorts)
+                        {
+                            <option value="@item.PortCd">@item.PortCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="terminal-setting-item">
+                    <label for="MS081_Detail_BondedAreaCd" class="bonded-area-code-label">保税地域コード</label>
+                    <input id="MS081_Detail_BondedAreaCd" class="form-control input-bonded-area-code" type="text"
+                           maxlength="@MAXINT_BONDED_AREA_CD" style="background-color: @_bondedAreaCdBackColor;" @bind="@_editingTerminalListItem.BondedAreaCd" />
+                </div>
+            </div>
+            <div class="card col-md-2">
+                <h7 class="label-top-panel">拠点属性</h7>
+                <div class="terminal-setting-grp">
+                    <div class="terminal-setting-item">
+                        <input id="MS081_IsReturnPlace" type="checkbox" class="input-field-checkbox" @bind="_editingTerminalListItem.IsReturnPlace" />
+                        <label for="MS081_IsReturnPlace" class="checkbox-label">返却先</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-btn-area">
+            <button id="MS081_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="@BtnSave_OnClick">保存</button>
+            <button id="MS081_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="@BtnCloseEditModal_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationMessageModal" OnClose="BtnCloseMessageModal_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                @foreach (var confirmationMessage in _confirmationMessages)
+                {
+                    <p>@confirmationMessage</p>
+                }
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-btn-area">
+            <button class="btn btn-primary" @onclick="BtnYes_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="BtnCloseMessageModal_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsCompletionMessageModal" OnClose="BtnCloseMessageModal_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">@_completionMessage</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="BtnCloseMessageModal_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="BtnCloseMessageModal_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="BtnCloseMessageModal_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

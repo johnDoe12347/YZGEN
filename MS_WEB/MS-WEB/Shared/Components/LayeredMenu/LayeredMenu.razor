@@ -1,0 +1,21 @@
+﻿<MudMenu Label="@Name" Color="Color.Inherit" ActivationEvent="MouseEvent.MouseOver" AnchorOrigin="Origin.BottomLeft" TransformOrigin="Origin.TopLeft" Dense="true">
+    @foreach (var subMenu in SubMenus)
+    {
+        <MudMenuItem Href="@subMenu.Url">
+            @subMenu.Name
+        </MudMenuItem>
+    }
+</MudMenu>
+
+
+@code {
+    [Parameter]
+    public string Name { get; set; } = "???";
+    [Parameter]
+    public List<SubMenu> SubMenus { get; set; } = new()
+    {
+        new(){ Name = "???1", Url="/"},
+        new(){ Name = "???2", Url="/"},
+        new(){ Name = "???3", Url="/"},
+    };
+}

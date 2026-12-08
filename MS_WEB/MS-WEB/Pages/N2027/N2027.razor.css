@@ -1,0 +1,159 @@
+﻿.msw-grp {
+    margin: 0 0 10px 0;
+}
+
+.msw-grp,
+.msw-grp-last {
+    display: block;
+    clear: both;
+}
+
+.msw-sub-grp {
+    padding-left: 15px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 0;
+}
+
+    .msw-grp-item > input, textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.msw-column1 {
+    width: 25%;
+}
+
+.msw-column2 {
+    width: 35%;
+}
+
+.msw-column3 {
+    width: 40%;
+}
+
+.msw-display-flex,
+.pagination,
+.msw-alignment,
+.msw-area-actbtn {
+    display: flex;
+}
+
+.pagination {
+    align-items: center;
+}
+
+.msw-alignment,
+.msw-area-actbtn {
+    justify-content: space-between;
+}
+
+.msw-area-actbtn {
+    margin-bottom: 0px;
+}
+
+.msw-multi-columns {
+    vertical-align: top;
+}
+
+.msw-show-hide-actbtn,
+.msw-sendbtn,
+.msw-closebtn {
+    min-width: 120px;
+}
+
+.msw-sendbtn {
+    margin-right: 10px;
+}
+
+.pagination-input-item {
+    width: 60px;
+    height: 40px;
+}
+
+.fs-xl {
+    font-size: x-large;
+    margin-left: 1px;
+    margin-right: 1px;
+}
+
+.msw-pt-1 {
+    padding-top: 20px;
+}
+
+.msw-mr-1 {
+    margin-right: 20px;
+}
+
+.msw-mr-2 {
+    margin-right: 30px;
+}
+
+.msw-ml-1 {
+    margin-left: 45px;
+}
+
+.msw-ml-1s {
+    margin-left: 70px;
+}
+
+.msw-sz-1s {
+    width: 40px;
+}
+
+.msw-sz-1 {
+    width: 50px;
+}
+
+.msw-sz-1m {
+    width: 70px;
+}
+
+.msw-sz-1mm {
+    width: 80px;
+}
+
+.msw-sz-2 {
+    width: 100px;
+}
+
+.msw-sz-2s {
+    width: 140px;
+}
+
+.msw-sz-3 {
+    width: 150px;
+}
+
+.msw-sz-4 {
+    width: 200px;
+}
+
+.msw-sz-4s {
+    width: 210px;
+}
+
+.msw-sz-7 {
+    width: 410px;
+}
+
+.msw-sz-8 {
+    width: 631px;
+}
+
+.previous-btn,
+.next-btn {
+    padding: 3px;
+    height: 40px;
+    width: 50px;
+}
+
+
+.pag-btn-height {
+    height: 40px;
+}

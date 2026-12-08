@@ -1,0 +1,40 @@
+﻿<div class="berth-map-time-line">
+    @for (var days = 0; days < DisplayDays; days++)
+    {
+        <div class="time-line-1day">
+            <div class="time-line-date">
+                <span>
+                    @StartDateTime.AddDays(days).ToString("M/d")
+                </span>
+                <span>
+                    @($"({StartDateTime.AddDays(days).ToString("ddd")})")
+                </span>
+            </div>
+            <div class="time-line-stack">
+                @for (var hour = 2; hour <= 24; hour += 2)
+                {
+                    <div class="time-line">
+                        <div class="time-line-hour">
+                            @if (hour != 24)
+                            {
+                                <span class="time-line-hour-text">@hour.ToString("D2")</span>
+                            }
+                        </div>
+
+                        @foreach (var bit in Bits)
+                        {
+                            var cellWidth = $"{bit.DistanceFromPreviousBit}px";
+                            <div class="time-line-bit-distance" style="width:@cellWidth;"></div>
+                        }
+
+                        <div class="berth-end" style="@($"width:{_berthEndWidth}px")">
+                        </div>
+
+                    </div>
+                }
+            </div>
+            <div class="not-assigned-vessels">
+            </div>
+        </div>
+    }
+</div>

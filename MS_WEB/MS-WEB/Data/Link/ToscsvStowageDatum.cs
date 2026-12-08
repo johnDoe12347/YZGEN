@@ -1,0 +1,87 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace MS_WEB.Data.Link
+{
+    public partial class ToscsvStowageDatum
+    {
+        public string Seq { get; set; } = null!;
+        public string VesselId { get; set; } = null!;
+        public string DischargingVoyageNo { get; set; } = null!;
+        public string LoadingVoyageNo { get; set; } = null!;
+        public string LoadDischargId { get; set; } = null!;
+        public string ContainerNo { get; set; } = null!;
+        public string LocationId { get; set; } = null!;
+        public string FromLocation { get; set; } = null!;
+        public string ToLocation { get; set; } = null!;
+        public string HoldDeckKind { get; set; } = null!;
+        public string ContainersizeCd { get; set; } = null!;
+        public string ContainertypeCd { get; set; } = null!;
+        public string Height { get; set; } = null!;
+        public string GrossWeight { get; set; } = null!;
+        public string Podgroup { get; set; } = null!;
+        public string Pod { get; set; } = null!;
+        public string Pol { get; set; } = null!;
+        public string Orig { get; set; } = null!;
+        public string OrigPol { get; set; } = null!;
+        public string TransPod { get; set; } = null!;
+        public string FinalPod { get; set; } = null!;
+        public string Dest { get; set; } = null!;
+        public string FreightkindCd { get; set; } = null!;
+        public string FreightformCd { get; set; } = null!;
+        public string CargotypeCd { get; set; } = null!;
+        public string VpCode { get; set; } = null!;
+        public string SetReeferTemp { get; set; } = null!;
+        public string Powersupply { get; set; } = null!;
+        public string Ventilation { get; set; } = null!;
+        public string VentilatoryVolume { get; set; } = null!;
+        public string VesselownerId { get; set; } = null!;
+        public string BookingNo { get; set; } = null!;
+        public string BlNo { get; set; } = null!;
+        public string FreightstatusCd { get; set; } = null!;
+        public string Oh { get; set; } = null!;
+        public string Owl { get; set; } = null!;
+        public string Owr { get; set; } = null!;
+        public string Olf { get; set; } = null!;
+        public string Ola { get; set; } = null!;
+        public string Osh { get; set; } = null!;
+        public string Osp { get; set; } = null!;
+        public string Oss { get; set; } = null!;
+        public string BnCnt { get; set; } = null!;
+        public string BnInfo { get; set; } = null!;
+        public string HazardCnt { get; set; } = null!;
+        public string HazardInfo { get; set; } = null!;
+        public string Eta { get; set; } = null!;
+        public string TranshipmentClassify { get; set; } = null!;
+        public string TranshipVesselId { get; set; } = null!;
+        public string TranshipVoyageNo { get; set; } = null!;
+        public string Material { get; set; } = null!;
+        public string SealNo1 { get; set; } = null!;
+        public string SealNo2 { get; set; } = null!;
+        public string CscPlateExist { get; set; } = null!;
+        public string CustomsExist { get; set; } = null!;
+        public string ExportpermitNo { get; set; } = null!;
+        public string ExportpermitYmd { get; set; } = null!;
+        public string RankCd { get; set; } = null!;
+        public string RemarkCnt { get; set; } = null!;
+        public string Remark { get; set; } = null!;
+        public string Tag { get; set; } = null!;
+        public string Errtext { get; set; } = null!;
+        public string Remark1 { get; set; } = null!;
+        public string Remark2 { get; set; } = null!;
+        public string SequenceNo { get; set; } = null!;
+        public string HostSeq { get; set; } = null!;
+        public string OrginalDataKind { get; set; } = null!;
+        public string OriginalPod { get; set; } = null!;
+        public string OriginalPol { get; set; } = null!;
+        public string OriginalContainersizeCd { get; set; } = null!;
+        public string OriginalContainertypeCd { get; set; } = null!;
+        public string OriginalHeight { get; set; } = null!;
+        public string IsoTypesizeCd { get; set; } = null!;
+        public string ConvertErrorInfo1 { get; set; } = null!;
+        public string ConvertErrorInfo2 { get; set; } = null!;
+        public string ConvertErrorInfo3 { get; set; } = null!;
+        public string ContainerNoRemark { get; set; } = null!;
+        public string UpdateDt { get; set; } = null!;
+    }
+}

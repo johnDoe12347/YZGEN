@@ -1,0 +1,91 @@
+﻿.terminal-list-area {
+    margin: 4px;
+    overflow: hidden;
+}
+
+.table-contents {
+    white-space: nowrap;
+}
+
+.btn-area {
+    text-align: right;
+}
+
+.terminal-setting-grp {
+    display: flex;
+    margin: 10px;
+}
+
+.terminal-setting-item {
+    display: flex;
+    margin-right: 20px;
+}
+
+.terminal-code-label,
+.terminal-name-jpn-label,
+.terminal-name-eng-label,
+.operator-code-label,
+.bonded-area-code-label,
+.port-code-label {
+    font-weight: bolder;
+    margin-top: 5px;
+    width: 120px;
+}
+
+.input-terminal-code,
+.input-terminal-name-jpn,
+.input-terminal-name-eng,
+.input-bonded-area-code {
+    width: 250px;
+}
+
+.select-operator-code-item,
+.select-port-code-item {
+    width: 250px;
+}
+
+.modal-btn-area {
+    text-align: center;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.reload-btn,
+.regist-btn,
+.update-btn,
+.remove-btn,
+.save-btn,
+.cancel-btn {
+    width: 130px;
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.msw-actbtn {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.input-field-checkbox {
+    margin-left: 10px;
+    margin-right: 5px;
+}
+
+.label-top-panel {
+    background: #fff none repeat scroll 0 0;
+    height: auto;
+    padding: 3px;
+    position: absolute;
+    top: -15px;
+}
+
+@media (min-width: 768px) {
+    .col-md-2 {
+        flex: 0 0 auto;
+        width: 99.666667%;
+        height: 40px;
+        margin-left: 7px;
+    }
+}

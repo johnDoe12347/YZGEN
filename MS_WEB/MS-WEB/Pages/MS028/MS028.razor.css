@@ -1,0 +1,62 @@
+﻿.berth-vessel-map {
+    display: flex;
+    flex-flow: column;
+    width: fit-content;
+}
+
+.search-area {
+    padding: 0.4rem;
+    border: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    width: 1505px;
+}
+
+.search-inputs {
+    display: flex;
+}
+
+.search-date {
+    width: fit-content;
+    margin: 0px 0.4rem;
+}
+
+.adjust-date-button {
+    width: fit-content;
+}
+
+.print-button {
+    width: fit-content;
+}
+
+.spacer {
+    width: 50px;
+}
+
+.berth-vessel-map-header {
+    position: relative;
+    border: 1px solid black;
+    border-bottom: 0px;
+    width: fit-content;
+    z-index: 2;
+}
+
+.berth-vessel-map-body {
+    position: relative;
+    border: 1px solid black;
+    height: 680px;
+    width: fit-content;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+@media print {
+    .search-area {
+        display: none;
+    }
+
+    .berth-vessel-map-body {
+        height: fit-content;
+        border-right: 0;
+    }
+}

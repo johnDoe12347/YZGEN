@@ -1,0 +1,38 @@
+﻿.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+    .msw-area-actbtn > label {
+        text-align: left;
+    }
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.reload-btn,
+.regist-btn,
+.update-btn,
+.remove-btn {
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.container-filter-area {
+    display: flex;
+}
+
+.filter-btn {
+    width: 50px;
+    margin: 2px;
+}
+
+.other-btn {
+    width: 100px;
+    margin: 2px;
+}

@@ -1,0 +1,73 @@
+﻿<ModalComponent IsDisplayed="ShowsChangeInventryStatusModal" Size=ModalSize.Medium OnClose="CloseChangeInventryStatusModalButton_OnClick">
+    <Header>
+        <div>ステータス変更</div>
+    </Header>
+
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="inventrystatus-label">インベントリ―ステータス</label>
+                    <select class="form-select inventrystatus-select-item" @bind="_selectInventryStatus">
+                        <option hidden>選択してください</option>
+                        @foreach (var inventrystatus in _inventryStatuses)
+                        {
+                            <option value="@inventrystatus">@inventrystatus</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </Body>
+
+    <Footer>
+        <div class="modal-footer-contents">
+            <button class="btn btn-primary save-btn" @onclick="@SaveChangeInventryStatusButton_OnClickAsync">保存</button>
+            <button  class="btn btn-secondary cancel-btn" @onclick="CloseChangeInventryStatusModalButton_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SaveConfirmationButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

@@ -1,0 +1,175 @@
+﻿<ModalComponent IsDisplayed="_showsBlCombineModal" IsFullScreen="true" IsScrollable="true" OnClose="CloseBlCombinationModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+            <h4>BL結合画面</h4>
+        </div>
+    </Header>
+    <Body>
+        <div class="ms007">
+            <div class="main">
+                <div class="left-area">
+                    <div class="msw-area card combinable-bl-list-area">
+                        <div class="card-header">
+                            <label for="MS007_Combineable_Bl" class="label-combineable-bl">結合可能なB/L</label>
+                        </div>
+                        <div class="card-body">
+                            @if (_combinableBlList.Count == 0)
+                            {
+                                <p><em>Loading...</em></p>
+                            }
+                            else
+                            {
+                                <MudDataGrid T="BlListForView" Items="_combinableBlList" Height="69vh" SelectOnRowClick="true"
+                                             MultiSelection="false" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true"
+                                             Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true"
+                                             RowStyleFunc="SelectedRowStyleFunc" RowClick="CombinableBlList_RowClickAsync">
+                                    <Columns>
+                                        <PropertyColumn Property="bls => bls.BlNo" Title="B/LNo." CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="bls => bls.ShippingCd" Title="船社コード" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="_shippingCdCellStyleFunc" />
+                                        <PropertyColumn Property="bls => bls.ConsigneeNm" Title="荷主名" CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="bls => bls.CommodityNmJpn" Title="品名" CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="bls => bls.ForwarderCd" Title="海貨" CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="bls => bls.Pol" Title="POL" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    </Columns>
+                                </MudDataGrid>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="right-area">
+                    <div class="msw-area card bl-list-to-combine-area">
+                        <div class="card-header">
+                            <label for="MS007_Combinate_Bl" class="label-bl-to-combine">結合するB/L</label>
+                        </div>
+                        <div class="card-body">
+                            <MudDataGrid T="BlListForView" Items="_blListToCombine" Height="39vh"
+                                         Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true"
+                                         Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                <Columns>
+                                    <PropertyColumn Property="bls => bls.BlNo" Title="B/LNo." CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="bls => bls.ShippingCd" Title="船社コード" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="_shippingCdCellStyleFunc" />
+                                    <PropertyColumn Property="bls => bls.ConsigneeNm" Title="荷主名" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="bls => bls.CommodityNmJpn" Title="品名" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="bls => bls.ForwarderCd" Title="海貨" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="bls => bls.Pol" Title="POL" CellStyle="@ListStyle.Cell.TextLeft" />
+                                </Columns>
+                            </MudDataGrid>
+                        </div>
+                    </div>
+                    <div class="msw-area card original-bl-information">
+                        <div class="card-header">
+                            <label for="MS007_Original_Bl" class="label-original-bl">結合後のB/L</label>
+                            <label for="MS007_Original_Bl_BlNo" class="label-bl-no">No.</label>
+                            <input id="MS007_Original_Bl_BlNo" class="form-control input-bl-no" type="text" readonly value="@_originalBlInformation.BlNo" />
+                        </div>
+                        <div class="card-body">
+                            <div class="msw-grp">
+                                <div class="upper-column">
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Shipping_Cd" class="label-shipping-cd">船社</label>
+                                        <input id="MS007_Shipping_Cd" class="form-control input-shipping-cd" type="text" readonly value="@_originalBlInformation.ShippingCd"
+                                               style=@($"color: {_originalBlInformation.ShippingCdTextColor}; background-color: {_originalBlInformation.ShippingCdBackColor};") />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Consignee_Nm" class="label-consignee-nm">荷主名</label>
+                                        <input id="MS007_Consignee_Nm" class="form-control input-consignee-nm" type="text" readonly value="@_originalBlInformation.ConsigneeNm" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Commodity_Nm_Jpn" class="label-commodity-nm-jpn">品名</label>
+                                        <input id="MS007_Commodity_Nm_Jpn" class="form-control input-commodity-nm-jpn" type="text" readonly value="@_originalBlInformation.CommodityNmJpn" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Forwarder_Cd" class="label-forwarder-cd">海貨</label>
+                                        <input id="MS007_Forwarder_Cd" class="form-control input-forwarder-cd" type="text" readonly value="@_originalBlInformation.ForwarderCd" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Pol" class="label-pol">POL</label>
+                                        <input id="MS007_Pol" class="form-control input-pol" type="text" readonly value="@_originalBlInformation.Pol" />
+                                    </div>
+                                </div>
+                                <div class="lower-column">
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_CargoWeight" class="label-cargo-weight">C/W</label>
+                                        <input id="MS007_CargoWeight" class="form-control input-cargo-weight" type="text" readonly value="@_originalBlInformation.CargoWeight" />
+                                        <label for="MS007_CargoWeight" class="label-unit-kg"> KGS</label>
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Measurement" class="label-measurement">容積</label>
+                                        <input id="MS007_Measurement" class="form-control input-measurement" type="text" readonly value="@_originalBlInformation.Measurement" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Measurement_Unit" class="label-unit">単位</label>
+                                        <input id="MS007_Measurement_Unit" class="form-control input-unit" type="text" readonly value="@_originalBlInformation.MeasurementUnit" />
+                                        <input id="MS007_Measurement_Unit_Name" class="form-control input-unit-name" type="text" readonly value="@_originalBlInformation.MeasurementUnitName" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_Quantity" class="label-quantity">個数</label>
+                                        <input id="MS007_Quantity" class="form-control input-quantity" type="text" readonly value="@_originalBlInformation.Quantity" />
+                                    </div>
+                                    <div class="msw-grp-item">
+                                        <label for="MS007_PackageCd" class="label-unit">単位</label>
+                                        <input id="MS007_PackageCd" class=" form-control input-unit" type="text" readonly value="@_originalBlInformation.PackageCd" />
+                                        <input id="MS007_PackageCd_Name" class="form-control input-package-cd-unit-name" type="text" readonly value="@_originalBlInformation.PackageCdName" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer-contents">
+                <div class=" btn-area">
+                    <button class="btn btn-primary combination-btn" @onclick="@CombinationButton_OnClick">結合</button>
+                </div>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseComfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="CreateBlCombinationButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseComfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

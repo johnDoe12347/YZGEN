@@ -1,0 +1,110 @@
+﻿@page "/046"
+
+<h1 class="display-title">REPORT - RFモニタリングシート出力画面</h1>
+<div class="ms046">
+    <div class="msw-area card">
+        <div class="card-header">コンテナNo検索</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS046_Container_Number" class="container-number-label">コンテナNo</label>
+                    <input id="MS046_Container_Number" class="form-control container-number" type="text"
+                           @bind="_inputReeferMonitering.ContainerNo" style="background-color:@_containerNumberBackColor" />
+                    <div class="btn-area">
+                        <button class="btn btn-primary serch-btn" @onclick="SearchContainerNumberButton_OnClickAsync">
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                            検索
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">本船検索</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item top-item">
+                    <label for="MS046_Vessel_Cd" class="vessel-cd-label">本船</label>
+                    <input id="MS046_Vessel_Cd" class="form-control vessel-cd" type="text"
+                           @bind="_inputReeferMonitering.VesselCd" style="background-color:@_vesselCdBackColor" />
+                </div>
+                <div class="msw-grp-item bottom-item">
+                    <label for="MS046_Discharge_Voyage_No" class="discharge-voyage-no-label">揚VOY</label>
+                    <input id="MS046_Discharge_Voyage_No" class="form-control discharge-voyage-no" type="text" autocomplete="on"
+                           list="@_importVoyageNo" @bind="_inputReeferMonitering.ImportVoyageNo" style="background-color:@_importVoyageNoBackColor" />
+                    <datalist id="@_importVoyageNo">
+                        @foreach (var item in _importVoyageNo)
+                        {
+                            <option value="@item"></option>
+                        }
+                    </datalist>
+                    <label for="MS046_Loading_Voyage_No" class="loading-voyage-label">積VOY</label>
+                    <input id="MS046_Loading_Voyage_NoY" class="form-control loading-voyage-no" type="text" autocomplete="on"
+                           list="@_exportVoyageNo " @bind="_inputReeferMonitering.ExportVoyageNo" style="background-color:@_exportVoyageNoBackColor" />
+                    <datalist id="@_exportVoyageNo ">
+                        @foreach (var item in _exportVoyageNo)
+                        {
+                            <option value="@item"></option>
+                        }
+                    </datalist>
+                    <div class="btn-area" @onclick="SearchVesselButton_OnClickAsync">
+                        <button class="btn btn-primary serch-btn">
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                            検索
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-header">出力方式</div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <MudRadioGroup @bind-SelectedOption=@_inputReeferMonitering.MonitoringTimeValue>
+                        @foreach (var item in MonitoringTimeSettingRange.Items)
+                        {
+                            <MudRadio Color="Color.Primary" Option="@item.Value" Disabled="@HasPortScheduleItem()" Style=" font-weight: bolder;">@item.Name</MudRadio>
+                        }
+                    </MudRadioGroup>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <textarea id="MS046_Search_Result" class="form-control search-result" disabled>
+            @if (_portScheduleItem != null)
+            {
+                if (!string.IsNullOrEmpty(_portScheduleItem.VesselCd))
+                {
+                    @(_portScheduleItem.VesselCd + "/")
+                    @(_portScheduleItem.ImpVoyageNo + "/")
+                    @(_portScheduleItem.ExpVoyageNo + "/")
+                    @(_portScheduleItem.Eta)
+                }
+            }
+            </textarea>
+        <div class="btn-area export">
+            <button class="btn btn-primary export-btn" disabled="@HasPortScheduleItem()" @onclick="ExportExcelFileButton_OnClickAsync">出力</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

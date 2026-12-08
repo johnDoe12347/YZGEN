@@ -1,0 +1,173 @@
+﻿/* 検索エリア */
+.search-card {
+    margin: 2px;
+}
+
+.search-card-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.search-grp,
+.total-number-of-containers-grp {
+    display: flex;
+}
+
+.search-items {
+    display: flex;
+    margin: 3px;
+}
+
+.total-number-of-containers-items {
+    display: flex;
+    margin: 4px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.vessel-cd-label,
+.voyage-no-label {
+    width: 70px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label,
+.full-label {
+    width: 30px;
+}
+
+.g-ttl-label {
+    width: 55px;
+}
+
+.empty20-label,
+.empty40-label,
+.empty-ttl-label,
+.completion-label {
+    width: 45px;
+    text-align: center;
+}
+
+.select-item {
+    width: 100px;
+    margin-right: 3px;
+}
+
+.voyage-no {
+    width: 300px;
+}
+
+.vessel-cd-name-jpn {
+    width: 256px;
+}
+
+.etd-item {
+    width: 200px;
+}
+
+.container-item {
+    width: 70px;
+    text-align: right;
+}
+
+.completion_flag_checkbox {
+    margin: 0px 5px 0px 120px;
+}
+
+.search-btn {
+    min-width: 75px;
+    margin-left: 339px;
+    bottom: 76px;
+}
+
+/* 船社リスト、Bookingリスト,コンテナリスト */
+.shipping-list-card,
+.booking-list-card,
+.container-list-card {
+    margin: 2px;
+    overflow: hidden;
+}
+
+.vessel-cd-select-item {
+    width: 100px;
+    margin-right: 3px;
+}
+
+.route-label {
+    width: 95px;
+    margin-left: 21px;
+}
+
+.route-cd-item {
+    width: 90px;
+    margin-right: 3px;
+}
+
+.route-nm-item {
+    width: 200px;
+}
+
+.operator-cd-label {
+    width: 70px;
+}
+
+.operator-cd-item {
+    width: 170px;
+}
+
+.voyage-select-item {
+    width: 120px;
+    margin-right: 3px;
+}
+
+.eta-label,
+.etd-label {
+    width: 70px;
+    text-align: center;
+}
+
+.eta-item,
+.etd-item {
+    width: 160px;
+    text-align: center;
+}
+
+.remark-label,
+.cy-open-date-label,
+.cy-cut-date-label {
+    width: 95px;
+    margin-left: 20px;
+}
+
+.cy-open-date-item,
+.cy-cut-date-item {
+    width: 120px;
+    text-align: center;
+}
+
+.remark-item {
+    width: 540px;
+}
+
+.margin-left-container-count {
+    margin-left: 5px;
+}
+
+.ttl-margin-left {
+    margin-left: 10px;
+}
+
+.booking-list-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    z-index: 200;
+    right: 0;
+    top: 188px;
+    margin-right: 16px !important;
+}

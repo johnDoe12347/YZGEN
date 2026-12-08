@@ -1,0 +1,145 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="msw-area">
+    <div class="msw-dt-grp">
+        <div class="msw-grp-item">
+            <label for="N7019_SendDateTime" class="msw-sz-3">送信日時</label>
+            <input id="N7019_SendDateTime" class="form-control msw-sz-7" type="text" maxlength="14" value="@_exportDateTime" readonly />
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7019_CargoControlNumber" class="msw-sz-6m">貨物管理番号</label>
+                    <input id="N7019_CargoControlNumber" class="form-control msw-sz-8" type="text" maxlength="35" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7019_ContainerNumber" class="msw-sz-6m">コンテナ番号 *</label>
+                    <input id="N7019_ContainerNumber" class="form-control msw-sz-5" type="text" maxlength="12" style="background-color:@(DefaultColor.BackgroundColor);" readonly @bind="@_ccxViewModel.ContainerNo" />
+                </div>
+            </div>
+            <div class="msw-grp mt-3">
+                <div class="msw-grp-item">
+                    <label for="N7019_DangerousCargo" class="msw-sz-6m">危険貨物</label>
+                    <input id="N7019_DangerousCargo" class="form-control msw-sz-4" type="text" maxlength="4" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7019_AccidentCustomsNotification" class="msw-sz-6m">事故税関通知</label>
+                    <select id="N7019_AccidentCustomsNotification" class="form-select msw-sz-2" @bind="@_ccxViewModel.Dch" disabled="@_isDisableItem">
+                        <option value="">@("選択してください")</option>
+                        <option value="Z">Z</option>
+                        <option value="M">M</option>
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7019_Accident1" class="msw-sz-5m">事故</label>
+                    <label for="N7019_Accident1" class="msw-sz-1">1</label>
+                    <input id="N7019_Accident1" class="form-control msw-sz-4 msw-ml-1" type="text" maxlength="5" @bind="_ccxViewModel.Dm_1" disabled="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_Accident2" class="msw-sz-1">2</label>
+                    <input id="N7019_Accident2" class="form-control msw-sz-4 msw-ml-1" type="text" maxlength="5" @bind="_ccxViewModel.Dm_2" disabled="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_Accident3" class="msw-sz-1">3</label>
+                    <input id="N7019_Accident3" class="form-control msw-sz-4 msw-ml-1" type="text" maxlength="5" @bind="_ccxViewModel.Dm_3" disabled="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_Accident4" class="msw-sz-1">4</label>
+                    <input id="N7019_Accident4" class="form-control msw-sz-4 msw-ml-1" type="text" maxlength="5" @bind="_ccxViewModel.Dm_4" disabled="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_Accident5" class="msw-sz-1">5</label>
+                    <input id="N7019_Accident5" class="form-control msw-sz-4 msw-ml-1" type="text" maxlength="5" @bind="_ccxViewModel.Dm_5" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp mt-3">
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber1" class="msw-sz-5m">シール番号</label>
+                    <label for="N7019_SealNumber1" class="msw-sz-1">1</label>
+                    <input id="N7019_SealNumber1" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel1" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber2" class="msw-sz-1">2</label>
+                    <input id="N7019_SealNumber2" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel2" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber3" class="msw-sz-1">3</label>
+                    <input id="N7019_SealNumber3" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel3" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber4" class="msw-sz-5m"></label>
+                    <label for="N7019_SealNumber4" class="msw-sz-1">4</label>
+                    <input id="N7019_SealNumber4" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel4" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber5" class="msw-sz-1">5</label>
+                    <input id="N7019_SealNumber5" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel5" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7019_SealNumber6" class="msw-sz-1">6</label>
+                    <input id="N7019_SealNumber6" class="form-control msw-sz-6 msw-ml-1" type="text" maxlength="15" @bind="@_ccxViewModel.Sel6" readonly />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-grp-item msw-area-actbtn">
+        <button id="N4029_BtnSend" class="btn btn-primary send-btn" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+        <button id="N4029_BtnClose" class="btn btn-secondary close-btn" @onclick="@CloseModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

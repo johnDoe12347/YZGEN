@@ -1,0 +1,60 @@
+﻿<ModalComponent IsDisplayed="ShowsAnotherUserErrorMessageModal" OnClose="ReturnModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                他のユーザにデータを更新された可能性があります。最新データを再取得してください。
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="ReturnModalButton_OnClickAsync">戻る</button>
+            <button class="btn btn-primary" @onclick="ReloadModalButton_OnClickAsync">再読込</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+@code {
+    [Parameter]
+    public bool ShowsAnotherUserErrorMessageModal
+    {
+        get => _showsAnotherUserErrorMessageModal;
+        set
+        {
+            if (_showsAnotherUserErrorMessageModal == value) return;
+            _showsAnotherUserErrorMessageModal = value;
+            ShowsAnotherUserErrorMessageModalChanged.InvokeAsync(value);
+        }
+    }
+    [Parameter]
+    public EventCallback<bool> ShowsAnotherUserErrorMessageModalChanged { get; set; }
+    [Parameter]
+    public EventCallback OnAfterReturned { get; set; }
+    [Parameter]
+    public EventCallback OnAfterReloaded { get; set; }
+
+    private bool _showsAnotherUserErrorMessageModal = false;
+
+    private async Task ReturnModalButton_OnClickAsync()
+    {
+        ShowsAnotherUserErrorMessageModal = false;
+        await OnAfterReturned.InvokeAsync();
+    }
+
+    private async Task ReloadModalButton_OnClickAsync()
+    {
+        ShowsAnotherUserErrorMessageModal = false;
+        await OnAfterReloaded.InvokeAsync();
+    }
+
+    private void CloseErrorModal()
+    {
+        ShowsAnotherUserErrorMessageModal = false;
+        _showsAnotherUserErrorMessageModal = false;
+    }
+}

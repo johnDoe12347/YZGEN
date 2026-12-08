@@ -1,0 +1,20 @@
+﻿.berth-areas {
+    display: flex;
+    border-bottom: 1px solid black;
+    width: fit-content;
+}
+
+.berth-areas-label {
+    width: 81px;
+    border-right: 1px solid black;
+    text-align: center;
+}
+
+.berth {
+    text-align: center;
+    border-right: 1px solid black;
+}
+
+    .berth:last-of-type {
+        border-right: 0px;
+    }

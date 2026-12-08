@@ -1,0 +1,449 @@
+﻿.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px;
+    float: left;
+    display: flex;
+}
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.btn-area {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.mud-checkbox-area {
+    position: relative;
+    left: -12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 38px;
+}
+
+.mud-radio-area {
+    position: relative;
+    left: 1px;
+    display: flex;
+    align-items: center;
+    width: 48px;
+    height: 38px;
+}
+
+.ic-olt-area {
+    position: relative;
+}
+
+.under-ic-olt-area {
+    position: relative;
+    top: -114px;
+}
+
+.ic-olt-data-area {
+    position: relative;
+    left: 95px;
+    top: -114px;
+}
+
+.right {
+    position: absolute;
+    right: 1rem;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+label {
+    font-weight: bolder;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    padding-left: 2px;
+}
+
+.btn-m {
+    width: 120px;
+}
+
+.btn-l {
+    width: 150px;
+}
+
+.bl-list-area {
+    overflow: auto;
+    width: 830px;
+}
+
+.bl-area {
+    width: 856px;
+}
+
+.container-list-area {
+    overflow: auto;
+    width: 970px;
+}
+
+.container-area {
+    width: 1002px;
+}
+
+.search-area {
+    width: 1866px;
+}
+
+.all-bl-checked-margin {
+    width: 8px;
+    height: 50px;
+}
+
+.permit-carry-margin {
+    width: 25px;
+    height: 50px;
+}
+
+.pending-carry-margin {
+    height: 50px;
+}
+
+.carry-margin,
+.demurrage-margin {
+    width: 79px;
+    height: 38px;
+}
+
+.olt-period-margin {
+    width: 95px;
+    height: 38px;
+}
+
+.freetime-extension-period-margin {
+    width: 25px;
+}
+
+.sai-margin {
+    width: 5px;
+}
+
+.manual-margin {
+    width: 430px;
+}
+
+.inspection-margin {
+    width: 445px;
+}
+
+.grossweight-label {
+    margin-left: 42px;
+}
+
+.capacity-label {
+    margin-left: 60px;
+}
+
+.bl-count-label,
+.feet-label {
+    width: 35px;
+}
+
+.freetime-extension-label {
+    margin-left: 108px;
+}
+
+.capacity-label {
+    width: 35px;
+}
+
+.cargoweight-unit-label,
+.grossweight-unit-label,
+.capacity-unit-label {
+    width: 41px;
+    margin-left: 5px;
+}
+
+.dor-date-label,
+.do-date-label,
+.ic-date-label,
+.olt-date-label {
+    width: 100px;
+    margin-left: 77px;
+}
+
+.search-bl-label {
+    width: 72px;
+    margin-left: 127px;
+}
+
+.eta-label {
+    width: 72px;
+    margin-left: 5px;
+}
+
+.pending-carry-label,
+.stop-carry-label,
+.permit-carry-label {
+    width: 70px;
+}
+
+.dor-label,
+.do-label {
+    position: relative;
+    left: -20px;
+    width: 47px;
+}
+
+.ic-label,
+.olt-label {
+    position: relative;
+    left: -25px;
+}
+
+.bondedarea-code-label,
+.operator-name-label {
+    width: 70px;
+    margin-left: 10px;
+}
+
+.voyage-label {
+    width: 72px;
+    margin-left: 5px;
+}
+
+
+.container-number-label,
+.size-type-label,
+.list-custom-clearance-label,
+.seal-label,
+.reseal-label,
+.delivery-label,
+.freetime-period-label,
+.destination-label,
+.returnplace-label,
+.container-remarks-label {
+    width: 79px;
+}
+
+.search-container-label,
+.vessel-label,
+.bl-number-label,
+.quantity-label,
+.cargoweight-label,
+.grossweight-label,
+.forwarder-label,
+.address-label,
+.bl-remarks-label,
+.freetime-extension-label {
+    width: 95px;
+}
+
+.all-bl-checked-label {
+    width: 110px;
+}
+
+.demurrage-date-label,
+.demurrage-fee-label {
+    width: 122px;
+}
+
+.freightform-code-label,
+.demurrage-collected-label {
+    position: relative;
+    left: -20px;
+    width: 150px;
+}
+
+.dor-number-label {
+    width: 51px;
+}
+
+.dor-verified-label {
+    width: 73px;
+}
+
+.do-number-label,
+.ic-number-label,
+.olt-number-label {
+    width: 172px;
+}
+
+.bl-count-input,
+.demurrage-date-input,
+.demurrage-fee-input {
+    width: 76px;
+    text-align: right;
+}
+
+.type-input,
+.height-input {
+    width: 94px;
+    margin-left: 5px;
+}
+
+.size-input,
+.height-input {
+    width: 94px;
+    text-align: right;
+}
+
+.freightform-code-input {
+    width: 64px;
+    text-align: center;
+    margin-right: 5px;
+}
+
+.quantity-unit-input {
+    width: 77px;
+    margin-left: 5px;
+}
+
+.capacity-input {
+    width: 107px;
+    text-align: right;
+}
+
+.quantity-input,
+.cargoweight-input,
+.grossweight-input {
+    width: 127px;
+    text-align: right;
+}
+
+.vessel-code-input {
+    width: 127px;
+}
+
+.bondedarea-code-input {
+    width: 80px;
+    text-align: center;
+}
+
+.voyage-input {
+    width: 210px;
+}
+
+input.select-date-time,
+.dor-number-input,
+.do-number-input,
+.ic-number-input,
+.olt-number-input,
+.list-custom-clearance-input,
+.seal-input,
+.reseal-input,
+.delivery-input {
+    width: 193px;
+}
+
+.dor-verified-input {
+    position: relative;
+    left: 10px;
+}
+
+.vessel-name-input {
+    width: 243px;
+}
+
+.container-number-input {
+    width: 13rem;
+    font-size: x-large;
+}
+
+.bl-number-input {
+    width: 36rem;
+    font-size: x-large;
+}
+
+.search-container-input {
+    width: 243px;
+}
+
+.quantity-unit-name-input {
+    width: 397px;
+}
+
+.operator-name-input {
+    width: 175px;
+}
+
+.search-bl-input {
+    width: 390px;
+}
+
+.forwarder-name-input,
+.destination-name-input,
+.returnplace-name-input {
+    width: 604px;
+}
+
+.shipping-name-input {
+    width: 597px;
+}
+
+.address-input,
+.remarks-input {
+    width: 736px;
+}
+
+.quantity-unit-name-input,
+.forwarder-name-input,
+.bl-count-input,
+.sub-input,
+.forwarder-name-input,
+.destination-name-input,
+.returnplace-name-input {
+    margin-left: 5px;
+}
+
+.search-btn,
+.save-btn {
+    width: 120px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 220px;
+    padding-left: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.cargoweight-input,
+.grossweight-input,
+.capacity-input,
+.demurrage-fee-input,
+.bl-count-input,
+.quantity-input,
+.demurrage-date-input {
+    text-align: right;
+}
+
+.delivery-area {
+    width: 193px;
+}
+
+.masked-delivery-input,
+.visible-delivery-input {
+    width: 140px;
+    display: inline;
+    border: none;
+    outline: none;
+}
+
+::-ms-reveal {
+    display: none;
+}

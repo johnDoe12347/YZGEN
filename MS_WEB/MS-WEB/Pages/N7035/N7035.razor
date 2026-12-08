@@ -1,0 +1,150 @@
+﻿@using MS_WEB.Shared.DefaultValues
+
+<div class="msw-area">
+    <div class="flex-container">
+        <div class="msw-grp-item text-align-right">
+            <label for="N7035_SentDateTime" class="msw-sz-1">送信日時</label>
+            <input id="N7035_SentDateTime" type="text" class="form-control msw-sz-4" maxlength="14" @bind="@_exportDateTime" disabled />
+        </div>
+    </div>
+</div>
+<div class="msw-area msw-ovs">
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7035_Vessel" class="msw-sz-1">船　　舶＊</label>
+                    <input id="N7035_CallSign" class="form-control msw-sz-3" type="text" style="background-color:@_vesselBackColor" maxlength="9" @bind="@_ovsViewModal.CallSign" disabled />
+                    <label> - </label>
+                    <input id="N7035_VesselNmEng" class="form-control msw-sz-5" type="text" maxlength="35" @bind="@_ovsViewModal.VesselNmEng" disabled="@_ovsViewModal.IsDisabledVesselNmEng" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7035_SubmissionCode" class="msw-sz-1">提出先管署</label>
+                    <select id="N7035_SubmissionCode" class="form-select msw-combo msw-sz-3" @bind="@_ovsViewModal.SubmissionCode" disabled="@_isDisabledItem">
+                        <option value="1A">東京税関</option>
+                        <option value="2A">横浜税関</option>
+                        <option value="3A">神戸税関</option>
+                        <option value="4A">大阪税関</option>
+                        <option value="5A">名古屋税関</option>
+                        <option value="6A">門司税関</option>
+                        <option value="7A">長崎税関</option>
+                        <option value="8A">函館税関</option>
+                        <option value="9A">沖縄地区税関</option>
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7035_ShippingPort" class="msw-sz-1">港＊</label>
+                    <input id="N7035_ShippingPort" class="form-control msw-sz-3" type="text" style="background-color:@_portBackColor" maxlength="5" @bind="@_ovsViewModal.ShippingPort" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7035_BerthCd" class="msw-sz-1s pad-l">パース ＊</label>
+                    <select id="N7035_BerthCd" class="form-select msw-combo msw-sz-2" style="background-color:@_berthCdBackColor" @bind="@_ovsViewModal.BerthCd" disabled="@_isDisabledItem">
+                        <option value="">@("選択してください")</option>
+                        <option value="A0">AJ00C</option>
+                        <option value="A1">AJ01C</option>
+                        <option value="A2">AK02C</option>
+                        <option value="A3">AL00C</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N7035_LoadingUnloadingType" class="msw-sz-3s">積卸種別＊</label>
+                    <select id="N7035_LoadingUnloadingType" class="form-select msw-combo msw-sz-2" style="background-color:@DefaultColor.BackgroundColor" @bind="@_ovsViewModal.LoadingUnloadingType" disabled="@_isDisabledItem">
+                        <option value="LD">船積の場合</option>
+                        <option value="UD">船卸の場合</option>
+                        <option value="LU" selected>積卸の場合</option>
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-1">開始日時＊</label>
+                    <input id="N7035_StartDate" class="form-control msw-sz-3" type="date" style="color:@_startDateTextColor;background-color:@_startDateBackColor" min="1900-01-01" max="2999-12-31" value="@_ovsViewModal?.StartDate?.ToString("yyyy-MM-dd")" maxlength="8" disabled="@_isDisabledItem" @onchange="StartDate_OnChangeAsync" />
+                    <label> - </label>
+                    <input id="N7035_StartTime" class="form-control msw-sz-2" type="time" style="color:@_startTimeTextColor;background-color:@_startTimeBackColor" value="@_ovsViewModal?.Stm?.ToString("HH:mm")" maxlength="4" disabled="@_isDisabledItem" @onchange="StartTime_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-1">終了日時＊</label>
+                    <input id="N7035_EndDate" class="form-control msw-sz-3" type="date" style="color:@_endDateTextColor;background-color:@_endDateBackColor" min="1900-01-01" max="2999-12-31" value="@_ovsViewModal?.EndDate?.ToString("yyyy-MM-dd")" maxlength="8" disabled="@_isDisabledItem" @onchange="EndDate_OnChangeAsync" />
+                    <label> - </label>
+                    <input id="N7035_EndTime" class="form-control msw-sz-2" type="time" style="color:@_endTimeTextColor;background-color:@_endTimeBackColor" value="@_ovsViewModal?.Etm?.ToString("HH:mm")" maxlength="4" disabled="@_isDisabledItem" @onchange="EndTime_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7035_CommodityNmEng" class="msw-sz-1">品　　名＊</label>
+                    <input id="N7035_CommodityNmEng" class="form-control msw-sz-6" type="text" style="background-color:@_commodityNmEngBackColor" @bind="@_ovsViewModal.CommodityNmEng" maxlength="70" disabled="@_isDisabledItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N7035_Measurement" class="msw-sz-1">数　　量＊</label>
+                    <input id="N7035_Measurement" class="form-control msw-sz-3 msw-right" type="number" @bind="@_ovsViewModal.Measurement" style="background-color:@_measurementBackColor" maxlength="10" disabled="@_isDisabledItem" />
+                    <label> - </label>
+                    <select id="N7035_MeasurementUnit" class="form-select msw-combo msw-sz-1m" style="background-color:@_measurementUnitBackColor" @bind="@_ovsViewModal.MeasurementUnit" disabled="@_isDisabledItem">
+                        <option value="">@("選択してください")</option>
+                        <option value="KGM">KGM：キログラム</option>
+                        <option value="TNE">TNE：メトリックトン</option>
+                        <option value="LBR">LBR：ポンド</option>
+                        <option value="MTQ">MTQ：立方メートル</option>
+                        <option value="FTR">FTR：立方フート</option>
+                        <option value="BFT">BFT：フートボードメジュアー（木材）</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="menu-btn-area right-align">
+        <button id="OVS_BtnSend" class="btn btn-primary naccs-btn" @onclick="SendButton_OnClickAsync" disabled="@_isDisabledItem">送信</button>
+        <button id="OVS_BtnClose" class="btn btn-secondary naccs-btn" @onclick="CloseModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

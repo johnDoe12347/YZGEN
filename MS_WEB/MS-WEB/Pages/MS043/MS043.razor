@@ -1,0 +1,241 @@
+﻿<div class="ms043">
+    <div class="msw-area">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_ContainerNo" class="msw-sz-6">コンテナ番号</label>
+                    <input @ref="_focusContainerNo" id="MS043_ContainerNo" list="MS043_ContainerNo_SelVal" class="form-control select-item msw-combo msw-sz-7 msw-font-2"
+                           style="background-color:@_editedInspectionData.ContainerNoBackColor" disabled="@_isContainerDisabled" maxlength="12"
+                           @bind-value="@_mstContainer.ContainerNo" @onkeyup="ContainerNo_OnKeyUpAsync" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS043_ContainerSize" class="msw-sz-2 size-text-align">サイズ</label>
+                    <input id="MS043_ContainerSize" class="form-control msw-sz-3" type="text" value="@_mstContainer.ContainerSize" @onfocus="ValidateContainerNo_OnFocusAsync" readonly />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS043_ContainerType" class="msw-sz-2 type-text-align">タイプ</label>
+                    <input id="MS043_ContainerType" class="form-control msw-sz-3" type="text" value="@_mstContainer.ContainerType" readonly />
+                </div>
+                <div class="msw-grp-item text-align-right">
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.GateOutForbidFlg" TValue="bool" />
+                    <RadzenLabel Text="搬出不可" Component="GateOutForbidFlg" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionCd" class="msw-sz-6">検査</label>
+                    <select id="MS043_InspectionCd_SelVal" class="form-select select-item msw-combo msw-sz-7" style="background-color:@_editedInspectionData.InspectionCdBackColor" @onfocus="ValidateContainerNo_OnFocusAsync" @onchange="SelectBoxInspectionCd_OnChangeAsync">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_editedInspectionData.InspectionCd) ? _editedInspectionData.InspectionCd : "選択してください")</option>
+                        <option value="01">01 : 税関検査</option>
+                        <option value="02">02 : 動物検査</option>
+                        <option value="03">03 : 食品検査</option>
+                        <option value="04">04 : 植物検査</option>
+                        <option value="05">05 : 貨物取扱</option>
+                        <option value="06">06 : 見本持出</option>
+                        <option value="07">07 : 見本採取</option>
+                        <option value="08">08 : X線検査</option>
+                        <option value="09">09 : 内容点検</option>
+                        <option value="10">10 : 滅却廃棄</option>
+                        <option value="11">11 : ガス検</option>
+                        <option value="12">12 : 密航検査</option>
+                        <option value="13">13 : 動植検査</option>
+                        <option value="14">14 : モニ検査</option>
+                        <option value="15">15 : ガス抜き</option>
+                        <option value="16">16 : 貨物確認</option>
+                        <option value="ZZ">ZZ : OTHER</option>
+                    </select>
+                    <input id="MS043_ContainerInspectionName" class="form-control msw-sz-8" disabled type="text" maxlength="8" @bind="_editedInspectionData.InspectionNm" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-6 margin-top">検査内容</label>
+                    <div class="msw-grp-item">
+                        <input type="radio" name="inspectionType" @onchange="async () => await InspectionButton_OnChangeAsync(0)"
+                               checked="@(_editedInspectionData.InspectionContentsDiv == 0)"> 現場検査
+                        <input type="radio" name="inspectionType" @onchange="async () => await InspectionButton_OnChangeAsync(1)"
+                               checked="@(_editedInspectionData.InspectionContentsDiv == 1)"> 持出検査
+                        <input type="radio" name="inspectionType" @onchange="async () => await InspectionButton_OnChangeAsync(2)"
+                               checked="@(_editedInspectionData.InspectionContentsDiv == 2)"> コンテナ持出検査(検査指定票)
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="ms043-lbl-sz-ls" />
+                </div>
+                <div class="msw-grp-item margin-left">
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.IsNotReturn" TValue="bool" Disabled="@_isReturnFlgDisabled" />
+                    <RadzenLabel Text="返却無し" Component="IsNotReturn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_SamplePermitNo" class="msw-sz-6">見本持出許可番号</label>
+                    <input id="MS043_SamplePermitNo" class="form-control msw-sz-7" style="background-color:@_editedInspectionData.SamplePermitNoBackColor" type="text" maxlength="11" @bind="_editedInspectionData.SamplePermitNo" disabled="@_isPermitNoDisabled" @oninput="PermitNo_OnInputAsync" />
+                    <button class="btn btn-primary mho-btn" disabled="@_isMhoBtnDisabled" @onclick="MhoBtn_OnClickAsync">MHO送信</button>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionDate" class="msw-sz-6">検査予定日</label>
+                    <input id="MS043_InspectionDate" class="form-control select-date-time msw-sz-7" type="date" min="1900-01-01" max="2999-12-31" style="background-color:@_editedInspectionData.InspectionDateBackColor" value="@_editedInspectionData.InspectionDate.ToString("yyyy-MM-dd")" @onchange="InspectionDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionTime" class="msw-sz-6">検査予定時間</label>
+                    <input id="MS043_InspectionTime" class="form-control select-date-time msw-sz-4s" type="time" min="00:00" max="23:59" style="color:@_inspectionTimeTextColor" value="@_editedInspectionData.InspectionStartDate.ToString("HH:mm")" @onchange="InspectionTime_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_TakeOutDate" class="msw-sz-6">持出期間</label>
+                    <input id="MS043_TakeOutStartDate" class="form-control select-date-time msw-sz-7" type="date" min="1900-01-01" max="2999-12-31" style="color:@_takeOutStartDateTextColor" value="@_editedInspectionData.TakeOutStartDate.ToString("yyyy-MM-dd")" @onchange="TakeOutStartDate_OnChangeAsync" />
+                    <span class="icon-size">~</span>
+                    <input id="MS043_TakeOutEndDate" class="form-control select-date-time msw-sz-7" type="date" min="1900-01-01" max="2999-12-31" style="color:@_takeOutEndDateTextColor" value="@_editedInspectionData.TakeOutEndDate.ToString("yyyy-MM-dd")" @onchange="TakeOutEndDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_Reseal" class="msw-sz-6">Reseal</label>
+                    <input id="MS043_Reseal1" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal1" @onchange="@((e) => DisableForCCXBtn(e, "Reseal1"))" style="background-color:@_editedInspectionData.Reseal1BackColor" type="text" maxlength="15" />
+                    <input id="MS043_Reseal2" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal2" @onchange="@((e) => DisableForCCXBtn(e, "Reseal2"))" style="background-color:@_editedInspectionData.Reseal2BackColor" type="text" maxlength="15" />
+                    <input id="MS043_Reseal3" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal3" @onchange="@((e) => DisableForCCXBtn(e, "Reseal3"))" style="background-color:@_editedInspectionData.Reseal3BackColor" type="text" maxlength="15" />
+                    <button class="btn btn-primary ccx-btn" disabled="@_isCcxBtnDisabled" @onclick="CcxBtn_OnClickAsync">CCX送信</button>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-6"></label>
+                    <input id="MS043_Reseal4" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal4" @onchange="@((e) => DisableForCCXBtn(e, "Reseal4"))" type="text" maxlength="15" />
+                    <input id="MS043_Reseal5" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal5" @onchange="@((e) => DisableForCCXBtn(e, "Reseal5"))" type="text" maxlength="15" />
+                    <input id="MS043_Reseal6" class="form-control msw-sz-5 msw-font-1" value="@_editedInspectionData.Reseal6" @onchange="@((e) => DisableForCCXBtn(e, "Reseal6"))" type="text" maxlength="15" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionCompletionDate" class="msw-sz-6">検査完了日</label>
+                    <input id="MS043_InspectionCompletionDate" class="form-control select-date-time msw-sz-7" type="date" min="1900-01-01" max="2999-12-31" style="color:@_inspectionCompletionDateTextColor" value="@_editedInspectionData.InspectionCompletionDate.ToString("yyyy-MM-dd")" @onchange="InspectionCompletionDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_InspectionCompletionTime" class="msw-sz-6">検査完了時間</label>
+                    <input id="MS043_InspectionCompletionTime" class="form-control select-date-time msw-sz-4s" type="time" min="00:00" max="23:59" style="color:@_inspectionCompletionTimeTextColor" value="@_editedInspectionData.InspectionEndDate.ToString("HH:mm")" @onchange="InspectionCompletionTime_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="ms043-lbl-sz-ls" />
+                </div>
+                <div class="msw-grp-item margin-left">
+                    <RadzenCheckBox @bind-Value="@_editedInspectionData.IsContinuationInspection" TValue="bool" disabled="@_isContinuationInspectionDisabled" />
+                    <RadzenLabel Text="継続検査" Component="ContinuationInspectionFlg" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS043_Remarks" class="msw-sz-6">Remarks</label>
+                    <textarea class="form-control msw-sz-89m" maxlength="100" rows="3" @bind="_editedInspectionData.Remarks"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync" disabled="@(DisabledIf(!_editedInspectionData.IsEditedContainerFrom(_inspectionDataforView)))">登録</button>
+        <button class="btn btn-secondary msw-actbtn" @onclick="@CancelModalButton_OnClickAsync">キャンセル</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseDialogAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDialogAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsMhoScreenModal" IsCentered="true" Size="ModalSize.Large" IsScrollable="true" OnClose="CancelButtonCallBackForMho">
+    <Header>
+        <div class="message-header">
+            <h4>MHO 見本持出確認登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <N7012 InspectionDataForView="@_editedInspectionData"
+               CancelButtonCallBackForNaccs="async () => CancelButtonCallBackForMho()"></N7012>
+    </Body>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        @if (_isNotError)
+        {
+            <span>警告</span>
+        }
+        else
+        {
+            <span>エラー</span>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_isNotError)
+        {
+            <div class="message-footer">
+                <button class="btn btn-primary yes-btn" @onclick="YesContinueButton_OnClickAsync">YES</button>
+                <button class="btn btn-secondary" @onclick="CloseContinueModalButton_OnClickAsync">NO</button>
+            </div>
+        }
+        else
+        {
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        }
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCcxScreenModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>CCX 貨物状況登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <N7019 Container="@_resealItem"
+               CancelButtonCallBack="async () => CancelButtonCallBackForNaccs()"></N7019>
+    </Body>
+</ModalComponent>
+
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal" ContainerNumber="@_mstContainer.ContainerNo" OnAfterClosed="async () => await ValidateContainerAsync()" />

@@ -1,0 +1,122 @@
+﻿@page "/078Imdg"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 危険品マスタ保守画面(IMDG)</h1>
+<div class="ms078-imdg card">
+    <div class="imdg-change-list card-body">
+        <MudDataGrid Items="_imdgDataForViewList" @bind-SelectedItems="_selectedImdgList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+            <ToolBarContent>
+                <MudText>@CurrentSelectedImdgDataCountLabel</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn />
+                <PropertyColumn Property="imdgData => imdgData.ImdgUnCd" Title="危険品IMDGコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="imdgData => imdgData.ImdgUnNm" Title="危険品IMDG名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+            </Columns>
+        </MudDataGrid>
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS078_Imdg_BtnReload" class="btn btn-primary reload-btn" @onclick="ReloadButton_OnClickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS078_Imdg_BtnRegist" class="btn btn-primary regist-btn" @onclick="CreateButton_OnClickAsync">新規</button>
+            <button id="MS078_Imdg_BtnEdit" class="btn btn-primary update-btn" @onclick="EditButton_OnClickAsync" disabled="@(!IsSelectingImdgs())">編集</button>
+            <button id="MS078_Imdg_BtnRemove" class="btn btn-primary remove-btn" @onclick="DeleteButton_OnClickAsync" disabled="@(!IsSelectingImdgs())">削除</button>
+        }
+    </div>
+</div>
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsRegistrationModal" OnClose="CancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <span>危険品マスタ登録(IMDG)</span>
+        }
+        else
+        {
+            <span>危険品マスタ編集(IMDG)</span>
+        }
+    </Header>
+    <Body>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="imdg-code-label">危険品IMDGコード</label>
+                        <input id="MS078_Imdg_Detail_ImdgUnCd" class="form-control imdg-code-item"
+                               inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _imdgCdBackColor);"
+                               type="text" maxlength="3" @bind="_editedImdgData.ImdgUnCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="imdg-name-label">危険品IMDG名</label>
+                        <input id="MS078_Imdg_Detail_ImdgUnNm" class="form-control imdg-name-item" style="background-color: @_imdgNmBackColor;"
+                               type="text" maxlength="20" @bind="_editedImdgData.ImdgUnNm" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SaveButton_OnClickAsync">保存</button>
+        <button class="btn btn-secondary" @onclick="CancelButton_OnClickAsync">キャンセル</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseRegistrationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedImdgList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseRegistrationModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="@_errorMessageList.Any()" OnClose="CloseMessageModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

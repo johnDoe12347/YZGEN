@@ -1,0 +1,165 @@
+﻿@page "/071"
+
+<h1 class="display-title">MASTER - 船社マスタ保守画面</h1>
+<div class="ms071">
+    <div class="shipping-line-list-area card">
+        <div class="card-body">
+            <div class="table-contents">
+                <MudToolBar Style="padding:0px; margin:0px,0px; height:50px;">
+                    @if (_user.IsAdministrator(this))
+                    {
+                        <button id="MS071_BtnShowShippingLinesRegistScreen" class="btn btn-primary regist-btn shipping-line-regist-btn"
+                                @onclick="OpenShippingLineCreationModalButton_OnClick">
+                            <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                        </button>
+                        <button id="MS071_BtnShowShippingLinesRemove" class="btn btn-primary remove-btn shipping-lines-remove-btn"
+                                @onclick="OpenShippingLineDeleteConfirmationButton_OnClick" disabled="@(!IsSelectingShippingLine())">
+                            <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                        </button>
+                        <button id="MS071_BtnShowShippingLinesUpdateScreen" class="btn btn-primary update-btn shipping-lines-update-btn msw-updatebtn"
+                                @onclick="OpenShippingLineUpdateModalButton_OnClick" disabled="@(!IsSelectingShippingLine())">
+                            <MudIcon Icon="@Icons.Material.Filled.ArrowDropUp" Style="font-size:40px;"></MudIcon>
+                        </button>
+                    }
+                </MudToolBar>
+                <MudDataGrid Items="_shippingLines" T="ShippingLineForGridView" @bind-SelectedItems="_selectedShippingLines" HeaderClass="table-head-bordered" Height="330px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="@SelectedShippingLineRowStyleFunc" Filterable="true" ColumnResizeMode="ResizeMode.Container"
+                             FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="ShippingListItem_RowClickAsync" SelectedItemChanged="ShippingListItem_ChangedAsync">
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingCd" Title="船社コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingNmEng" Title="船社名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.ShippingNmJpn" Title="船社名（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.NaccsCd" Title="NACCSコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.TextWithBackgroundColor" Title="色" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_shippingLineCellStyleFunc" />
+                        <PropertyColumn Property="shippingLine => shippingLine.AdminAddress" Title="管理者住所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="shippingLine => shippingLine.NmOfRepresentative" Title="氏名又は名称" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+            <div class="button-area">
+                <button id="MS071_BtnShippingGrp" class="btn btn-primary shipping-grp-btn" @onclick="OpenShippingLineGroupMasterScreenButton_OnClick">船社グループ</button>
+                <button id="MS071_BtnReload" class="btn btn-primary reload-btn" @onclick="ReloadButton_OnClickAsync">再表示</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="demurrage-list-area card">
+        <div class="card-body">
+            <MudPaper Class="overflow-auto">
+                <MudTabs Rounded="true" MinimumTabWidth="50px" Elevation="0" Border="true">
+                    <MudTabPanel Text="船社別フリータイム" Style="border:1px solid #E9ECEF;">
+                        <MudText>
+                            <div class="table-contents demurrage-free-time-by-route">
+                                <MudToolBar Style="padding:0px; margin:0px,0px; height:50px;">
+                                    @if (_user.IsAdministrator(this))
+                                    {
+                                        <button id="MS071_BtnShowDemurrageFreeTimesRegistScreen" class="btn btn-primary regist-btn demurrage-free-time-regist-btn"
+                                                @onclick="OpenDemurrageFreeTimeCreationModalButton_OnClickAsync" disabled="@(!IsSelectingShippingLine())">
+                                            <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                                        </button>
+                                        <button id="MS071_BtnShowDemurrageFreeTimesRemove" class="btn btn-primary remove-btn demurrage-free-times-remove-btn"
+                                                @onclick="OpenDemurrageFreeTimeDeleteConfirmationButton_OnClick" disabled="@(!IsSelectingDemurrageFreeTime())">
+                                            <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                                        </button>
+                                        <button id="MS071_BtnShowDemurrageFreeTimesUpdateScreen" class="btn btn-primary update-btn demurrage-free-times-update-btn msw-updatebtn"
+                                                @onclick="OpenDemurrageFreeTimeUpdateModalButton_OnClick" disabled="@(!IsSelectingDemurrageFreeTime())">
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowDropUp" Style="font-size:40px;"></MudIcon>
+                                        </button>
+                                    }
+                                </MudToolBar>
+                                <MudDataGrid Items="_demurrageFreeTimes" HeaderClass="table-head-bordered" T="DemurrageFreeTimeForGridView" @bind-SelectedItems="_selectedDemurrageFreeTimes" Height="330px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="@SelectedDemurrageFreeTimeRowStyleFunc"
+                                             Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="DemurrageFreeTimeListItem_RowClick">
+                                    <Columns>
+                                        <SelectColumn />
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.PresetName" Title="プリセット名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.ContainerType" Title="タイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.Days" Title="設定日数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.ApplicableLimitCount" Title="適用上限本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.CountsSaturdays" Title="土曜を含む" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                            <CellTemplate>
+                                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" Checked="context.Item.CountsSaturdays" Disabled />
+                                            </CellTemplate>
+                                        </PropertyColumn>
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.CountsSundays" Title="日曜を含む" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                            <CellTemplate>
+                                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" Checked="context.Item.CountsSundays" Disabled />
+                                            </CellTemplate>
+                                        </PropertyColumn>
+                                        <PropertyColumn Property="demurrageFreeTime => demurrageFreeTime.CountsHolidays" Title="祝日を含む" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                            <CellTemplate>
+                                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" Checked="context.Item.CountsHolidays" Disabled />
+                                            </CellTemplate>
+                                        </PropertyColumn>
+                                    </Columns>
+                                </MudDataGrid>
+                            </div>
+                        </MudText>
+                    </MudTabPanel>
+                    <MudTabPanel Text="船社別単価" Style="border:1px solid #E9ECEF;">
+                        <MudText>
+                            <div class="table-contents demurrage-price-by-route">
+                                <MudToolBar Style="padding:0px; margin:0px,0px; height:50px;">
+                                    @if (_user.IsAdministrator(this))
+                                    {
+                                        <button id="MS071_BtnShowDemurragePricesRegistScreen" class="btn btn-primary regist-btn demurrage-price-regist-btn"
+                                                @onclick="OpenDemurragePriceCreationModalButton_OnClickAsync" disabled="@(!IsSelectingShippingLine())">
+                                            <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                                        </button>
+                                        <button id="MS071_BtnShowDemurragePricesRemove" class="btn btn-primary remove-btn demurrage-prices-remove-btn"
+                                                @onclick="OpenDemurragePriceDeleteConfirmationButton_OnClick" disabled="@(!IsSelectingDemurragePrice())">
+                                            <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                                        </button>
+                                        <button id="MS071_BtnShowDemurragePricesUpdateScreen" class="btn btn-primary update-btn demurrage-prices-update-btn msw-updatebtn"
+                                                @onclick="OpenDemurragePriceUpdateModalButton_OnClick" disabled="@(!IsSelectingDemurragePrice())">
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowDropUp" Style="font-size:40px;"></MudIcon>
+                                        </button>
+                                    }
+                                </MudToolBar>
+                                <MudDataGrid Items="_demurragePrices" HeaderClass="table-head-bordered" T="DemurragePriceForGridView" @bind-SelectedItems="_selectedDemurragePrices" Height="330px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="@SelectedDemurragePriceRowStyleFunc"
+                                             Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="DemurragePriceListItem_RowClick">
+                                    <Columns>
+                                        <SelectColumn />
+                                        <PropertyColumn Property="demurragePrice => demurragePrice.PresetName" Title="プリセット名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="demurragePrice => demurragePrice.ContainerSize" Title="サイズ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="demurragePrice => demurragePrice.ContainerType" Title="タイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="demurragePrice => demurragePrice.ApplicableLimitDays" Title="適用上限日数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                        <PropertyColumn Property="demurragePrice => demurragePrice.UnitPrice" Title="単価" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                    </Columns>
+                                </MudDataGrid>
+                            </div>
+                        </MudText>
+                    </MudTabPanel>
+                </MudTabs>
+            </MudPaper>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ShippingLineCreationModal @bind-ShowsShippingLineCreationModal="_showsShippingLineCreationModal" User="_user" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+<ShippingLineUpdateModal @bind-ShowsShippingLineUpdateModal="_showsShippingLineUpdateModal" ShippingLine="_shippingLineItem" User="_user" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+<ShippingLineDeleteConfirmationModal @bind-ShowsShippingLineDeleteConfirmationModal="_showsShippingLineDeleteConfirmationModal" ShippingLine="_shippingLineItem" User="_user" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+
+<DemurrageFreeTimeCreationModal @bind-ShowsDemurrageFreeTimeCreationModal="_showsDemurrageFreeTimeCreationModal" ShippingLine="@_shippingLineItem" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />
+<DemurrageFreeTimeUpdateModal @bind-ShowsDemurrageFreeTimeUpdateModal="_showsDemurrageFreeTimeUpdateModal" ShippingLine="@_shippingLineItem" DemurrageFreeTime="_msmDemurrageFreeTime" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />
+<DemurrageFreeTimeDeleteConfirmationModal @bind-ShowsDemurrageFreeTimeDeleteConfirmationModal="_showsDemurrageFreeTimeDeleteConfirmationModal" DemurrageFreeTime="_demurrageFreeTimeItem" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />
+
+<DemurragePriceCreationModal @bind-ShowsDemurragePriceCreationModal="_showsDemurragePriceCreationModal" ShippingLine="@_shippingLineItem" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />
+<DemurragePriceUpdateModal @bind-ShowsDemurragePriceUpdateModal="_showsDemurragePriceUpdateModal" ShippingLine="@_shippingLineItem" DemurragePrice="_demurragePriceItem" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />
+<DemurragePriceDeleteConfirmationModal @bind-ShowsDemurragePriceDeleteConfirmationModal="_showsDemurragePriceDeleteConfirmationModal" DemurragePrice="_demurragePriceItem" User="_user" OnAfterSaved="async () => await LoadDisplayAsync()" />

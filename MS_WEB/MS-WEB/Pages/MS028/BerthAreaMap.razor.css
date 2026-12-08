@@ -1,0 +1,14 @@
+﻿.berth-area-map {
+    position: absolute;
+    display: flex;
+    top: -1px;
+    left: 81px;
+}
+
+.berth {
+    border-right: solid 1px black;
+}
+
+    .berth:last-of-type {
+        border-right: 0;
+    }

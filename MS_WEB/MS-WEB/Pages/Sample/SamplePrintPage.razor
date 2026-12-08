@@ -1,0 +1,136 @@
+﻿@page "/sample-print"
+@using MS_WEB.Services.Interfaces
+@inject IPortSchedulesQueryService PortSchedulesQueryService
+
+<PrintPreview>
+    <PrintPage>
+        <div class="sheet-header">サンプルページ ver.JP</div>
+        <div>
+            <SelectableTable Source="_portschedules" RowSelectionMode="RowSelectionMode.Multiple">
+                <Header>
+                <tr>
+                    <th colspan="6">本船情報</th>
+                </tr>
+                <tr>
+                    <th>本船Code</th>
+                    <th>輸入VOY</th>
+                    <th>輸出VOY</th>
+                    <th>E.T.A.</th>
+                    <th>E.T.B.</th>
+                    <th>E.T.D.</th>
+                </tr>
+                </Header>
+                <RowTemplate>
+                    <td>@context.VesselCd</td>
+                    <td>@context.ImpVoyageNo</td>
+                    <td>@context.ExpVoyageNo</td>
+                    <td>@context.Eta</td>
+                    <td>@context.Etb</td>
+                    <td>@context.Etd</td>
+                </RowTemplate>
+            </SelectableTable>
+        </div>
+    </PrintPage>
+
+    <PrintPage>
+        <div class="sheet-header">Sample Page ver.EN</div>
+        <div>
+            <SelectableTable Source="_portschedules" RowSelectionMode="RowSelectionMode.Multiple">
+                <Header>
+                <tr>
+                    <th colspan="6">本船情報</th>
+                </tr>
+                <tr>
+                    <th>本船Code</th>
+                    <th>輸入VOY</th>
+                    <th>輸出VOY</th>
+                    <th>E.T.A.</th>
+                    <th>E.T.B.</th>
+                    <th>E.T.D.</th>
+                </tr>
+                </Header>
+                <RowTemplate>
+                    <td>@context.VesselCd</td>
+                    <td>@context.ImpVoyageNo</td>
+                    <td>@context.ExpVoyageNo</td>
+                    <td>@context.Eta</td>
+                    <td>@context.Etb</td>
+                    <td>@context.Etd</td>
+                </RowTemplate>
+            </SelectableTable>
+        </div>
+    </PrintPage>
+
+    <PrintPage>
+        <div class="sheet-header">Sample Page ver.EN2</div>
+        <div>
+            <SelectableTable Source="_portschedules" RowSelectionMode="RowSelectionMode.Multiple">
+                <Header>
+                <tr>
+                    <th colspan="6">本船情報</th>
+                </tr>
+                <tr>
+                    <th>本船Code</th>
+                    <th>輸入VOY</th>
+                    <th>輸出VOY</th>
+                    <th>E.T.A.</th>
+                    <th>E.T.B.</th>
+                    <th>E.T.D.</th>
+                </tr>
+                </Header>
+                <RowTemplate>
+                    <td>@context.VesselCd</td>
+                    <td>@context.ImpVoyageNo</td>
+                    <td>@context.ExpVoyageNo</td>
+                    <td>@context.Eta</td>
+                    <td>@context.Etb</td>
+                    <td>@context.Etd</td>
+                </RowTemplate>
+            </SelectableTable>
+        </div>
+    </PrintPage>
+
+    <PrintPage>
+        <div class="sheet-header">Sample Page ver.EN3</div>
+        <div>
+            <SelectableTable Source="_portschedules" RowSelectionMode="RowSelectionMode.Multiple">
+                <Header>
+                <tr>
+                    <th colspan="6">本船情報</th>
+                </tr>
+                <tr>
+                    <th>本船Code</th>
+                    <th>輸入VOY</th>
+                    <th>輸出VOY</th>
+                    <th>E.T.A.</th>
+                    <th>E.T.B.</th>
+                    <th>E.T.D.</th>
+                </tr>
+                </Header>
+                <RowTemplate>
+                    <td>@context.VesselCd</td>
+                    <td>@context.ImpVoyageNo</td>
+                    <td>@context.ExpVoyageNo</td>
+                    <td>@context.Eta</td>
+                    <td>@context.Etb</td>
+                    <td>@context.Etd</td>
+                </RowTemplate>
+            </SelectableTable>
+        </div>
+    </PrintPage>
+</PrintPreview>
+
+@code {
+    private List<MstPortschedule> _portschedules = new List<MstPortschedule>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await TaskC();
+    }
+
+    public async Task TaskC()
+    {
+        _portschedules = await PortSchedulesQueryService.FetchByEtaAsync(new DateTime(2017, 2, 20, 0, 0, 0));
+    }
+
+}

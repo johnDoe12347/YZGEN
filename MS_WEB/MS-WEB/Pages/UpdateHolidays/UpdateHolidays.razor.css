@@ -1,0 +1,12 @@
+﻿.main-card {
+    padding: 0.5rem;
+}
+
+.select-file-card {
+    padding-bottom: 0.5rem;
+}
+
+.message-card {
+    padding: 0.5rem;
+    background-color: whitesmoke;
+}

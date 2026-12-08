@@ -1,0 +1,12 @@
+﻿<div class=" berth-areas">
+    <div class="berth-areas-label">Berth</div>
+    @foreach (var berth in Berths)
+    {
+        <div class="berth" style="@($"width: {berth.Length}px;")">
+            <span class="berth-info">
+                @($"{berth.Name}({berth.Length}{berth.LengthUnit}/-{berth.WaterDepth}{berth.WaterDepthUnit})")
+            </span>
+        </div>
+    }
+
+</div>

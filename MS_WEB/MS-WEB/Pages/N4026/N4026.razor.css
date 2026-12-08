@@ -1,0 +1,87 @@
+.msw-area {
+    display: inline-grid;
+    justify-content: space-between;
+}
+
+.card-body {
+    height: 160px;
+    border: 1px solid #ddd;
+}
+
+.flex-container {
+    display: flex;
+    align-items: flex-start;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-ml-1 {
+    margin-left: 30px;
+}
+
+.send-btn,
+.close-btn {
+    min-width: 120px;
+}
+
+.send-btn {
+    margin-right: 10px;
+}
+
+.msw-area-actbtn {
+    display: flex;
+    text-align: right;
+    margin-top: 10px;
+    margin-left: 515px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 10px;
+    float: left;
+}
+
+    .msw-grp-item > textarea,
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.msw-sz-1s {
+    width: 25px;
+}
+
+.msw-sz-1mm {
+    width: 35px;
+}
+
+.msw-sz-1m {
+    width: 70px;
+}
+
+.msw-sz-1 {
+    width: 60px;
+}
+
+.msw-sz-2s {
+    width: 63px;
+}
+
+.msw-sz-2 {
+    width: 85px;
+}
+
+.msw-sz-3 {
+    width: 155px;
+}
+
+.msw-sz-4 {
+    width: 200px;
+    transform: translateX(2px);
+}

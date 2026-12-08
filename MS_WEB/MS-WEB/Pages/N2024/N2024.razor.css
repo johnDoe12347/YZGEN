@@ -1,0 +1,96 @@
+﻿body {
+    overflow: hidden; /* Hide scrollbars */
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: inline-flex;
+    align-items: center;
+}
+
+    .msw-grp-item > input,
+    .msw-grp-item > select,
+    .msw-grp-item > label {
+        margin-right: 10px;
+    }
+
+.msw-sz-1 {
+    width: 110px;
+}
+
+.msw-sz-1m {
+    width: 130px;
+}
+
+.msw-sz-1ms {
+    width: 10px;
+}
+
+.msw-sz-2 {
+    width: 45px;
+}
+
+.msw-sz-3 {
+    width: 200px;
+}
+
+.msw-sz-4 {
+    width: 160px;
+}
+
+.msw-sz-4m {
+    width: 180px;
+}
+
+.msw-sz-6 {
+    width: 150px;
+}
+
+.msw-sz-6m {
+    width: 90px;
+}
+
+.msw-sz-8 {
+    width: 50px;
+}
+
+.msw-sz-9 {
+    width: 70px;
+}
+
+.voy-no {
+    margin-left: 35px;
+}
+
+.container-identification {
+    margin-left: 95px;
+}
+
+.container-type {
+    margin-left: 140px;
+}
+
+.send-date-time {
+    float: right;
+}
+
+.send-btn,
+.close-btn {
+    min-width: 120px;
+}
+
+.send-btn {
+    margin-right: 10px;
+}
+
+.msw-area-actbtn {
+    display: flex;
+    text-align: right;
+    margin-top: 10px;
+    margin-left: 510px;
+}
+
+.icon-size {
+    font-size: 30px;
+    margin-left: -9px;
+}

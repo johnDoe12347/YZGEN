@@ -1,0 +1,176 @@
+﻿@using MS_WEB.Shared.DefaultValues
+
+<div class="msw-area">
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex justify-content-between">
+                <div class="msw-grp-item">
+                    <label for="N4028_StartDate" class="msw-sz-4">開始日時＊</label>
+                    <input id="N4028_StartDate" class="form-control msw-sz-5" type="date" style="color:@_startDateTextColor;background-color:@_startDateBackColor" maxlength="8" min="1900-01-01" max="2999-12-31" value="@_n4028DataGridView?.WorkStartDt?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem" @onchange="WorkStartDt_OnChangeAsync" />
+                    <label> - </label>
+                    <input id="N4028_StartTime" class="form-control msw-sz-3" type="time" maxlength="4" style="color:@_startTimeTextColor;" value="@_n4028DataGridView.Stm.ToString("HH:mm")" @onchange="StmTime_OnChangeAsync" disabled="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4028_SentDateTime" class="msw-sz-3m">送信日時</label>
+                    <input id="N4028_SentDateTime" type="text" class="form-control msw-sz-8" maxlength="19" value="@_exportDateTime" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_EndDate" class="msw-sz-4">終了日時＊</label>
+                    <input id="N4028_EndDate" class="form-control msw-sz-5" type="date" style="color:@_endDateTextColor;background-color:@_endDateBackColor" maxlength="8" min="1900-01-01" max="2999-12-31" value="@_n4028DataGridView?.Etd?.ToString("yyyy-MM-dd")" disabled="@_isDisableItem" @onchange="Etd_OnChangeAsync" />
+                    <label> - </label>
+                    <input id="N4028_EndTime" class="form-control msw-sz-3" type="time" maxlength="4" value="@_n4028DataGridView.Etm.ToString("HH:mm")" @onchange="EtmTime_OnChangeAsync" style="color:@_endTimeTextColor;background-color:@_endTimeBackColor" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_Vessel" class="msw-sz-4">船　　舶＊</label>
+                    <input id="N4028_Vessel" class="form-control msw-sz-10" type="text" style="background-color:@_vesselBackColor" maxlength="9" @bind="@_n4028DataGridView.CallSign" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_DischargePort" class="msw-sz-4">船卸港＊</label>
+                    <input id="N4028_DischargePort" class="form-control msw-sz-7" type="text" style="background-color:@DefaultColor.BackgroundColor" maxlength="5" readonly @bind="@_n4028DataGridView.Dpr" />
+                    <label> - </label>
+                    <input type="number" id="N4028_DischargePortEda" class="form-control msw-sz-11" style="background-color:@_edaBackColor" @bind="@_n4028DataGridView.Eda" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_DischargeLocation" class="msw-sz-4">船卸場所</label>
+                    <input id="N4028_DischargeLocation" class="form-control msw-sz-7" type="text" style="background-color:@_dischargeLocationBackcolor" maxlength="5" @bind="@_n4028DataGridView.BondedAreaCd" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_Berth" class="msw-sz-4">バース</label>
+                    <select id="N4028_Berth" class="form-control msw-sz-3" type="text" maxlength="5" style="background-color:@_berthCdBackColor" @bind="@_n4028DataGridView.BerthCdName" disabled="@_isDisableItem">
+                        <option value="">@("選択してください")</option>
+                        @if (!string.IsNullOrWhiteSpace(_n4028DataGridView.BerthCd))
+                        {
+                            <option value="@_n4028DataGridView.BerthCd">@_n4028DataGridView.BerthCd</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_DischargingListDisplay" class="msw-sz-4">卸リスト併せ表示＊</label>
+                    <select id="N4028_DischargingListDisplay" class="form-control msw-sz-1" style="background-color:@_dcnBackColor" maxlength="1" @bind="@_n4028DataGridView.Dcn" disabled="@_isDisableItem">
+                        <option value="">@("選択してください")</option>
+                        <option value="Y">Y</option>
+                        <option value="N">N</option>
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label class="ms-2">(Y :卸コンテナリストの提出を併せて行う場合</label>
+                    <br />
+                    <label class="ms-3 mt-1">N :卸コンテナリストの提出を併せて行わない場合)</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4028_OvertimeWorkRequestIdentification" class="msw-sz-4">時間外執務要請識別</label>
+                    <select id="N4028_OvertimeWorkRequestIdentification" class="form-control msw-sz-1" maxlength="1" @bind="@_n4028DataGridView.Ovr" disabled="@_isDisableItem">
+                        <option value="">@("選択してください")</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                    </select>
+                    <label></label>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N4028_IdentifyOvertime" class="ms-2">(A : 時間外執務要請届出済</label>
+                    <br />
+                    <label for="N4028_IdentifyOvertime" class="ms-3 mt-1">B : 併せ時間外執務要請届)</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp-item">
+                <label class="msw-sz-4">船会社</label>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    @{
+                        var no = 1;
+                    }
+                    @if (_naccsCdList.Count > 0)
+                    {
+                        @foreach (var pkiNaccsCd in _naccsCdList)
+                        {
+                            <label for="N4028_ShippingLines" class="msw-sz-2 srno">@(no++)</label>
+                            <input type="text" id="N4028_ShippingLines" class="form-control msw-sz-6 msw-mb-1" style="background-color:@_shippingLinesBackColor" maxlength="8" value="@pkiNaccsCd.NaccsCd" readonly />
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="menu-btn-area right-align">
+        <button id="N4028_BtnSend" class="btn btn-primary send-btn" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+        <button id="N4028_BtnClose" class="btn btn-secondary" @onclick="CancelModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsWarningModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+        <span>警告</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <p>@_warningMessage</p>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesWarningModalButton_OnClickAsync">OK</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">取消 </button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

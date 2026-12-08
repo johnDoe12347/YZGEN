@@ -1,0 +1,491 @@
+﻿/*　B/Lリスト画面(ボタン一覧)　*/
+.menu-btn-area {
+    margin: 4px;
+    text-align: left;
+    display: inline-flex;
+    justify-content: space-evenly;
+}
+
+.icon-button {
+    padding: 6px;
+    width: 50px;
+    height: 38px;
+    margin-left: 3px;
+}
+
+.btn-1 {
+    padding: 5px 5px;
+}
+
+.icon-fz-1 {
+    font-size: 20px;
+}
+
+.menu-btn {
+    min-width: 100px;
+    margin-right: 4px;
+}
+
+.naccs-btn {
+    min-width: 90px;
+}
+
+/*　B/Lリスト画面(検索エリア)　*/
+.search-card {
+    margin: 4px;
+}
+
+.search-card-body,
+.menu-btn-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.msw-ds-flex,
+.search-grp,
+.total-number-of-containers-grp {
+    display: flex;
+}
+
+.bl-list-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    z-index: 200;
+    right: 0;
+    top: 320px;
+    margin-right: 21px !important;
+}
+
+.bl-container-no-search, .btn-list {
+    display: flex;
+    align-items: center;
+}
+
+.list-no {
+    width: 300px;
+}
+
+.margin-left-container-count {
+    margin-left: 5px;
+}
+
+.search-items {
+    display: flex;
+    margin: 4px;
+}
+
+.total-number-of-containers-items {
+    display: flex;
+    margin: 4px;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+.remark-label,
+.cy-open-date-label,
+.cy-cut-date-label {
+    width: 95px;
+    margin-left: 20px;
+}
+
+.route-label {
+    width: 95px;
+    margin-left: 21px;
+}
+
+.vessel-cd-label,
+.bl-no-label,
+.voyage-no-label {
+    width: 70px;
+}
+
+.operator-cd-label {
+    width: 70px;
+}
+
+.container-no-label {
+    width: 90px;
+}
+
+.list-no-label {
+    width: 60px;
+}
+
+.g-ttl-label {
+    width: 55px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label,
+.full-label {
+    width: 30px;
+}
+
+.full20-label,
+.full40-label,
+.full-ttl-label {
+    text-align: right;
+}
+
+.ttl-margin-left {
+    margin-left: 10px;
+}
+
+.empty20-label,
+.empty40-label,
+.empty-ttl-label,
+.completion-label {
+    width: 45px;
+    text-align: center;
+}
+
+.naccs-label {
+    width: 70px;
+}
+
+.etd-label,
+.eta-label {
+    width: 70px;
+    text-align: center;
+}
+
+.naccs-code-select-item {
+    width: 110px;
+    margin-right: 5px;
+}
+
+.vessel-cd-select-item {
+    width: 100px;
+    margin-right: 3px;
+}
+
+.remark-item {
+    width: 540px;
+}
+
+.route-cd-item {
+    width: 90px;
+    margin-right: 3px;
+}
+
+.voyage-select-item {
+    width: 120px;
+    margin-right: 3px;
+}
+
+.route-nm-item {
+    width: 200px;
+}
+
+.operator-cd-item {
+    width: 170px;
+}
+
+.eta-item,
+.etd-item {
+    width: 160px;
+    text-align: center;
+}
+
+.cy-open-date-item,
+.cy-cut-date-item {
+    width: 120px;
+    text-align: center;
+}
+
+.completion_flag_checkbox {
+    margin: 0px 5px 0px 120px;
+}
+
+.bl-no-item,
+.container-no-item {
+    width: 248px;
+}
+
+.list-no-item {
+    width: 70px;
+}
+
+.select-list-no-item {
+    width: 75px;
+}
+
+.vessel-cd-name-jpn {
+    width: 200px;
+    margin-left: 5px;
+}
+
+.container-item {
+    width: 70px;
+    text-align: right;
+}
+
+.search-btn {
+    min-width: 75px;
+    margin-left: 339px;
+    bottom: 76px;
+}
+
+.bl-list-card {
+    position: inherit;
+    top: 310px;
+    margin: 5px;
+}
+
+/*　B/Lリスト画面[B/Lリスト,コンテナリスト]　*/
+.bl-list-btn {
+    margin: 4px 0px 0px 8px;
+}
+
+.bl-list-btn {
+    min-width: 100px;
+}
+
+/*　フリータイム読込　*/
+.free-time-read-btn-area {
+    padding: 15px 0px 0px 15px;
+}
+
+.table-bl-contents {
+    height: 350px;
+    white-space: nowrap;
+    padding-top: 10px;
+}
+
+.free-time-save-btn-area,
+.return-placeCd-save-btn-area {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.free-time-save-btn,
+.return-placeCd-save-btn {
+    min-width: 150px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 10px 2px 2px;
+    float: left;
+    display: flex;
+}
+
+.border-btn {
+    border: 1px solid #ccc;
+    margin: 0px 5px 5px 0px;
+}
+
+.table-contents {
+    overflow: auto;
+}
+
+.conttainer-list-route,
+.bl-list-route {
+    border: 1px solid #E9ECEF;
+    padding: 4px;
+}
+
+.update-btn {
+    padding: 0px;
+    height: 37px;
+    width: 36px;
+}
+
+.remark-area {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-left: 10px;
+    padding-bottom: 20px;
+}
+
+.custom-btn {
+    width: 150px;
+    margin-right: 5px;
+}
+
+.file-loading {
+    width: 500px;
+}
+
+.remark-reading-save-btn-area {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.container-list-card {
+    margin: 4px;
+}
+
+.freetime-file-loading,
+.return-placeCd-file-loading {
+    width: 333px;
+}
+
+.menu-icon {
+    padding: 0px;
+    height: 43px;
+}
+
+.panel-padding-top-20 {
+    padding-top: 20px;
+    width: 430px;
+    height: 80px;
+}
+
+.label-top-panel {
+    background: #fff none repeat scroll 0 0;
+    height: auto;
+    left: 20px;
+    padding: 3px 5px;
+    position: absolute;
+    top: -15px;
+}
+
+.return-preplace {
+    margin-left: 5px;
+    width: 287px;
+}
+
+.return-address-save-btn-area {
+    display: flex;
+    margin: 5px 5px 5px 380px;
+}
+
+.msw-actbtn {
+    min-width: 70px;
+}
+
+.return-address-btn-area,
+.terminal-entry-date-btn-area {
+    padding: 0px 0px 0px 15px;
+}
+
+.msw-select-btn,
+.msw-total-btn {
+    float: right;
+    min-width: 100px
+}
+
+::deep .mud-table-root {
+    border: 1px solid var(--mud-palette-lines-default) !important;
+}
+
+.msw-area {
+    display: block;
+    margin: 4px 4px 4px 4px;
+}
+
+::deep .mud-table thead.mud-table-head tr {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+    ::deep .mud-table thead.mud-table-head tr:nth-child(2) {
+        position: sticky !important;
+        top: 32px;
+        z-index: 11;
+    }
+
+.card-footer {
+    height: 55px !important;
+}
+
+.inspecton-date-label {
+    width: 150px;
+}
+
+.total-btn-area {
+    display: flex;
+    margin: 5px 5px 5px 361px;
+}
+
+.inspecton-date-label-item {
+    margin: 2px 10px 2px 2px;
+    display: flex;
+}
+
+.shipping-cd-label,
+.period-label,
+.type-label,
+.terminal-entry-date-label {
+    width: 100px;
+}
+
+.type-label {
+    margin-top: 60px;
+}
+
+.shipping-cd-item {
+    width: 250px;
+}
+
+.select-period {
+    width: 250px;
+}
+
+.msw-storage-card-1 {
+    height: 120px;
+}
+
+.msw-storage-card-2 {
+    height: 175px;
+}
+
+.checkbox-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: -100px;
+    margin-left: 100px;
+}
+
+.checkbox-item {
+    min-width: 50px;
+}
+
+.report-btn-area {
+    display: flex;
+    margin: 5px 5px 5px 495px;
+}
+
+.msw-report-btn {
+    float: right;
+    min-width: 120px;
+    margin: 5px;
+}
+
+.full-width-grid .mud-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.terminal-entry-date-save-btn-area {
+    display: flex;
+    margin: 5px 5px 5px 347px;
+}
+
+.msw-save-actbtn {
+    min-width: 120px;
+}

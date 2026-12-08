@@ -1,0 +1,75 @@
+﻿.demurrage-free-time-setting-area {
+    margin: 4px;
+}
+
+.card-body {
+    overflow: auto;
+}
+
+.demurrage-free-time-setting-grp {
+    display: flex;
+    margin: 5px;
+}
+
+.demurrage-free-time-setting-item {
+    display: flex;
+    margin-right: 20px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 5px;
+}
+
+.container-type-label,
+.applicable-limit-count-label,
+.days-label,
+.holiday-flg-label,
+.saturday-flg-label,
+.sunday-flg-label,
+.shipping-code-label,
+.preset-name-label,
+.count-setting-label {
+    width: 120px;
+}
+
+.form-select,
+.form-control {
+    margin-left: 20px;
+}
+
+.preset-name-input {
+    width: 250px;
+}
+
+.shipping-code-name {
+    margin-left: 5px !important;
+    width: 350px;
+}
+
+.select-container-type-item,
+.shipping-code,
+.days-input,
+.applicable-limit-count-input {
+    width: 100px;
+}
+
+.applicable-limit-count-input,
+.days-input {
+    text-align: right;
+}
+
+.saturday-checkbox {
+    margin-left: 30px;
+}
+
+.holiday-checkbox,
+.saturday-checkbox,
+.sunday-checkbox {
+    margin-right: 5px;
+}
+
+.registration-btn,
+.cancel-btn {
+    width: 120px;
+}

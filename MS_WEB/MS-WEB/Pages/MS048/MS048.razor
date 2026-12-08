@@ -1,0 +1,271 @@
+﻿@page "/048"
+
+<div class="MS048">
+  <h1 class="display-title">EXPORT - 輸出搬出許可設定画面</h1>
+    <div class="msw-area card">
+        <div class="card-header">
+            <div class="msw-grp-item">
+                <label for="MS048_ContainerNoSearch" class="msw-sz-4">コンテナ番号</label>
+                <input id="MS048_ContainerNoSearch" class="form-control msw-sz-7" type="text" maxlength="14" style="background-color:@_containerNoBackColor" @bind="@_inputContainerNo" />
+                <button id="MS048_BtnClearContainer" class="btn btn-primary" @onclick="InquireContainerButton_OnClickAsync">
+                    @if (_showsContainerNoLoadingIcon)
+                    {
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsContainerNoLoadingIcon" />
+                    }
+                    else
+                    {
+                        <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                    }
+                </button>
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS048_BookingNoSearch" class="msw-sz-4  margin-left">BOOKING番号</label>
+                <input id="MS048_BookingNoSearch" class="form-control msw-sz-7" type="text" maxlength="35" style="background-color:@_bookingNoBackColor" @bind="@_inputBookingNo" />
+                <button id="MS048_BtnClearBooking" class="btn btn-primary" @onclick="InquireBookingButton_OnClickAsync">
+                    @if (_showsBookingNoLoadingIcon)
+                    {
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsBookingNoLoadingIcon" />
+                    }
+                    else
+                    {
+                        <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                    }
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS048_VesselCd" class="msw-sz-4">本船</label>
+                    <input id="MS048_VesselCd" class="form-control msw-sz-7" type="text" maxlength="5" @bind="@_exportPermissionSettingForView.VesselCd" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS048_VoyageNo">輸出VOY</label>
+                    <input id="MS048_VoyageNo" class="form-control msw-sz-7" type="text" maxlength="11" @bind="@_exportPermissionSettingForView.ExpVoyageNo"/>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS048_Eta">ETA</label>
+                    <input id="MS048_Eta" class="form-control msw-sz-7" type="text" readonly @bind="@_exportPermissionSettingForView.Eta"/>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS048_ShipUnloadingLocation" class="msw-sz-4">船卸場所</label>
+                        <input id="MS048_ShipUnloadingLocation" class="form-control msw-sz-7" type="text" maxlength="5" readonly @bind="@_exportPermissionSettingForView.ShippingCd" />
+                        <input id="MS048_ShipUnloadingLocation" class="form-control msw-sz-48" type="text" maxlength="50" readonly @bind="@_exportPermissionSettingForView.ShippingNmJpn"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card horizontal-card">
+            <div class="card-header">
+                  <div class="msw-grp-item">
+                    <label for="MS048_BookingNo" class="msw-sz-4">BOOKING No.</label>
+                    <input id="MS048_BookingNo" class="form-control msw-sz-7" type="text" maxlength="35" readonly @bind="@_exportPermissionSettingForView.BookingNo" />
+                </div>
+            </div>
+            <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Quantity_Temp" class="msw-sz-4">数量</label>
+                            <input id="MS048_Quantity_Temp" class="form-control msw-sz-4 msw-right" type="number" maxlength="5" />
+                            <label for="MS048_Quantity_Temp" class="msw-sz-1"></label>
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS048_Unit_Temp">単位</label>
+                            <select id="MS048_Unit_Temp" class="form-select msw-combo msw-sz-3">
+                                <option hidden></option>
+                            </select>
+                            <input id="MS048_Unit_Temp" class="form-control msw-sz-44m" type="text" maxlength="5" readonly />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_C/W_Temp" class="msw-sz-4">C/W</label>
+                            <input id="MS048_C/W_Temp" class="form-control msw-sz-4 msw-right" type="number" maxlength="5" />
+                            <label for="MS048_C/W_Temp">KGS</label>
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS048_Volume_Temp">容積</label>
+                            <input id="MS048_Volume_Temp" class="form-control msw-sz-4 msw-right" type="number" maxlength="5" />
+                            <label for="MS048_Volume_Temp">CBM</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp margin-top">
+                        <div class="msw-grp-item">
+                            <label for="MS048_OLT" class="msw-sz-4">OLT</label>
+                            <label for="MS048_OLT" class="msw-sz-4">NO.</label>
+                            <input id="MS048_OLT" class="form-control msw-sz-6" type="text" maxlength="5" readonly />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS048_Approval_Date_Temp" class="msw-sz-4">承認日</label>
+                            <input id="MS048_Approval_Date_Temp" class="form-control msw-sz-6" type="date" min="1900-01-01" max="2999-12-31" style="color:@_approvalDateTextColor" @onchange="ApprovalDate_OnChangeAsync"/>
+                        </div>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS048_OltPeriod" class="msw-sz-4"></label>
+                        <label for="MS048_OltPeriod" class="msw-sz-4">OLT期間</label>
+                        <input id="MS048_OltPeriodFrom" class="form-control msw-sz-6" type="date" min="1900-01-01" max="2999-12-31" style="color:@_icoltPeriodFromTextColor" value="@_exportPermissionSettingForView.IcoltPeriodFrom?.ToString("yyyy-MM-dd")" @onchange="IcoltPeriodFrom_OnChangeAsync"/>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="MS048_OltPeriod" class="msw-sz-4">-></label>
+                        <input id="MS048_OltPeriodTo" class="form-control msw-sz-6" type="date" min="1900-01-01" max="2999-12-31" style="color:@_icoltPeriodToTextColor" value="@_exportPermissionSettingForView.IcoltPeriodTo?.ToString("yyyy-MM-dd")" @onchange="IcoltPeriodTo_OnChangeAsync"/>
+                    </div>
+                    <div class="msw-grp margin-top-1">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Otsu_Temp" class="msw-sz-4">乙仲</label>
+                            <select id="MS048_Otsu_Temp" class="form-select msw-combo msw-sz-4">
+                                <option hidden></option>
+                            </select>
+                            <input id="MS048_Otsu_Temp" class="form-control msw-sz-47m" type="text" maxlength="5" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Contact_Address_Temp" class="msw-sz-4">連絡先</label>
+                            <input id="MS048_Contact_Address_Temp" class="form-control msw-sz-447m" type="text" maxlength="5" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Remarks" class="msw-sz-4">REMARKS</label>
+                            <textarea id="MS048_Remarks" class="form-control msw-sz-447m" maxlength="100" rows="3">@_exportPermissionSettingForView.BookingRemarks</textarea>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_BtnSave" class="msw-sz-447m"></label>
+                            <button id="MS048_BtnSave" class="btn btn-primary msw-actbtn">保存</button>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_BookingList">Bookingリスト</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <MudDataGrid Items="_dummyList" SelectOnRowClick="true" MultiSelection="false" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                <Columns>
+                                    <PropertyColumn Property="context => string.Empty" Title="" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                    <PropertyColumn Property="context => string.Empty" Title="Booking No." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="本船名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="VOY No." HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                </Columns>
+                            </MudDataGrid>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card horizontal-card">
+            <div class="card-header">
+                    <div class="msw-grp-item">
+                        <label for="MS048_ContainerNo" class="msw-sz-4">コンテナ</label>
+                        <input id="MS048_ContainerNo" class="form-control msw-sz-7" type="text" maxlength="14" readonly @bind="@_exportPermissionSettingForView.ContainerNo" />
+                    </div>
+                     <div class="msw-grp-item">
+                        <label class="msw-sz-5"></label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS048_Carried_Out" class="Carried_Out_CheckBox" type="checkbox"  readonly />
+                        <label for="MS048_Carried_Out" class="msw-sz-4">搬出可能</label>
+                    </div>
+                </div>
+            <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Container_Size_Type_Temp" class="msw-sz-4">SZ/TP</label>
+                            <input id="MS048_Container_Size_Type_Temp" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_exportPermissionSettingForView.ContainerSize" />
+                            <input id="MS048_Container_Size_Type_Temp" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_exportPermissionSettingForView.ContainerType"/>
+                            <label for="MS048_Container_Size_Type_Temp" class="msw-sz-1">FT</label>
+                        </div>
+                        <div class="msw-grp-item">
+                            <input id="MS048_Container_Size_Type_Temp" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_exportPermissionSettingForView.ContainerHeight" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_List_Custom_Clearance_Temp" class="msw-sz-4">リスト通関</label>
+                            <input id="MS048_List_Custom_Clearance_Temp" class="form-control msw-sz-7" type="text" maxlength="5" readonly />
+                            <input id="MS048_List_Custom_Clearance_Temp" class="form-control msw-sz-7" type="text" maxlength="5" placeholder="yyyy/MM/dd" readonly />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_GateOutForbidFlg" class="msw-sz-4"></label>
+                            <input id="MS048_GateOutForbidFlg" class="Carry_Out_checkbox" type="checkbox" checked="@_exportPermissionSettingForView.GateOutForbidFlg" />
+                            <label for="MS048_GateOutForbidFlg" class="msw-sz-4">搬出不可</label>
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS048_Export_Pending_Temp" class="msw-sz-3"></label>
+                            <input id="MS048_Export_Pending_Temp" class="Carry_Out_checkbox" type="checkbox" maxlength="5" readonly />
+                            <label for="MS048_Export_Pending_Temp" class="msw-sz-4">搬出保留</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item margin-top">
+                            <label for="MS048_Destination" class="msw-sz-4">搬出先</label>
+                            <select id="MS048_Destination" class="form-select msw-combo msw-sz-4" @bind="@_exportPermissionSettingForView.PlaceOfArrivalCd">
+                                <option hidden></option>
+                            </select>
+                            <input id="MS048_Destination" class="form-control msw-sz-47sm" type="text" maxlength="5" @bind="@_exportPermissionSettingForView.PlaceOfArrivalNm" />
+                        </div>
+                        <div class="msw-grp-item margin-top">
+                            <button id="MS048_BtnExport" class="btn btn-primary msw-actbtn">搬出手続</button>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Remarks" class="msw-sz-4">REMARKS</label>
+                            <textarea id="MS048_Remarks" class="form-control msw-sz-447m" maxlength="100" rows="3">@_exportPermissionSettingForView.ContainerRemarks</textarea>
+                        </div
+                          <div class="msw-grp-item">
+                            <button id="MS048_BtnSave" class="btn btn-primary msw-actbtn">保存</button>
+                        </div>
+                    </div>
+                     <div class="msw-grp margin-top-2">
+                        <div class="msw-grp-item">
+                            <label for="MS048_Export_Permission_Information">搬出許可情報</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <MudDataGrid Items="_dummyList" SelectOnRowClick="true" MultiSelection="false" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                <Columns>
+                                    <PropertyColumn Property="context => string.Empty" Title="" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                    <PropertyColumn Property="context => string.Empty" Title="コンテナ番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="搬出手続" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="引渡番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="アドレス" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                    <PropertyColumn Property="context => string.Empty" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                    <PropertyColumn Property="context => string.Empty" Title="搬出不可" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    <PropertyColumn Property="context => string.Empty" Title="搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                </Columns>
+                            </MudDataGrid>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+  
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

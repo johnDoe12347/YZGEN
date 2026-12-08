@@ -1,0 +1,25 @@
+﻿.table-frame {
+    overflow: auto;
+    height: 100%;
+}
+
+.selectable-table {
+    border-collapse: separate;
+    border-spacing: initial;
+}
+
+    .selectable-table > :not(caption) > * > * {
+        border-left: solid 1px #dfe0e1;
+    }
+
+    .selectable-table > thead > :first-child > * {
+        border-top: solid 1px #dfe0e1;
+    }
+
+    .selectable-table > :not(caption) > * > :last-child {
+        border-right: solid 1px #dfe0e1;
+    }
+
+    .selectable-table > :not(:last-child) > :last-child > * {
+        border-bottom-color: #dfe0e1;
+    }

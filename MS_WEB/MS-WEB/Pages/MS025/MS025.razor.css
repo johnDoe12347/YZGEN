@@ -1,0 +1,174 @@
+﻿.msw-area-menubtn {
+    margin: 4px;
+    text-align: left;
+    display: inline-flex;
+    justify-content: space-evenly;
+}
+
+.msw-menubtn {
+    min-width: 150px;
+    margin-right: 4px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.menu-btn-body {
+    display: flex;
+    justify-content: space-between;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex;
+}
+
+    .msw-grp-item input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.vessel-code-label {
+    width: 100px;
+    font-weight: bolder;
+    margin-top: 10px;
+}
+
+.select-vessel-code {
+    width: 250px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding-left: 12px;
+}
+
+.naccs-label {
+    width: 70px;
+}
+
+.naccs-code-select-item {
+    width: 110px;
+    margin-right: 5px;
+}
+
+.naccs-btn {
+    min-width: 90px;
+}
+
+.select-date {
+    width: 120px;
+    margin-left: 2px;
+    margin-right: 1px;
+    height: 38px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.msw-sz-2,
+.eta-label {
+    width: 50px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 10px;
+}
+
+#MS025_DisplayScope1,
+#MS025_DisplayScope2,
+#MS025_DisplayScope3,
+#MS025_DisplayScope4 {
+    margin-right: 10px;
+}
+
+.search-btn {
+    width: 120px;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.border-btn {
+    border: 1px solid #ccc;
+    margin: 0px 5px 5px 0px;
+}
+
+.btn-1 {
+    padding: 5px 5px;
+}
+
+.update-btn {
+    padding: 0px;
+    height: 37px;
+    width: 36px;
+}
+
+.msw-area-operator {
+    position: absolute;
+    right: 16px;
+    top: 15px;
+    display: flex;
+}
+
+.operatorName-label {
+    width: 60px;
+    margin-right: 10px;
+}
+
+.operatorName-select-item {
+    width: 178px;
+}
+
+.menu-icon {
+    padding: 0px;
+    height: 43px;
+}
+
+.msw-ds-flex {
+    display: flex;
+}
+
+::deep .mud-table thead.mud-table-head tr {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+    ::deep .mud-table thead.mud-table-head tr:nth-child(2) {
+        position: sticky !important;
+        top: 36px; 
+        z-index: 11; 
+    }

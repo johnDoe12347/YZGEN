@@ -1,0 +1,48 @@
+﻿.berth-bits {
+    display: flex;
+    flex-flow: column;
+    width: fit-content;
+    border-bottom: 1px solid black;
+}
+
+.berth-bit-numbers,
+.berth-bit-intervals {
+    display: flex;
+    width: fit-content;
+}
+
+.berth-bit-number-contents {
+    display: flex;
+    border-bottom: solid 1px black;
+}
+
+.berth-bit-interval-contents {
+    display: flex;
+}
+
+.berth-bit-number-label {
+    width: 81px;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+    text-align: center;
+}
+
+.berth-bit-interval-label {
+    width: 81px;
+    border-right: 1px solid black;
+    text-align: center;
+}
+
+.bit-distance {
+    border-right: 1px dotted black;
+}
+
+.bit-number {
+    background-color: white;
+    position: relative;
+}
+
+.bit-distance-value {
+    border-right: 1px dotted black;
+    text-align: center;
+}

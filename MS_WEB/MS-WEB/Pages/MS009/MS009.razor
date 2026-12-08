@@ -1,0 +1,122 @@
+﻿<ModalComponent IsDisplayed="_showsFreetimeSettingsModal" Size="ModalSize.Medium" IsScrollable="true" OnClose="CloseFreeTimeModalButton_OnClick">
+    <Header>
+        <h4>フリータイム設定</h4>
+    </Header>
+    <Body>
+        <div class="ms009">
+            <div class="msw-area panel-group panel panel-default">
+                <div class="panel-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <MudRadioGroup T="FreeTimeSettingRange" @bind-Value="_inputFreeTimeSetting.Range">
+                                @foreach (var item in FreeTimeSettingRange.Items)
+                                {
+                                    <MudRadio Value="@item">@item.Name</MudRadio>
+                                }
+                            </MudRadioGroup>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS009_StartingDate" class="label-size">起算日</label>
+                            <input id="MS009_StartingDate" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_startingDateTextColor;background-color:@_startingDateBackColor;" value="@_inputFreeTimeSetting?.FreeTimeStartingDate?.ToString("yyyy-MM-dd")" @onchange="FreeTimeStartingDate_OnChangeAsync" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS009_EndDate" class="label-size">期限日</label>
+                            <input id="MS009_EndDate" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_endDateTextColor;background-color:@_endDateBackColor;" value="@_inputFreeTimeSetting?.FreeTimeEndDate?.ToString("yyyy-MM-dd")" @onchange="FreeTimeEndDate_OnChangeAsync" />
+                        </div>
+                    </div>
+@* 
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS009_FreeTime" class="label-size">フリータイム</label>
+                            <input id="MS009_FreeTime" class="form-control input-text-size" type="text" maxlength="3" style="background-color:@_freeTimeBackColor;" @bind="_inputFreeTimeSetting.FreeTimeDays" />　日
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <button id="MS009_BtnCalculation" class="btn btn-primary calculation-btn" @onclick="CalculateFreeTimeSettingButton_OnClick" disabled="@IsButtonDisabled()">計算</button>
+                        </div>
+                    </div>
+ *@
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer-contents">
+            <div class="msw-area msw-area-footer-grp">
+@* 
+                <div class="footer-grp-item checkbox">
+                    <MudCheckBox @bind-Value="_inputFreeTimeSetting.IsFTRAutomaticTransmission" Label="FTR自動送信" />
+                </div>
+ *@
+                <div class="footer-grp-item">
+                    <button class="btn btn-primary save-btn" @onclick="@SaveButton_OnClick">保存</button>
+                </div>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSaveConfirmationModal" OnClose="CloseSaveConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="UpdateFreeTimeButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary no-btn" @onclick="CloseSaveConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDiscardConfirmationModal" OnClose="CloseDiscardConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力内容を破棄し、画面を閉じます。<br />よろしいですか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="DiscardEntryButton_OnClick">YES</button>
+            <button class="btn btn-secondary no-btn" @onclick="CloseDiscardConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

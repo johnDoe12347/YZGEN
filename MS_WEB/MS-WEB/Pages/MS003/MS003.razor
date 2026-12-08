@@ -1,0 +1,525 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms003">
+    <div class="msw-multi-columns msw-card-one-width">
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="vessel-label">本船</label>
+                        <input list="MS003_VesselCd" class="vessel-input-item" maxlength="5" type="text" disabled value="@_bl.VesselCd"
+                               style=@($"color: {_targetVessel.TextColor}; background-color: {_targetVessel.BackColor};") />
+                        <datalist id="MS003_VesselCd">
+                            <option value="@_bl.VesselCd">@_bl.VesselCd</option>
+                        </datalist>
+                        <input id="MS003_VesselNmJpn" class="form-control vessel-nm-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(!string.IsNullOrWhiteSpace(_targetVessel.VesselNmEng) ? _targetVessel.VesselNmEng : _targetVessel.VesselNmJpn)" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="shipping-label">船社</label>
+                        <input list="MS003_ShippingCd" class="shipping-input-item" maxlength="5" type="text" value="@_bl.ShippingCd" style="background-color:@_shippingCdBackColor;" @onchange="ShippingLineSelectBox_OnChange">
+                        <datalist id="MS003_ShippingCd">
+                            @foreach (var msmShippingLine in _msmShippingLines)
+                            {
+                                <option value="@msmShippingLine.ShippingCd" style=@($"color: {msmShippingLine.TextColor}; background-color: {msmShippingLine.BackColor};")>@msmShippingLine.ShippingCd</option>
+                            }
+                        </datalist>
+                        <input id="MS003_ShippingNmJpn" class="form-control shipping-nm-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_bl.ShippingCd == null ? "" : _bl.ShippingNmJpn)" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="voyage-no-label">輸入VOY</label>
+                        <input id="MS003_VoyageNo" class="form-control voyage-no-item" type="text" disabled
+                               style="@($"color: {_mstPortSchedule.TextColorImp}; background-color: {_mstPortSchedule.BackColorImp};")" @bind="_bl.VoyageNo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card ">
+            <div class="card-header">B/L</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="bl-no-label">B/L NO</label>
+                        <input id="MS003_BlNo" class="form-control bl-text-field" type="text" maxlength="35" style="background-color:@_blNoBackColor;" @bind="_bl.BlNo" />
+                        <input id="MS003_FullFreightform" class="freight-form-radio" type="radio" @onchange="async () => await FreightFormButton_OnChangeAsync(FreightForm.F)" checked="@(_bl.FreightformCd == FreightForm.F.ToString())" />
+                        <label for="MS003_FullFreightform" class="freight-form-label">実入輸入</label>
+                        <input id="MS003_EmptyFreightform" class="freight-form-radio" type="radio" @onchange="async () => await FreightFormButton_OnChangeAsync(FreightForm.E)" checked="@(_bl.FreightformCd == FreightForm.E.ToString())" />
+                        <label for="MS003_EmptyFreightform" class="freight-form-label">空バン輸入</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="service-label">サービス</label>
+                        <input list="MS003_DsServiceCd" maxlength="10" class="select-service" type="text" @bind="@_dsServiceCd" />
+                        <datalist id="MS003_DsServiceCd">
+                            @foreach (var dsServiceCd in _dsServiceCds)
+                            {
+                                <option value="@dsServiceCd.CommonCd">@dsServiceCd.CommonCd</option>
+                            }
+                        </datalist>
+                        <label class="ds-service-label">揚</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input list="MS003_LdServiceCd" class="select-service-margin" maxlength="10" type="text" @bind="@_ldServiceCd" />
+                        <datalist id="MS003_LdServiceCd">
+                            @foreach (var ldServiceCd in _dsServiceCds)
+                            {
+                                <option value="@ldServiceCd.CommonCd">@ldServiceCd.CommonCd</option>
+                            }
+                        </datalist>
+                        <label class="ld-service-label">積</label>
+                    </div>
+                    <div class="msw-grp-item">
+                        <input id="MS003_CoastalTransport" class="coastal-transport-checkbox" type="checkbox" @bind="IsCoastalTransport" />
+                        <label for="MS003_CoastalTransport" class="coastal-transport-label">沿岸輸送</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="por-label">荷受地</label>
+                        <input list="MS003_Por" class="por-input-item" type="text" maxlength="5" value="@_bl.Por"
+                               style="background-color:@_porBackColor" @onchange="PorSelectBox_OnChange" />
+                        <datalist id="MS003_Por">
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                        <input id="MS003_Por_SelCnts" class="form-control por-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectedPor?.PortNm ?? "")" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="pol-label">POL</label>
+                        <input list="MS003_Pol" class="pol-input-item" type="text" maxlength="5" value="@_bl.Pol"
+                               style="background-color:@_polBackColor" @onchange="PolSelectBox_OnChange" />
+                        <datalist id="MS003_Pol">
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                        <input id="MS003_Pol_SelCnts" class="form-control pol-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectedPol?.PortNm ?? "")" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="pot-label">T/S</label>
+                        <input list="MS003_Pot" class="pot-input-item" type="text" maxlength="5" style="background-color:@_potBackColor" @bind="@_bl.Pot" />
+                        <datalist id="MS003_Pot">
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                        <label class="pod-label">POD</label>
+                        <input list="MS003_Pod" class="pod-input-item" type="text" maxlength="5" style="background-color:@_podBackColor" @bind="@_bl.Pod" />
+                        <datalist id="MS003_Pod">
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                        <label class="final-destination-label">仕向地</label>
+                        <input list="MS003_FinalDestinationCd" class="final-destination-input-item" type="text" maxlength="5" @bind="@_bl.FinalDestinationCd"
+                               style="background-color:@_finalDestinationCdBackColor" />
+                        <datalist id="MS003_FinalDestinationCd">
+                            @foreach (var msmPort in _msmPorts)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="shipper-label">荷送人</label>
+                        <input id="MS003_ShipperNm" class="form-control text-field" type="text" maxlength="175" style="background-color:@_shipperNmBackColor;" @bind="_bl.ShipperNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="shipper-addr-label">住所</label>
+                        <input id="MS003_ShipperAddr" class="form-control text-field" type="text" maxlength="200" style="background-color:@_shipperAddrBackColor;" @bind="_bl.ShipperAddr" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="consignee-label">荷受人</label>
+                        <input id="MS003_ConsigneeNm" class="form-control text-field" type="text" maxlength="175" style="background-color:@_consigneeNmBackColor;" @bind="_bl.ConsigneeNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="consignee-addr-label">住所</label>
+                        <input id="MS003_ConsigneeAddr" class="form-control text-field" type="text" maxlength="200" style="background-color:@_consigneeAddrBackColor;" @bind="_bl.ConsigneeAddr" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="notify-party-label">着荷通知先</label>
+                        <input id="MS003_NotifyPartyNm" class="form-control text-field" type="text" maxlength="175" style="background-color:@_notifyPartyNmBackColor;" @bind="_bl.NotifyPartyNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="notify-party-addr-label">住所</label>
+                        <input id="MS003_NotifyPartyAddr" class="form-control text-field" type="text" maxlength="200" style="background-color:@_notifyPartyAddrBackColor;" @bind="_bl.NotifyPartyAddr" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="forwarder-label">海貨名</label>
+                        <input id="MS003_ForwarderNm" class="form-control text-field" type="text" maxlength="50" style="background-color:@_forwarderNmBackColor;" @bind="_bl.ForwarderNm" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="forwarder-addr-label">海貨連絡先</label>
+                        <input id="MS003_ForwarderAddress" class="form-control text-field" type="text" maxlength="100" style="background-color:@_forwarderAddressBackColor;" @bind="_bl.ForwarderAddress" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="hs-label">品名</label>
+                        <input list="MS003_HsCd" class="hs-input-label" type="text" maxlength="10" style="background-color:@_hsCdBackColor;" value="@_bl.HsCd" @onchange="HsItemSelectBox_OnChange" />
+                        <datalist id="MS003_HsCd">
+                            @foreach (var msmHsItem in _msmHsItems)
+                            {
+                                <option value="@msmHsItem.HsCd">@msmHsItem.HsCd</option>
+                            }
+                        </datalist>
+                        <input id="MS003_CommodityNmJpn" class="form-control commodity-item" type="text" maxlength="350" @bind="_bl.CommodityNmJpn" disabled="@_isCommodityNmJpnDisabled" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="quantity-label">個数</label>
+                        <input id="MS003_Quantity" class="form-control quantity-item text-align" type="number" style="background-color:@_quantityBackColor;" @bind="_bl.Quantity" />
+                        <input list="MS003_QuantityUnit" class="form-control package-input-label msw-ml" type="text" maxlength="2" value="@_editValueQuantityUnit" style="background-color:@_quantityUnitBackColor;" @onchange="QuantityUnitSelectBox_OnChange">
+                        <datalist id="MS003_QuantityUnit">
+                            @foreach (var packageCd in _packageCds)
+                            {
+                                <option value="@packageCd.CommonCd">@packageCd.CommonCd</option>
+                            }
+                        </datalist>
+                        <input id="MS003_PackageCd_SelCnts" class="form-control package-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectedPackage?.Value1 ?? "")" />
+                        <label class="measurement-label">容積</label>
+                        <input id="MS003_Measurement" class="form-control measurement-item text-align" type="number" style="background-color:@_measurementBackColor;" @bind="_bl.Measurement" />
+                        <input list="MS003_MeasurementUnit" class="select-measurement" type="text" maxlength="3" @bind="@_bl.MeasurementUnit">
+                        <datalist id="MS003_MeasurementUnit">
+                            <option value="MTQ">MTQ</option>
+                            <option value="FTQ">FTQ</option>
+                            <option value="BFT">BFT</option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="cargo-weight-label">重量(C/W)</label>
+                        <input id="MS003_CargoWeight" class="form-control cargo-weight-item text-align" type="number" style="background-color:@_cargoWeightBackColor;" @bind="_bl.CargoWeight" />
+                        <input list="MS003_CargoWeightUnit" class="select-cargoweightunit msw-ml" type="text" maxlength="3" @bind="@_bl.CargoWeightUnit">
+                        <datalist id="MS003_CargoWeightUnit">
+                            <option value="KGM">KGM</option>
+                            <option value="TNE">TNE</option>
+                            <option value="LBR">LBR</option>
+                        </datalist>
+                        <label class="gross-weight-label">総重量(G/W)</label>
+                        <input id="MS003_GrossWeight" class="form-control gross-weight-item text-align" type="number" style="background-color:@_grossWeightBackColor;" @bind="_bl.GrossWeight" />
+                        <input list="MS003_GrossWeightUnit" class="select-grossweightunit msw-ml" type="text" maxlength="3" @bind="@_bl.GrossWeightUnit">
+                        <datalist id="MS003_GrossWeightUnit">
+                            <option value="KGM">KGM</option>
+                            <option value="TNE">TNE</option>
+                            <option value="LBR">LBR</option>
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="mark-label">記号番号</label>
+                        <input id="MS003_MarkNo" class="form-control text-field" type="text" maxlength="10" style="background-color:@_marksBackColor;" @bind="_bl.Marks" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns msw-card-two-width pb-2">
+        <div class="msw-area card">
+            <div class="card-header">仮陸揚</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="provisional-landing-label">仮陸揚事由</label>
+                        <input list="MS003_ProvisionalLanding_temp" class="select-provisional-landing" maxlength="3" type="text" @bind="@_bl.TempDsReasonCd">
+                        <datalist id="MS003_ProvisionalLanding_temp">
+                            <option value="TRT">"他の外国貿易船（機）への積換え（運送有り"</option>
+                            <option value="TRS">他の外国貿易船（機）への積換え（運送無し）</option>
+                            <option value="POS">同一本船での荷繰り</option>
+                            <option value="REV">コンテナ詰め替え</option>
+                        </datalist>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="period-label">期間</label>
+                        <input id="MS003_TempDsPeriod" class="form-control period-item" type="number" />
+                        <span class="period-setting"><MudIcon Icon="@Icons.Material.Outlined.ArrowRight"></MudIcon></span>
+                        <input id="MS003_TempDsPeriod" class="form-control period-item" type="number" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="carrier-code-label">運送具コード</label>
+                        <input list="MS003_CarrierCode_temp" class="select-carrier-code" maxlength="2" type="text" @bind="@_bl.TransportCd">
+                        <datalist id="MS003_CarrierCode_temp">
+                            <option value="6">AIRCRAFT</option>
+                            <option value="11">SHIP</option>
+                            <option value="16">BARGE</option>
+                            <option value="25">RAIL EXPRESS</option>
+                            <option value="31">TRUCK</option>
+                            <option value="17">OTHER</option>
+                        </datalist>
+
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="period-label">期間</label>
+                        <input id="MS003_TransportFrom" class="form-control select-period" type="date" min="1900-01-01" max="2999-12-31" style="color:@_transportFromDateTextColor;background-color:@_transportFromDateBackColor" @onchange="TransportFromDate_OnChangeAsync" value="@_bl.TransportFrom?.ToString("yyyy-MM-dd")" />
+                        <span class="period-setting"><MudIcon Icon="@Icons.Material.Outlined.ArrowRight"></MudIcon></span>
+                        <input id="MS003_TransportTo" class="form-control select-period" type="date" min="1900-01-01" max="2999-12-31" style="color:@_transportToDateTextColor;background-color:@_transportToDateBackColor" @onchange="TransportFromTo_OnChangeAsync" value="@_bl.TransportTo?.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="destination-code-label">到着地コード</label>
+                        <input list="MS003_DestinationCode_temp" class="select-destination-code" type="text">
+                        <datalist id="MS003_DestinationCode_temp">
+                            <option hidden>選択してください</option>
+                        </datalist>
+                        <input id="MS003_ArrivalPlaceName" class="form-control arrival-place-name-item" type="text" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="other-law-code-label">他法令コード</label>
+                        <input list="MS003_DestinationCode_temp" class="select-other-law-code" type="text">
+                        <datalist id="MS003_OtherLawCode_temp" class="select-other-law-code">
+                            <option>選択してください</option>
+                        </datalist>
+                        <input list="MS003_DestinationCode_temp" class="select-other-law-code" type="text">
+                        <datalist id="MS003_OtherLawCode_temp" class="select-other-law-code">
+                            <option>選択してください</option>
+                        </datalist>
+                        <input list="MS003_DestinationCode_temp" class="select-other-law-code" type="text">
+                        <datalist id="MS003_OtherLawCode_temp" class="select-other-law-code">
+                            <option>選択してください</option>
+                        </datalist>
+                        <input list="MS003_DestinationCode_temp" class="select-other-law-code" type="text">
+                        <datalist id="MS003_OtherLawCode_temp" class="select-other-law-code">
+                            <option>選択してください</option>
+                        </datalist>
+                        <input list="MS003_DestinationCode_temp" class="select-other-law-code" type="text">
+                        <datalist id="MS003_OtherLawCode_temp" class="select-other-law-code">
+                            <option>選択してください</option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-header">コンテナ</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="container-no-label">コンテナNO</label>
+                        <input id="MS003_ContainerNo" class="form-control container-no-item" type="text" maxlength="14" style="background-color:@_containerNoBackColor;"
+                               @bind="_newMstContainer.ContainerNo" />
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="container-size-label">サイズ</label>
+                        <input list="MS003_ContainerSize" class="select-container-size" maxlength="2" type="text" style="background-color:@_containerSizeBackColor;"
+                               @bind="_newMstContainer.ContainerSize">
+                        <datalist id="MS003_ContainerSize">
+                            @foreach (var containerSize in _containerSizes)
+                            {
+                                <option value="@containerSize.CommonCd">@containerSize.CommonCd</option>
+                            }
+                        </datalist>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label class="container-type-label">タイプ</label>
+                        <input list="MS003_ContainerType" class="select-container-type" type="text" maxlength="4" style="background-color:@_containerTypeBackColor;"
+                               @bind="_newMstContainer.ContainerType">
+                        <datalist id="MS003_ContainerType">
+                            @foreach (var containerType in _containerTypes)
+                            {
+                                <option value="@containerType.CommonCd">@containerType.CommonCd</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="seal-label">Seal NO</label>
+                        <input id="MS003_Seal1" class="form-control seal-item" type="text" maxlength="15" style="background-color:@_seal1NoBackColor;" @bind="_newMstContainer.Seal1" />
+                        <input id="MS003_Seal2" class="form-control seal-item" type="text" maxlength="15" style="background-color:@_seal2NoBackColor;" @bind="_newMstContainer.Seal2" />
+                        <input id="MS003_Seal3" class="form-control seal-item" type="text" maxlength="15" style="background-color:@_seal3NoBackColor;" @bind="_newMstContainer.Seal3" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <button id="MS003_BtnPlus" class="btn plus-botton" type="button" @onclick="ContainerPlusButton_OnClickAsync">
+                            <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                        </button>
+                        <button id="MS003_BtnMinus" class="btn plus-botton" type="button" @onclick="ContainerMinusButton_OnClick">
+                            <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                        </button>
+                    </div>
+                    @if (IsEditMode())
+                    {
+                        <div class="msw-grp-item msw-output-margin">
+                            <button id="MS003_BtnExcelOutput" class="btn btn-primary plus-btn excel-output-btn" type="button">Excel出力</button>
+                            <button id="MS003_BtnCsvOutput" class="btn btn-primary csv-output-btn" type="button">CSV出力</button>
+                        </div>
+                    }
+                </div>
+                <div class="msw-grp inner-scroll">
+                    <MudDataGrid T="MstContainer" Items="_editContainers" SelectedItem="_selectedContainer" RowClick="ContainerListLine_RowClick"
+                                 RowStyleFunc="GetSelectedRowStyle" Height="350px" SelectOnRowClick="true" MultiSelection="false" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.Seal1" Title="Seal1" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.Seal2" Title="Seal2" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.Seal3" Title="Seal3" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.ReturnPreplace" Title="返却先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card pb-3">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item  msw-article-width">
+                        <label class="article-label">記事</label>
+                        <textarea id="MS003_Article" class="form-control article-text-area" disabled style="background-color:@(DefaultColor.DisabledColor);" rows="2" @bind="_bl.Article"></textarea>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item  msw-article-width">
+                        <label class="remarks-label">Remarks</label>
+                        <textarea id="MS003_Remarks" class="form-control remarks-text-area" maxlength="100" rows="2"
+                                  style="background-color:@_remarksBackColor;" @bind="_bl.Remarks"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area msw-area-actbtn">
+            @if (IsEditMode())
+            {
+                <button id="MS003_BtnDelete" class="btn btn-primary delete-btn plus-btn" @onclick="DeleteButton_OnClickAsync">削除</button>
+            }
+            <button id="MS003_BtnSave" class="btn btn-primary save-btn" @onclick="SaveButton_OnClickAsync">保存</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsAttentionMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">サイズまたはタイプがコンテナマスタの情報と違います。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">はい</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsRemoveContainerCheckModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">選択した行を削除します。<br>よろしいですか？ </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="RemoveContainerButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_crudMode == CrudMode.Delete)
+        {
+            <button class="btn btn-primary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+        }
+        else
+        {
+            <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        }
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errorMessage in _errorMessages)
+            {
+                <p>@errorMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal" ContainerNumber="@_newMstContainer.ContainerNo" OnAfterClosed="async () => await ContinueContainerRegistrationAsync()" />

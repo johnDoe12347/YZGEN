@@ -1,0 +1,82 @@
+@using MS_WEB.Shared.DefaultValues;
+
+<div class="msw-area msw-pid">
+    <div class="flex-container">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4026_Vessel" class="msw-sz-2s">船　舶＊</label>
+                    <input type="text" id="N4026_Vessel" class="form-control msw-sz-3" style="background-color:@DefaultColor.BackgroundColor;" maxlength="9" readonly @bind="@_pidViewModel.Sen" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4026_DischargePort" class="msw-sz-2s">船卸港＊</label>
+                    <input type="text" id="N4026_DischargePort" class="form-control msw-sz-2" style="background-color:@DefaultColor.BackgroundColor;" maxlength="5" readonly @bind="@_pidViewModel.Dpr" />
+                    <span>-</span>
+                    <input type="number" id="N4026_DischargePort_Eda" class="form-control msw-sz-1" style="background-color:@_edaBackColor" @bind="@_pidViewModel.Dpe" disabled="@_isDisableItem" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N4026_ArrivalDate" class="msw-sz-2s">入港日＊</label>
+                    <input type="date" id="N4026_ArrivalDate" class="form-control msw-sz-3" style="color:@_arrivalDateTextColor;background-color:@_arrivalDateBackColor" maxlength="8" min="1900-01-01" max="2999-12-31" value="@_pidViewModel?.Idt?.ToString("yyyy-MM-dd")" @onchange="ArrivalDate_OnChangeAsync" disabled="@_isDisableItem" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="N4026_SentDateTime" class="msw-sz-1m msw-ml-1">送信日時</label>
+                <input type="text" id="N4026_SentDateTime" class="form-control msw-sz-4" maxlength="14" readonly value="@_exportDateTime" />
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <button id="N4026_BtnSend" class="btn btn-primary send-btn" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+        <button id="N4026_BtnClose" class="btn btn-secondary close-btn" @onclick="@CloseModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

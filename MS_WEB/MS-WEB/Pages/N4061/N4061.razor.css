@@ -1,0 +1,85 @@
+﻿label {
+    margin-top: 10px;
+    font-weight: bolder;
+}
+
+input[type=number]::-webkit-inner-spin-button {
+    opacity: 1;
+}
+
+.w-40px {
+    width: 40px;
+}
+
+.w-60px {
+    width: 60px;
+    height: 40px;
+}
+
+.w-70px {
+    width: 70px;
+}
+
+.w-90px {
+    width: 90px;
+}
+
+.w-100px {
+    width: 100px;
+}
+
+.w-120px {
+    width: 120px;
+}
+
+.w-140px {
+    width: 140px;
+}
+
+.w-200px {
+    width: 200px;
+}
+
+.fs-xl {
+    font-size: x-large;
+}
+
+.grp-item {
+    display: flex;
+    margin: 2px 2px 2px 2px;
+}
+
+.container-list {
+    height: fit-content;
+    overflow: hidden;
+    align-items: center;
+}
+
+.con-item {
+    display: flex;
+    margin-top: 4px;
+    max-width: 280px !important;
+}
+
+.req-col {
+    background-color: lightcyan !important;
+    padding: 0 5px;
+}
+
+.srno {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+    width: 30px;
+}
+
+.ml-5px {
+    margin-left: 5px !important;
+}
+
+.previous-btn,
+.next-btn {
+    padding: 3px;
+    height: 40px;
+    width: 50px;
+}

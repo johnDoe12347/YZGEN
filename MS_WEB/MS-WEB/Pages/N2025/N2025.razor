@@ -1,0 +1,222 @@
+@using MS_WEB.Shared.DefaultValues;
+<div class="n2025">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2025_ProcessIndicator" class="msw-sz-1">処理区分 ＊</label>
+                    <input id="N2025_ProcessIndicator" type="text" class="form-control msw-sz-2" style="background-color:@_govermentOfficeBackColor" maxlength="1" @bind="@_cycImportInformation.Knd" inert="@_isDisableItem" />
+                </div>
+                <div class="msw-grp-item">
+                    <label class="msw-sz-3">
+                        ( 5 : 訂正 &nbsp;&nbsp;&nbsp; 1 : 取消し)
+                    </label>
+                </div>
+                <div class="msw-grp-item text-align-right">
+                    <label for="N2025_SentDateAndTime" class="msw-sz-2m">送信日時</label>
+                    <input id="N2025_SentDateAndTime" type="text" class="form-control msw-sz-3" maxlength="14" readonly value="@_exportDateTime" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2025_VesselsLoad" class="msw-sz-1">積載予定船舶</label>
+                    <input id="N2025_VesselsLoad" type="text" class="form-control msw-sz-4" maxlength="9" readonly value="@_cycImportInformation.CallSign" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="N2025_VoyNum" class="msw-sz-6m">航海番号</label>
+                    <input id="N2025_VoyNum" type="text" class="form-control msw-sz-4m" maxlength="10" readonly value="@_cycImportInformation.ExpVoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2025_ManualApproved" class="msw-sz-1">マニュアル許可済</label>
+                    <input id="N2025_ManualApproved" type="text" class="form-control msw-sz-5" style="background-color:@(_isDisableItem ? DefaultColor.DisabledColor : _inputManualApprovedBackColor);" maxlength="1" @bind="@_cycImportInformation.Man" disabled="@_manualApprovedDisable" />
+                </div>
+                <div class="msw-grp-item">
+                    <div class="n2025-hide-btn-area">
+                        <button id="N2025_ShowHideContainerInfoList" class="btn btn-primary custom-btn" @onclick="@ShowHideContainerInfoList_OnClickAsync">
+                            @_isDisplayName
+                            @if (!_isShow)
+                            {
+                                @* 非表示 *@
+                            }
+                            else
+                            {
+                                @* 表示 *@
+                            }
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hidden-card">
+        @if (!_isShow)
+        {
+            <div class="card-body1">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8">@_firstContainerIndex</label>
+                        <label for="N2025_ContainerNumber" class=" msw-sz-1">コンテナ番号</label>
+                        <input id="N2025ContainerNumber" type="text" class="form-control msw-sz-6" style="background-color:@_containerNumberBackColor" maxlength="12" readonly value="@_firstContainerInfo.ContainerNo" />
+                        <label for="N2025_FreightformCd" class=" msw-sz-10m margin-left">空/実入識別</label>
+                        <input id="N2025_FreightformCd" type="text" class="form-control msw-sz-7" maxlength="3" readonly value="@_firstContainerInfo.FreightformCd" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8"></label>
+                        <label for="N2025_ShipNumber" class="msw-sz-5m">シール番号</label>
+                        <label for="N2025_Number1" class="msw-sz-9">1</label>
+                        <input id="N2025_Number1" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal1" />
+                        <label for="N2025_Number2" class="msw-sz-10">2</label>
+                        <input id="N2025_Number2" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal2" />
+                        <label for="N2025_Number3" class="msw-sz-10">3</label>
+                        <input id="N2025_Number3" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal3" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8"></label>
+                        <label for="N2025_ShipNumber" class="msw-sz-5m"></label>
+                        <label for="N2025_Number4" class="msw-sz-9">4</label>
+                        <input id="N2025_Number4" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal4" />
+                        <label for="N2025_Number5" class="msw-sz-10">5</label>
+                        <input id="N2025_Number5" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal5" />
+                        <label for="N2025_Number6" class="msw-sz-10">6</label>
+                        <input id="N2025_Number6" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_firstContainerInfo.Seal6" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8"></label>
+                        <label for="N2025_Size" class="msw-sz-1">コンテナサイズ</label>
+                        <input id="N2025_Size" type="text" class="form-control msw-sz-5" maxlength="2" readonly value="@_firstContainerInfo.NaccsContainerSizeCd">
+                        <label for="N2025_Type" class="msw-sz-10m margin-left">コンテナタイプ</label>
+                        <input id="N2025_Type" type="text" class="form-control msw-sz-5" maxlength="2" readonly value="@_firstContainerInfo.NaccsContainerTypeCd">
+                        <label for="N2025_ApplicableTreatyCd" class="msw-sz-10m margin-left">条約適用識別</label>
+                        <input id="N2025_ApplicableTreatyCd" type="text" class="form-control msw-sz-5" maxlength="1" readonly>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body2">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="label-02" class="msw-sz-8">@_secondContainerIndex</label>
+                        <label for="N2025_ContainerNumber" class="msw-sz-1">コンテナ番号</label>
+                        <input id="N2025ContainerNumber" type="text" class="form-control msw-sz-6" style="background-color:@_containerNumberBackColor" maxlength="12" readonly value="@_secondContainerInfo.ContainerNo" />
+                        <label for="N2025_FreightformCd" class="msw-sz-10m margin-left">空/実入識別</label>
+                        <input id="N2025_FreightformCd" type="text" class="form-control msw-sz-7" maxlength="3" readonly value="@_secondContainerInfo.FreightformCd">
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8"></label>
+                        <label for="N2025_ShipNumber" class="msw-sz-5m">シール番号</label>
+                        <label for="N2025_Number1" class="msw-sz-9">1</label>
+                        <input id="N2025_Number1" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal1">
+                        <label for="N2025_Number2" class="msw-sz-10">2</label>
+                        <input id="N2025_Number2" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal2">
+                        <label for="N2025_Number3" class="msw-sz-10">3</label>
+                        <input id="N2025_Number3" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal3">
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_01" class="msw-sz-8"></label>
+                        <label for="N2025_ShipNumber" class=" msw-sz-5m"></label>
+                        <label for="N2025_Number4" class=" msw-sz-9">4</label>
+                        <input id="N2025_Number4" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal4">
+                        <label for="N2025_Number5" class=" msw-sz-10">5</label>
+                        <input id="N2025_Number5" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal5">
+                        <label for="N2025_Number6" class=" msw-sz-10">6</label>
+                        <input id="N2025_Number6" type="text" class="form-control msw-sz-9m" maxlength="15" readonly value="@_secondContainerInfo.Seal6">
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N2025_02" class="msw-sz-8"></label>
+                        <label for="N2025_Size" class="msw-sz-1">コンテナサイズ</label>
+                        <input id="N2025_Size" type="text" class="form-control msw-sz-5" maxlength="2" readonly value="@_secondContainerInfo.NaccsContainerSizeCd">
+                        <label for="N2025_Type" class="msw-sz-10m margin-left">コンテナタイプ</label>
+                        <input id="N2025_Type" type="text" class="form-control msw-sz-5" maxlength="2" readonly value="@_secondContainerInfo.NaccsContainerTypeCd">
+                        <label for="N2025_ApplicableTreatyCd" class="msw-sz-10m margin-left">条約適用識別</label>
+                        <input id="N2025_ApplicableTreatyCd" type="text" class="form-control msw-sz-5" maxlength="1" readonly>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="msw-grp mt-2">
+        @if (!_isShow)
+        {
+            <div class="msw-grp-item">
+                <div class="pagination">
+                    <button class="btn btn-primary w-auto mr-1 pag-btn-height nowrap @(!_showFirst? "disabled":"")" @onclick="@GotoFirstPage_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.SkipPrevious"></MudIcon>
+                    </button>
+                    <button class="btn btn-primary mr-1 previous-btn nowrap @(!_showPrevious? "disabled":"")" @onclick="@GotoPreviousPage_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowLeft" Style="font-size:30px;"></MudIcon>
+                    </button>
+                    <input type="text" class="form-control text-center pagination-input-item" readonly @bind="@_currentPage" />
+                    <label class="fs-xl">/</label>
+                    <input type="text" class="form-control text-center me-1 pagination-input-item" readonly @bind="@_totalPage" />
+                    <button class="btn btn-primary mr-1 next-btn nowrap @(!_showNext? "disabled":"")" @onclick="@GotoNextPage_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Outlined.ArrowRight" Style="font-size:30px;"></MudIcon>
+                    </button>
+                    <button class="btn btn-primary pag-btn-height nowrap @(!_showLast? "disabled":"")" @onclick="@GotoLastPage_OnClickAsync">
+                        <MudIcon Icon="@Icons.Material.Filled.SkipNext"></MudIcon>
+                    </button>
+                </div>
+            </div>
+        }
+        <div class="msw-grp-item msw-area-actbtn">
+            <button id="N2025_BtnSend" class="btn btn-primary send-btn mr-1" @onclick="@SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+            <button id="N2025_BtnClose" class="btn btn-secondary close-btn" @onclick="@CancelModalButton_OnClickAsync">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-nmessage">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

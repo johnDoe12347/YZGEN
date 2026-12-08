@@ -1,0 +1,204 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<ModalComponent Size="ModalSize.Large" IsDisplayed="ShowsContainerUpdateModal" OnClose="()=> CloseContainerUpdateModalButton_OnClick()">
+    <Header>
+        <h4 class="title">コンテナマスタ編集</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerNo" class="msw-sz-5">コンテナナNo.</label>
+                    <input id="MS073_ContainerNo" class="form-control msw-sz-7"
+                           inert style="background-color:@(DefaultColor.DisabledColor);"
+                           type="text" maxlength="14" @bind="@Container.ContainerNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <input id="MS073_Detail_Soc" type="checkbox" @bind="@Container.IsSoc" />
+                    <label for="MS073_Detail_Soc" class="msw-sz-3">SOC</label>
+                </div>
+                <div class="msw-grp-item">
+                    <input id="MS073_Detail_TankFrameFlg" type="checkbox" @bind="@Container.TankFrameFlg" />
+                    <label for="MS073_Detail_TankFrameFlg" class="msw-sz-3">TANK 枠有</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerSizeCd" class="msw-sz-5">SZ</label>
+                    <select @ref="@_focusContainerSize" id="MS073_Detail_ContainerSizeCd_SelVal" class="form-select select-item" style="background-color: @_containerSizeBackgroundColor;" @bind=@Container.ContainerSizeCd>
+                        <option hidden>@(Container.ContainerSizeCd != null ? Container.ContainerSizeCd : "選択してください")</option>
+                        @foreach (var commonContainerSize in _msmCommonContainerSizeList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonContainerSize.CommonCd))
+                            {
+                                <option value="@commonContainerSize.CommonCd">@commonContainerSize.CommonCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerTypeCd" class="msw-sz-5">TP</label>
+                    <select id="MS073_Detail_ContainerTypeCd_SelVal" class="form-select select-item" style="background-color: @_containerTypeBackgroundColor;" @bind=@Container.ContainerTypeCd>
+                        <option hidden>@(Container.ContainerTypeCd != null ? Container.ContainerTypeCd : "選択してください")</option>
+                        @foreach (var commonContainerType in _msmCommonContainerTypeList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonContainerType.CommonCd))
+                            {
+                                <option value="@commonContainerType.CommonCd">@commonContainerType.CommonCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerHeightCd" class="msw-sz-5">高さ</label>
+                    <select id="MS073_Detail_ContainerHeightCd_SelVal" class="form-select select-item" style="background-color: @_containerHeightBackgroundColor;" @bind=@Container.ContainerHeightCd>
+                        <option hidden>@(Container.ContainerHeightCd != null ? Container.ContainerHeightCd : "選択してください")</option>
+                        @foreach (var commonContainerHeight in _msmCommonContainerHeightList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonContainerHeight.CommonCd))
+                            {
+                                <option value="@commonContainerHeight.CommonCd">@commonContainerHeight.CommonCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_TareWeight" class="msw-sz-5">T/W</label>
+                    <input id="MS073_Detail_TareWeight" style="background-color: @_tareWeightBackgroundColor;" class="form-control msw-sz-7 msw-right" type="number" maxlength="5" @bind=@Container.TareWeight />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_MaxGrossWeight" class="msw-sz-5">Max Gross</label>
+                    <input id="MS073_Detail_MaxGrossWeight" style="background-color: @_maxGrossWeightBackgroundColor;" class="form-control msw-sz-7 msw-right" type="number" maxlength="5" @bind=@Container.MaxGrossWeight />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerOwnershipCd" class="msw-sz-5">コンテナ所有形態コード</label>
+                    <select id="MS073_Detail_ContainerOwnershipCd_SelVal" class="form-select select-item" @onchange="OwnershipCdSelectBox_OnChange">
+                        <option hidden>@(Container.ContainerOwnershipCd != null ? Container.ContainerOwnershipCd + " : " + Container.OwnereShipValue : "選択してください")</option>
+                        @foreach (var commonOwnershipCd in _msmCommonOwnerShipCdList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonOwnershipCd.CommonCd))
+                            {
+                                <option value="@commonOwnershipCd.CommonCd">@commonOwnershipCd.CommonCd : @commonOwnershipCd.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerApplicableTreatyCd" class="msw-sz-5">コンテナ条約適用識別</label>
+                    <select id="MS073_Detail_ContainerApplicableTreatyCd_SelVal" class="form-select select-item" @onchange="ApplicableTreatyCdSelectBox_OnChange">
+                        <option hidden>@(Container.ContainerApplicableTreatyCd != null ? Container.ContainerApplicableTreatyCd + " : " + Container.ApplicableTreatyValue : "選択してください")</option>
+                        @foreach (var commonApplicableTreatyCd in _msmCommonApplicableTreatyCdList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonApplicableTreatyCd.CommonCd))
+                            {
+                                <option value="@commonApplicableTreatyCd.CommonCd">@commonApplicableTreatyCd.CommonCd : @commonApplicableTreatyCd.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_VanningForm" class="msw-sz-5">バンニング形態コード</label>
+                    <select id="MS073_Detail_ContainerApplicableTreatyCd_SelVal" class="form-select select-item" @onchange="VanningFormSelectBox_OnChange">
+                        <option hidden>@(Container.VanningForm != null ? Container.VanningForm + " : " + Container.VanningFormValue : "選択してください")</option>
+                        @foreach (var commonVanningForm in _msmCommonVanningFormList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(commonVanningForm.CommonCd))
+                            {
+                                <option value="@commonVanningForm.CommonCd">@commonVanningForm.CommonCd : @commonVanningForm.Value1</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ContainerProductionDate" class="msw-sz-5">製造年月日</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@Container?.ContainerProductionDate?.ToString("yyyy-MM-dd")" @onchange="ContainerProductionDate_OnChangeAsync" style="color:@Container?.ContainerProductionDateTextColor;" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS073_Detail_ShippingCd" class="msw-sz-5">船社</label>
+                    <select id="MS073_Detail_ShippingCd_SelVal" class="form-select select-item" style="@(Container.ShippingCd == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(Container.ShippingCd))"
+                            @onchange="ShippingLineSelectBox_OnChange">
+                        <option hidden>@(Container.ShippingCd != null ? Container.ShippingCd + " : " + Container.ShippingNmJpn : "選択してください")</option>
+                        @foreach (var shippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(shippingLine.ShippingCd))
+                            {
+                                <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};") value="@shippingLine.ShippingCd">@shippingLine.ShippingCd : @shippingLine.ShippingNmEng</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-5" />
+                </div>
+                <div class="checkbox-inline-div msw-sz-7">
+                    <input id="MS073_Detail_MarukanFlg" type="checkbox" @bind="@Container.MarukanFlg" />
+                    <label for="MS073_Detail_MarukanFlg" class="msw-sz-4">マル関</label>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS073_Detail_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync">保存</button>
+            <button id="MS073_Detail_BtnCancel" class="btn btn-secondary msw-actbtn" @onclick="CloseContainerUpdateModalButton_OnClick">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button @ref="@_focusYesConfirmationButton" class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusConfirmationModalButtonGroup, 0)">YES</button>
+            <button @ref="@_focusNoConfirmationButton" class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusConfirmationModalButtonGroup, 1)">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button @ref="@_focusCloseSaveMsgOkConfirmation" class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button @ref="@_focusCloseErrorMsgOkConfirmation" class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+

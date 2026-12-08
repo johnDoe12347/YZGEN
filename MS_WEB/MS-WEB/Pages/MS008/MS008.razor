@@ -1,0 +1,595 @@
+﻿@page "/008/{BlId:int?}"
+@using MS_WEB.Pages.GT001
+
+@if (BlId <= 0)
+{
+    <h1 class="display-title">IMPORT - 輸入許可設定画面</h1>
+}
+<div class="ms008">
+    <div class="msw-area card search-area">
+        <div class="card-header">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="search-container-label">コンテナ NO.</label>
+                    <input type="text" class="form-control search-container-input" style="background-color:@(GetContainerNumberBackColor());" @bind="_searchSettings.ContainerNumber" />
+                    <button class="btn btn-primary" type="button" @onclick="@(async () => await SearchContainerNumberButton_OnClickAsync())">
+                        @if (_isSearching)
+                        {
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_isSearching" />
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                        }
+                    </button>
+
+                    <label class="search-bl-label">B/L NO.</label>
+                    <input type="text" class="form-control search-bl-input" style="background-color:@(GetBlNumberBackColor());" @bind="_searchSettings.BlNumber" />
+                    <button class="btn btn-primary" type="button" @onclick="@(async () => await SearchBlNumberButton_OnClickAsync())">
+                        @if (_isSearching)
+                        {
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_isSearching" />
+                        }
+                        else
+                        {
+                            <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                        }
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="vessel-label">本船</label>
+                    <input type="text" class="form-control vessel-code-input" style="background-color:@(GetVesselCodeBackColor());" @bind="_searchSettings.VesselCode" />
+                    <input type="text" class="form-control vessel-name-input sub-input" value="@(_searchSettings.VesselName)" disabled="disabled" />
+                    <label class="voyage-label">輸入VOY</label>
+                    <input type="text" class="form-control voyage-input" style="background-color:@(GetVoyageNumberBackColor());" @bind="_searchSettings.VoyageNumber" />
+                    <label class="eta-label">ETA</label>
+                    <input type="text" class="form-control select-date-time" value="@_searchSettings.Eta?.ToString("yyyy/MM/dd HH:mm")" style="color:@(GetNullableDateTimeTextColor(_searchSettings.Eta));" disabled="disabled" min="1900-01-01T00:00" max="2999-12-31T23:59" />
+                </div>
+                <div class="msw-grp-item right">
+                    <label class="bondedarea-code-label">船卸場所</label>
+                    <input type="text" class="form-control bondedarea-code-input" disabled="disabled" value="@(_searchSettings.BondedAreaCode)" />
+                    <label class="operator-name-label">港運会社</label>
+                    <input type="text" class="form-control operator-name-input" disabled="disabled" value="@(_searchSettings.OperatorName)" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card bl-area">
+            <div class="card-header">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="bl-number-label">B/L No.</label>
+                        <input type="text" class="form-control bl-number-input" disabled="disabled" value="@(_editingBl.BlNumber)" />
+                    </div>
+                    <div class="msw-grp-item right">
+                        <div class="pending-carry-margin"></div>
+                        <MudCheckBox id="MS008_PendingCarry" @bind-Value="_editingBl.ClaimsPendingGateOut" />
+                        <label for="MS008_PendingCarry" class="pending-carry-label">搬出保留</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="quantity-label">数量</label>
+                        <input type="text" class="form-control quantity-input" @bind="_editingBl.Quantity" />
+                        <select class="form-select quantity-unit-input" value="@(_editingBl.QuantityUnit)" @onchange="QuantityUnitSelectBox_OnChange">
+                            <option hidden>@PLACEHOLDER_COMBO</option>
+                            @foreach (var package in _packageCodes)
+                            {
+                                <option value="@package.CommonCd">@package.CommonCd</option>
+                            }
+                        </select>
+                        <input type="text" class="form-control quantity-unit-name-input" disabled="disabled" value="@(_packageCodes.FindByPackageCd(_editingBl.QuantityUnit)?.Value1 ?? "")" />
+                        <div class="sai-margin"></div>
+                        <button class="btn btn-primary btn-m" type="button" @onclick="@(async () => await SaiButton_ClickAsync())">SAI送信</button>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="cargoweight-label">重量(C/W)</label>
+                        <input type="text" class="form-control cargoweight-input" @bind="_editingBl.CargoWeight" />
+                        <label class="cargoweight-unit-label">KGS</label>
+                        <label class="grossweight-label">総重量(G/W)</label>
+                        <input type="text" class="form-control grossweight-input" @bind="_editingBl.GrossWeight" />
+                        <label class="grossweight-unit-label">KGS</label>
+                        <label class="capacity-label">容積</label>
+                        <input type="text" class="form-control capacity-input" @bind="_editingBl.Measurement" />
+                        <label class="capacity-unit-label">CBM</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <div class="mud-checkbox-area">
+                            <MudCheckBox id="MS008_DOR" @bind-Value="_editingBl.IsDoLess" />
+                        </div>
+                        <label for="MS008_DOR" class="dor-label">DOR</label>
+                        <label class="dor-number-label">I/D No.</label>
+                        <div class="mud-checkbox-area dor-verified-input">
+                            <MudCheckBox id="MS008_DOR_Verified" @bind-Value="_editingBl.DorVerified" />
+                        </div>
+                        <label for="MS008_DOR_Verified" class="dor-verified-label">照合済</label>
+                        <input type="text" class="form-control dor-number-input" maxlength="10" @bind="_editingBl.DoIdNumber" />
+                        <label class="dor-date-label">受信日</label>
+                        <input type="date" class="form-control select-date-time" @bind="_editingBl.DorReceiveDate" style="color:@(GetNullableDateTimeTextColor(_editingBl.DorReceiveDate));" min="1900-01-01" max="2999-12-31" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <div class="mud-checkbox-area">
+                            <MudCheckBox id="MS008_DO" @bind-Value="_editingBl.IsPermittedDo" />
+                        </div>
+                        <label for="MS008_DO" class="do-label">D/O</label>
+                        <label class="do-number-label">利用者コード</label>
+                        <input type="text" class="form-control do-number-input" maxlength="5" @bind="_editingBl.DoUserCode" />
+                        <label class="do-date-label">受領日</label>
+                        <input type="date" class="form-control select-date-time" @bind="_editingBl.DoPermitDate" style="color:@(GetNullableDateTimeTextColor(_editingBl.DoPermitDate));" min="1900-01-01" max="2999-12-31" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="ic-olt-area">
+                        <MudRadioGroup T="IcOlt" Class="ic-olt-radio" SelectedOption="_selectsIcOlt" SelectedOptionChanged="IcOltRadioButton_SelectedOptionChanged">
+                            <div class="mud-radio-area">
+                                <MudRadio id="MS008_IC" Value="IcOlt.Ic"></MudRadio>
+                                <label for="MS008_IC" class="ic-label">I/C</label>
+                            </div>
+                            <div class="mud-radio-area">
+                                <MudRadio id="MS008_OLT" Value="IcOlt.Olt"></MudRadio>
+                                <label for="MS008_OLT" class="olt-label">OLT</label>
+                            </div>
+                            <div class="olt-period-margin"></div>
+                        </MudRadioGroup>
+                        <div class="ic-olt-data-area">
+                            <div class="msw-grp">
+                                <div class="msw-grp-item">
+                                    <label class="ic-number-label">No.</label>
+                                    <input type="text" class="form-control ic-number-input" maxlength="11" @bind="_editingBl.IcPermissionNumber" style="color:@(GetIcPermissionNumberTextColor());" disabled="@(DisabledIf(!_editingBl.IsImportForConsumption()))" />
+                                    <label class="ic-date-label">許可日</label>
+                                    <input type="date" class="form-control select-date-time" @bind="_editingBl.IcPermissionDate" style="color:@(GetIcPermissionDateTextColor());" disabled="@(DisabledIf(!_editingBl.IsImportForConsumption()))" min="1900-01-01" max="2999-12-31" />
+                                </div>
+                            </div>
+                            <div class="msw-grp">
+                                <div class="msw-grp-item">
+                                    <label class="olt-number-label">No.</label>
+                                    <input type="text" class="form-control olt-number-input" maxlength="11" @bind="_editingBl.OltPermissionNumber" style="color:@(GetOltPermissionNumberTextColor());" disabled="@(DisabledIf(!_editingBl.IsOverLandTransport()))" />
+                                    <label class="olt-date-label">承認日</label>
+                                    <input type="date" class="form-control select-date-time" @bind="_editingBl.OltPermissionDate" style="color:@(GetOltPermissionDateTextColor());" disabled="@(DisabledIf(!_editingBl.IsOverLandTransport()))" min="1900-01-01" max="2999-12-31" />
+                                </div>
+                            </div>
+                            <div class="msw-grp">
+                                <div class="msw-grp-item">
+                                    <label class="olt-number-label">OLT期間</label>
+                                    <input type="date" class="form-control select-date-time" @bind="_editingBl.OltPeriodFrom" style="color:@(GetOltPeriodFromTextColor());" min="1900-01-01" max="2999-12-31" />
+                                    <label class="olt-date-label">～</label>
+                                    <input type="date" class="form-control select-date-time" @bind="_editingBl.OltPeriodTo" style="color:@(GetOltPeriodToTextColor());" min="1900-01-01" max="2999-12-31" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item">
+                        <label class="forwarder-label">乙仲</label>
+                        <DataListComponent Id="MS008_Forwarder" @bind-SelectValue="_forwarderCodeInput" Items="_forwarders"
+                                           Value="item => item.ForwarderCd" Text="item => item.ForwarderNmJpn" OnChange="ForwarderSelectBox_OnChange"
+                                           Style="@(GetForwarderStyle())" Class="form-control" MaxLength="5">
+                        </DataListComponent>
+                        <input type="text" class="form-control forwarder-name-input" maxlength="50" @bind="_editingBl.ForwarderName" disabled=@(DisabledIf(!string.IsNullOrWhiteSpace(_editingBl.ForwarderCode))) />
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item">
+                        <label class="address-label">連絡先</label>
+                        <input type="text" class="form-control address-input" maxlength="100" autocomplete="new-address" @bind="_editingBl.ForwarderAddress" />
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item">
+                        <label class="bl-remarks-label">REMARKS</label>
+                        <textarea class="form-control remarks-input" maxlength="100" @bind="_editingBl.BlRemarks" />
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item">
+                        <div class="manual-margin"></div>
+                        <button class="btn btn-primary btn-l" type="button" @onclick="ManualGateOutPermissionButton_Click">マニュアル処理</button>
+                        <button class="btn btn-primary btn-m sub-input" type="button" @onclick="BlSplitButton_Click">B/L仕分け</button>
+                        <button class="btn btn-primary btn-m sub-input" type="button" disabled="@(DisabledIf(!_editingBl.IsEditedBlFrom(_selectedBl)))" @onclick="BlSaveButton_Click">保存</button>
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item">
+                        <label>B/Lリスト</label>
+                    </div>
+                </div>
+                <div class="msw-grp under-ic-olt-area">
+                    <div class="msw-grp-item bl-list-area">
+                        <MudDataGrid T="ImportPermittedBlContainer" Items="_importPermitedBlList" SelectOnRowClick="true" MultiSelection="false" RowClick="BlList_RowClick" RowStyleFunc="GetSelectedBlRowStyle" Height="315px" SortMode="SortMode.None" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                            <Columns>
+                                <PropertyColumn Property="Item => Item.BlNumber" Title="B/L No." HeaderStyle="@ListHeaderStyle(21.5m)" CellStyle="@($"{"width: 340px; max-width: auto;"} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                <PropertyColumn Property="Item => string.Empty" Title="D/O" HeaderStyle="@ListHeaderStyle(3.25m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsValidDo" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="DOR" HeaderStyle="@ListHeaderStyle(3.25m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsValidDor" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => Item.DoIdNumber" Title="I/D" HeaderStyle="@ListHeaderStyle(10m)" CellStyle="@($"{"width: 140px; max-width: auto;"} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                <PropertyColumn Property="Item => string.Empty" Title="I/C" HeaderStyle="@ListHeaderStyle(3.25m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsValidIc" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="OLT" HeaderStyle="@ListHeaderStyle(3.25m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsValidOlt" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="搬出保留" HeaderStyle="@ListHeaderStyle(4.5m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.ClaimsPendingGateOut" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card container-area">
+            <div class="card-header">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="container-number-label">コンテナ</label>
+                        <input type="text" class="form-control container-number-input" disabled="disabled" value="@(_editingContainer.ContainerNumber)" />
+                        <input type="text" class="form-control bl-count-input" disabled="disabled" value="@(_editingContainer.BlCount)" />
+                        <label class="bl-count-label">B/L</label>
+                        <div class="all-bl-checked-margin"></div>
+                        <MudCheckBox id="MS008_AllBLChecked" ReadOnly="true" @bind-Value="_isCheckedAllBl" />
+                        <label for="MS008_AllBLChecked" class="all-bl-checked-label">全B/Lチェック済</label>
+                    </div>
+                    <div class="msw-grp-item right">
+                        <MudCheckBox id="MS008_StopCarry" @bind-Value="_editingContainer.IsForbiddenGateOut" />
+                        <label for="MS008_StopCarry" class="stop-carry-label">搬出不可</label>
+                        <div class="permit-carry-margin"></div>
+                        <MudCheckBox id="MS008_PermitCarry" ReadOnly="true" @bind-Value="_isPermittedGateOut" />
+                        <label for="MS008_PermitCarry" class="permit-carry-label">搬出可能</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="size-type-label">SZ/TP</label>
+                        <input type="text" class="form-control size-input" value="@(_editingContainer.ContainerSize)" disabled="disabled" />
+                        <input type="text" class="form-control type-input" value="@(_editingContainer.ContainerType)" disabled="disabled" />
+                        <input type="text" class="form-control height-input" value="@(_editingContainer.ContainerHeight)" disabled="disabled" />
+                        <label class="feet-label">FT</label>
+                        <input type="text" class="form-control freightform-code-input" value="@_editingContainer.FreightformCode" disabled />
+                        <div class="mud-checkbox-area">
+                            <MudCheckBox id="MS008_FreightformCode" @bind-Value="_editingContainer.IsSoc" Disabled="true" />
+                        </div>
+                        <label for="MS008_FreightformCode" class="freightform-code-label">SOC</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="list-custom-clearance-label">リスト通関</label>
+                        <input type="text" class="form-control list-custom-clearance-input" value="@(_editingContainer.ListCustomsClearance)" disabled="disabled" />
+                        <input type="text" class="form-control select-date-time sub-input" value="@_editingContainer.ListCustomsClearanceDate?.ToString("yyyy/MM/dd")" style="color:@(GetNullableDateTimeTextColor(_editingContainer.ListCustomsClearanceDate));" disabled="disabled" min="1900-01-01" max="2999-12-31" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="seal-label">SEAL</label>
+                        <input type="text" class="form-control seal-input" value="@(_editingContainer.Seal1)" disabled="disabled" />
+                        <input type="text" class="form-control seal-input sub-input" value="@(_editingContainer.Seal2)" disabled="disabled" />
+                        <input type="text" class="form-control seal-input sub-input" value="@(_editingContainer.Seal3)" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="reseal-label">RESEAL</label>
+                        <input type="text" class="form-control reseal-input" value="@(_editingContainer.Reseal1)" disabled="disabled" />
+                        <input type="text" class="form-control reseal-input sub-input" value="@(_editingContainer.Reseal2)" disabled="disabled" />
+                        <input type="text" class="form-control reseal-input sub-input" value="@(_editingContainer.Reseal3)" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="delivery-label">引渡番号</label>
+
+                        @if (_user.IsAdministrator(this))
+                        {
+                            <div class="form-control delivery-area">
+                                @if (_showsPassword)
+                                {
+                                    <input type="text" class="visible-delivery-input" maxlength="12" autocomplete="new-password" @bind="_editingContainer.DeliveryNumber" @oninput="DeliveryNo_OnInputAsync" />
+                                    <span>
+                                        <img src="/images/passwords/hidepassword.png" @onclick="DeliveryEyeMark_OnClick" />
+                                    </span>
+                                }
+                                else
+                                {
+                                    <input type="password" class="masked-delivery-input" maxlength="12" autocomplete="new-password" @bind="_editingContainer.DeliveryNumber" @oninput="DeliveryNo_OnInputAsync" />
+                                    <span>
+                                        <img src="/images/passwords/showpassword.png" @onclick="DeliveryEyeMark_OnClick" />
+                                    </span>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="password" class="form-control delivery-input" maxlength="12" @bind="_editingContainer.DeliveryNumber" disabled />
+                        }
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="freetime-period-label">FREE期限</label>
+                        <input type="text" class="form-control select-date-time" value="@_editingContainer.DisplayFreeTimePeriod?.ToString("yyyy/MM/dd")" style="color:@(GetNullableDateTimeTextColor(_editingContainer.DisplayFreeTimePeriod));" disabled="disabled" min="1900-01-01" max="2999-12-31" />
+                        <label class="freetime-extension-label">延長期限</label>
+                        <input type="date" class="form-control select-date-time" @bind="_editingContainer.ClaimsFreeTimeExtension" style="color:@(GetNullableDateTimeTextColor(_editingContainer.ClaimsFreeTimeExtension));" min="1900-01-01" max="2999-12-31" />
+                        <div class="freetime-extension-period-margin"></div>
+                        <button class="btn btn-primary btn-m" type="button" @onclick="@(async () => await FreetimeExtensionButton_ClickAsync())">FREE延長</button>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <div class="demurrage-margin"></div>
+                        <div class="mud-checkbox-area">
+                            <MudCheckBox id="MS008_DemurrageCollected" @bind-Value="_editingBl.CollectsDemurrage" Disabled="!_editingContainer.IsEditableCollectsDemurrage" />
+                        </div>
+                        <label for="MS008_DemurrageCollected" class="demurrage-collected-label">デマレージ回収</label>
+                        <input type="text" class="form-control demurrage-date-input" value="@(_editingContainer.GetDemurrageDays())" disabled="disabled" style="background-color:@(_editingContainer.GetDemurrageDaysBackColor());" />
+                        <label class="demurrage-date-label">日</label>
+                        <input type="text" class="form-control demurrage-fee-input" value="@(_editingContainer.GetDemurrageFee(_searchSettings.DemurragePrices))" disabled="disabled" />
+                        <label class="demurrage-fee-label">円</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="destination-label">搬出先</label>
+                        <DataListComponent Id="MS008_Destination" @bind-SelectValue="_destinationCodeInput" Items="_destinations"
+                                           Value="item => item.TerminalCd" Text="item => item.TerminalNmJpn" OnChange="DestinationSelectBox_OnChange"
+                                           Style="@(GetDestinationStyle())" Class="form-control" MaxLength="6">
+                        </DataListComponent>
+                        <input type="text" class="form-control destination-name-input" maxlength="60" @bind="_editingContainer.DestinationName" disabled=@(DisabledIf(!string.IsNullOrWhiteSpace(_editingContainer.DestinationCode))) />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="returnplace-label">返却先</label>
+                        <DataListComponent Id="MS008_ReturnPlace" @bind-SelectValue="_returnPlaceCodeInput" Items="_returnPlaces"
+                                           Value="item => item.TerminalCd" Text="item => item.TerminalNmJpn" OnChange="ReturnPlaceSelectBox_OnChange"
+                                           Style="@(GetReturnPlaceStyle())" Class="form-control" MaxLength="6">
+                        </DataListComponent>
+                        <input type="text" class="form-control returnplace-name-input" maxlength="50" @bind="_editingContainer.ReturnPlaceName" disabled=@(DisabledIf(!string.IsNullOrWhiteSpace(_editingContainer.ReturnPlaceCode))) />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="container-remarks-label">REMARKS</label>
+                        <textarea class="form-control remarks-input" maxlength="100" @bind="_editingContainer.ContainerRemarks" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <div class="inspection-margin"></div>
+                        <button class="btn btn-primary btn-m" type="button" @onclick="InspectionRegistButton_Click">検査登録</button>
+                        <button class="btn btn-primary btn-m sub-input" type="button" @onclick="DestinationButton_Click">搬出手続</button>
+                        <button class="btn btn-primary btn-m sub-input" type="button" disabled="@(DisabledIf(!_editingContainer.IsEditedContainerFrom(_selectedContainer)))" @onclick="ContainerSaveButton_Click">保存</button>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label>輸入許可情報</label>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item container-list-area">
+                        <MudDataGrid T="ImportPermittedBlContainer" Items="_importPermitedContainerList" SelectOnRowClick="true" MultiSelection="false" RowClick="ContainerList_RowClick" RowStyleFunc="GetSelectedContainerRowStyle" Height="315px" SortMode="SortMode.None" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                            <Columns>
+                                <PropertyColumn Property="Item => Item.ContainerNumber" Title="コンテナ番号" HeaderStyle="@ListHeaderStyle(9)" CellStyle="@ListStyle.Cell.TextLeft" />
+                                <PropertyColumn Property="Item => Item.ContainerSize" Title="SZ" HeaderStyle="@ListHeaderStyle(1)" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="Item => Item.ContainerType" Title="TP" HeaderStyle="@ListHeaderStyle(1)" CellStyle="@ListStyle.Cell.TextCenter" />
+                                <PropertyColumn Property="Item => string.Empty" Title="搬出手続" HeaderStyle="@ListHeaderStyle(4.5m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsForcedOut" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="RST01" HeaderStyle="@ListHeaderStyle(3.5m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsPermittedReception" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="引渡番号" HeaderStyle="@ListHeaderStyle(8)" CellStyle="@ListStyle.Cell.TextLeft">
+                                    <CellTemplate>
+                                        <input type="password" style="@ListTextStyle(4)" value="@context.Item.DeliveryNumber" disabled="disabled" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="ロケーション" HeaderStyle="@ListHeaderStyle(9)" CellStyle="@ListStyle.Cell.TextLeft">
+                                    <CellTemplate>
+                                        <input type="text" style="@ListTextStyle(7)" value="@context.Item.Address" disabled="disabled" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="FREE期限" HeaderStyle="@ListHeaderStyle(5)" CellStyle="@ListStyle.Cell.TextLeft">
+                                    <CellTemplate>
+                                        @(context.Item.FreeTimeTo?.ToString("yyyy/MM/dd") ?? "")
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => string.Empty" Title="延長期限" HeaderStyle="@ListHeaderStyle(5)" CellStyle="@ListStyle.Cell.TextLeft">
+                                    <CellTemplate>
+                                        @(context.Item.DemurrageTo?.ToString("yyyy/MM/dd") ?? "")
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => Item.GetDemurrageDays()" Title="DM" HeaderStyle="@ListHeaderStyle(1)" CellStyle="@ListStyle.Cell.TextRight" />
+                                <PropertyColumn Property="Item => string.Empty" Title="搬出不可" HeaderStyle="@ListHeaderStyle(4.5m)" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Value="context.Item.IsForbiddenGateOut" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => Item.BlCount" Title="B/L数" HeaderStyle="@ListHeaderStyle(4)" CellStyle="@ListStyle.Cell.TextRight" />
+                                <PropertyColumn Property="Item => string.Empty" Title="搬出日" HeaderStyle="@ListHeaderStyle(10)" CellStyle="@ListStyle.Cell.TextLeft">
+                                    <CellTemplate>
+                                        @(context.Item.GateOutDate?.ToString("yyyy/MM/dd HH:mm") ?? "")
+                                    </CellTemplate>
+                                </PropertyColumn>
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CancelSaveButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@(async () => await YesButton_OnClickAsync())">YES</button>
+        <button class="btn btn-secondary" @onclick="CancelSaveButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="SavedMessageModal_Close">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SavedMessageModal_Close">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSaiScreenModal" IsCentered="false" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>SAI 輸入貨物情報訂正</h4>
+        </div>
+    </Header>
+    <Body>
+        <N4058 PortScheduleId="@(_selectedBl?.PortScheduleId ?? 0)"
+               ContainerInfoIdList="@_containerInfoIdListData"
+               CancelButtonCallBack="SaiModal_Close">
+        </N4058>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsManualGateOutPermissionModal" Size="ModalSize.Large" IsScrollable="false" OnClose="ManualGateOutPermissionModal_OnClose">
+    <Header>
+        <div class="message-header">
+            <h4>マニュアル処理</h4>
+        </div>
+    </Header>
+    <Body>
+        <div class="msw-area card">
+            <div class="card-header">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <MudCheckBox id="MS008_manual_DO" @bind-Value="_editedCheckDo" />
+                        <label for="MS008_manual_DO" class="do-label">D/O</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <MudDataGrid T="ImportPermittedBlContainer" Items="_manualGateOutPermissionContainerList" SelectOnRowClick="false" Height="315px" SortMode="SortMode.None" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                            <Columns>
+                                <PropertyColumn Property="Item => string.Empty" Title="搬出手続" CellStyle="@ListStyle.Cell.TextCenter">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" @bind-Value="context.Item.ClaimsGateOutPermission" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="Item => Item.ContainerNumber" Title="コンテナ番号" />
+                                <PropertyColumn Property="Item => Item.ContainerSize" Title="サイズ" />
+                                <PropertyColumn Property="Item => Item.ContainerType" Title="タイプ" />
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@(async () => await ExecuteManualGateOutPermissionButton_ClickAsync())">OK</button>
+        <button class="btn btn-secondary" @onclick="ManualGateOutPermissionModal_OnClose">取消</button>
+    </Footer>
+</ModalComponent>
+
+<MS006 BlId="_editingBl.BlId" User="_user" @bind-ShowsBlSplitModal="_showsBlSplitModal" OnSaved="@(async (blId) => await BlSplitModal_OnSaveAsync(blId))"></MS006>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="ErrorMessageModal_OnClose">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="ErrorMessageModal_OnClose">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsInspectionRegisterModel" Size="ModalSize.ExLarge" IsScrollable="false" OnClose="@(async () => await InspectionRegisterModal_OnCloseAsync())">
+    <Header>
+        <div class="message-header">
+            <h4>検査コンテナ登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS043 InspectionId="@_editingContainer.InspectionId" ContainerInfoId="@_editingContainer.ContainerInfoId"
+               CancelButtonCallBack="@(async () => await InspectionRegisterModal_OnCloseAsync())"></MS043>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsFreetimeSettingsModal" OnClose="CompleteSavingExtendedFreeTimeMessageModal_Close">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">フリータイムを延長しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CompleteSavingExtendedFreeTimeMessageModal_Close">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerGateOutModal" IsFullScreen="true" IsScrollable="false">
+    <Header>
+        <div class="message-header">
+            <h4>輸入コンテナ引取り</h4>
+        </div>
+    </Header>
+    <Body>
+        <GT001 ContainerInfoId="@_editingContainer.ContainerInfoId"></GT001>
+    </Body>
+</ModalComponent>
+
+<AnotherUserModalComponent @bind-ShowsAnotherUserErrorMessageModal="@_showsAnotherUserErrorMessageModal" OnAfterReturned="ShowReturnEditModalButton_OnClickAsync" OnAfterReloaded="ReloadModalButton_OnClickAsync" />

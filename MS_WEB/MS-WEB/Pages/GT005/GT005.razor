@@ -1,0 +1,711 @@
+﻿@page "/GT005/{ContainerInfoId:int?}"
+@using MS_WEB.Pages.MS073
+
+<div class="GT005">
+    <h4 class="title-align text-style">搬入受付 <span class="color-text">[GT005 輸出]</span></h4>
+    <div class="msw-multi-columns left-panel-width">
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT005_ContainerNoSearch" class="msw-sz-4 label-align">コンテナ番号</label>
+                        <input @ref="@_focusContainerNo" id="GT005_ContainerNoSearch" class="form-control msw-sz-8 msw-font-2" type="text" maxlength="11" style="background-color:@_inputContainerNoBackColor" @bind-value="@_inputContainerNo" @oninput="ContainerNo_OnInputAsync" @onkeyup="EnterKey_OnKeyUpAsync" />
+                        <input class="msw-sz-6m msw-font-2 text-setting label-align-center" value="@_fullEmpty" readonly>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_VesselCd" class="msw-sz-4 label-align">本船</label>
+                            <input id="GT005_VessedCd" class="form-control msw-sz-3" type="text" maxlength="5" readonly value="@_portSchedule?.VesselCd" />
+                            <input id="GT005_VessedName" class="form-control msw-sz-12" type="text" maxlength="50" readonly @bind="@_vesselName" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_ImpVoyage" class="msw-sz-4 label-align secondary-text">輸入VOY</label>
+                            <input id="GT005_ImpVoyage" class="form-control msw-sz-5 secondary-text" type="text" maxlength="11" readonly value="@_portSchedule?.ImpVoyageNo" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT005_Eta" class="msw-sz-2 label-align secondary-text">ETA</label>
+                            <input id="GT005_Eta" class="form-control msw-sz-6m secondary-text" type="text" readonly value="@_portSchedule?.Eta?.ToString("yyyy/MM/dd HH:mm")" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_ExpVoyage" class="msw-sz-4 label-align">輸出VOY</label>
+                            <input id="GT005_ExpVoyage" class="form-control msw-sz-5" type="text" maxlength="11" readonly value="@_portSchedule?.ExpVoyageNo" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT005_Etd" class="msw-sz-2 label-align">ETD</label>
+                            <input id="GT005_Etd" class="form-control msw-sz-6m" type="text" style="color:@_etdTextColor" readonly value="@_portSchedule?.Etd?.ToString("yyyy/MM/dd HH:mm")" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT005_CyOpen" class="msw-sz-2 label-align">CY OPEN</label>
+                            <input id="GT005_CyOpen" class="form-control msw-sz-6m" type="text" style="color:@_cyOpenTextColor" readonly value="@_portSchedule?.CyOpenDate?.ToString("yyyy/MM/dd HH:mm")" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Gate" class="msw-sz-4 label-align">GATE</label>
+                            <input id="GT005_Gate" class="form-control msw-sz-2m" type="text" readonly value="@_berthCd" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_BlNo" class="msw-sz-4 label-align">
+                                <span class="secondary-text">B/L NO</span><br>
+                                <span>BOOKING NO</span>
+                            </label>
+                            <input id="GT005_BlNo" class="form-control msw-sz-13 msw-font-1" type="text" readonly value="@_booking?.BookingNo" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_ShippingCd" class="msw-sz-4 label-align">船社</label>
+                            <input id="GT005_ShippingCd" class="form-control msw-sz-3" type="text" readonly value="@_booking?.ShippingCd" />
+                            <input id="GT005_ShippingCd" class="form-control msw-sz-12" type="text" readonly value="@_booking?.ShippingNmEng" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Pol" class="msw-sz-4 label-align">POL</label>
+                            <input id="GT005_Pol" class="form-control msw-sz-4m" type="text" readonly value="@_booking?.Pol" />
+                            <label for="GT005_Pod" class="msw-sz-2 label-align">POD</label>
+                            <input id="GT005_Pod" class="form-control msw-sz-4m" type="text" readonly value="@_booking?.Pod" />
+                            <label for="GT005_FDest" class="msw-sz-2 label-align">F.DEST</label>
+                            <input id="GT005_FDest" class="form-control msw-sz-4m" type="text" readonly value="@_booking?.FinalDestinationCd" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Remarks" class="msw-sz-4 label-align msw-bottom-2">REMARKS</label>
+                            <textarea id="GT005_Remarks" class="form-control msw-sz-13" maxlength="100" row="2" type="text" readonly value="@_booking?.Remarks" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Information" class="msw-sz-4 label-align msw-bottom-2">情報</label>
+                            <textarea id="GT005_Information" class="form-control msw-sz-13" maxlength="300" row="2" type="text" readonly value="@_booking?.RemarksAdd" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body cardw-1">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <MudDataGrid T="ContainerDataListItems" Items="_containerDataList" RowClick="ContainerList_RowClickAsync" RowStyleFunc="GetSelectedBlContainerRowStyle" Height="400px" SelectOnRowClick="true" MultiSelection="false" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" Style="width:765px;height:468px;background-color:#C0C0C0;border-color:#FFFFFF;" RowStyle="background-color: #FFFFFF;">
+                            <ToolBarContent>
+                                <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                            </ToolBarContent>
+                            <Columns>
+                                <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNO" HeaderStyle="width: 160px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                                <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.FreightFormCd" Title="F/E" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.AsDryFlg" Title="AS DRY" HeaderStyle="width: 97px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false">
+                                    <CellTemplate>
+                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.AsDryFlg" />
+                                    </CellTemplate>
+                                </PropertyColumn>
+                                <PropertyColumn Property="context => context.BerthCd" Title="GATE" HeaderStyle="width: 55px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                                <PropertyColumn Property="context => context.YardLocation" Title="アドレス" HeaderStyle="width: 147px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                                <PropertyColumn Property="context => context.CargoHandling" Title="荷繰" HeaderStyle="width: 95px; background-color: #C0C0C0; border-top: 1px solid #E8E8E8;" CellStyle="@ListStyle.Cell.TextRight" Sortable="false" />
+                            </Columns>
+                        </MudDataGrid>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns msw-multi-columns-margin">
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="GT005_Container" class="msw-sz-4 label-align">コンテナ</label>
+                        <input id="GT005_Container" class="form-control msw-sz-8 msw-font-2" type="text" maxlength="12" value="@_gt005DataForGridView?.ContainerNo" style="background-color: @_containerNoBackgroundColor;" readonly />
+                    </div>
+                    <div class="msw-grp-item mt-2 msw-mt-2">
+                        <label class="msw-sz-4 label-align">SIZE/TYPE</label>
+                        <input id="GT005_Size" class="form-control msw-sz-1" type="text" value="@_gt005DataForGridView?.ContainerSize" readonly />
+                        <input id="GT005_Type" class="form-control msw-sz-1" type="text" value="@_gt005DataForGridView?.ContainerType" readonly />
+                        <input id="GT005_SizeType" class="form-control msw-sz-1" type="text" value="@_gt005DataForGridView?.ContainerHeight" readonly />
+                        <button class="btn btn-primary msw-sz-2m" disabled="@_isDisabledFixBtn" @onclick="@FixBtn_OnClickAsync">修正</button>
+                    </div>
+                    <div class="msw-grp-item">
+                        <label for="GT005_Placard" class="msw-sz-3m label-align">プラカード</label>
+                        <input id="GT005_Placard" type="text" class="form-control msw-sz-4 msw-font-2" maxlength="4" readonly />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_FE" class="msw-sz-4 label-align">F/E</label>
+                            <input id="GT005_FE" class="form-control msw-sz-1" type="text" readonly value="@_gt005DataForGridView?.FreightformCd" />
+                        </div>
+                        <div class="msw-grp-item msw-mr-5">
+                            <label for="GT005_Pod" class="msw-sz-10 label-align ">POD</label>
+                            <input id="GT005_Pod" class="form-control msw-sz-4m" type="text" maxlength="5" @bind="@_gt005DataForGridView.Pod" @oninput="Pod_OnInputAsync" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT005_FDest" class="msw-sz-3mm label-align">F.DEST</label>
+                            <input id="GT005_FDest" class="form-control msw-sz-4m" type="text" maxlength="5" @bind="@_gt005DataForGridView.FinalDestinationCd" @oninput="FinalDestinationCd_OnInputAsync" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_GrossWeight" class="msw-sz-4 label-align">G/W</label>
+                            <input @ref="@_focusGrossWeight" id="GT005_GrossWeight" class="form-control msw-sz-5m msw-alignment" style="background-color:@_inputGrossWeightBackColor" type="text" maxlength="9" value="@_gt005DataForGridView.GrossWeight" @onchange="@GrossWeight_OnChangeAsync" @onkeydown="@(args => HandleEnterKey(args, _focusSeal1Input))" />
+                            <label for="GT005_GrossWeightUnit" class="msw-sz-2">KG</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Seal" class="msw-sz-4 label-align">SEAL</label>
+                            <input id="GT005_Seal1" @ref="_focusSeal1Input" style="background-color:@_inputSeal1BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Seal1" @oninput="Seal1_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                            <input id="GT005_Seal2" @ref="_focusSeal2Input" style="background-color:@_inputSeal2BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Seal2" @oninput="Seal2_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                            <input id="GT005_Seal3" @ref="_focusSeal3Input" style="background-color:@_inputSeal3BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Seal3" @oninput="Seal3_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_ReSeal" class="msw-sz-4 label-align">RE-SEAL</label>
+                            <input id="GT005_ReSeal1" @ref="_focusReSeal1Input" style=" background-color:@_inputReseal1BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Reseal1" @oninput="Reseal1_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                            <input id="GT005_ReSeal2" @ref="_focusReSeal2Input" style=" background-color:@_inputReseal2BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Reseal2" @oninput="Reseal2_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                            <input id="GT005_ReSeal3" @ref="_focusReSeal3Input" style=" background-color:@_inputReseal3BackColor" class="form-control msw-sz-10s" type="text" maxlength="15" @bind="@_gt005DataForGridView.Reseal3" @oninput="Reseal3_OnInputAsync" @onkeydown="@(args => HandleEnterKey(args, _focusOkButton))" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_PermitInformation" class="msw-sz-4 label-align mt-1">許可情報</label>
+                            <input id="GT005_Do" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.DoPermitFlg)" disabled />
+                            <label for="GT005_Do" class="msw-sz-6 msw-checkbox">D/O</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT005_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_Ic" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.IcoltPermitFlg)" disabled />
+                            <label for="GT005_Ic" class="msw-sz-6 msw-checkbox">IC</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT005_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_Olt" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.IcoltStateFlg)" disabled />
+                            <label for="GT005_Olt" class="msw-sz-6 msw-checkbox">OLT</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-5">
+                            <label for="GT005_PermitInformation" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_FreeTime" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.FreetimeStateFlg)" disabled />
+                            <label for="GT005_FreeTime" class="msw-sz-6 msw-checkbox">フリータイム</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns msw-multi-columns-margin msw-pl-2">
+                    <div class="msw-grp mt-15">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Period" class="msw-sz-1 label-align-left">期間</label>
+                            <input id="GT005_Period" class="form-control msw-sz-6" type="text" style="color:@_periodStartTextColor" readonly value="@_gt005DataForGridView?.FreetimeFrom" TabIndex="-1" />
+                            <label for="GT005_Period" class="msw-sz-1s label-align-center">-</label>
+                            <input id="GT005_Period" class="form-control msw-sz-6" type="text" style="color:@_periodEndTextColor" readonly value="@_gt005DataForGridView?.FreetimeTo" TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Deadline" class="msw-sz-1 label-align-left">期限</label>
+                            <input id="GT005_Deadline" class="form-control msw-sz-6" type="text" style="color:@_deadLineTextColor" readonly value="@_gt005DataForGridView?.FreetimeTo" TabIndex="-1" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-3">
+                            <label for="GT005_SpecialInformation" class="msw-sz-4 label-align mt-1">特殊情報</label>
+                            <input id="GT005_Reefer" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.RefFlg)" disabled TabIndex="-1" />
+                            <label for="GT005_Reefer" class="msw-sz-6 msw-checkbox mt-1">REEFER</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-4">
+                            <label for="GT005_VentilatorOpeningDiv" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_VentilatorOpeningDiv" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.VentilatorOpeningDiv)" disabled TabIndex="-1" />
+                            <label class="msw-sz-6 msw-checkbox">ベンチレーション</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-5">
+                            <label for="GT005_DangerousGoods" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_DangerousGoods" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.DangerFlg)" disabled TabIndex="-1" />
+                            <label class="msw-sz-6 msw-checkbox">危険品</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-16">
+                            <label for="GT005_Oversize" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_Oversize" type="checkbox" class="checkbox-width" checked="@(_gt005DataForGridView?.OverSizeFlg)" disabled TabIndex="-1" />
+                            <label class="msw-sz-6 msw-checkbox">オーバーサイズ</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item mt-8">
+                            <label for="GT005_VesselCd" class="msw-sz-4 label-align"></label>
+                            <input id="GT005_Damage" type="checkbox" class="msw-checkbox checkbox-width" checked="@(_gt005DataForGridView?.ContainerDamageFlg)" disabled TabIndex="-1" />
+                            <label class="msw-sz-2 msw-checkbox">ダメージ</label>
+                            <button id="GT005_Damage" class="btn btn-primary msw-sz-2m" @ref="@_focusDamageConfirmButton" @onkeydown="@(args => HandleKeyForDemageConfirmButtonAsync(args, _focusOkButton))" @onclick="@BookingContainerDmgBtn_OnClickAsync">確認</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns msw-multi-columns-margin msw-pl-1">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Temperature" class="msw-sz-1 label-align-left">温度</label>
+                            <input id="GT005_Temperature" @ref="_focusSetReeferTempInput" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView.SetReeferTemp" @onchange="SetReeferTempTextBox_OnChangeAsync" style="background-color:@_inputSetReeferTempBackColor" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <RadzenRadioButtonList Style="font-size:10px" @bind-value=@_gt005DataForGridView.RadioSetReeferUnit TValue="int" Change=@((args) => CheckSetReeFerUnit_OnChange(args))>
+                                <Items>
+                                    <RadzenRadioButtonListItem Text="℃" Value="1" Style="font-size:15px" />
+                                    <RadzenRadioButtonListItem Text="F" Value="2" Style="font-size:15px" />
+                                </Items>
+                            </RadzenRadioButtonList>
+                        </div>
+                        <div class="msw-grp-item">
+                            <input id="GT005_AsDry" type="checkbox" class="ml-10 checkbox-width" disabled="@_gt005DataForGridView.IsNotReeferItem" checked="@(_gt005DataForGridView?.AsDryFlg)" @onchange="AsDryFlgCheckbox_OnChange" />
+                            <label for="GT005_AsDry" class="msw-sz-2m msw-checkbox">AS DRY</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_VentOpenRate" class="msw-sz-1 label-align-left">開度</label>
+                            <input id="GT005_VentOpenRate" @ref="_focusVentilatorOpeningDiv" class="form-control msw-sz-2m msw-alignment" type="text" value="@_gt005DataForGridView?.VentOpenRate" style="background-color:@_inputVentOpenRateBackColor" @onchange="@((e) => VentilationTextBox_OnChangeAsync(e, "VentOpenRate"))" />
+                            <label class="msw-sz-2">%</label>
+                            <label for="GT005_AmountOfVentilation" class="msw-sz-1 label-align-left">換気量</label>
+                            <input id="GT005_AmountOfVentilation" @ref="_focusVentilatorOpeningDiv" class="form-control msw-sz-2m msw-alignment" type="text" value="@_gt005DataForGridView?.AmountOfVentilation" style="background-color:@_inputAmountOfVentilationBackColor" @onchange="@((e) => VentilationTextBox_OnChangeAsync(e, "AmountOfVentilation"))" />
+                            <label for="GT005_AmountOfVentilationUnit" class="msw-sz-2 msw-ml-2">CMH</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Imdg" class="msw-sz-1 label-align-left">IMDG</label>
+                            <input type="text" list="GT005_DangerImdg1" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg1" @oninput="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG1"))" />
+                            <input type="text" list="GT005_DangerImdg2" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg2" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG2"))" />
+                            <input type="text" list="GT005_DangerImdg3" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg3" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG3"))" />
+                            <input type="text" list="GT005_DangerImdg4" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg4" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG4"))" />
+                            <input type="text" list="GT005_DangerImdg5" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg5" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG5"))" />
+                            <input type="text" list="GT005_DangerImdg6" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg6" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG6"))" />
+                            <input type="text" list="GT005_DangerImdg7" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg7" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG7"))" />
+                            <input type="text" list="GT005_DangerImdg8" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg8" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG8"))" />
+                            <input type="text" list="GT005_DangerImdg9" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg9" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG9"))" />
+                            <input type="text" list="GT005_DangerImdg10" class="form-control msw-sz-1m" maxlength="3" value="@_gt005DataForGridView?.DangerImdg10" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "IMDG10"))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Un" class="msw-sz-1 label-align-left">UN</label>
+                            <input type="text" list="GT005_Un1" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn1" @oninput="@((e) => SelectBoxImdg_Un_Onchange(e, "UN1"))" />
+                            <input type="text" list="GT005_Un2" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn2" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN2"))" />
+                            <input type="text" list="GT005_Un3" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn3" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN3"))" />
+                            <input type="text" list="GT005_Un4" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn4" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN4"))" />
+                            <input type="text" list="GT005_Un5" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn5" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN5"))" />
+                            <input type="text" list="GT005_Un6" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn6" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN6"))" />
+                            <input type="text" list="GT005_Un7" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn7" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN7"))" />
+                            <input type="text" list="GT005_Un8" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn8" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN8"))" />
+                            <input type="text" list="GT005_Un9" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn9" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN9"))" />
+                            <input type="text" list="GT005_Un10" class="form-control msw-sz-1m" maxlength="4" value="@_gt005DataForGridView?.DangerUn10" @onchange="@((e) => SelectBoxImdg_Un_Onchange(e, "UN10"))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_OH" class="msw-sz-1 label-align-left"></label>
+                            <input id="GT005_OH" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView?.OverTop" @onchange="@((e) => OverSizeTextBox_OnChangeAsync(e, "OverTop"))" />
+                            <input id="GT005_OWLeft" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView?.OverWideLeft" @onchange="@((e) => OverSizeTextBox_OnChangeAsync(e, "OverWideLeft"))" />
+                            <input id="GT005_OWRight" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView?.OverWideRight" @onchange="@((e) => OverSizeTextBox_OnChangeAsync(e, "OverWideRight"))" />
+                            <input id="GT005_OLFront" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView?.OverLengthFront" @onchange="@((e) => OverSizeTextBox_OnChangeAsync(e, "OverLengthFront"))" />
+                            <input id="GT005_OLBack" class="form-control msw-sz-2m msw-alignment" maxlength="5" type="text" value="@_gt005DataForGridView?.OverLengthAfter" @onchange="@((e) => OverSizeTextBox_OnChangeAsync(e, "OverLengthAfter"))" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_OH" class="msw-sz-1 msw-ml-4">O/H</label>
+                            <label for="GT005_OWLeft" class="msw-sz-2 msw-ml-3">0/W左</label>
+                            <label for="GT005_OWRight" class="msw-sz-2 msw-ml-2">O/W右</label>
+                            <label for="GT005_OLFront" class="msw-sz-2 msw-ml-1">O/L前</label>
+                            <label for="GT005_OLBack" class="msw-sz-2 msw-ml-1">O/L後</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Address" class="msw-sz-4 label-align">アドレス</label>
+                            <input id="GT005_Address" class="form-control msw-sz-6" type="text" maxlength="13" value=@_gt005DataForGridView.YardLocation readonly TabIndex="-1" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="GT005_PortCompany" class="msw-sz-11 label-align">港運会社</label>
+                            <input id="GT005_PortCompany" class="form-control msw-sz-9" type="text" value="@_gt005DataForGridView?.OperatorNmJpn" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Destination" class="msw-sz-4 label-align">搬出先</label>
+                            <input id="GT005_Destination" class="form-control msw-sz-8" type="text" value="" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Return" class="msw-sz-4 label-align">返却先</label>
+                            <input id="GT005_Return" class="form-control msw-sz-8" type="text" value="@_gt005DataForGridView?.ReturnPlaceCd" readonly TabIndex="-1" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="GT005_Remarks" class="msw-sz-4 label-align msw-bottom-2">REMARKS</label>
+                            <textarea id="GT005_Remarks" maxlength="100" row="2" class="form-control msw-sz-14" @bind="@_gt005DataForGridView.Remarks" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item msw-display-flex">
+                            <label for="GT005_Printer" class="msw-sz-4 label-align msw-mt-1">プリンタ</label>
+                            <select @ref="@_focusPrinterbox" id="GT005_Printer" class="form-select msw-sz-6s" value="@_printerNo" disabled="@_isDisabledPrinter" @onchange="@ChangeForPrinterNo" style="background-color:@_inputPrinterBackColor">
+                                <option hidden></option>
+                                @foreach (var msmPrinter in _msmPrinterList)
+                                {
+                                    <option value="@msmPrinter.PrinterNo">@msmPrinter.Name</option>
+                                }
+                            </select>
+                            <button @ref="_focusReprintButton" class="btn btn-primary msw-reprint_btn ms-5" @onclick="@EirRePrintBtn_OnClickAsync">EIR再印刷</button>
+                        </div>
+                        <div class="msw-grp-item btn-display-setting">
+                            <button @ref="_focusOkButton" class="btn btn-primary msw-okbtn" disabled="@_isDisabledOkBtn" @onclick="@OkBtn_OnClickAsync">
+                                @if (_showsLoadingIcon)
+                                {
+                                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                                }
+                                else
+                                {
+                                    <span>OK</span>
+                                }
+                            </button>
+                            <button @ref="_focusCancelButton" class="btn btn-primary msw-cancelbtn" @onclick="@CancelBtn_OnClickAsync">取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsBookingContainerRegisterModal" Size="ModalSize.Large" IsScrollable=false OnClose="@BookingContainerCloseBtn_OnClickAsync">
+    <Header>
+        <h4>BOOKINGコンテナ 登録</h4>
+    </Header>
+    <Body>
+        <div class="msw-bottom-1 flex-items-center">
+            <label for="GT005_DeliveryNumber" class="msw-sz-5mm label-align">コンテナ番号</label>
+            <input id="GT005_DeliveryNumber" class="form-control msw-sz-8 msw-font-2" type="text" maxlength="14" @bind="@_bookingContainer.ContainerNo" readonly />
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_ContainerSize" class="msw-sz-4 label-align">SIZE</label>
+                        <input id="GT005_ContainerSize" class="form-control msw-sz-5" type="text" @bind="@_bookingContainer.ContainerSize" style="background-color:@_containerSizeBackgroundColor" readonly TabIndex="-1" />
+                        <div class="btn-setting">
+                            <button @ref="@_focusSettingButton" class="btn" @onclick="OpenContainerCreationModal_OnClickAsync">
+                                <MudIcon Icon="@Icons.Material.Filled.Settings"></MudIcon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_ContainerType" class="msw-sz-4 label-align">TYPE</label>
+                        <input id="GT005_ContainerSize" class="form-control msw-sz-5" type="text" @bind="@_bookingContainer.ContainerType" style="background-color:@_containerTypeBackgroundColor" readonly TabIndex="-1" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_ContainerHeight" class="msw-sz-4 label-align">高さ</label>
+                        <input id="GT005_ContainerSize" class="form-control msw-sz-5" type="text" @bind="@_bookingContainer.ContainerHeight" readonly TabIndex="-1" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_VesselCd_Input" class="msw-sz-4 label-align">本船</label>
+                        <input @ref="@_focusVesselCd" id="GT005_VesselCd_Input" list="GT005_VesselCd_SelVal" maxlength="5" value="@_bookingContainer.VesselCd" class="form-control msw-sz-5mm msw-mr-1 txt-uppercase" style="@SetVesselCodeColor()" @oninput="VesselSelectBox_OnInputAsync" @onchange="@VesselSelectBox_OnChangeAsync" @onkeyup="@(async (args) => await HandleKeyUpAsync(args, _focusExpVoyage, SELECT_ORDER_1))" placeholder="選択してください" />
+                        <datalist id="GT005_VesselCd_SelVal">
+                            @foreach (var item in _mstPortSchedules.DistinctBy(x => x.VesselCd))
+                            {
+                                <option style="@(_vessels.GetSelectedVesselColor(item.VesselCd))" value="@item.VesselCd">@(item.VesselCd)</option>
+                            }
+                        </datalist>
+                        <input id="GT005_VesselName" class="form-control msw-sz-11" type="text" maxlength="14" readonly value="@_bookingContainer.VesselName" TabIndex="-1" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_ExpVoyage_Input" class="msw-sz-4 label-align">輸出VOY</label>
+                        <input @ref="@_focusExpVoyage" id="GT005_ExpVoyage_Input" value="@_bookingContainer.ExpVoyageNo" maxlength="11" list="GT005_ExpVoyage_SelVal" class="form-control msw-sz-6m txt-uppercase" style="background-color: @_expVoyageBackgroundColor;"
+                               @oninput="@ExpVoyageSelectBox_OnInputAsync" @onchange="@ExpVoyageSelectBox_OnChangeAsync" @onkeyup="@(args => HandleKeyUpAsync(args, _focusShippingCd, SELECT_ORDER_2))" placeholder="選択してください" />
+                        <datalist id="GT005_ExpVoyage_SelVal">
+                            @foreach (var item in _expVoyages)
+                            {
+                                <option value="@item.ExpVoyageNo">@(item.ExpVoyageNo)</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_ShippingCd_Input" class="msw-sz-4 label-align">船社</label>
+                        <input @ref="@_focusShippingCd" id="GT005_ShippingCd_Input" list="GT005_ShippingCd_SelVal" maxlength="5" class="form-control msw-sz-5mm msw-mr-1 txt-uppercase" style="background-color:@_shippingCdBackgroundColor; @(string.IsNullOrWhiteSpace(_bookingContainer.ShippingCd) ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_bookingContainer.ShippingCd))"
+                               value="@_bookingContainer.ShippingCd" @oninput="ShippingLineSelectBox_OnInputAsync" @onchange="ShippingLineSelectBox_OnChange" @onkeyup="@(args => HandleKeyUpAsync(args, _focusBookingNo, SELECT_ORDER_3))" placeholder="選択してください" />
+                        <datalist id="GT005_ShippingCd_SelVal">
+                            @foreach (var shippingLine in _msmShippingLinesForBookingContainer)
+                            {
+                                if (!string.IsNullOrWhiteSpace(shippingLine.ShippingCd))
+                                {
+                                    <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};") value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                                }
+                            }
+                        </datalist>
+                        <input id="GT005_ShippingNmEng" class="form-control msw-sz-11" type="text" maxlength="14" readonly value="@_bookingContainer.ShippingNmEng" TabIndex="-1" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_BookingNo_Input" class="msw-sz-4 label-align">BOOKING NO</label>
+                        <input @ref="@_focusBookingNo" id="GT005_BookingNo_Input" list="GT005_BookingNo_SelVal" maxlength="35" class="form-control msw-sz-10mm txt-uppercase" style="background-color:@_bookingNoBackgroundColor;" @bind="@_bookingContainer.BookingNo"
+                               @oninput="@BookingNoSelectBox_OnInputAsync" @onkeyup="@(args => HandleKeyUpAsync(args, _focusFE, SELECT_ORDER_4))" placeholder="選択してください" />
+                        <datalist id="GT005_BookingNo_SelVal">
+                            @foreach (var booking in _mstBookingList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(booking.BookingNo))
+                                {
+                                    <option value="@booking.BookingNo">@booking.BookingNo</option>
+                                }
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_Fe_Input" class="msw-sz-4 label-align">F/E</label>
+                        <input @ref="@_focusFE" id="GT005_Fe_Input" list="GT005_FE_SelVal" maxlength="3" class="form-control msw-sz-5mm txt-uppercase" style="background-color:@_freightFormBackgroundColor" @bind="@_bookingContainer.FreightformCd" @onkeyup="@(args => HandleKeyUpAsync(args, _focusPod, SELECT_ORDER_5))" placeholder="選択してください" />
+                        <datalist id="GT005_FE_SelVal">
+                            @foreach (var freightForm in FreightFormEnum.AllFreightForms)
+                            {
+                                <option value="@freightForm.Code">@freightForm.DisplayName</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_Pod_Input" class="msw-sz-4 label-align">POD</label>
+                        <input @ref="@_focusPod" id="GT005_Pod_Input" list="GT005_Pod_SelVal" maxlength="5" class="form-control msw-sz-5mm txt-uppercase" style="background-color:@_podBackgroundColor" @bind="@_bookingContainer.Pod"
+                               @oninput="@PodSelectBox_OnInputAsync" @onkeyup="@(args => HandleKeyUpAsync(args, _focusFDest, SELECT_ORDER_6))" placeholder="選択してください" />
+                        <datalist id="GT005_Pod_SelVal">
+                            @foreach (var msmPort in _msmPortsList)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item flex-items-center">
+                        <label for="GT005_FDest_Input" class="msw-sz-4 label-align">F.DEST</label>
+                        <input @ref="@_focusFDest" id="GT005_FDest_Input" list="GT005_FDest_SelVal" maxlength="5" class="form-control msw-sz-5mm txt-uppercase" style="background-color:@_fDestBackgroundColor" @bind="@_bookingContainer.FinalDestinationCd"
+                               @oninput="@FdestSelectBox_OnInputAsync" @onkeyup="@(args => HandleKeyUpAsync(args, _focusContainerOkbtn, SELECT_ORDER_7))" placeholder="選択してください" />
+                        <datalist id="GT005_FDest_SelVal">
+                            @foreach (var msmPort in _msmPortsForFdest)
+                            {
+                                <option value="@msmPort.PortCd">@msmPort.PortCd</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-btn-setting">
+            <button @ref="@_focusContainerOkbtn" class="btn btn-primary msw-okbtn" @onclick="@BookingContainerOKBtn_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusBookingContainerRegisterModalButtonGroup, 0)">OK</button>
+            <button @ref="@_focusContainerDeletebtn" class="btn btn-primary msw-cancelbtn" @onclick="@BookingContainerCloseBtn_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusBookingContainerRegisterModalButtonGroup, 1)">取消</button>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="@CloseErrorMessageModalButton_OnClick">
+    <Header>
+        @if (_isNotError)
+        {
+            <span>警告</span>
+        }
+        else
+        {
+            <span>エラー</span>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_isNotError)
+        {
+            <div class="message-footer">
+                <button @ref="@_focusNoContinueButton" class="btn btn-primary yes-btn" @onclick="YesContinueButton_OnClickAsync">YES</button>
+                <button class="btn btn-secondary" @onclick="CloseContinueModalButton_OnClickAsync">NO</button>
+            </div>
+        }
+        else
+        {
+            <button @ref="@_focusErrorModalOkButton" class="btn btn-primary" @onclick="@CloseErrorMessageModalButton_OnClick">OK</button>
+        }
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="@CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button @ref="@_focusSaveSuccessfulButton" class="btn btn-primary" @onclick="@CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCancelMessageModal" OnClose="@CloseErrorMessageModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button @ref="@_focusCancelModalYesButton" class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusCancelModalButtonGroup, 0)">YES</button>
+            <button @ref="@_focusCancelModalNoButton" class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusCancelModalButtonGroup, 1)">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsBookingVesselErrorMessageModal" OnClose="@CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        @if (_isBookingVesselError)
+        {
+            <div class="message-footer">
+                <button @ref="@_focusBookingVesselErrorModalYesButton" class="btn btn-primary yes-btn" @onclick="YesBookingVesselButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusBookingVesselModalButtonGroup, 0)">YES</button>
+                <button @ref="@_focusBookingVesselErrorModalNoButton" class="btn btn-secondary" @onclick="CloseErrorMessageModalButton_OnClick" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusBookingVesselModalButtonGroup, 1)">NO</button>
+            </div>
+        }
+        else
+        {
+            <button @ref="@_focusBookingVesselErrorModalYesButton" class="btn btn-primary" @onclick="@BookingVesselOkButton_OnClickAsync">OK</button>
+        }
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDmgModal" Size="ModalSize.Ex2Large" IsScrollable=false OnClose="@CloseContainerDamageUpdateModalButton_OnClickAsync">
+    <Header>
+        <h4>コンテナダメージ管理</h4>
+    </Header>
+    <Body>
+        <MS032 RequestContainerInfoId="@_gt005DataForGridView.ContainerInfoId"></MS032>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsReprintModal" Size="ModalSize.ExLarge" IsScrollable="false" OnClose="CloseReprintModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            <h4>EIR再印刷</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS197 ContainerNo="@_gt005DataForGridView.ContainerNo" IsNewRecordAdd="@_isEirNewRecordAdd" GateInoutDiv="@_gateInOutDiv"></MS197>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeletedBookingContainerMessageModal" OnClose="@CloseDeletedBookingContainerMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">BOOKINGコンテナ登録画面で登録したコンテナは取り消されます。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button @ref="@_focusDeleteSuccessfulButton" class="btn btn-primary" @onclick="@CloseDeletedBookingContainerMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ContainerCreationModal @bind-ShowsContainerCreationModal="_showsContainerCreationModal" Container="_containerItem" User="_user" OnAfterSaved="async () => await ReloadContainerDisplayDataAsync()"></ContainerCreationModal>
+<ContainerUpdateModal @bind-ShowsContainerUpdateModal="_showsContainerUpdateModal" Container="_containerItem" User="_user" OnAfterSaved="async () => await ReloadDisplayDataAsync()"></ContainerUpdateModal>
+<ContainerCheckDigitErrorModal @bind-ShowsContainerCheckDigitErrorModal="@_showsContainerCheckDigitErrorModal" ContainerNumber="@_inputContainerNo" OnAfterClosed="async () => await YesContinueButton_OnClickAsync()" />

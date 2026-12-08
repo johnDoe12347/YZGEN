@@ -1,0 +1,205 @@
+﻿.card-body {
+    width: 210mm !important;
+}
+
+.card-content {
+    padding: 1rem 0rem;
+}
+
+.container-list {
+    width: inherit;
+}
+
+.ms192-sz {
+    font-size: 15px !important;
+}
+
+label {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.pdf-grp-item {
+    display: flex;
+}
+
+.field-margin-left {
+    float: left !important;
+}
+
+.field-margin-right {
+    float: right !important;
+    text-align: right;
+}
+
+.input-field-margin {
+    float: left !important;
+    width: 100%;
+}
+
+.field-margin-center {
+    display: block;
+    text-align: center !important;
+    font-size: 20px !important;
+}
+
+.textarea-field {
+    position: absolute;
+    padding: 30px;
+    vertical-align: middle;
+    margin: auto;
+}
+
+.margin-left {
+    padding-left: 65px;
+}
+
+.margin-right {
+    padding-left: 450px;
+}
+
+.ms192w {
+    width: 315px;
+}
+
+.label-person {
+    font-weight: bold !important;
+    font-size: 25px;
+    padding: 120px 20px 20px 300px;
+}
+
+.label-agent {
+    padding-left: 500px;
+}
+
+.label-field {
+    padding-left: 250px;
+    position: absolute;
+    text-align: right;
+}
+
+.label-field2 {
+    padding-left: 500px;
+    position: absolute;
+    width: 100%;
+}
+
+.custom-notification {
+    margin-top: 90px;
+}
+
+.ms192-custom-notification {
+    letter-spacing: 6.5px;
+    text-align: left;
+}
+
+.label-note {
+    margin-top: 35px;
+    font-size: 20px;
+    padding-left: 50%;
+}
+
+.change-notification {
+    margin-left: 5%;
+    margin-top: 35px;
+    font-size: 12px !important;
+}
+
+.content-table, tr, th, td {
+    text-align: center;
+    vertical-align: middle;
+    width: 200mm !important;
+}
+
+.changed-notification-list,
+.column-reexport-period-from,
+.column-reexport-period-to {
+    text-align: center;
+    font-size: 6px !important;
+}
+
+.attached-sheet-header {
+    text-align: center;
+    font-size: 8px;
+}
+
+.container-list-sz {
+    font-size: 12px !important;
+}
+
+.column-row-number {
+    min-width: 15px;
+}
+
+.column-container-info {
+    min-width: 80px;
+}
+
+.column-container-size,
+.column-container-type {
+    min-width: 30px;
+}
+
+.column-permit-tariff-nm {
+    min-width: 60px;
+}
+
+.column-permit-no {
+    min-width: 45px;
+}
+
+.column-permit-date,
+.column-reexport-period-from,
+.column-reexport-period-to,
+.column-deliver-date {
+    min-width: 37.5px;
+}
+
+.column-is-domestic-transported {
+    min-width: 40px;
+}
+
+.input-field-right-margin {
+    text-align: right;
+}
+
+.input-field-left-margin {
+    text-align: left;
+}
+
+.table-bordered tr, th, td {
+    border: 1px solid black;
+    /*    width: 1500px;*/
+}
+
+.row-height34 {
+    height: 34px;
+}
+
+.row-height44 {
+    height: 44px;
+}
+
+.row-height54 {
+    height: 54px;
+}
+
+.row-height68 {
+    height: 68px;
+}
+
+.row-height102 {
+    height: 102px;
+}
+
+.context-data {
+    font-size: 6px;
+}
+
+.menu-mask{
+
+}
+
+.button-close-pdf {
+
+}

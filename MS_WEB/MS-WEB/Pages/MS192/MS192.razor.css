@@ -1,0 +1,127 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-padding {
+    padding-left: 130px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+
+.pod-label {
+    width: 115px;
+}
+
+.pod-input-item {
+    width: 240px;
+    height: 38px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+}
+
+.msw-output {
+    margin-right: 20px !important;
+    margin-bottom: 6px !important;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 110px;
+}
+
+.msw-sz-4m {
+    width: 130px;
+}
+
+.msw-sz-7 {
+    width: 240px;
+}
+
+.msw-sz-8 {
+    width: 245px;
+}
+
+.msw-margin {
+    margin-bottom: 15px;
+}
+
+.vertical-align-checkbox {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row;
+}
+
+.vertical-align-radiobtn {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+}
+
+.checkbox-inline-div {
+    display: inline-block;
+}
+
+.msw-output {
+    margin-bottom: 2px !important;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.table-area {
+    display: flex;
+    overflow: auto;
+    height: 500px;
+    width: 100%;
+}
+
+.message-header {
+    text-align: center;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}

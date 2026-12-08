@@ -1,0 +1,219 @@
+﻿.ms196 {
+    margin: 0 10px;
+    min-width: 1285px;
+    max-width: 1582px;
+}
+
+.card-body {
+    flex: 1 1 auto;
+    padding: 1rem 1rem;
+}
+
+    .card-body div {
+        height: 45px;
+    }
+
+.msw-area select {
+    display: inline-block;
+}
+
+.port-carrier select {
+    width: 530px;
+}
+
+.work-details-area {
+    margin: 16px 10px;
+    width: 410px;
+    height: 165px;
+}
+
+.work-details-items input {
+    margin: 5px 25px 5px 40px;
+}
+
+.label-name {
+    width: 100px;
+    font-weight: bolder;
+}
+
+.input-field {
+    width: 230px;
+    margin-left: 2px;
+}
+
+.text-field {
+    width: 294px;
+    margin-left: 2px;
+    display: inline-block;
+}
+
+.output-buttons {
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+}
+
+    .output-buttons button {
+        min-width: 140px;
+    }
+
+.select-item {
+    width: 230px;
+    margin-left: 2px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid rgb(206, 212, 218);
+    border-radius: 3px;
+}
+
+.card-display,
+.card-item-display {
+    display: flex;
+    height: 196px;
+}
+
+.preview-btn {
+    margin-top: 37px;
+}
+
+.table-card-align thead tr:first-child th {
+    position: sticky;
+    top: -1px;
+    background-color: #fff;
+    z-index: 3;
+}
+
+.table-card-align thead tr:nth-child(2) th {
+    position: sticky;
+    top: 25px;
+    background-color: #fff;
+    z-index: 2;
+}
+
+.msw-padding-area {
+    padding-bottom: 12px;
+}
+
+.shipping-company-sort {
+    margin-top: 15px;
+}
+
+.preview {
+    height: 100%;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+.ms196-preview {
+    margin: 0px 10px 0px 10px;
+    min-width: 1285px;
+    max-width: 1582px;
+    height: calc(100vh - 290px);
+    min-height: 200px;
+}
+
+table {
+    table-layout: fixed;
+    width: 1550px;
+    margin: 0;
+}
+
+    table thead {
+        position: sticky;
+        top: 0px;
+        background-color: #fff;
+    }
+
+    /* No. */
+    table col.col-no {
+        width: 48px;
+    }
+
+    /* コンテナ番号 */
+    table col.col-container {
+        width: 120px;
+    }
+
+    /* SZ/TP */
+    table col.col-sztp {
+        width: 60px;
+    }
+
+    /* BL BOOKING */
+    table col.col-bl-booking {
+        width: 200px;
+    }
+
+    /* 管理者 */
+    table col.col-admin {
+        width: 57px;
+    }
+
+    /* 作業内容 */
+    table col.col-operation {
+        width: 80px;
+    }
+
+    /* ステータス */
+    table col.col-status {
+        width: 80px;
+    }
+
+    /* 本船 */
+    table col.col-vessel {
+        width: 190px;
+    }
+
+    /* VOY */
+    table col.col-voy {
+        width: 70px;
+    }
+
+    /* 航路 */
+    table col.col-route {
+        width: 48px;
+    }
+
+    /* Loc From */
+    table col.col-loc-from {
+        width: 120px;
+    }
+
+    /* Loc To */
+    table col.col-loc-to {
+        width: 120px;
+    }
+
+    /* CC */
+    table col.col-cc {
+        width: 32px;
+    }
+
+    /* 作業時間 */
+    table col.col-operation-time {
+        width: 140px;
+    }
+
+    /* CYA/CYO */
+    table col.col-cya-cyo {
+        width: 40px;
+    }
+
+    /* REMARKS */
+    table col.col-remarks {
+        width: auto;
+    }
+
+th {
+    font-weight: normal;
+}
+
+table td {
+    white-space: nowrap;
+    overflow-x: auto;
+}

@@ -1,0 +1,208 @@
+﻿@page "/196"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">REPORT - 作業実績リスト出力</h1>
+<div class="ms196">
+    <div class="msw-area card">
+        <div class="card-display">
+            <div class="card-item-display">
+                <div class="card-body">
+                    <div class="working-day-area">
+                        <label class="label-name">作業日</label>
+                        <input id="MS027_Eta_SelVal" class="select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_outputSettings?.FromDate.ToString("yyyy-MM-dd")" style="color:@_fromDateTextColor" @onchange="FromDate_OnChangeAsync" />
+                        <span>～</span>
+                        <input id="MS027_Eta_SelVal" class="select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_outputSettings?.ToDate.ToString("yyyy-MM-dd")" style="color:@_toDateTextColor" @onchange="ToDate_OnChangeAsync" />
+                    </div>
+                    <div class="port-carrier">
+                        <label class="label-name">港運業者</label>
+                        <select id="MS196_OperatorCd_SelVal" class="form-select select-item" @bind="_outputSettings.OperatorCd">
+                            <option hidden>@(_outputSettings.SelectedOperator?.OperatorNmJpn ?? PLACEHOLDER_COMBO)</option>
+                            @foreach (var OperatorName in _outputSettings.OperatorList)
+                            {
+                                <option value="@OperatorName.OperatorCd">
+                                    @OperatorName.OperatorNmJpn
+                                </option>
+                            }
+                        </select>
+                    </div>
+                    <div class="shipping-company">
+                        <label class="label-name">船社</label>
+                        <select id="MS196_ShippingCd_SelVal" class="form-select select-item" style="@(_outputSettings.ShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_outputSettings.ShippingCd))" @onchange="ShippingCdSelectBox_OnChange">
+                            <option hidden>@(_outputSettings.SelectedShippingLine?.ShippingCd ?? PLACEHOLDER_COMBO)</option>
+                            @foreach (var shippingLine in _outputSettings.ShippingLineList)
+                            {
+                                <option value=@shippingLine.ShippingCd>
+                                    @shippingLine.ShippingCd
+                                </option>
+                            }
+                        </select>
+                        <input id="MS196_ShippingCd_SelCnts" class="form-control text-field" inert style="background-color:@DefaultColor.DisabledColor;" type="text" value="@(_outputSettings.SelectedShippingLine?.ShippingNmEng ?? "")" />
+                    </div>
+                    <div class="shipping-company-sort">
+                        <input id="MS196_sort" type="checkbox" @bind="_outputSettings.IsSortShippingLine" />
+                        <span for="MS196" class="label-name">船社順にソート</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-item-display">
+                <div class="work-details-area card">
+                    <div class="card-header">作業内容</div>
+                    <div class="card-body work-details-items">
+                        <input id="MS196_landing" type="checkbox" @bind="_outputSettings.IsDischarge" />
+                        <label for="MS196_landing" class="label-name">陸揚</label>
+                        <input id="MS196_shipping" type="checkbox" @bind="_outputSettings.IsLoding" />
+                        <label for="MS196_shipping" class="label-name">船積</label><br />
+                        <input id="MS196_export_full" type="checkbox" @bind="_outputSettings.IsCarryOutFull" />
+                        <label for="MS196_export_full" class="label-name">搬出（実）</label>
+                        <input id="MS196_delivery_full" type="checkbox" @bind="_outputSettings.IsCarryInFull" />
+                        <label for="MS196_delivery_full" class="label-name">搬入（実）</label><br />
+                        <input id="MS196_export_empty" type="checkbox" @bind="_outputSettings.IsCarryOutEmpty" />
+                        <label for="MS196_export_empty" class="label-name">搬出（空）</label>
+                        <input id="MS196_delivery_empty" type="checkbox" @bind="_outputSettings.IsCarryInEmpty" />
+                        <label for="MS196_delivery_empty" class="label-name">搬入（空）</label><br />
+                        <input id="MS196_shift" type="checkbox" @bind="_outputSettings.IsShift" />
+                        <label for="MS196_shift" class="label-name">SHIFT</label>
+                        <input id="MS196_cargo_handling" type="checkbox" @bind="_outputSettings.IsCargoHanding" />
+                        <label for="MS196_cargo_handling" class="label-name">荷繰り</label>
+                    </div>
+                </div>
+            </div>
+            <div class="card-item-display">
+                <div class="output-buttons card-body">
+                    <MudStack Spacing="1">
+                        <button id="MS196_exportExcel" class="btn btn-primary" @onclick="ExportExcelButton_OnClickAsync">
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_isExecutingExcelOutput" />
+                            Excel出力
+                        </button>
+                        <button id="MS196_exportCsv" class="btn btn-primary" @onclick="ExportCsvButton_OnClickAsync">
+                            <LoadingIcon @bind-ShowsLoadingIcon="@_isExecutingCsvOutput" />
+                            CSV出力
+                        </button>
+                    </MudStack>
+                    <button id="MS196_showPreview" class="btn btn-primary" @onclick="ShowPreview_OnClickAsync">
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_isPreviewingExcelOutput" />
+                        プレビュー
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="ms196-preview">
+    <div class="msw-area card preview">
+        @if (_isPreviewVisible)
+        {
+            <table class="table table-bordered table-sm">
+                <colgroup>
+                    <col class="col-no" />
+                    <col class="col-container" />
+                    <col class="col-sztp" />
+                    <col class="col-bl-booking" />
+                    <col class="col-admin" />
+                    <col class="col-operation" />
+                    <col class="col-status" />
+                    <col class="col-vessel" />
+                    <col class="col-voy" />
+                    <col class="col-route" />
+                    <col class="col-loc-from" />
+                    <col class="col-loc-to" />
+                    <col class="col-cc" />
+                    <col class="col-operation-time" />
+                    <col class="col-cya-cyo" />
+                    <col class="col-remarks" />
+                </colgroup>
+
+                <thead>
+                    <tr>
+                        <th colspan="7">港運業者 &nbsp;&nbsp;@(_exportExcelData.OperatorCd)</th>
+                        <th colspan="4">作業日 &nbsp;@((_exportExcelData.FromDate + "～" + _exportExcelData.ToDate))</th>
+                        <th colspan="5"></th>
+                    </tr>
+                    <tr class="text-center">
+                        <th class="msw-padding-area no-wd">No.</th>
+                        <th class="msw-padding-area containerNo-wd">コンテナ番号</th>
+                        <th class="msw-padding-area sztp-wd">SZ/TP</th>
+                        <th class="blbooking-wd">
+                            <div>BL</div>
+                            <div>BOOKING</div>
+                        </th>
+                        <th class="msw-padding-area shippingCd-wd">管理者</th>
+                        <th class="msw-padding-area operationKind-wd">作業内容</th>
+                        <th class="msw-padding-area freightStatus-wd">ステータス</th>
+                        <th class="msw-padding-area vessel-wd">本船</th>
+                        <th class="msw-padding-area voy-wd">VOY</th>
+                        <th class="msw-padding-area line-wd">航路</th>
+                        <th class="msw-padding-area loc-wd">Loc From</th>
+                        <th class="msw-padding-area loc-wd">Loc To</th>
+                        <th class="msw-padding-area cc-wd">CC</th>
+                        <th class="msw-padding-area workCreation-wd">作業時間</th>
+                        <th class="cyacyo-wd">
+                            <div>CYA</div>
+                            <div>CYO</div>
+                        </th>
+                        <th class="msw-padding-area remark-wd">REMARKS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in _exportExcelData.WorkResults)
+                    {
+                        <tr>
+                            <td>@item.RowNo</td>
+                            <td>@item.ContainerNumber</td>
+                            <td>@item.ContainerSizeType</td>
+                            <td>@item.BlBookingNo</td>
+                            <td>@item.ShippingCd</td>
+                            <td>@item.OperationKind</td>
+                            <td>@item.FreightStatus</td>
+                            <td>@item.VesselShipName</td>
+                            <td>@item.VoyageNo</td>
+                            <td>@item.Line</td>
+                            <td>@item.LocationFrom</td>
+                            <td>@item.LocationTo</td>
+                            <td>@item.Cc</td>
+                            <td>@item.WorkCreationDt</td>
+                            <td>@item.CyaCyo</td>
+                            <td>@item.Remarks</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsNotDataModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <p>出力できるデータがありません</p>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

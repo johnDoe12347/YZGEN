@@ -1,0 +1,218 @@
+﻿@page "/035"
+
+<div class="ms035">
+    <div class="msw-area msw-area-menubtn">
+        <button id="MS035_BtnShowRegistForwardingScreen" class="btn btn-primary msw-menubtn" @onclick="@NavigateRegistForwardingScreen_OnClickAsync">回送情報(新規)</button>
+        <button id="MS035_BtnShowUpdateForwardingScreen" class="btn btn-primary msw-menubtn" @onclick="@NavigateUpdateForwardingScreen_OnClickAsync">回送情報(編集)</button>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS035_ShippingCd" class="msw-sz-4">船社</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" style="@(_shippingCd == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_shippingCd))" @onchange="ShippingLineSelectBox_OnChange" disabled="@_findByContainerNo">
+                        <option hidden>選択してください</option>
+                        @foreach (var shippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(shippingLine.ShippingCd))
+                            {
+                                <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};") value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                    <input class="form-control msw-sz-7" type="text" maxlength="999" value="@_shippingNmJpn" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS035_ForwardingDiv" class="msw-sz-4 rdo-lbl">回送区分</label>
+                </div>
+                <div class="radio-inline-div">
+                    <RadzenRadioButtonList TValue="int" @bind-Value=@_forwardingDiv Disabled=@_findByContainerNo>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="搬入" Value="1" />
+                            <RadzenRadioButtonListItem Text="搬出" Value="2" />
+                            <RadzenRadioButtonListItem Text="All" Value="0" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS035_DisplayScope" class="msw-sz-4 rdo-lbl">表示範囲</label>
+                </div>
+                <div class="radio-inline-div">
+                    <RadzenRadioButtonList TValue="int" @bind-Value=@_displayScope Disabled=@_findByContainerNo>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="完了" Value="1" />
+                            <RadzenRadioButtonListItem Text="未完了" Value="2" />
+                            <RadzenRadioButtonListItem Text="All" Value="0" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+                <div class="msw-grp-item">
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" @bind="_forwardingDate" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS035_ContainerNo" class="msw-sz-4">コンテナ</label>
+                    <select class="form-select select-item msw-combo msw-sz-7" @onchange="ContainerNoSelectBox_OnChange">
+                        <option hidden>選択してください</option>
+                        @foreach (var mstContainer in _mstContaienrList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(mstContainer.ContainerNo))
+                            {
+                                <option value="@mstContainer.ContainerNo">@mstContainer.ContainerNo @mstContainer.ContainerSize @mstContainer.ContainerType</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS035_BtnSearch" class="btn btn-primary msw-actbtn" @onclick="@DisplayForwardingAndContainerData_OnClickAsync">検索</button>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="msw-grp table-heading">
+            <div class="msw-grp-item">
+                <div>回送リスト</div>
+            </div>
+        </div>
+        <div class="card-body table-area">
+            <div class="table-contents">
+                <MudDataGrid Items="_fgForwardingGripViewList" @bind-SelectedItems="_selectedFgForwardingList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <ToolBarContent>
+                        <MudText>@CurrentSelectedForwardingCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="forwarding => forwarding.ForwardingNo" Title="回送番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="forwarding => forwarding.ForwardingDate" Title="回送予定日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="forwarding => forwarding.InOrOut" Title="搬出入" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="forwarding => forwarding.ForwardingFrom" Title="回送元" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="forwarding => forwarding.ForwardingTo" Title="回送先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="forwarding => forwarding.ContainerCount" Title="本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="forwarding => forwarding.ContainerCompletionCount" Title="実績本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="forwarding => forwarding.Remarks" Title="REMARKS" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS035_BtnRemove" class="btn btn-primary msw-actbtn" @onclick="DeleteButton_OnClickAsync" disabled="@(!IsSelectingForwarding())">削除</button>
+    </div>
+    <div class="msw-area card">
+        <div class="msw-grp table-heading">
+            <div class="msw-grp-item">
+                <div>コンテナリスト</div>
+            </div>
+        </div>
+        <div class="card-body table-area">
+            <div class="table-contents">
+                <MudDataGrid Items="_containerGripViewList" @bind-SelectedItems="_selectedContainerGripViewList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedContinerGripRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <ToolBarContent>
+                        <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="container => container.ContainerNo" Title="コンテナNO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.VanFlg" Title="VAN指定" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.YardLocation" Title="LOC" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.WorkEndDt" Title="作業日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.RankCd" Title="ランク" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.ContainerHeight" Title="高さ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="container => container.GrossWeight" Title="G/W" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                        <PropertyColumn Property="container => container.DamageRepair" Title="修理" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="container => container.DamageClean" Title="クリーニング" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsForwardingRegistModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>回送情報(新規)</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS036></MS036>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsForwardingUpdateModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>回送情報(編集)</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS036 ForwardingId="@_selectedFgForwardingList.First().ForwardingId"></MS036>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                選択した行を削除します。
+                <br />
+                よろしいですか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">@(_selectedFgForwardingList.Count)件、削除しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<AnotherUserModalComponent @bind-ShowsAnotherUserErrorMessageModal="@_showsAnotherUserErrorMessageModal" OnAfterReturned="ShowReturnEditModalButton_OnClickAsync" OnAfterReloaded="ReloadModalButton_OnClickAsync" />
+

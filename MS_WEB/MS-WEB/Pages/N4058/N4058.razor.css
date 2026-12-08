@@ -1,0 +1,211 @@
+﻿.card-body {
+    flex: 1 1 auto;
+    padding: 3px 16px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+textarea.form-control {
+    height: 38px;
+}
+
+.pag-btn-height {
+    height: 40px;
+}
+
+.fs-xl {
+    margin-left: 1px;
+    margin-right: 1px;
+    font-size: x-large;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 4px;
+}
+
+    .msw-grp-item > input, textarea, select {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, select, textarea {
+        margin-bottom: 0px;
+    }
+
+    .msw-grp-item input, label, select {
+        vertical-align: middle;
+    }
+
+    .msw-grp-item textarea {
+        vertical-align: text-top;
+    }
+
+.flex-container,
+.pagination,
+.modal-footer-contents,
+.msw-combo {
+    display: flex;
+}
+
+.msw-ov-fl {
+    height: 180px;
+    overflow: auto;
+}
+
+.msw-js-bt,
+.modal-footer-contents {
+    justify-content: space-between;
+}
+
+.pagination {
+    align-items: center;
+}
+
+.pagination-input-item {
+    width: 60px;
+    height: 40px;
+}
+
+.msw-tx-alr {
+    text-align: right;
+}
+
+.msw-col {
+    width: 50%;
+}
+
+.msw-sz-1 {
+    width: 15px;
+}
+
+.msw-sz-1m {
+    width: 30px;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-2s {
+    width: 63px;
+}
+
+.msw-sz-2m {
+    width: 70px;
+}
+
+.msw-sz-2mm {
+    width: 75px;
+}
+
+.msw-sz-2mms {
+    width: 77px;
+}
+
+.msw-sz-3 {
+    width: 90px;
+}
+
+.msw-sz-3mm {
+    width: 100px;
+}
+
+.msw-sz-4 {
+    width: 116px;
+}
+
+.msw-sz-4m {
+    width: 130px;
+}
+
+.msw-sz-4mm {
+    width: 150px;
+}
+
+.msw-sz-4mmm {
+    width: 160px;
+}
+
+.msw-sz-5 {
+    width: 200px;
+}
+
+.msw-sz-5mm {
+    width: 270px;
+}
+
+.msw-sz-6 {
+    width: 310px;
+}
+
+.msw-sz-6s {
+    width: 330px;
+}
+
+.msw-sz-6m {
+    width: 390px;
+}
+
+.msw-sz-9 {
+    width: 800px;
+}
+
+.msw-sz-9m {
+    width: 856px;
+}
+
+.msw-ml-1s {
+    margin-left: 27px;
+}
+
+.msw-ml-1 {
+    margin-left: 41px;
+}
+
+.msw-ml-1mm {
+    margin-left: 60px;
+}
+
+.msw-ml-1ms {
+    margin-left: 134px;
+}
+
+.msw-ml-1mmm {
+    margin-left: 141px;
+}
+
+.msw-ml-1mmmm {
+    margin-left: 180px;
+}
+
+.msw-right {
+    text-align: right;
+}
+
+.msw-sendbtn {
+    margin-right: 10px;
+}
+
+.msw-show-hide-actbtn,
+.msw-sendbtn,
+.msw-closebtn {
+    width: 120px;
+}
+
+.msw-show-hide-btn-area {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.previous-btn,
+.next-btn {
+    padding: 3px;
+    height: 40px;
+    width: 50px;
+}

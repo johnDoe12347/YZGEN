@@ -1,0 +1,83 @@
+﻿
+<div class="vessel-map">
+
+    <div class="assigned-vessels" style="@($"width:{_totalBerthLength}px;") @($"height:{_mapHeight}px;")">
+        @foreach (var portSchedule in _assignedSchedules.Values.SelectMany(x => x).ToList())
+        {
+            <div class="port-schedule" style="@CalculateScheduleStyle(portSchedule)">
+                <div class="bit-rope"></div>
+                <div class="vessel-berthing-time" style="@CalculateVesselBerthingTimeStyle(portSchedule)" @onclick="() => PortShedule_OnClickAsync(portSchedule)" @ondblclick="() => PortShedule_OnDblClickAsync(portSchedule)" @onclick:stopPropagation="true" @ondblclick:stopPropagation="true">
+                    <div class="vessel" style="@CalculateVesselStyle(portSchedule)">
+                        <div class="bridge-bit" style="@CalculateBridgeBitStyle(portSchedule)"></div>
+
+                        <div class="vessel-bit">
+                            <div>@CalculateStartBitRopeLength(portSchedule)</div>
+                            <div>@($"{portSchedule.MstPortschedule.VesselCd}({portSchedule.MstPortschedule.ImpVoyageNo}/{portSchedule.MstPortschedule.ExpVoyageNo})")</div>
+                            <div>@CalculateEndBitRopeLength(portSchedule)</div>
+                        </div>
+                    </div>
+                    <div class="schedule-info" style="@CalculateScheduleInfoStyle(portSchedule)">
+                        @($"着:{portSchedule.MstPortschedule.Etb:HH:mm}")
+                        @($"荷:{portSchedule.MstPortschedule.WorkStartDt:HH:mm}-{portSchedule.MstPortschedule.WorkEndDt:HH:mm}")
+                        @($"出:{portSchedule.MstPortschedule.Etd:HH:mm}")
+                    </div>
+                    <div class="schedule-info" style="@CalculateScheduleInfoStyle(portSchedule)">
+                        @($"{portSchedule.MstPortschedule.StartBit}-{portSchedule.MstPortschedule.EndBit}BIT")
+                        @($"BR:{portSchedule.MstPortschedule.BitNo}")
+                        @if (portSchedule.MstPortschedule.BridgeBitMovingDirectionBit.HasValue)
+                        {
+                            @($"→{portSchedule.MstPortschedule.BridgeBitMovingDirectionBit} {portSchedule.MstPortschedule.BridgeBitMovingDistance}{portSchedule.MstPortschedule.BridgeBitMovingDistanceUnit}")
+                        }
+                    </div>
+                    <div class="schedule-info" style="@CalculateScheduleInfoStyle(portSchedule)">
+                        @($"{portSchedule.MstPortschedule.Remarks}")
+                    </div>
+                </div>
+            </div>
+        }
+
+        @foreach (var alert in _proximityAlerts)
+        {
+            <div class="proximity-alert" style="@alert.BuildStyle()">
+                <div class="proximity-alert-length">@($"{Math.Floor(alert.Length)}")</div>
+            </div>
+        }
+
+    </div>
+
+    <div class="schedule-remarks-area">
+        @for (var days = 0; days < DisplayDays; days++)
+        {
+            <div class="schedule-remarks" style="@($"height:{_oneDayHeight}px;")">
+                @if (_unassignedSchedules.TryGetValue(FirstDate.AddDays(days), out var unassignedSchedules))
+                    @foreach (var unassignedSchedule in unassignedSchedules)
+                    {
+                        <div class="unassigned-schedule" style="@CalculateVesselStyle(unassignedSchedule)">
+                            <div>@($"{unassignedSchedule.MstPortschedule.VesselCd}({unassignedSchedule.MstPortschedule.ImpVoyageNo}/{unassignedSchedule.MstPortschedule.ExpVoyageNo})")</div>
+                        </div>
+                    }
+
+                @if (_assignedSchedules.TryGetValue(FirstDate.AddDays(days), out var assignedSchedules))
+                    @foreach (var assignedSchedule in assignedSchedules)
+                    {
+                        <div class="assigned-schedule-remarks">
+                            <div>
+                                @($"{assignedSchedule.MsmVessel.VesselCd}：")
+                            </div>
+                            <div>
+                                <div>
+                                    @($"{assignedSchedule.MsmVessel.VesselNmEng}")
+                                    @if (assignedSchedule.MstPortschedule.IsFixed.GetValueOrDefault())
+                                    {
+                                        @("(決定)")
+                                    }
+                                </div>
+                                <div>@assignedSchedule.MstPortschedule.Remarks</div>
+                            </div>
+                        </div>
+                    }
+            </div>
+        }
+    </div>
+
+</div>

@@ -1,0 +1,315 @@
+﻿<div class="modal-contents">
+    <div class="msw-multi-columns">
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS035_ShippingCd" class="msw-sz-3">船社</label>
+                        <select class="form-select msw-margin select-item msw-combo msw-sz-7" style="@(_editedForwardingForView.ShippingCd == null ? $"background-color : {_shippingCdBackColor}" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_editedForwardingForView.ShippingCd))"
+                                @onchange="ShippingLineSelectBox_OnChangeAsync">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_editedForwardingForView.ShippingCd) ? "選択してください" : _editedForwardingForView.ShippingCd)</option>
+                            @foreach (var shippingLine in _msmShippingLineList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(shippingLine.ShippingCd))
+                                {
+                                    <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};") value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                                }
+                            }
+                        </select>
+                        <input class="form-control msw-sz-7" type="text" maxlength="999" value="@_editedForwardingForView.ShippingNmJpn" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label class="msw-sz-3">回送区分</label>
+                    </div>
+                    <div class="checkbox-inline-div">
+                        <RadzenRadioButtonList @bind-Value=@_editedForwardingForView.ForwardingDiv TValue="int" Change="@ForwardingDivRadio_ChangeAsync">
+                            <Items>
+                                <RadzenRadioButtonListItem Text="搬入" Value="1" />
+                                <RadzenRadioButtonListItem Text="搬出" Value="2" />
+                            </Items>
+                        </RadzenRadioButtonList>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_ForwardingNo" class="msw-sz-3">回送番号</label>
+                        <input id="MS036_ForwardingNo" class="form-control msw-sz-57" type="text" style="background-color:@_forwardingNoBackColor" @bind="@_editedForwardingForView.ForwardingNo" maxlength="35" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_ForwardingDate" class="msw-sz-3">日付</label>
+                        <div class="msw-grp-item">
+                            <div class="msw-combo msw-sz-5 ">
+                                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_forwardingDateTextColor" value="@_editedForwardingForView.ForwardingDate.ToString("yyyy-MM-dd")" @onchange="ForwardingDate_OnChangeAsync" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="table-heading">回送元</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_ForwardingFrom" class="msw-sz-3">船社</label>
+                        <select id="MS036_ForwardingFrom" class="form-select msw-margin select-item msw-combo msw-sz-5" style="background-color:@_forwardingFromBackColor" @onchange="ForwardingFromSelectBox_OnChangeAsync" disabled="@_isCarryInDisable">
+                            <option hidden> @(string.IsNullOrWhiteSpace(_editedForwardingForView.ForwardingFrom) ? "選択してください" : _editedForwardingForView.ForwardingFrom)</option>
+                            @foreach (var msmTerminal in _msmTerminalList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmTerminal.TerminalCd))
+                                {
+                                    <option value="@msmTerminal.TerminalCd">@msmTerminal.TerminalCd</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS036_ForwardingFrom_SelCnts" class="form-control msw-sz-7" type="text" value="@_editedForwardingForView.ForwardingFromNmJpn" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_VesselCd" class="msw-sz-3">本船</label>
+                        <select id="MS036_VesselCd" class="form-select msw-margin select-item msw-combo msw-sz-5" style="@(_editedForwardingForView.VesselCd == null ? "" : _msmVesselList.CreateBackColorAndTextColorForHtmlStyle(_editedForwardingForView.VesselCd))"
+                                @onchange="VesselCdSelectBox_OnChangeAsync" disabled="@_isCarryInDisable">
+                            <option hidden> @(string.IsNullOrWhiteSpace(_editedForwardingForView.VesselCd) ? "選択してください" : _editedForwardingForView.VesselCd)</option>
+                            @foreach (var msmVessel in _msmVesselList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmVessel.VesselCd))
+                                {
+                                    <option style=@($"color: {msmVessel.TextColor}; background-color: {msmVessel.BackColor};") value="@msmVessel.VesselCd">@msmVessel.VesselCd</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS036_VesselCd_SelCnts" class="form-control msw-sz-7" type="text" value="@_editedForwardingForView.VesselNmJpn" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_VoyageNo" class="msw-sz-3">VOY</label>
+                        <input id="MS036_VoyageNo" class="form-control msw-sz-5" type="text" @bind="@_editedForwardingForView.VoyageNo" maxlength="11" disabled="@_isCarryInDisable" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="table-heading">回送先</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_ForwardingTo" class="msw-sz-3">場所</label>
+                        <select id="MS036_ForwardingTo" class="form-select msw-margin select-item msw-combo msw-sz-5" style="background-color:@_forwardingToBackColor" @onchange="ForwardingToSelectBox_OnChangeAsync" disabled="@_isCarryOutDisable">
+                            <option hidden>@(string.IsNullOrWhiteSpace(_editedForwardingForView.ForwardingTo) ? "選択してください" : _editedForwardingForView.ForwardingTo)</option>
+                            @foreach (var msmTerminal in _msmTerminalList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(msmTerminal.TerminalCd))
+                                {
+                                    <option value="@msmTerminal.TerminalCd">@msmTerminal.TerminalCd</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS036_ForwardingTo_SelCnts" class="form-control msw-sz-7" type="text" value="@_editedForwardingForView.ForwardingToNmJpn" readonly />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_Remarks" class="msw-sz-3">Remarks</label>
+                        <textarea id="MS036_Remarks" class="form-control msw-sz-57" rows="4" maxlength="100" @bind="@_editedForwardingForView.Remarks"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card card-size">
+            <div class="table-heading">コンテナ仕様</div>
+            <div class="card-body">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS036_ContainerSize" class="msw-sz-2">サイズ</label>
+                            <select id="MS036_ContainerSize" class="form-select select-item msw-combo msw-sz-4" style="background-color:@_containerSizeBackColor" @bind="@_editedForwardingForView.ContainerSize">
+                                <option hidden>@(string.IsNullOrWhiteSpace(_editedForwardingForView.ContainerSize) ? "選択してください" : _editedForwardingForView.ContainerSize)</option>
+                                @foreach (var msmCommon in _msmCommonContainerSizeList)
+                                {
+                                    if (!string.IsNullOrWhiteSpace(msmCommon.CommonCd))
+                                    {
+                                        <option value="@msmCommon.CommonCd">@msmCommon.CommonCd</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS036_ContainerType" class="msw-sz-2">タイプ</label>
+                            <select id="MS036_ContainerType" class="form-select select-item msw-combo msw-sz-4" style="background-color:@_containerTypeBackColor" @bind="@_editedForwardingForView.ContainerType">
+                                <option hidden>@(string.IsNullOrWhiteSpace(_editedForwardingForView.ContainerType) ? "選択してください" : _editedForwardingForView.ContainerType)</option>
+                                @foreach (var msmCommon in _msmCommonContainerTypeList)
+                                {
+                                    if (!string.IsNullOrWhiteSpace(msmCommon.CommonCd))
+                                    {
+                                        <option value="@msmCommon.CommonCd">@msmCommon.CommonCd</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS036_RankCd" class="msw-sz-2">ランク</label>
+                            <select id="MS036_RankCd" class="form-select select-item msw-combo msw-sz-4" @bind="@_editedForwardingForView.RankCd">
+                                <option hidden>@(string.IsNullOrWhiteSpace(_editedForwardingForView.RankCd) ? "選択してください" : _editedForwardingForView.RankCd)</option>
+                                @foreach (var msmCommon in _msmCommonContainerRankList)
+                                {
+                                    if (!string.IsNullOrWhiteSpace(msmCommon.CommonCd))
+                                    {
+                                        <option value="@msmCommon.CommonCd">@msmCommon.CommonCd</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS036_Count" class="msw-sz-2">本数</label>
+                            <input id="MS036_Count" class="form-control msw-sz-4 msw-right" type="number" style="background-color:@_scheduleCountBackColor" @bind="@_scheduleCount" />
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <button id="MS036_BtnPlus" type="button" class="btn btn-primary" @onclick="@AddContainerspecificationAsync"><MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon></button>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <div class="card-body table-area">
+                                <div class="table-contents inner-scroll-container-specification">
+                                    <MudDataGrid Items="_containerSpecificationForViewList" @bind-SelectedItems="_selectedContainerSpecificationForViewList" Height="150px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                        <ToolBarContent>
+                                            <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                                        </ToolBarContent>
+                                        <Columns>
+                                            <SelectColumn />
+                                            <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                            <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                            <PropertyColumn Property="container => container.RankCd" Title="ランク" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                            <PropertyColumn Property="container => container.ScheduleCount" Title="予定本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                            <PropertyColumn Property="container => container.ResultCount" Title="実績本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                        </Columns>
+                                    </MudDataGrid>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-area card card-size">
+            <div class="table-heading">コンテナ</div>
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS036_ContainerNo" class="msw-sz-4">コンテナNO</label>
+                        <input id="MS036_ContainerNo" class="form-control msw-sz-4" type="text" @bind="_editedForwardingForView.ContainerNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <button id="MS036_BtnOk" type="button" class="btn btn-primary msw-margin" @onclick="@AddContainerInformationAsync" disabled="@(!IsSelectingContainerInformation())"><MudIcon Icon="@Icons.Material.Outlined.Check"></MudIcon></button>
+                        <button id="MS036_BtnClear" type="button" class="btn btn-primary msw-margin" @onclick="@ClearContainerInformationAsync" disabled="@(!IsSelectingContainerInformation())"><MudIcon Icon="@Icons.Material.Outlined.Delete"></MudIcon></button>
+                        <button id="MS036_BtnMinus" type="button" class="btn btn-primary msw-margin" @onclick="@DeleteContainerInformationAsync" disabled="@(!IsSelectingContainerInformation())"><MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon></button>
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <div class="card-body table-area">
+                            <div class="table-contents inner-scroll-container-information">
+                                <MudDataGrid Items="_containerInfoForViewList" @bind-SelectedItems="_selectedContainerInformationList" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedContainerInformationRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                                    <Columns>
+                                        <PropertyColumn Property="container => container.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="container => container.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="container => container.RankCd" Title="ランク" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                        <PropertyColumn Property="container => container.ContainerNo" Title="コンテナ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="container => container.VanFlg" Title="VAN指定" HeaderStyle="@ListStyle.Column.Minimum">
+                                            <CellTemplate>
+                                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.VanFlg" />
+                                            </CellTemplate>
+                                        </PropertyColumn>
+                                        <PropertyColumn Property="container => container.YardLocation" Title="LOC" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                        <PropertyColumn Property="container => container.GateInOutDate" Title="搬入日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                    </Columns>
+                                </MudDataGrid>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp">
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS036_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                入力した内容で保存しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

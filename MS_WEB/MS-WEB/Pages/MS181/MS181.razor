@@ -1,0 +1,182 @@
+﻿@page "/181/{PortScheduleId:int?}"
+
+<!-- メニューバーから遷移してきた場合のみ、表示 --!>
+@if (PortScheduleId == 0)
+{
+    <h1 class="display-title">EXPORT - 積リスト登録画面</h1>
+}
+
+<div class="ms181">
+    <div class="search-area card">
+        <div class="card-body">
+            <div class="search-grp">
+                <div class="search-grp-item">
+                    <label class="vessel-label">本船</label>
+                    <input list="MS181_VesselCd" class="vessel-select-item" type="text" style="@SetVesselCodeBackColor()" value="@_searchSettings.VesselCode" @onchange="VesselCodeSelectBox_OnChange" />
+                        <datalist id="MS181_VesselCd">
+                        @foreach (var vesselCode in SelectVesselCodes(_portschedules))
+                        {
+                            <option style="@(_vessels.GetSelectedVesselColor(vesselCode))" value="@vesselCode">@vesselCode</option>
+                        }
+                        </datalist>
+                </div>
+                <div class="search-grp-item">
+                    <label class="voyage-no-label">輸出VOY</label>
+                    <select class="form-select voyage-no-select-item" style="@SetVoyageNoBackColor()" @bind="_searchSettings.VoyageNo">
+                        <option hidden>@_defaultValue</option>
+                        @foreach (var expVoyageNo in SelectVoyageNos(_portschedules))
+                        {
+                            <option value="@expVoyageNo">@expVoyageNo</option>
+                        }
+                    </select>
+                </div>
+                <div class="search-grp-item">
+                    <label class="shipping-label">船社</label>
+                    <select class="form-select shipping-select-item" style="@SetShippingCodeBackColor()" @bind="_searchSettings.ShippingCode">
+                        <option hidden>@_defaultValue</option>
+                        @foreach (var shippingCode in _shippingLines.Select(s => s.ShippingCd))
+                        {
+                            <option style="@(_shippingLines.CreateBackColorAndTextColorForHtmlStyle(shippingCode))" value="@shippingCode">@shippingCode</option>
+                        }
+                    </select>
+                </div>
+                <div class="search-grp-item">
+                    <label class="pod-label">POD</label>
+                    <input list="MS181_POD" class="pod-input-item" type="text" @bind="_searchSettings.PortCode" />
+                    <datalist id="MS181_POD">
+                        @foreach (var port in _ports)
+                        {
+                            <option value="@port.PortCd">@port.PortCd</option>
+                        }
+                    </datalist>
+                </div>
+            </div>
+            <div class="search-grp">
+                <div class="search-grp-item">
+                    <label class="freight-form-label">F/E</label>
+                    <select class="form-select freight-form-select-item" @bind="_searchSettings.FreightformCode">
+                        <option hidden>@_defaultValue</option>
+                        @foreach (var freightForm in FreightFormEnum.AllFreightForms)
+                        {
+                            <option value="@freightForm.Code">@freightForm.DisplayName</option>
+                        }
+                    </select>
+                </div>
+                <div class="search-grp-item">
+                    <label for="reefer_checkbox" class="reefer-label">Reefer</label>
+                    <input id="reefer_checkbox" class="reefer-checkbox" type="checkbox" @bind="_searchSettings.IsReefer" />
+                    <label for="hazard_checkbox" class="hazard-label">Hazard</label>
+                    <input id="hazard_checkbox" class="hazard-checkbox" type="checkbox" @bind="_searchSettings.IsDanger" />
+                    <label for="over_size_checkbox" class="over-size-label">OverSize</label>
+                    <input id="over_size_checkbox" class="over-size-checkbox" type="checkbox" @bind="_searchSettings.IsOverSize" />
+                </div>
+            </div>
+            <div class="search-grp">
+                <div class="search-grp-item">
+                    <label class="list-no-label">List No.</label>
+                    <input class="form-control list-no-text-field" type="text" maxlength="20" @bind="_searchSettings.GroupListNo" />
+                </div>
+            </div>
+            <div class="search-grp">
+                <label class="booking-no-label">Booking No.</label>
+                <div class="booking-no-grp-item">
+                    @foreach (var bookingNo in _searchSettings.BookingNos.Select((value, index) => (value, index)))
+                    {
+                                                    <input class="form-control booking-no-text-field" type="text" maxlength="35" @bind="_searchSettings.BookingNos[bookingNo.index]" />
+                    }
+                </div>
+            </div>
+            <div class="btn-area">
+                <button class="btn btn-primary search-btn" @onclick="SearchButton_OnClickAsync">
+                    <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                    検索
+                    </button>
+            </div>
+        </div>
+    </div>
+    <div class="container-list-area card">
+        <div class="card-body">
+            <div class="container-list-grp">
+                <div class="list-no-grp-item">
+                    <label class="list-no-label">List No.</label>
+                    <input class="form-control list-no-text-field" type="text" maxlength="20" style="background-color:@_groupListNoBackColor;" @bind="_inputGroupListNo" />
+                    <button class="btn btn-primary grouping-btn" @onclick="OpenContainerGroupingConfirmationModalButton_OnClick">グループ登録</button>
+                    <button class="btn btn-primary ungrouping-btn" @onclick="OpenContainerUnGroupingConfirmationModalButton_OnClick">グループ解除</button>
+                </div>
+                <div class="btn-grp-item">
+                    <button class="btn btn-primary permission-no-register-btn" @onclick="@OpenPermissionNoAndDateRegistrationModalButton_OnClick">許可番号登録</button>
+                    <button class="btn btn-primary work-end-date-register-btn" @onclick="@OpenContainerWorkEndDateRegistrationButton_OnClick">積完了日登録</button>
+                    <button class="btn btn-primary coarri-send-btn" @onclick="@OpenCoarriSendingConfirmationModalButton_OnClick">COARRI送信</button>
+                </div>
+            </div>
+            <MudDataGrid Items="_exportContainers" @bind-SelectedItems="_selectedContainers" Height="350px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true">
+                <ToolBarContent>
+                    <MudText>@_currentSelectedContainerCountLabel</MudText>
+                                            </ToolBarContent>
+                                            <Columns>
+                                                <SelectColumn />
+                                                <PropertyColumn Property="container => container.GroupListNo" Title="List No." CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="container => container.BookingNo" Title="Booking No." CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="container => container.No" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft"/>
+                                                <PropertyColumn Property="container => container.Size" Title="SZ" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="container => container.Type" Title="TP" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="container => container.FreightformCode" Title="F/E" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="container => container.IsReefer" Title="Reefer">
+                                                    <CellTemplate>
+                                                        <MudCheckBox ReadOnly="true" Checked="context.Item.IsReefer" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="container => container.IsDanger" Title="Hazard">
+                                                    <CellTemplate>
+                                                        <MudCheckBox ReadOnly="true" Checked="context.Item.IsDanger" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="container => container.IsOverSize" Title="OverSize">
+                                                    <CellTemplate>
+                                                        <MudCheckBox ReadOnly="true" Checked="context.Item.IsOverSize" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="container => container.LoadingListPermissionNo" Title="許可番号" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="container => container.LoadingListPermissionDate.ToShortDateString()" Title="許可日" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="container => container.WorkEndDate.ToShortDateTimeStringWithoutSeconds()" Title="積完了日" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="container => container.IsRequestingSendingEdifact" Title="送信完了">
+                                                    <CellTemplate>
+                                                        <MudCheckBox ReadOnly="true" Checked="context.Item.IsRequestingSendingEdifact" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                            </Columns>
+                                        </MudDataGrid>
+                                    </div>
+                                </div>
+                            </div>
+                            <ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+                                <Header>
+                                    <span>エラー</span>
+                                </Header>
+                                <Body>
+                                    <div class="modal-contents">
+                @foreach (var errerMessage in _errorMessages)
+            {
+                                            <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<MS_WEB.Pages.MS181.ContainerGroupingConfirmationModal @bind-ShowsContainerGroupingConfirmationModal="@_showsContainerGroupingConfirmationModal"
+                                                       User="_user" SelectedContainers="_selectedContainers.ToList()" InputGroupListNo="@_inputGroupListNo" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+
+<MS_WEB.Pages.MS181.ContainerUnGroupingConfirmationModal @bind-ShowsContainerUnGroupingConfirmationModal="@_showsContainerUnGroupingConfirmationModal"
+                                                         User="_user" SelectedContainers="_selectedContainers.ToList()" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+
+<MS_WEB.Pages.MS181.ContainerWorkEndDateRegistrationModal @bind-ShowsContainerWorkEndDateRegistrationModal="@_showsContainerWorkEndDateRegistrationModal"
+                                                          User="_user" SelectedYotWorkResults="_selectedYotWorkResults" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+
+<MS_WEB.Pages.MS181.PermissionRegistrationModal @bind-ShowsPermissionRegistrationModal="_showsPermissionRegistrationModal"
+                                                User="_user" SelectedContainers="_selectedContainers.ToList()" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />
+
+<MS_WEB.Pages.MS181.CoarriSendingConfirmationModal @bind-ShowsCoarriSendingConfirmationModal="_showsCoarriSendingConfirmationModal"
+                                                   User="_user" SelectedYotWorkResults="_selectedYotWorkResults" OnAfterSaved="async () => await ReloadDisplayDataAsync()" />

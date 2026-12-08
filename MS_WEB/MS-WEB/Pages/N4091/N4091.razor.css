@@ -1,0 +1,63 @@
+﻿
+.mfr-read-btn-area {
+    padding: 15px;
+}
+
+.msw-area {
+    padding: 10px;
+}
+
+.msw-label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.msw-grp {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.msw-grp-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.freetime-file-loading {
+    width: 100%;
+    padding-right: 30px;
+}
+
+.folder-select-btn {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #000;
+}
+
+.file-read-btn {
+    padding: 5px 10px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.msw-gap {
+    gap: 20px;
+}
+
+.search-grp
+{
+    display: flex;
+}

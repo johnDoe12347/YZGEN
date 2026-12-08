@@ -1,0 +1,82 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="msw-area">
+    <div class="msw-grp-item send-date-time">
+        <label for="N2030_SentDateTime" class="msw-sz-1">送信日時</label>
+        <input id="N2030_SentDateTime" type="text" class="form-control msw-sz-4 msw-mr-1" maxlength="14" value="@_exportDateTime" readonly />
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2030_LoadingVesselCode" class="msw-sz-2">積載船舶＊</label>
+                    <input id="N2030_LoadingVesselCode" type="text" class="form-control msw-sz-3" maxlength="9" style="background-color:@DefaultColor.BackgroundColor" @bind="@_n2030ViewModal.CallSign" readonly />
+                    <label>-</label>
+                    <input type="text" id="N2030_LoadingVesselName" class="form-control msw-sz-5" maxlength="35" style="background-color:@_loadingVesselNameBackColor" @bind="@_n2030ViewModal.VesselNmEng" disabled="@_n2030ViewModal.VesselNmEngDisabled" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2030_ShippingPort" class="msw-sz-2">積出港＊</label>
+                    <input id="N2030_ShippingPort" type="text" class="form-control msw-sz-3" maxlength="5" style="background-color:@DefaultColor.BackgroundColor" @bind="@_n2030ViewModal.ShippingPort" readonly />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="N2030_VoyageNumber" class="msw-sz-2">航海番号＊</label>
+                    <input id="N2030_VoyageNumber" type="text" class="form-control msw-sz-3" maxlength="10" style="background-color:@DefaultColor.BackgroundColor" @bind="@_n2030ViewModal.ExpVoyageNo" readonly />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-grp">
+    <div class="msw-area-actbtn msw-mr-1">
+        <button id="N2030_BtnSend" class="btn btn-primary send-btn" @onclick="SendButton_OnClickAsync" disabled="@_isDisableItem">送信</button>
+        <button id="N2030_BtnClose" class="btn btn-secondary close-btn" @onclick="CloseModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-nmessage">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errorMessage in _errorMessages)
+            {
+                <p>@errorMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

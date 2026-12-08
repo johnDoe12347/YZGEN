@@ -1,0 +1,195 @@
+﻿<div class="msw-area msw-N4063">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_InqueryCategory" class="msw-sz-3">照会区分＊</label>
+                            <select id="N4063_InqueryCategory" class="form-select msw-sz-2" style="background-color:@_categoryBackColor" value="@_n4063DataGridView.Kbn" @onchange="@KbnSelectBox_OnChangeAsync" disabled="@_isDisabledItem">
+                                <option hidden>@("選択してください")</option>
+                                <option value="A" style="background-color:gray;" disabled>Ａ</option>
+                                <option value="B" style="background-color:gray;" disabled>Ｂ</option>
+                                <option value="C" style="background-color:gray;" disabled>Ｃ</option>
+                                <option value="D">Ｄ</option>
+                                <option value="E" style="background-color:gray;" disabled>Ｅ</option>
+                                <option value="F" style="background-color:gray;" disabled>Ｆ</option>
+                                <option value="G" style="background-color:gray;" disabled>Ｇ</option>
+                                <option value="H" style="background-color:gray;" disabled>Ｈ</option>
+                                <option value="K" style="background-color:gray;" disabled>Ｋ</option>
+                                <option value="T" style="background-color:gray;" disabled>Ｔ</option>
+                                <option value="R" style="background-color:gray;" disabled>Ｒ</option>
+                                <option value="S" style="background-color:gray;" disabled>Ｓ</option>
+                            </select>
+                            <label> - </label>
+                            <input id="N4063_Query_Indicator" class="form-control msw-sz-1" type="text" maxlength="1" disabled="@_isDisabledItem" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Ship" class="msw-sz-3">船舶＊</label>
+                            <input id="N4063_Ship" class="form-control msw-sz-3" type="text" maxlength="9" style="background-color:@_shipBackColor" @bind="@_n4063DataGridView.Sen" disabled="@_isDisabledItem" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Pod" class="msw-sz-3">船卸港＊</label>
+                            <input id="N4063_Pod" class="form-control msw-sz-3" type="text" maxlength="5" style="background-color:@_podBackColor" @bind="@_n4063DataGridView.Dpr" disabled="@_isDisabledItem" />
+                            <label> - </label>
+                            <input id="N4063_PortNumber" class="form-control msw-sz-1" type="number" min="1" max="9" oninput="this.value = this.value.replace(/[^1-9]/g, '').slice(0, 1);" style="background-color:@_portNumberBackColor" @bind="@_n4063DataGridView.Eda" disabled="@_isDisabledItem" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_ShippingCompany" class="msw-sz-3">船会社</label>
+                            <input id="N4063_ShippingCompany" class="form-control msw-sz-3" type="text" maxlength="4" style="background-color:@_shippingCdBackColor" @bind="@_n4063DataGridView.Sca" @oninput="@Sca_OnInputAsync" disabled="@_isDisabledItem" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Cy" class="msw-sz-3">CY</label>
+                            <input id="N4063_Cy" class="form-control msw-sz-3" type="text" maxlength="5" style="background-color:@_cycBackColor" @bind="@_n4063DataGridView.Cyc" disabled="@_isCyDisabled" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_BlNo" class="msw-sz-3">Ｂ／Ｌ番号</label>
+                            <input id="N4063_BlNo" class="form-control bl-no" type="text" maxlength="35" readonly @bind="@_n4063DataGridView.Bln" disabled="@_isDisabledItem" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 flex-container">
+            <div class="msw-grp-item">
+                <label for="N4063_SendDateTime" class="msw-sz-2">送信日時</label>
+                <input id="N4063_SendDateTime" type="text" class="form-control msw-sz-4" maxlength="14" readonly value="@_exportDateTime" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-1">(照会区分)</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ａ：概要照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｂ：Ｂ／Ｌ番号一覧照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｃ：コンテナ番号一覧照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｄ：積荷目録情報照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｅ：未船卸コンテナ一覧照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｆ：Ｂ／Ｌ照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｇ：Ｂ／Ｌ主要項目一覧照会 </label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｈ：コンテナ主要項目一覧照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｋ：Ｂ／Ｌ番号一覧（仮陸揚）照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｔ：Ｂ／Ｌ番号一覧（包括保税運送）照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｒ：Ｂ／Ｌ番号一覧（事前通知）照会</label>
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="N4063_Query_Indicator" class="msw-ml-2">Ｓ：Ｂ／Ｌ番号一覧（出港前報告不一致）照)</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="menu-btn-area">
+        <button id="N4063_BtnSend" class="btn btn-primary send-btn" disabled="@_isDisabledItem" @onclick="@SendButton_OnClickAsync">
+            送信
+        </button>
+        <button id="N4063_BtnClose" class="btn btn-secondary close-btn" @onclick="@CancelModalButton_OnClickAsync">
+            終了
+        </button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="@CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="@CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="@CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_showsErrorMessageModal" OnClose="@CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

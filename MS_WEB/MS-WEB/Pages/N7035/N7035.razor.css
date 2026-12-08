@@ -1,0 +1,97 @@
+﻿.card {
+    margin-bottom: 4px;
+    width: 1095px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 4px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        vertical-align: central;
+    }
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-1s {
+    width: 75px;
+}
+
+.msw-sz-1 {
+    width: 80px;
+}
+
+.msw-sz-1m {
+    width: 85px;
+}
+
+.msw-sz-2 {
+    width: 130px;
+}
+
+.msw-sz-3 {
+    width: 150px;
+}
+
+.msw-sz-4 {
+    width: 200px;
+}
+
+.msw-sz-5 {
+    width: 530px;
+}
+
+.msw-sz-6 {
+    width: 969px;
+}
+
+.msw-right {
+    text-align:right;
+}
+
+.pad-l {
+    padding-left: 9px;
+}
+
+.menu-btn-area {
+    margin: 4px;
+    text-align: right;
+}
+
+.btn {
+    text-align: center;
+    min-width: 120px;
+}
+
+.right-align {
+    float: right;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.menu-btn-area .naccs-btn {
+    margin-right: 10px;
+}
+
+    .menu-btn-area .naccs-btn:last-child {
+        margin-right: 0;
+    }

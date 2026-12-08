@@ -1,0 +1,50 @@
+﻿@page "/028"
+
+<HeadContent>
+    <link href="css/collapse-menu.css" rel="stylesheet" />
+    <link href="css/print-sheet-A3.css" rel="stylesheet" />
+</HeadContent>
+
+<div class="berth-vessel-map">
+    <div class="search-area">
+        <div class="spacer"></div>
+        <div class="search-inputs">
+            <button class="adjust-date-button form-control" @onclick="Minus1WeekButton_OnClick">
+                <MudIcon Icon="@Icons.Material.Outlined.ChevronLeft"></MudIcon>
+            </button>
+            <div class="search-date input-group">
+                <input class="form-control" type="date" @bind="_searchDate" />
+                <button class="btn btn-primary" @onclick="SearchButton_OnClickAsync">検索</button>
+            </div>
+            <button class="adjust-date-button form-control" @onclick="Plus1WeekButton_OnClick">
+                <MudIcon Icon="@Icons.Material.Outlined.ChevronRight"></MudIcon>
+            </button>
+        </div>
+        <button class="print-button form-control" @onclick="PrintButton_OnClickAsync">
+            <MudIcon Icon="@Icons.Material.Outlined.Print"></MudIcon>
+        </button>
+    </div>
+    <div class=" berth-vessel-map-header">
+        <BerthAreas Berths="_berths"></BerthAreas>
+        <BerthBits Bits="_bits" Berths="_berths"></BerthBits>
+        <BerthGantryCranes Berths="_berths" Bits="_bits" GantryCranes="_gantryCranes"></BerthGantryCranes>
+        <PortScherduleAdjuster PortSchedule="_selectedPortSchedule" Bits="_bits" OnAfterAdjusted="OnAfterAdjustedAsync"></PortScherduleAdjuster>
+    </div>
+    <div class="berth-vessel-map-body">
+        <BerthMapTimeLine Bits="_bits" Berths="_berths" DisplayDays="_displayDays" StartDateTime="_searchedDate"></BerthMapTimeLine>
+        <BerthAreaMap Berths="_berths" DisplayDays="_displayDays"></BerthAreaMap>
+        <BerthMapVessels Bits="_bits" Berths="_berths" DisplayDays="_displayDays" Portschedules="_portSchedules" FirstDate="_searchedDate" OnPortScheduleSelected="OnPortScheduleSelectedAsync" ShowEditPortschedule="ShowEditPortschedule" OnAfterAdjusted="OnAfterAdjustedAsync"></BerthMapVessels>
+    </div>
+
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsEditModal" IsFullScreen="true" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>本船編集</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS027 PortScheduleId="@_selectedPortScheduleId" CloseCreateModal="@(async () => await CloseCreateModal())"></MS027>
+    </Body>
+</ModalComponent>

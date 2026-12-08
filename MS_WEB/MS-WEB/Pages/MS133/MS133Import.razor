@@ -1,0 +1,545 @@
+﻿@page "/133Import"
+
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS133_Import_BlNoSearch" class="msw-sz-4">B/L番号</label>
+                <input id="MS133_Import_BlNoSearch" class="form-control msw-sz-7" type="text" maxlength="35" style="background-color:@_inputImportBlNoBackColor" @bind="_inputBlNo" />
+                <button id="MS133_Import_BtnClearBl" class="btn btn-primary" @onclick="@ClearBlButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                <button id="MS133_Import_BtnInquireBl" class="btn btn-primary msw-actbtn" @onclick="@InquireButton_OnClickAsync">照会</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_OperatorCd" class="msw-sz-4">港運</label>
+                    <input id="MS133_Import_OperatorCd" class="form-control msw-sz-4m" type="text" maxlength="5" readonly @bind="@_portSchedule.OperatorCd" />
+                    <input id="MS133_Import_OperatorNmJpn" class="form-control msw-sz-34m" type="text" maxlength="50" readonly @bind="@_msmOperator.OperatorNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ShippingCd" class="msw-sz-4">船社</label>
+                    <input id="MS133_Import_ShippingCd" class="form-control msw-sz-4m" type="text" maxlength="5" readonly @bind="@_portSchedule.ShippingCd" />
+                    <input id="MS133_Import_ShippingNmJpn" class="form-control msw-sz-34m" type="text" maxlength="50" readonly @bind="@_msmShippingLine.ShippingNmEng" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_VesselCd" class="msw-sz-4">本船</label>
+                    <input id="MS133_Import_VesselCd" class="form-control msw-sz-4m" type="text" maxlength="10" readonly @bind="@_portSchedule.VesselCd" />
+                    <input id="MS133_Import_VesselNmJpn" class="form-control msw-sz-34m" type="text" maxlength="50" readonly @bind="@_msmVessel.VesselNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_VoyageNo" class="msw-sz-4">VOY</label>
+                    <input id="MS133_Import_VoyageNo" class="form-control msw-sz-4m" type="text" maxlength="11" readonly @bind="@_portSchedule.ImpVoyageNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_RoutesCd" class="msw-sz-45m">LINE</label>
+                    <input id="MS133_Import_RoutesCd" class="form-control msw-sz-4m" type="text" maxlength="5" readonly @bind="@_portSchedule.RoutesCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_BlNo" class="msw-sz-4">BL番号</label>
+                    <input id="MS133_Import_BlNo" class="form-control msw-sz-5m" type="text" maxlength="35" readonly @bind="@_mstBl.BlNo" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_Por" class="msw-sz-5">荷受地</label>
+                    <input id="MS133_Import_Por" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_mstBl.Por" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_Pol" class="msw-sz-4">積港</label>
+                    <input id="MS133_Import_Pol" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_mstBl.Pol" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_Pod" class="msw-sz-5">揚港</label>
+                    <input id="MS133_Import_Pod" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_mstBl.Pod" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_FinalDestinationCd" class="msw-sz-4">最終仕向地</label>
+                    <input id="MS133_Import_FinalDestinationCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_mstBl.FinalDestinationCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ConsigneeNm" class="msw-sz-5">SHIPPER/CONSIGNEE</label>
+                    <input id="MS133_Import_ConsigneeNm" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="@_mstBl.ConsigneeNm" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_BlRemarks" class="msw-sz-5">REMARKS</label>
+                    <textarea id="MS133_Import_BlRemarks" class="form-control msw-sz-9" maxlength="100" rows="3" style="background-color:_inputImportRemarksBackColor" readonly @bind="_mstBl.Remarks"></textarea>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_RemarksAdd" class="msw-sz-5">REMARKS(追加情報)</label>
+                    <textarea id="MS133_Import_RemarksAdd" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="_mstBl.RemarksAdd"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <div id="MS133_Import_FGImportContainerInfo" class="msw-grid"></div>
+                <MudDataGrid T="ContainerDataForGridView" Items="_containerDataForGridViewsList" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="ContainerInfo_RowClick">
+                    <Columns>
+                        <PropertyColumn Property="context => context.GateOutWhetherFlg" Title="可否" HeaderStyle="@ListStyle.Column.Minimum">
+                            <CellTemplate>
+                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.GateOutWhetherFlg" />
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="context => context.BlDivision" Title="複数B/L" HeaderStyle="@ListStyle.Column.Minimum">
+                            <CellTemplate>
+                                <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.BlDivision" />
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="context => context.ContainerNo" Title="コンテナ番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.ContainerSize" Title="サイズ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.ContainerType" Title="タイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.ContainerHeight" Title="高さ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+            <div class="msw-grp-item">
+                <button id="MS133_Import_BtnSelectContainer" class="btn btn-primary msw-actbtn" @onclick="@SelectContainerButton_OnClickAsync">選択</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ContainerNo" class="msw-sz-5">コンテナ番号</label>
+                    <input id="MS133_Import_ContainerNo" class="form-control msw-sz-434m" type="text" maxlength="14" readonly @bind="_selectedContainer.ContainerNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_FreightformCd" class="msw-sz-3">実/空</label>
+                    <input id="MS133_Import_FreightformCd" class="form-control msw-sz-4m" type="text" maxlength="3" readonly @bind="_selectedContainer.FreightformCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ContainerSize" class="msw-sz-5">サイズ</label>
+                    <input id="MS133_Import_ContainerSize" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_selectedContainer.ContainerSize" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ContainerType" class="msw-sz-4">タイプ</label>
+                    <input id="MS133_Import_ContainerType" class="form-control msw-sz-4m" type="text" maxlength="4" readonly @bind="_selectedContainer.ContainerType" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ContainerHeight" class="msw-sz-3">高さ</label>
+                    <input id="MS133_Import_ContainerHeight" class="form-control msw-sz-4m" type="text" maxlength="2" readonly @bind="_selectedContainer.ContainerHeight" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp-item">
+                        <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                            <Items>
+                                <RadzenCheckBoxListItem Text="搬出許可/未許可" Value="1" />
+                            </Items>
+                        </RadzenCheckBoxList>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: left; height: 38px;" Disabled>
+                                <Items>
+                                    <RadzenCheckBoxListItem Value="1" />
+                                </Items>
+                            </RadzenCheckBoxList>
+                            <label for="MS133_Import_IcoltPermitFlg" class="msw-sz-5">IC,OLT</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS133_Import_IcoltPermissionNo" class="msw-sz-3">許可番号</label>
+                            <input id="MS133_Import_IcoltPermissionNo" class="form-control msw-sz-34m" type="text" maxlength="11" readonly @bind="_selectedPermission.IcoltPermissionNo" />
+                        </div>
+                        <div class="msw-grp-item ">
+                            <label for="MS133_Import_IcoltPermissionDate" class="msw-sz-3">許可日</label>
+                            <input id="MS133_Import_IcoltPermissionDate" class="form-control msw-sz-34m select-date-time" type="date" min="1900-01-01" max="2999-12-31" readonly @bind="_selectedPermission.IcoltPermissionDate" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS133_Import_IcoltPeriodFrom" class="msw-sz-3">OLT期間</label>
+                            <input id="MS133_Import_IcoltPeriodFrom" class="form-control msw-sz-34m" type="text" maxlength="5" readonly @bind="_selectedPermission.IcoltPeriodFrom" />
+                            <input id="MS133_Import_IcoltPeriodTo" class="form-control msw-sz-34m" type="text" maxlength="50" readonly @bind="_selectedPermission.IcoltPeriodTo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: left; height: 38px;" Disabled>
+                                <Items>
+                                    <RadzenCheckBoxListItem Value="1" />
+                                </Items>
+                            </RadzenCheckBoxList>
+                            <label for="MS133_Import_OltCombinedStateFlg" class="msw-sz-5">OLT兼用</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS133_Import_OltCombinedPermissionNo" class="msw-sz-3">許可番号</label>
+                            <input id="MS133_Import_OltCombinedPermissionNo" class="form-control msw-sz-34m" type="text" maxlength="8" readonly @bind="_selectedPermission.OltCombinedPermissionNo" />
+                        </div>
+                        <div class="msw-grp-item">
+                            <label for="MS133_Import_OltCombinedPermissionDate" class="msw-sz-3">許可日</label>
+                            <input id="MS133_Import_OltCombinedPermissionDate" class="form-control msw-sz-34m select-date-time" type="date" min="1900-01-01" max="2999-12-31" readonly @bind="_selectedPermission.OltCombinedPermissionDate" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                        <Items>
+                            <RadzenCheckBoxListItem Text="検査貸物返却" Value="1" />
+                        </Items>
+                    </RadzenCheckBoxList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp-item">
+                        <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                            <Items>
+                                <RadzenCheckBoxListItem Text="フリータイム" Value="1" />
+                            </Items>
+                        </RadzenCheckBoxList>
+                    </div>
+                </div>
+                <div class="msw-multi-columns">
+                    <div class="msw-grp-item">
+                        <label for="MS133_Import_FreetimePeriod" class="msw-sz-3">期限</label>
+                        <input id="MS133_Import_FreetimePeriod" class="form-control msw-sz-34m" type="text" maxlength="8" readonly @bind="_selectedPermission.FreetimePeriod" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp-item vertical-align-checkbox">
+                        <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                            <Items>
+                                <RadzenCheckBoxListItem Text="D/O" Value="1" />
+                            </Items>
+                        </RadzenCheckBoxList>
+                    </div>
+                </div>
+                <div class="msw-multi-columns msw-do-padding">
+                    <div class="msw-grp-item">
+                        <label for="MS133_Import_DoId" class="msw-sz-3">D/O ID</label>
+                        <input id="MS133_Import_DoId" class="form-control msw-sz-34m" type="text" maxlength="10" readonly @bind="_selectedPermission.DoId" />
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                        <Items>
+                            <RadzenCheckBoxListItem Text="検査料" Value="1" />
+                        </Items>
+                    </RadzenCheckBoxList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-multi-columns">
+                    <div class="msw-grp-item">
+                        <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                            <Items>
+                                <RadzenCheckBoxListItem Text="搬出料" Value="1" />
+                            </Items>
+                        </RadzenCheckBoxList>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_Remarks" class="msw-sz-5">REMARKS</label>
+                    <input id="MS133_Import_Remarks" class="form-control msw-sz-9" type="text" maxlength="100" @bind="@_selectedContainer.Remarks" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_CarrierJp" class="msw-sz-5">運送業者</label>
+                    <input id="MS133_Import_CarrierJp" class="form-control msw-sz-9" type="text" maxlength="50" style="background-color: @_inputImportCarrierJpBackColor" @bind="_selectedContainer.CarrierJp" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_TransportationDestination1" class="msw-sz-5">運送先</label>
+                    <input id="MS133_Import_TransportationDestination1" class="form-control msw-sz-9" type="text" maxlength="50" style="background-color:_inputImportTransportationDestinationBackColor" @bind="_selectedContainer.TransportationDestination" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_ReturnPlaceCd" class="msw-sz-5">返却予定場所</label>
+                    <input id="MS133_Import_ReturnPlaceCd" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="_selectedContainer.ReturnPlaceCd" />
+                    <input id="MS133_Import_ReturnPreplace" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="_selectedContainer.ReturnPreplace" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_GrossWeight" class="msw-sz-5">G/W(KG)</label>
+                    <input id="MS133_Import_GrossWeight" class="form-control msw-sz-4" type="text" maxlength="10" readonly @bind="_selectedContainer.GrossWeight" />
+                </div>
+                <div class="msw-grp-item vertical-align-radiobtn">
+                    <label for="MS133_Import_SetReeferTemp" class="msw-sz-3m">REEF温度</label>
+                    <input id="MS133_Import_SetReeferTemp" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_selectedContainer.SetReeferTemp" />
+
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;" Disabled>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="℃" Value="0" />
+                            <RadzenRadioButtonListItem Text="F" Value="1" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-5"></label>
+                    <RadzenCheckBoxList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Disabled>
+                        <Items>
+                            <RadzenCheckBoxListItem Text="AS DRY" Value="1" />
+                            <RadzenCheckBoxListItem Text="チャート取り外し" Value="1" />
+                        </Items>
+                    </RadzenCheckBoxList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_DangerImdg" class="msw-sz-5">IMDG</label>
+                    <select id="MS133_Import_DangerImdg1" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerImdg1">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerImdg1) ? _mstContainer.DangerImdg1 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerImdg2" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerImdg2">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerImdg2) ? _mstContainer.DangerImdg2 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerImdg3" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerImdg3">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerImdg3) ? _mstContainer.DangerImdg3 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerImdg4" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerImdg4">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerImdg4) ? _mstContainer.DangerImdg4 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerImdg5" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerImdg5">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerImdg5) ? _mstContainer.DangerImdg5 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmImdgList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_DangerUn" class="msw-sz-5">UN</label>
+                    <select id="MS133_Import_DangerUn1" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerUn1">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerUn1) ? _mstContainer.DangerUn1 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerUn2" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerUn2">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerUn2) ? _mstContainer.DangerUn2 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerUn3" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerUn3">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerUn3) ? _mstContainer.DangerUn3 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerUn4" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerUn4">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerUn4) ? _mstContainer.DangerUn4 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                    <select id="MS133_Import_DangerUn5" class="form-select msw-combo msw-sz-4" disabled @bind="_mstContainer.DangerUn5">
+                        <option hidden>@(!string.IsNullOrWhiteSpace(_mstContainer.DangerUn5) ? _mstContainer.DangerUn5 : "選択してください")</option>
+                        @foreach (var msmImdg in _msmUnList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(msmImdg.ImdgUnCd))
+                            {
+                                <option>@msmImdg.ImdgUnCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item vertical-align-radiobtn">
+                    <label for="MS133_Import_AmountOfVentilation" class="msw-sz-5">ベンチレータ</label>
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;" Disabled>
+                        <Items>
+                            <RadzenRadioButtonListItem Text="開度" Value="0" />
+                            <RadzenRadioButtonListItem Text="換気量" Value="1" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                    <input id="MS133_Import_AmountOfVentilation" class="form-control msw-sz-4" type="text" maxlength="1" readonly @bind="@_selectedContainer.AmountOfVentilation" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_OverTop" class="msw-sz-5">O/H(cm)</label>
+                    <input id="MS133_Import_OverTop" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_selectedContainer.OverTop" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_OverWideLeft" class="msw-sz-5">O/W(L,R) (cm)</label>
+                    <input id="MS133_Import_OverWideLeft" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_selectedContainer.OverWideLeft" />
+                    <input id="MS133_Import_OverWideRight" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_selectedContainer.OverWideRight" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_OverLengthFront" class="msw-sz-5">O/L(F,R) (cm)</label>
+                    <input id="MS133_Import_OverLengthFront" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_selectedContainer.OverLengthFront" />
+                    <input id="MS133_Import_OverLengthAfter" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_selectedContainer.OverLengthAfter" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Import_UserNm" class="msw-sz-5">担当者</label>
+                    <input id="MS133_Import_UserNm" class="form-control msw-sz-6" type="text" style="background-color:_inputImportUserNmBackColor" maxlength="30" @bind="@_userName" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area msw-area-actbtn">
+    <label for="MS133_Import_NumberOfPlacard" class="msw-sz-55m">プラカード印刷</label>
+    <RadzenRadioButtonList TValue="int" Style="display: inline; justify-content: center; height: 38px">
+        <Items>
+            <RadzenRadioButtonListItem Text="0枚" Value="0" />
+            <RadzenRadioButtonListItem Text="1枚" Value="1" />
+        </Items>
+    </RadzenRadioButtonList>
+    <button id="MS133_Import_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>バリデーションエラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

@@ -1,0 +1,299 @@
+﻿.left-panel-width {
+    width: 800px !important;
+}
+
+.delivery-card {
+    width: 760px !important;
+    background: #FFFFFF !important;
+}
+
+label {
+    font-weight: bolder;
+    text-shadow: -2px 1px 1px #E8E8E8;
+}
+
+.msw-font-1 {
+    font-size: 20px;
+}
+
+.msw-font-2 {
+    font-size: 25px;
+}
+
+.title-align {
+    padding-top: 10px;
+    margin-left: 5px;
+}
+
+.label-align {
+    text-align: right;
+    margin-right: 10px;
+}
+
+.label-align-left {
+    text-align: left;
+    margin-right: 10px;
+}
+
+.label-align-center {
+    text-align: center;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.msw-grp-items {
+    margin: 2px 2px 2px 2px;
+    display: inline-flex;
+}
+
+    .msw-grp-items ~ .msw-grp-items {
+        margin-left: 40px;
+    }
+
+    .msw-grp-items > input {
+        display: inline;
+    }
+
+    .msw-grp-items input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-items ~ .msw-grp-items {
+        margin-left: 40px;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-sz-1s {
+    width: 5px;
+}
+
+.msw-sz-1 {
+    width: 50px;
+}
+
+.msw-sz-1m {
+    width: 64px;
+}
+
+.msw-sz-2 {
+    width: 70px;
+}
+
+.msw-sz-2m {
+    width: 75px;
+}
+
+.msw-sz-3 {
+    width: 80px;
+}
+
+.msw-sz-3m {
+    width: 85px;
+}
+
+.msw-sz-4 {
+    width: 88px;
+}
+
+.msw-sz-4m {
+    width: 97px;
+}
+
+.msw-sz-5 {
+    width: 100px;
+}
+
+.msw-sz-5m {
+    width: 105px;
+}
+
+.msw-sz-5mm {
+    width: 137px;
+    margin-left: 2px;
+}
+
+.msw-sz-6 {
+    width: 150px;
+}
+
+.msw-sz-6m {
+    width: 155px;
+}
+
+.msw-sz-6mm {
+    width: 160px;
+}
+
+.msw-sz-8 {
+    width: 250px;
+}
+
+.msw-sz-9 {
+    width: 280px;
+}
+
+.msw-sz-10 {
+    width: 322px;
+}
+
+.msw-sz-10s {
+    width: 312px;
+}
+
+.msw-sz-10m {
+    width: 170px;
+}
+
+.msw-sz-11 {
+    width: 579px;
+}
+
+.msw-sz-12 {
+    width: 663px;
+}
+
+.msw-sz-12m {
+    width: 634px;
+}
+
+.msw-sz-13 {
+    width: 945px;
+}
+
+.msw-ml-1 {
+    margin-left: 5px;
+}
+
+.msw-ml-2 {
+    margin-left: 6px;
+}
+
+.msw-ml-3 {
+    margin-left: 18px;
+}
+
+.msw-ml-4 {
+    margin-left: 90px;
+}
+
+.msw-checkbox {
+    margin-left: 4px;
+    margin-top: 2px;
+}
+
+.msw-bottom {
+    margin-bottom: 10px;
+}
+
+.msw-okbtn,
+.msw-cancelbtn {
+    width: 120px;
+}
+
+.btn-display-setting {
+    padding-left: 558px;
+}
+
+.text-setting {
+    margin-left: 254px;
+    background-color: aqua;
+}
+
+.msw-alignment-right {
+    text-align: right;
+}
+
+.msw-display-flex {
+    display: flex;
+}
+
+.msw-mt-1 {
+    margin-top: 10px;
+}
+
+.msw-mt-2 {
+    margin-left: 161px;
+}
+
+.msw-bottom-2 {
+    margin-bottom: 20px;
+}
+
+.msw-pl-1 {
+    padding-left: 21px;
+}
+
+.msw-pl-2 {
+    padding-left: 24px;
+}
+
+.cardw-1 {
+    width: 807px;
+}
+
+.text-style {
+    font-weight: bold;
+}
+
+.color-text {
+    color: #00B000;
+}
+
+.checkbox-width {
+    width: 20px;
+    height: 20px;
+}
+
+.msw-ml-address {
+    margin-left: 108px;
+}
+
+input[type="checkbox"] {
+    accent-color: white;
+}
+
+input[type="checkbox"]:disabled:checked {
+    filter: invert(100%) brightness(5);
+}
+
+input[type="text"]:read-only {
+    background-color: #E9ECEF;
+}
+
+.secondary-text {
+    color: #909090;
+}

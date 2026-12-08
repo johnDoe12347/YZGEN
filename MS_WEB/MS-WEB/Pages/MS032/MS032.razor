@@ -1,0 +1,303 @@
+﻿@page "/032"
+@using MS_WEB.Shared.DefaultValues;
+
+<div class="container msw-mr">
+    <div class="row mb-4 ">
+        <div class="col-md-12 card msw-area">
+            <div class="row d-flex justify-content-between">
+                <div class="col-md-4 msw-grp-item margin-top-bottom-10">
+                    <label class="form-check-label margin-right-10" for="GT005_ContainerNo">コンテナ番号</label>
+                    <input id="GT005_ContainerNo" class="form-control msw-sz-7 msw-font-2" style="background-color:@_containerNoBackColor" type="text" @bind="@_mstContainer.ContainerNo" readonly />
+                </div>
+                <div class="col-md-3 msw-grp-item margin-top-bottom-11">
+                    <label class="form-check-label margin-right-10" for="GT005_ContainerSize">SIZE/TYPE</label>
+                    <input id="GT005_ContainerSize" class="form-control msw-sz-1" type="text" @bind="@_mstContainer.ContainerSize" readonly />
+                    <input id="GT005_ContainerType" class="form-control msw-sz-1" type="text" @bind="@_mstContainer.ContainerType" readonly />
+                    <input id="GT005_ContainerHeight" class="form-control msw-sz-1" type="text" @bind="@_mstContainer.ContainerHeight" readonly />
+                </div>
+                <div class="col-md-4 msw-grp-item margin-top-bottom-11">
+                    <label class="form-check-label margin-right-10 margin-left-90" for="GT005_LastUpdatedDate">最終更新日時</label>
+                    <input id="GT005_LastUpdatedDate" class="form-control msw-sz-7" type="text" value="@_mstContainerDamage?.CreateDt.ToString()" readonly />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4 div-margin-right">
+        <div class="col-md-2 card msw-area panel-padding-top-20">
+            <h5 class="label-top-panel">ダメージラベル</h5>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="damageLevel" id="levelMinor" value="1" @onchange="DamageLevelRadioButton_OnChangeAsync" checked="@(_damageLevelId == 1)" disabled="@_isDisabled" />
+                <label class="form-check-label" for="levelMinor">マイナー</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="damageLevel" id="levelMajor" value="2" @onchange="DamageLevelRadioButton_OnChangeAsync" checked="@(_damageLevelId == 2)" disabled="@_isDisabled" />
+                <label class="form-check-label" for="levelSevere">ヘビー</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="damageLevel" id="levelStar" value="3" @onchange="DamageLevelRadioButton_OnChangeAsync" checked="@(_damageLevelId == 3)" disabled="@_isDisabled" />
+                <label class="form-check-label mt-1" for="levelSevere">*</label>
+            </div>
+        </div>
+        <div class="custom-col-md-9 card msw-area panel-padding-top-20">
+            <h5 class="label-top-panel">ダメージタイプ</h5>
+            <div class="row g-4">
+                <div class="col-6 col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeBent" value="B" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeBent">B :曲がり(BENT)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeBg" value="BG" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeBg">BG:凸み(BLUGRD)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeBr" value="BR" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeBr">BR:破損(BROKEN)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeCut" value="C" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeCut">C :カット(CUT)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeDent" value="D" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeDent">D :凹み(DENT)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeDr" value="DR" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeDr">DR:汚れ(DIRTY)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeHole" value="H" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeHole">H :穴(HOLE)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeMissing" value="M" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeMissing">
+                            M :ミッシング(MISSING)
+                        </label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeOD" value="OD" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeOD">
+                            OD:オイル汚れ(OIL DIRTY)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeRepaire" value="R" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeRepaire">
+                            R :修理(REPAIRED)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeRusty" value="RS" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeRusty">RS:錆(RUSTY)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeTr" value="TR" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeTr">
+                            TR:仮修理(TEMPORARILY REPAIRED)
+                        </label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeUnlock" value="UN" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeUnlock">
+                            UN:アンロック(UNLOCK)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="damageType" id="typeZz" value="ZZ" @onchange="DamageTypeRadioButton_OnChangeAsync" disabled="@_isDisabled" />
+                        <label class="form-check-label" for="typeZz">ZZ:その他(OTHER)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-md-12 card msw-area">
+            <h5 class="label-top-panel">ダメージ箇所</h5>
+            <div class="row g-2 panel-padding-top-20">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">Left side(左側面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">Right side(右側面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">Front(前面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">INSIDE(コンテナ内面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[0][0], ImageList[0][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[0].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[1][0], ImageList[1][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[1].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[2][0], ImageList[2][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[2].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[3][0], ImageList[3][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[3].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">Top(屋根)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem ">
+                        <label class="form-check-label">Floor base(床面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-left padding-bottom-0rem">
+                        <label class="form-check-label">Rear(扉面)</label>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem"></div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[4][0], ImageList[4][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[4].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[5][0], ImageList[5][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[5].ImageData" />
+                        </button>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 text-center padding-bottom-0rem">
+                        <button @onclick="(e) => ClickOnImage_OnClickAsync(e, ImageList[6][0], ImageList[6][1])" disabled="@_isDisabled">
+                            <img src="@_damageDataForImageList[6].ImageData" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-between ">
+        <div class="margin-left-8">
+            <button class="btn btn-primary me-2 msw-sz-2m" @onclick="RemoveAllRectangle_OnCLickAsync" disabled="@_isDisabled">全削除</button>
+            <button class="btn btn-primary msw-sz-2m" @onclick="RemoveSelectedRectangle_OnCLickAsync" disabled="@_isDisabled">削除</button>
+        </div>
+        <div class="margin-right-16">
+            <button class="btn btn-primary me-2 msw-sz-2m" @onclick="SaveBtn_OnCLickAsync" disabled="@IsDisabledItem">登録</button>
+            <button class="btn btn-primary msw-sz-3m" @onclick="CancelBtn_OnCLickAsync" disabled="@_isDisabled">リセット</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button @ref="@_focusConfirmationModalYesButton" class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusConfirmationModalButtonGroup, 0)">YES</button>
+            <button @ref="@_focusConfirmationModalNoButton" class="btn btn-secondary" @onclick="CloseModalButton_OnClick" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusConfirmationModalButtonGroup, 1)">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsRemoveSelectedRecordModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">選択している行を削除してよろしいですか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesRemoveSelectedRecordButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsClearListModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">すべての行を削除してもよろしいですか?</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="YesClearListButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSaveModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSaveModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

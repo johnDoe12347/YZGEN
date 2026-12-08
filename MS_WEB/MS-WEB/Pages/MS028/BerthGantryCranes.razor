@@ -1,0 +1,33 @@
+﻿<div class="berth-gantry-cranes">
+    <div class="gantry-cranes-label">GC</div>
+    <div class="gantry-cranes">
+        @foreach (var gantryCrane in GantryCranes)
+        {
+            <div class="gantry-crane">
+                <div class="gantry-crane-name">
+                    @gantryCrane.Code
+                </div>
+
+                <div class="gantry-crane-range">
+                    <div class="berth-bit-number-contents" style="@($"width:{_totalBerthLength}px;")">
+                        @foreach (var bit in Bits)
+                        {
+                            <div class="bit-distance" style="@($"width:{bit.DistanceFromPreviousBit}px;")">
+                            </div>
+                        }
+                    </div>
+
+                    <div class="berth-areas">
+                        @foreach (var berth in Berths)
+                        {
+                            <div class="berth-area" style="@($"width:{berth.Length}px;")"></div>
+                        }
+                    </div>
+
+                    <div class="gantry-crane-range-bar" style="@CalculateGantryCraneRangeStyle(gantryCrane)"></div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

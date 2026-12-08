@@ -1,0 +1,93 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-multi-columns-margin > .msw-grp > .msw-grp-item {
+    margin-left: 60px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-44m {
+    width: 243px;
+}
+
+.msw-sz-444m {
+    width: 347px;
+}
+
+.msw-sz-5 {
+    width: 180px;
+}
+
+.msw-sz-6 {
+    width: 200px;
+}
+
+.msw-sz-7 {
+    width: 240px;
+}
+
+.msw-sz-47 {
+    width: 354px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+.damage-info-list {
+    width: 980px;
+    margin-right: 10px;
+}

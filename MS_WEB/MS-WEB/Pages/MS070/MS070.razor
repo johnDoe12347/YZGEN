@@ -1,0 +1,252 @@
+﻿@page "/070"
+@using MS_WEB.Shared;
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 本船マスタ保守画面</h1>
+<div class="ms070 card">
+    <div class="vessel-list card-body">
+        @if (_vesselGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid Items="_vesselGridViewDataList" @bind-SelectedItems="_selectedVesselList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" HeaderClass="table-head-bordered" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <Header>
+                    <MudTHeadRow>
+                        <MudTh colspan="15">@CurrentSelectedVesselCountLabel</MudTh>
+                    </MudTHeadRow>
+                    <MudTHeadRow>
+                        <MudTh colspan="7" Style="@ListStyle.Cell.TextCenter">名称</MudTh>
+                        <MudTh colspan="2" Style="@ListStyle.Cell.TextCenter">所有者</MudTh>
+                        <MudTh colspan="3" Style="@ListStyle.Cell.TextCenter">物理属性</MudTh>
+                        <MudTh colspan="1" Style="@ListStyle.Cell.TextCenter">その他の属性</MudTh>
+                        <MudTh colspan="2" Style="@ListStyle.Cell.TextCenter"></MudTh>
+                    </MudTHeadRow>
+                </Header>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="vessel => vessel.VesselCd" Title="本船コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="vessel => vessel.VesselNmEng" Title="本船名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.VesselNmJpn" Title="本船名（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.VesselRnEng" Title="本船略名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.CallSign" Title="CallSign" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.ImoNo" Title="IMO番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.Nationality" Title="国籍" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="vessel => vessel.ShippingCd" Title="船社コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdCellStyleFunc" />
+                    <PropertyColumn Property="vessel => vessel.TextWithBackgroundColor" Title="色" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_textCellStyleFunc" />
+                    <PropertyColumn Property="vessel => vessel.Length" Title="長さ（m）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="vessel => vessel.BowToBridge" Title="BowToBridge" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="vessel => vessel.GrossTonnage" Title="総トン数（G/T）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="vessel => vessel.PureTonnage" Title="純トン数（N/T）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                    <PropertyColumn Property="vessel => vessel.IsInnerVessel" Title="内航船" HeaderStyle="@ListStyle.Column.Minimum">
+                        <CellTemplate>
+                            <MudCheckBox Style="@ListStyle.Cell.CheckBox" V Disabled="true" Checked="context.Item.IsInnerVessel" />
+                        </CellTemplate>
+                    </PropertyColumn>
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS070_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS070_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS070_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingVessels())">編集</button>
+            <button id="MS070_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeletePopupDialogButton_OnClickAsync" disabled="@(!IsSelectingVessels())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="EditCancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">本船マスタ登録</h4>
+        }
+        else
+        {
+            <h4 class="tital">本船マスタ編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_VesselCd" class="label-name">本船コード</label>
+                    <input id="MS070_Detail_VesselCd" class="form-control input-field"
+                           inert="@(_crudMode == CrudMode.Update)"
+                           style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _vesselCdBackColor);"
+                           type="text" maxlength="5" @bind="_editedVesselData.VesselCd"/>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_VesselNmEng" class="label-name">本船名（英）</label>
+                    <input id="MS070_Detail_VesselNmEng" style="background-color:@_vesselNmEngBackColor" class="form-control input-field" type="text" maxlength="50" @bind="_editedVesselData.VesselNmEng" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_VesselNmJpn" class="label-name">本船名（日）</label>
+                    <input id="MS070_Detail_VesselNmJpn" style="background-color:@_vesselNmJpnBackColor" class="form-control input-field" type="text" maxlength="50" @bind="_editedVesselData.VesselNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_VesselRnEng" class="label-name">本船略名（英）</label>
+                    <input id="MS070_Detail_VesselRnEng" style="background-color:@_vesselRnEngBackColor" class="form-control input-field" type="text" maxlength="20" @bind="_editedVesselData.VesselRnEng" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_CallSign" class="label-name">CallSign</label>
+                    <input id="MS070_Detail_CallSign" style="background-color:@_callSignBackColor" class="form-control input-field" type="text" maxlength="9" @bind="_editedVesselData.CallSign" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_ImoNo" class="label-name">IMO番号</label>
+                    <input id="MS070_Detail_ImoNo" style="background-color:@_imoNoBackColor" class="form-control input-field" type="text" maxlength="11" @bind="_editedVesselData.ImoNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_Nationality" class="label-name">国籍</label>
+                    <input id="MS070_Detail_Nationality" style="background-color:@_nationalityBackColor" class="form-control input-field" type="text" maxlength="20" @bind="_editedVesselData.Nationality" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_ShippingCd" class="label-name">船社コード</label>
+                    <select id="MS070_Detail_ShippingCd_SelVal" class="form-select select-item" style="@(_editedVesselData.ShippingCd == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_editedVesselData.ShippingCd))"
+                            @bind="_editedVesselData.ShippingCd">
+                        <option hidden>@(_editedVesselData.ShippingCd != null ? _editedVesselData.ShippingCd : "選択してください")</option>
+                        @foreach (var shippingLine in _msmShippingLineList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(shippingLine.ShippingCd))
+                            {
+                                <option style=@($"color: {shippingLine.TextColor}; background-color: {shippingLine.BackColor};") value="@shippingLine.ShippingCd">@shippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_Color" class="label-name">色設定</label>
+                    <input inert disabled id="MS070_Detail_Color" class="form-control input-field-text" type="text" maxlength="11" value="Text"
+                           style="@(_editedVesselData.TextColor == null ? "" : $"color : {_editedVesselData.TextColor}; background-color : {_editedVesselData.BackColor};")" />
+                    <input id="MS070_Detail_TextColor" class="form-control-color" type="color" @bind="_editedVesselData.TextColor" />
+                    <button id="MS070_Detail_BtnTextColor" class="btn btn-primary text-color-btn" type="button" onclick="document.getElementById('MS070_Detail_TextColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorText" /></button>
+                    <input id="MS070_Detail_BackColor" class="form-control-color" type="color" @bind="_editedVesselData.BackColor" />
+                    <button id="MS070_Detail_BtnBackColor" class="btn btn-primary back-color-btn" type="button" onclick="document.getElementById('MS070_Detail_BackColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorFill" /></button>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_Length" class="label-name">長さ（m）</label>
+                    <input id="MS070_Detail_Length" style="background-color:@_lengthBackColor" class="form-control input-field text-alignmnet-right" type="number" maxlength="5" @bind="_editedVesselData.Length" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_BowToBridge" class="label-name">BowToBridge</label>
+                    <input id="MS070_Detail_BowToBridge" style="background-color:@_bowToBridgeBackColor" class="form-control input-field text-alignmnet-right" type="number" maxlength="9" @bind="_editedVesselData.BowToBridge" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_GrossTonnage" class="label-name">総トン数（G/T）</label>
+                    <input id="MS070_Detail_GrossTonnage" style="background-color:@_grossTonnageBackColor" class="form-control input-field text-alignmnet-right" type="number" maxlength="6" @bind="_editedVesselData.GrossTonnage" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS070_Detail_PureTonnage" class="label-name">純トン数（N/T）</label>
+                    <input id="MS070_Detail_PureTonnage" style="background-color:@_pureTonnageBackColor" class="form-control input-field text-alignmnet-right" type="number" maxlength="6" @bind="_editedVesselData.PureTonnage" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="MS070_Detail_InnerFlg" type="checkbox" class="input-field-checkbox" @bind="_editedVesselData.IsInnerVessel" />
+                    <label for="MS070_Detail_InnerFlg" class="label-name">内航船</label>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS070_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS070_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedVesselList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

@@ -1,0 +1,168 @@
+﻿@page "/093/"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 港湾業者マスタ保守画面</h1>
+<div class="ms093 card">
+    <div class="msw-area panel-group panel panel-default">
+        @if (_operatorGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid T="OperatorDataForGridView" Items="_operatorGridViewDataList" @bind-SelectedItems="_selectedOperatorList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedOperatorDataRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedOperatorDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="context => context.OperatorCd" Title="港運業者コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="context => context.OperatorNmEng" Title="港運業者名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.OperatorNmJpn" Title="港運業者名（日）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.OperatorRnEng" Title="港運業者略名（英）" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.Address" Title="住所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS093_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS093_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowSaveModalButton_OnClickAsync">新規</button>
+            <button id="MS093_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingOperators())">編集</button>
+            <button id="MS093_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeletePopupDialogButton_OnClickAsync" disabled="@(!IsSelectingOperators())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="EditCancelButton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">港運業者マスタ登録</h4>
+        }
+        else
+        {
+            <h4 class="tital">港運業者マスタ編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS093_Detail_OperatorCd" class="label-name">港運業者コード</label>
+                    <input id="MS093_Detail_OperatorCd" class="form-control input-field"
+                           inert="@(_crudMode == CrudMode.Update)" 
+                           style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _operatorCdBackColor);"
+                           type="text" maxlength="5" @bind="_editedOperatorData.OperatorCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS093_Detail_OperatorNmEng" class="label-name">港運業者名（英）</label>
+                    <input id="MS093_Detail_OperatorNmEng" class="form-control input-field" type="text" maxlength="50" style="background-color:@_operatorNmEngBackColor;" @bind="_editedOperatorData.OperatorNmEng" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS093_Detail_OperatorNmJpn" class="label-name">港運業者名（日）</label>
+                    <input id="MS093_Detail_OperatorNmJpn" class="form-control input-field" type="text" maxlength="50" style="background-color:@_operatorNmJpnBackColor;" @bind="_editedOperatorData.OperatorNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS093_Detail_OperatorRnEng" class="label-name">港運業者略名（英）</label>
+                    <input id="MS093_Detail_OperatorRnEng" class="form-control input-field" type="text" maxlength="20" style="background-color:@_operatorRnEngBackColor;" @bind="_editedOperatorData.OperatorRnEng" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS093_Detail_Address" class="label-name">住所</label>
+                    <input id="MS093_Detail_Address" class="form-control input-field" type="text" maxlength="200" @bind="_editedOperatorData.Address" />
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS093_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS093_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_deletedOperatorCounter)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

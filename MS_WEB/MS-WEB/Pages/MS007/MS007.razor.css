@@ -1,0 +1,108 @@
+﻿.main {
+    display: flex;
+    justify-content: start;
+    height: 83vh;
+    min-width: 1868px;
+}
+
+.msw-area {
+    margin: 3px;
+}
+
+.card-header {
+    display: flex;
+}
+
+.left-area {
+    width: 500px;
+}
+
+.right-area {
+    width: 1365px;
+}
+
+.bl-list-to-combine-area {
+    min-height: 57%;
+    margin-bottom: 6px;
+}
+
+.original-bl-information {
+    min-height: 35.5%;
+}
+
+.msw-grp {
+    display: block;
+}
+
+.upper-column,
+.lower-column {
+    display: flex;
+    margin-bottom: 3px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: flex;
+    padding: 2px 2px 2px 20px;
+}
+
+label {
+    font-weight: bolder;
+    height: 50px;
+    line-height: 50px;
+    margin-right: 3px;
+}
+
+.label-consignee-nm {
+    margin-left: 15px;
+}
+
+.label-bl-no {
+    margin-left: 205px;
+}
+
+input {
+    width: 140px;
+    margin: 3px;
+}
+
+.input-bl-no {
+    width: 500px;
+}
+
+.input-unit,
+.input-unit-name {
+    width: 80px;
+}
+
+.input-package-cd-unit-name {
+    width: 210px;
+}
+
+.input-commodity-nm-jpn {
+    width: 370px;
+}
+
+.input-cargo-weight,
+.input-measurement,
+.input-quantity {
+    text-align: right;
+}
+
+.btn {
+    width: 80px;
+}
+
+.btn-area {
+    text-align: center;
+    min-width: 1868px;
+}
+
+.combination-btn {
+    margin-left: 150px;
+    width: 120px;
+}
+
+.yes-btn {
+    margin-right: 80px;
+}

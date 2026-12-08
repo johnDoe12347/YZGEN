@@ -1,0 +1,333 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-card-one-width {
+    width: 725px;
+}
+
+.msw-card-two-width {
+    width: 1100px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.container-area {
+    margin: 4px;
+}
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+    .msw-area-actbtn > label {
+        text-align: left;
+    }
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.form-select,
+.form-control {
+    display: inline;
+}
+
+.margin-left-1s {
+    margin-left: 1px;
+}
+
+.margin-left {
+    margin-left: 9px;
+}
+
+.card-body {
+    padding: 0.5rem 0.5rem;
+}
+
+.msw-sz-1 {
+    width: 25px;
+}
+
+.msw-sz-1m {
+    width: 30px;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-2m {
+    width: 72px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.msw-sz-2ms {
+    width: 70px;
+}
+
+.msw-sz-2ml {
+    width: 75px;
+}
+
+.msw-sz-3 {
+    width: 80px;
+}
+
+.msw-sz-3ms {
+    width: 98px;
+}
+
+.msw-sz-3m {
+    width: 100px;
+}
+
+.msw-sz-4 {
+    width: 90px;
+}
+
+.msw-sz-41s {
+    width: 95px;
+}
+
+.msw-sz-41 {
+    width: 107px;
+}
+
+.msw-sz-4m {
+    width: 120px;
+}
+
+.msw-sz-44m {
+    width: 215px;
+}
+
+.msw-sz-5 {
+    width: 150px;
+}
+
+.msw-sz-6 {
+    width: 200px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.msw-sz-7m {
+    width: 235px;
+    margin-left: 2px;
+}
+
+.msw-sz-8 {
+    width: 357px;
+}
+
+.package-input-label,
+.msw-sz-71,
+.por-input-item,
+.pol-input-item,
+.final-destination-input-item,
+.hscd {
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    margin-right: 2px;
+    padding: 10px;
+}
+
+.msw-sz-71,
+.por-input-item,
+.pol-input-item,
+.final-destination-input-item,
+.hscd {
+    width: 99px;
+}
+
+.txtbox-style {
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    margin-right: 2px;
+    padding: 10px;
+}
+
+.margin-right {
+    margin-right: 10px;
+}
+
+.msw-sz-72 {
+    width: 500px;
+}
+
+.msw-sz-67 {
+    width: 505px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.uppercase {
+    width: 395px;
+    font-size: 20px;
+}
+
+.msw-right {
+    text-align: right;
+}
+
+.card-margin {
+    height: 5px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 9px;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 147px;
+    padding-left: 1rem;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.cy-date,
+.freightformcd-ml {
+    margin-left: 5px;
+}
+
+.msw-sz-44m {
+    width: 500px;
+}
+
+.msw-sz-30m {
+    width: 240px;
+}
+
+.select-time,
+.select-date {
+    width: 196px;
+}
+
+.btn-clear,
+.btn-minus,
+.btn-container-update,
+.btn-all-clear {
+    margin-left: 7px;
+}
+
+.cy-cut,
+.gross-weight-ml {
+    margin-left: 10px;
+}
+
+.msw-az-7 {
+    width: 70px;
+}
+
+.msw-sender-6s {
+    width: 367px;
+}
+
+.msw-sender-67 {
+    width: 600px;
+}
+
+.msw-sender-67l {
+    width: 1015px;
+}
+
+.msw-sender-6 {
+    width: 348px;
+}
+
+.msw-value-2 {
+    width: 50px;
+}
+
+.margin-left-1 {
+    margin-left: 11px;
+}
+
+.overflow {
+    overflow-x: auto;
+}
+
+.freight-form-radio {
+    margin-left: 15px;
+}
+
+.remarks-text-area {
+    width: 600px;
+    resize: both;
+}
+
+.freight-form-label {
+    font-weight: bolder;
+    margin-top: 14px;
+}
+
+.container-card-bocy {
+    display: flex;
+    justify-content: space-between;
+}
+
+.margin-left-pick-up {
+    margin-left: 38px;
+}
+
+.margin-top {
+    margin-top: 7px;
+}
+
+.select-measurement {
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    width: 70px;
+    padding-left: 10px;
+}
+
+.msw-font-1 {
+    font-size: 20px;
+}
+
+.msw-export-empty-btn {
+    justify-content: center;
+}

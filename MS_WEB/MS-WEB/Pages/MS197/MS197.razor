@@ -1,0 +1,112 @@
+﻿<div class="MS197">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS197_ContainerNoSearch" class="msw-sz-4 label-align">コンテナ番号</label>
+                    <input id="MS197_ContainerNoSearch" class="form-control msw-sz-8 msw-font-2" type="text" maxlength="12" style="background-color:@_inputContainerNoBackColor" @bind="@_inputContainerNo" @oninput="ContainerNo_OnInputAsync" />
+                </div>
+                <div class="msw-grp-item msw-mt-1">
+                    <label for="MS197_GateReceptDate" class="msw-ml-4 msw-sz-6 label-align">ゲート受付日時</label>
+                    <input id="MS197_GateReceptDate" class="form-control msw-sz-6m" type="date" style="color:@_gateReceptDateTextColor" value="@_inputGateReceptDate?.ToString("yyyy-MM-dd")" @onchange="GateReceptDate_OnChangeAsync" />
+                </div>
+                <div class="msw-grp-item msw-mt-1">
+                    <button id="MS197_BtnSearch" class="btn btn-primary search-btn msw-ml-5" @onclick="SearchBtn_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                        検索
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <MudDataGrid T="EirDataListItems" Items="_mstEirDataList" SelectOnRowClick="true" RowClick="MstEirList_RowClickAsync" RowStyleFunc="GetSelectedEirDataListRowStyle" MultiSelection="false" ColumnResizeMode="ResizeMode.Container" Height="285px" Style="@GetGridViewStyle" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <ToolBarContent>
+                            <MudText>@CurrentSelectedContainerCountLabel</MudText>
+                        </ToolBarContent>
+                        <Columns>
+                            <PropertyColumn Property="context => context.ContainerNo" Title="コンテナ" HeaderStyle="width: 140px;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                            <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="width: 60px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                            <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="width: 60px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                            <PropertyColumn Property="context => context.FreightFormCd" Title="F/E" HeaderStyle="width: 65px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                            <PropertyColumn Property="context => context.AsDryFlg" Title="AS DRY" HeaderStyle="width: 94px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false">
+                                <CellTemplate>
+                                    <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.AsDryFlg" />
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="context => context.Gate" Title="GATE" HeaderStyle="width: 74px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                            <PropertyColumn Property="context => context.GateInOut" Title="I/O" HeaderStyle="width: 70px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false" />
+                            <PropertyColumn Property="context => context.CreateDt" Title="ゲート受付日時" HeaderStyle="width: 180px;" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                            <PropertyColumn Property="context => context.DamageFlag" Title="ダメージ" HeaderStyle="width: 105px;" CellStyle="@ListStyle.Cell.TextCenter" Sortable="false">
+                                <CellTemplate>
+                                    <MudButton OnClick="() => HandleDamageBtn_OnClickAsync(context.Item)" Disabled="!context.Item.DamageFlag" Style="@(context.Item.DamageFlag ? ListStyle.Button.ActiveBtn : ListStyle.Button.InctiveBtn)">
+                                        確認
+                                    </MudButton>
+                                </CellTemplate>
+                            </PropertyColumn>
+                            <PropertyColumn Property="context => context.Remarks" Title="REMARKS" HeaderStyle="@GetRemarksStyle" CellStyle="@ListStyle.Cell.TextLeft" Sortable="false" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-grp btn-display-setting">
+            <div class="msw-grp-item msw-display-flex">
+                <label for="MS197_Printer" class="msw-sz-4 label-align msw-mt-1">プリンタ</label>
+                <select id="MS197_Printer" class="form-select msw-sz-6s" style="background-color:@_inputPrinterBackColor" value="@_printerNo" @onchange="@ChangeForPrinterNo">
+                    <option hidden></option>
+                    @foreach (var msmPrinter in _msmPrinterList)
+                    {
+                        <option value="@msmPrinter.PrinterNo">@msmPrinter.Name</option>
+                    }
+                </select>
+                <button class="btn btn-primary print_btn ms-5" @onclick="PrintBtn_OnClickAsync" disabled="@_isDisabled">印刷</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="@CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="@CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="@CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDmgModal" Size="ModalSize.Ex2Large" IsScrollable=false>
+    <Header>
+        <h4>コンテナダメージ管理</h4>
+    </Header>
+    <Body>
+        <MS032 EirId="@_eirId"></MS032>
+    </Body>
+</ModalComponent>
+

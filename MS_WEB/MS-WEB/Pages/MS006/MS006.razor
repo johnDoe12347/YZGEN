@@ -1,0 +1,204 @@
+﻿<ModalComponent IsDisplayed="_showsBlSplitModal" IsFullScreen="true" IsScrollable="true" OnClose="CloseBlSplitModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+            <h4>BL分割画面</h4>
+        </div>
+    </Header>
+    <Body>
+        <div class="ms006">
+            <div class="main">
+                <div class="msw-area card original-bl-panel">
+                    <div class="card-header">
+                        <label for="MS006_BlNo" class="label-bl-no">B/L No.</label>
+                        <input id="MS006_BlNo" class="form-control input-bl-no" type="text" value="@_originalBlItem.BlNo" readonly />
+                    </div>
+                    <div class="card-body">
+                        <div class="msw-grp">
+                            <div class="msw-grp-item">
+                                <label for="MS006_CargoWeight" class="label-cargo-weight">C/W</label>
+                                <input id="MS006_CargoWeight" class="form-control input-cargo-weight" type="text" value="@_originalBlItem.CargoWeight" readonly />
+                                <label for="MS006_CargoWeight" class="label-unit-kg"> KGS</label>
+                            </div>
+                            <div class="msw-grp-item">
+                                <label for="MS006_Measurement" class="label-measurement">容積</label>
+                                <input id="MS006_Measurement" class="form-control input-measurement" type="text" value="@_originalBlItem.Measurement" readonly />
+                                <label for="MS006_Measurement_Unit" class="label-unit">単位</label>
+                                <input id="MS006_Measurement_Unit" class="form-control input-unit" type="text" value="@_originalBlItem.MeasurementUnit" readonly />
+                                <input id="MS006_Measurement_Unit_Name" class="form-control input-unit-name" type="text" readonly value="@_originalBlItem.MeasurementUnitName" />
+                            </div>
+                            <div class="msw-grp-item">
+                                <label for="MS006_Quantity" class="label-quantity">個数</label>
+                                <input id="MS006_Quantity" class="form-control input-quantity" type="text" value="@_originalBlItem.Quantity" readonly />
+                                <label for="MS006_Quantity_Unit" class="label-unit">単位</label>
+                                <input id="MS006_Quantity_Unit" class="form-control input-unit" type="text" value="@_originalBlItem.PackageCd" readonly />
+                                <input id="MS006_Quantity_Unit_Name" class="form-control input-unit-name" type="text" readonly value="@_originalBlItem.PackageCdName" />
+                            </div>
+                        </div>
+                        <label for="MS006_Original_Container_List" class="label-original-container-list">コンテナリスト</label>
+                        @if (_originalBlItem.ContainerList == null)
+                        {
+                            <p><em>Loading...</em></p>
+                        }
+                        else
+                        {
+                            @* フィルターの確認 *@
+                            <MudDataGrid T="ContainerForView" Items="_originalBlItem.ContainerList" Height="48vh" SelectOnRowClick="true" MultiSelection="false" Filterable="true" ColumnResizeMode="ResizeMode.Container"
+                                         FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true"
+                                         RowStyleFunc="SelectedRowClassFunc" @bind-SelectedItem=_originalBlItem.SelectedContainerItem>
+                                <Columns>
+                                    <PropertyColumn Property="containers => containers.ContainerNo" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:250px;" />
+                                    <PropertyColumn Property="containers => containers.ContainerSize" Title="サイズ" CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:140px;" />
+                                    <PropertyColumn Property="containers => containers.ContainerType" Title="タイプ" CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:140px;" />
+                                </Columns>
+                            </MudDataGrid>
+                        }
+                    </div>
+                </div>
+
+                <div class=" msw-area bl-split-panel">
+                    @foreach (var inputBlSplitItem in _inputBlSplitList)
+                    {
+                        <div class="card split-panel-area">
+                            <div class="card-header">
+                                <label for="MS006_Split_Panel_BlNo_@inputBlSplitItem.PanelNo" class="label-split-panel-no">分割先 @CreateBlSplitNo(inputBlSplitItem.PanelNo)</label>
+                                <label for="MS006_Split_Panel_BlNo_@inputBlSplitItem.PanelNo" class="label-split-panel-bl-no">B/L No.</label>
+                                <input @ref="@inputBlSplitItem.FocusBlNumber" id="MS006_Split_Panel_BlNo_@inputBlSplitItem.PanelNo" class="form-control input-bl-no" style="background-color:@inputBlSplitItem.BlNoBackColor;" @bind="@inputBlSplitItem.BlNo" tabindex="@_customTabIndex" @onkeydown="@(async e => await BlNumber_OnKeyDown(inputBlSplitItem, e))" />
+                                <button type="button" class="btn btn-primary bl-delete-btn" @onclick="@(e => DeleteSplitPanelAreaButton_OnClick(inputBlSplitItem.PanelNo))">BL削除</button>
+                            </div>
+                            <div class="card-body split-panel-body">
+                                <div class="panel-center-item">
+                                    <div class="msw-grp">
+                                        <div class="msw-grp-item">
+                                            <button class="btn btn-primary add-btn" @onclick="@(e => AddContainerButton_OnClick(inputBlSplitItem))">追加<br />@(" > > > ")</button>
+                                        </div>
+                                        <div class="msw-grp-item">
+                                            <button class="btn btn-primary delete-btn" @onclick="@(e => DeleteContainerButton_OnClick(inputBlSplitItem))">削除<br />@(" < < < ")</button>
+                                        </div>
+                                    </div>
+                                    <div class="msw-grp">
+                                        <div class="msw-grp-item">
+                                            <label for="MS006_Split_Panel_CargoWeight_@inputBlSplitItem.PanelNo" class="label-split-panel-cargo-weight">C/W</label>
+                                            <input @ref="@inputBlSplitItem.FocusCargoWeight" id="MS006_Split_Panel_CargoWeight_@inputBlSplitItem.PanelNo" style="background-color:@inputBlSplitItem.CargoWeigthBackColor;" class="form-control input-cargo-weight" disabled="@inputBlSplitItem.IsCWDisabledItem" @bind="inputBlSplitItem.CargoWeight" tabindex="@_customTabIndex" @onkeydown="@(async e => await CargoWeight_OnKeyDown(inputBlSplitItem, e))" />
+                                            <label for="MS006_Split_Panel_CargoWeight_@inputBlSplitItem.PanelNo" class="label-split-unit-kg"> KGS</label>
+                                        </div>
+                                        <div class="msw-grp-item">
+                                            <label for="MS006_Split_Panel_Measurement_@inputBlSplitItem.PanelNo" class="label-split-panel-measurement">容積</label>
+                                            <input @ref="@inputBlSplitItem.FocusMeasurement" id="MS006_Split_Panel_Measurement_@inputBlSplitItem.PanelNo" class="form-control input-measurement" style="background-color:@inputBlSplitItem.MeasurementBackColor;" disabled="@inputBlSplitItem.IsMeasurementDisabledItem" @bind="inputBlSplitItem.Measurement" tabindex="@_customTabIndex" @onkeydown="@(async e => await Measurement_OnKeyDown(inputBlSplitItem, e))" />
+                                            <label for="MS006_Split_Panel_Measurement_Unit_@inputBlSplitItem.PanelNo" class="label-split-panel-unit">単位</label>
+                                            <select id="MS006_Split_Panel_Measurement_Unit_@inputBlSplitItem.PanelNo" class="form-select select-unit" style="background-color:@inputBlSplitItem.MeasurementUnitBackColor;" disabled="@inputBlSplitItem.IsMeasurementDisabledItem" value="@(inputBlSplitItem.MeasurementUnit)" @onchange="(e => MeasurementUnitDropDownList_OnChange(e, inputBlSplitItem.PanelNo))">
+                                                <option hidden>選択してください</option>
+                                                @foreach (var item in MeasurementUnitRange.Items)
+                                                {
+                                                    <option value="@item.MeasurementUnit">@item.MeasurementUnit</option>
+                                                }
+                                            </select>
+                                            <input id="MS006_Split_Panel_Measurement_Unit_Name" class="form-control input-unit-name" type="text" readonly value="@inputBlSplitItem.MeasurementUnitName" />
+                                        </div>
+                                        <div class="msw-grp-item">
+                                            <label for="MS006_Split_Panel_Quantity_@inputBlSplitItem.PanelNo" class="label-split-panel-quantity">個数</label>
+                                            <input @ref="@inputBlSplitItem.FocusQuantity" id="MS006_Split_Panel_Quantity_@inputBlSplitItem.PanelNo" class="form-control input-quantity" style="background-color:@inputBlSplitItem.QuantityBackColor;" disabled="@inputBlSplitItem.IsQuantityDisabledItem" @bind="inputBlSplitItem.Quantity" tabindex="@_customTabIndex" @onkeydown="@(async e => await Quantity_OnKeyDown(inputBlSplitItem, e))" />
+                                            <label for="MS006_Split_Panel_Quantity_Unit_@inputBlSplitItem.PanelNo" class="label-split-panel-unit">単位</label>
+                                            <select id="MS006_Split_Panel_Quantity_Unit_@inputBlSplitItem.PanelNo" class="form-select select-unit" style="background-color:@inputBlSplitItem.PackageCdBackColor;" disabled="@inputBlSplitItem.IsQuantityDisabledItem" value="@(inputBlSplitItem.PackageCd)" @onchange="(e => PackageSelectBox_OnChange(e, inputBlSplitItem.PanelNo))">
+                                                <option hidden>選択してください</option>
+                                                @foreach (var item in _packageCds)
+                                                {
+                                                    <option value="@item.CommonCd">@item.CommonCd</option>
+                                                }
+                                            </select>
+                                            <input id="MS006_Split_Panel_Quantity_Unit_Name_@inputBlSplitItem.PanelNo" class="form-control input-unit-name" type="text" readonly value="@inputBlSplitItem.PackageCdName" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="list-area">
+                                    <div class="list">
+                                        <label for="MS006_Split_Container_List" class="label-split-container-list">コンテナリスト</label>
+                                        <MudDataGrid T="ContainerForView" Items="inputBlSplitItem.ContainerList" Height="20vh" SelectOnRowClick="false" Filterable="true" ColumnResizeMode="ResizeMode.Container"
+                                                     FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true"
+                                                     RowStyleFunc="@((containerItem, rowNumber) => SelectedSplitBlRowStyle(inputBlSplitItem, containerItem))" @bind-SelectedItem="inputBlSplitItem.SelectedContainerItem">
+                                            <Columns>
+                                                <PropertyColumn Property="containers => containers.ContainerNo" Title="コンテナNo." CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:250px;" />
+                                                <PropertyColumn Property="containers => containers.ContainerSize" Title="サイズ" CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:140px;" />
+                                                <PropertyColumn Property="containers => containers.ContainerType" Title="タイプ" CellStyle="@ListStyle.Cell.TextLeft" HeaderStyle="padding: 6px; width:140px;" />
+                                            </Columns>
+                                        </MudDataGrid>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="msw-area btn-area">
+                        <button id="MS006_BtnPlus" type="button" class="btn btn-primary plus-btn" @onclick="@AddSplitPanelAreaButton_OnClick"><span class="oi oi-plus" /></button>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-area modal-footer-contents">
+                <div class="btn-area">
+                    <button class="btn btn-primary registration-btn" @onclick="@(async () => await SaveButton_OnClickAsync())" tabindex="@_customTabIndex">
+                        保存
+                    </button>
+                </div>
+            </div>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                入力した内容で保存しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary yes-btn" @onclick="CreateBlSplitButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<AnotherUserModalComponent @bind-ShowsAnotherUserErrorMessageModal="@_showsAnotherUserErrorMessageModal" OnAfterReturned="ShowReturnEditModalButton_OnClickAsync" OnAfterReloaded="ReloadModalButton_OnClickAsync" />

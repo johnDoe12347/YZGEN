@@ -1,0 +1,64 @@
+﻿@using MS_WEB.Shared.Components.MsInputFile
+@using MS_WEB.Shared.DefaultValues;
+@inject IJSRuntime JS;
+
+<div class="msw-area mfr-read-btn-area">
+    <div class="msw-grp msw-gap">
+        <div class="msw-grp-item search-grp">
+            <label class="msw-label">ファイル種別</label>
+            <RadzenRadioButtonList Style="font-size:10px; margin-left: 20px; margin-bottom: 16px;" @bind-value="_selectedFileType" TValue="int">
+                <Items>
+                    <RadzenRadioButtonListItem Text="IMI-D照会" Value="1" Style="font-size:15px" />
+                    <RadzenRadioButtonListItem Text="MFR" Value="2" Style="font-size:15px" />
+                </Items>
+            </RadzenRadioButtonList>
+        </div>
+    </div>
+    <div class="msw-grp msw-gap">
+        <div class="msw-label">フォルダ指定</div>
+        <div class="msw-grp-item input-container">
+            <input id="MS001_MFRReadingFileLoading" class="form-control freetime-file-loading" type="text" maxlength="255" @bind="_MFRReadingFileName" />
+        </div>
+        <button class="btn btn-primary file-read-btn" @onclick="SelectFolderAndReadFiles" disabled="@_disabledBtnMFRReading">
+            <LoadingIcon @bind-ShowsLoadingIcon="@_showsMfrReadingLoadingIcon" />
+            ファイル読込
+        </button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_errorMessages.Any())
+            {
+                <p>
+                    以下ファイルは対象外のファイルです。
+                </p>
+                @foreach (var errerMessage in _errorMessages)
+                {
+                    <p>@errerMessage</p>
+                }
+            }
+
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

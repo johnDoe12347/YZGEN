@@ -1,0 +1,68 @@
+﻿.msw-actbtn {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.menu-authority-list {
+    height: 500px;
+    overflow-y: auto;
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+    display: flex;
+    margin: 4px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: flex;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 4px;
+    }
+
+.label-name {
+    width: 112px;
+    font-weight: bolder;
+    margin: auto;
+}
+
+.select-item {
+    width: 250px;
+    height: 34px;
+    margin-right: 8px;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.redisplay-btn, .save-btn, .edit-btn, .delete-btn, .cancel-btn {
+    width: 120px;
+    margin-left: 5px;
+    padding: 5px;
+}
+
+.menu-authority-detail-list {
+    height: 300px;
+}
+
+label {
+    font-weight: bolder;
+}

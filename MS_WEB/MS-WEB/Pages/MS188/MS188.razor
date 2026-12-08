@@ -1,0 +1,235 @@
+﻿@page "/188"
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - メール送信先マスタ保守画面</h1>
+<div class="ms188 card">
+    <div class="ms188-user-list card-body">
+        <MudDataGrid Items="_notificationGridViewList" @bind-SelectedItems="_selectedNotificationList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedNotificationDataForGridViewRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+            <ToolBarContent>
+                <MudText>@CurrentSelectedNofificationGridCountLabel</MudText>
+            </ToolBarContent>
+            <Columns>
+                <SelectColumn />
+                <PropertyColumn Property="context => context.TerminalCd" Title="ターミナル" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => context.NotificationType" Title="ファイル種別" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                <PropertyColumn Property="context => context.SendingAddress" Title="メールアドレス" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                <PropertyColumn Property="context => context.SendingMessage" Title="定型文" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+            </Columns>
+        </MudDataGrid>
+    </div>
+    <div class="ms188-btns card-footer">
+        <button class="redisplay-btn btn btn-primary" @onclick="NotificationLoadButton_OnclickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button class="create-btn btn btn-primary" @onclick="@OpenCreateModalButton_OnClickAsync">新規</button>
+            <button class="edit-btn btn btn-primary" @onclick="@OpenUpdateModalButton_OnClickAsync" disabled="@(!CheckNotificationsSelected())">編集</button>
+            <button class="delete-btn btn btn-primary" @onclick="@OpenDeleteConfirmationModalButton_OnClickAsync" disabled="@(!CheckNotificationsSelected())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsCreateModal" OnClose="CloseCreateModal_OnClickAsync">
+    <Header>
+        <h4 class="title">メール送信先マスタ登録</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS188_Detail_TerminalCd" class="label-name">ターミナル</label>
+                    <select id="MS188_Detail_TerminalCd_SelVal" class="form-select select-item" style="background-color: @_terminalCdBackgroundColor" @bind="_updatedNotification.TerminalCd">
+                        <option hidden>@(_msmTerminal.TerminalCd != null ? _msmTerminal.TerminalCd : "選択してください")</option>
+                        @foreach (var terminalCd in _msmTerminalList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(terminalCd.TerminalCd))
+                            {
+                                <option value="@terminalCd.TerminalCd">@terminalCd.TerminalCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS188_Detail_NotificationType" class="label-name">ファイル種別</label>
+                    <select class="form-select notification-type-select-item" @bind="_updatedNotification.NotificationType">
+                        <option hidden>選択してください</option>
+                        @foreach (var notificationType in NotificationTypeEnum.AllNotificationTypes)
+                        {
+                            <option value="@notificationType.Code">@notificationType.DisplayName</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS188_Detail_ShippingCd" class="label-name">船社</label>
+                    <select id="MS188_Detail_ShippingCd_SelVal" class="form-select select-item"
+                            style="@(_msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_updatedNotification.ShippingCd))"
+                            @bind=_updatedNotification.ShippingCd>
+                        <option hidden>選択してください</option>
+                        @foreach (var shippingCd in _msmShippingLineList)
+                        {
+                            <option style="@(_msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(shippingCd.ShippingCd))" value="@shippingCd.ShippingCd">@shippingCd.ShippingCd</option>
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS188_Detail_SendingAddress" class="label-name">メールアドレス</label>
+                    <input id="MS188_Detail_SendingAddress" class="form-control input-field" style="background-color: @_sendingAddressBackgroundColor" type="text" maxlength="256" @bind="_updatedNotification.SendingAddress" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS188_Detail_SendingMessage" class="label-name" 　>定型文</label>
+                    <textarea id="MS188_Detail_SendingMessage" class="form-control input-field" style="background-color: @_sendingMessageBackgroundColor" type="text" maxlength="256" @bind="_updatedNotification.SendingMessage" />
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS188_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="OpenCreateConfirmationModalButton_OnClickAsync">保存</button>
+            <button id="MS188_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="CloseCreateModal_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCreateConfirmationModal" OnClose="CloseCreateConfirmationModal_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoCreateButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseCreateConfirmationModal_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdateModal" OnClose="CloseUpdateModal_OnClickAsync">
+    <Header>
+        <h4 class="title">メール送信先マスタ編集</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <label for="MS188_Detail_TerminalCd" class="label-name">ターミナル</label>
+                <input id="MS188_Detail_TerminalCd" class="form-control input-field"
+                       inert style="background-color:@(DefaultColor.DisabledColor);"
+                       type="text" maxlength="10" @bind="_updatedNotification.TerminalCd" />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS188_Detail_NotificationType" class="label-name">ファイル種別</label>
+                <input id="MS188_Detail_NotificationType" class="form-control input-field"
+                       inert style="background-color:@(DefaultColor.DisabledColor);"
+                       type="text" maxlength="10" @bind="_updatedNotification.NotificationType" />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS188_Detail_ShippingCd" class="label-name">船社</label>
+                <input id="MS188_Detail_ShippingCd" class="form-control input-field"
+                       inert style="background-color:@(DefaultColor.DisabledColor);"
+                       type="text" maxlength="10" @bind="_updatedNotification.ShippingCd" />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS188_Detail_SendingAddress" class="label-name">メールアドレス</label>
+                <input id="MS188_Detail_SendingAddress" class="form-control input-field"
+                       inert style="background-color:@(DefaultColor.DisabledColor);"
+                       type="text" maxlength="50" @bind="_updatedNotification.SendingAddress" />
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS188_Detail_SendingMessage" class="label-name">定型文</label>
+                <textarea id="MS188_Detail_SendingMessage" class="form-control input-field" type="text" maxlength="50" @bind="_updatedNotification.SendingMessage" />
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS188_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="OpenUpdateConfirmationModalButton_OnClickAsync">保存</button>
+            <button id="MS188_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="CloseUpdateModal_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdateConfirmationModal" OnClose="CloseUpdateConfirmationModal_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">編集内容を保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoUpdateButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseUpdateConfirmationModal_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsCreatedModal" OnClose="CloseCreatedModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseCreatedModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsUpdatedModal" OnClose="CloseUpdatedModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">編集しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseUpdatedModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeleteConfirmationModal" OnClose="CloseDeleteConfirmationModal_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">
+                選択した行を削除しますか？
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="DoDeleteButton_OnClickAsync">YES</button>
+        <button class="btn btn-primary" @onclick="CloseDeleteConfirmationModal_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsDeletedModal" OnClose="CloseDeletedModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">@(_deletedNotificationListForCount.Count)件、削除しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseDeletedModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorModal" OnClose="CloseErrorModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errorMessage in _errorMessages)
+            {
+                <p>@errorMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

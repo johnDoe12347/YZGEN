@@ -1,0 +1,174 @@
+﻿@page "/185"
+
+<h1 class="display-title">REPORT - EDI用請求データ出力画面</h1>
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS185_Output_Target" class="msw-label-size">出力対象</label>
+            </div>
+            <div class="msw-grp-item column-margin-top">
+                <label for="MS185_VesselCd" class="msw-sz-1">本船</label>
+                <input list="MS185_VesselCd" class="select-vessel-code" type="text"
+                       style="@(string.IsNullOrWhiteSpace(_searchSettings.VesselCode) ? $"background-color: {_vesselCdBackColor};" : _msmVesselList.CreateBackColorAndTextColorForHtmlStyle(_searchSettings.VesselCode))"
+                       @onchange="VesselCdSelectBox_OnChange" />
+                <datalist id="MS185_VesselCd">
+                    @foreach (var portSchedule in _mstPortScheduleListForVesselCd)
+                    {
+                        <option style="@(_mstPortScheduleList.CreateBackColorAndTextColorForHtmlStyle(portSchedule.PortScheduleId))" value="@portSchedule.VesselCd">
+                            @portSchedule.VesselCd
+                        </option>
+                    }
+                </datalist>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Import_VOY" class="msw-sz-1">輸入VOY</label>
+                <select id="MS185_Import_VOY" class="form-select select-item msw-sz-4" @onchange="ImportVoyageSelectBox_OnChange"
+                        style="@(string.IsNullOrWhiteSpace(_searchSettings.ImportVoy) ? $"background-color: {_importVoyBackColor};" : _mstPortScheduleList.CreateBackColorAndTextColorForImportVoyHtmlStyle(_searchSettings.ImportVoy))">
+                    <option hidden>@(!string.IsNullOrWhiteSpace(_searchSettings.ImportVoy) ? _searchSettings.ImportVoy : "選択してください")</option>
+                    @foreach (var mstPortSchedules in _mstPortScheduleList.FindOrderByImpVoyageNo())
+                    {
+                        <option value="@mstPortSchedules.ImpVoyageNo" style=@(_mstPortScheduleList.CreateBackColorAndTextColorForImportVoyHtmlStyle(mstPortSchedules.ImpVoyageNo))>
+                            @mstPortSchedules.ImpVoyageNo
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Export_VOY" class="msw-sz-1">輸出VOY</label>
+                <select id="MS185_Export_VOY" class="form-select select-item msw-sz-4" @onchange="ExportVoyageSelectBox_OnChange"
+                        style="@(string.IsNullOrWhiteSpace(_searchSettings.ExportVoy) ? $"background-color: {_exportVoyBackColor};" : _mstPortScheduleList.CreateBackColorAndTextColorForExportVoyHtmlStyle(_searchSettings.ExportVoy))">
+                    <option hidden>@(!string.IsNullOrWhiteSpace(_searchSettings.ExportVoy) ? _searchSettings.ExportVoy : "選択してください")</option>
+                    @foreach (var mstPortSchedules in _mstPortScheduleList.FindOrderByExpVoyageNo())
+                    {
+                        <option value="@mstPortSchedules.ExpVoyageNo" style=@(_mstPortScheduleList.CreateBackColorAndTextColorForExportVoyHtmlStyle(mstPortSchedules.ExpVoyageNo))>
+                            @mstPortSchedules.ExpVoyageNo
+                        </option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Period" class="msw-sz-1">期間</label>
+                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_periodFromDateTextColor;background-color:@_periodFromDateBackColor;" value="@_searchSettings?.PeriodFrom?.ToString("yyyy-MM-dd")" @onchange="PeriodFromDate_OnChangeAsync" />
+                <label class="arrow-mark-label">~</label>
+                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_periodToDateTextColor;background-color:@_periodToDateBackColor;" value="@_searchSettings?.PeriodTo?.ToString("yyyy-MM-dd")" @onchange="PeriodToDate_OnChangeAsync" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS185_Grant_Information" class="msw-label-size">付与情報</label>
+            </div>
+            <div class="msw-grp-item column-margin-top">
+                <label for="MS185_Vendor_Code" class="msw-sz-1">Vendor Code</label>
+                <input id="MS185_Vendor_Code" class="form-control msw-sz-4" type="text" @bind="_searchSettings.VendorCode" style="background-color:@_vendorCdBackColor" />
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Invoice_ID" class="msw-sz-1">Invoice ID</label>
+                <input id="MS185_Invoice_ID" class="form-control msw-sz-4" type="text" @bind="_searchSettings.InvoiceId" style="background-color:@_invoiceIdBackColor" />
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Invoice_Date" class="msw-sz-1">Invoice Date</label>
+                <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_invoiceDateTextColor;background-color:@_invoiceDateBackColor;" value="@_searchSettings?.InvoiceDate?.ToString("yyyy-MM-dd")" @onchange="InvoiceDate_OnChangeAsync" />
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Invoice_Currency" class="msw-sz-1">Invoice Currency</label>
+                <input id="MS185_Invoice_Currency" class="form-control msw-sz-4" type="text" @bind="_searchSettings.InvoiceCurrency" style="background-color:@_invoiceCurrencyBackColor" />
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <label for="MS185_Port_Terminal_Deport" class="msw-sz-1">Port/Terminal/Deport</label>
+                <input id="MS185_Port_Terminal_Deport" class="form-control msw-sz-4" type="text" @bind="_searchSettings.PortTerminalDeport" style="background-color:@_portTerminalDeportBackColor" />
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS185_Billing_Statement" class="msw-label-size">請求明細</label>
+            </div>
+            <div class="msw-grp-item column-margin-top">
+                <input id="MS185_Terminal_Charge" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsTerminalChargeMode()" value="1" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_Terminal_Charge" class="msw-sz-2">Terminal Charge</label>
+            </div>
+            <div class="msw-grp-item column-margin-top">
+                <input id="MS185_Truck_Full" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsTruckFullMode()" value="5" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_Truck_Full" class="msw-sz-2">Truck(Full)</label>
+            </div>
+        </div>
+        <div class="msw-grp">
+            <div class="msw-grp-item column-margin-left-extra-work">
+                <input id="MS185_Extra_Work" class="msw-sz-3" type="checkbox" checked="@(_isExtraWork ? "checked" : null)" @onchange="CheckExtraWork_OnChange" />
+                <label for="MS185_Extra_Work" class="msw-sz-2">Extra Workを請求する</label>
+            </div>
+            <div class="msw-grp-item column-margin-left-truck-empty">
+                <input id="MS185_Truck_Empty" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsTruckEmptyMode()" value="6" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_Truck_Empty" class="msw-sz-2">Truck(Empty)</label>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <input id="MS185_PTI_PC" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsPtiPcMode()" value="2" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_PTI_PC" class="msw-sz-2">PTI/PC</label>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <input id="MS185_Stowage" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsStowageMode()" value="3" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_Stowage" class="msw-sz-2">Stowage</label>
+            </div>
+        </div>
+        <div class="msw-grp column-margin-left">
+            <div class="msw-grp-item">
+                <input id="MS185_REF_Monitoring" class="msw-sz-3" type="radio" name="billing-statement-type"
+                       checked="@IsRefMonitoringMode()" value="4" @onchange="BillingStatementTypeRadioButton_OnChange" />
+                <label for="MS185_REF_Monitoring" class="msw-sz-2">REF Monitoring</label>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area msw-area-actbtn card-footer">
+        <button class="btn btn-primary msw-actbtn" @onclick="OutputCsvButton_OnClickAsync">出力</button>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>
+

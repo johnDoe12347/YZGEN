@@ -1,0 +1,195 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms024">
+    <div class="msw-multi-columns">
+        <div class="msw-area card">
+            <div class="container-list card-body">
+                @if (_bookingContainerBeforeList == null)
+                {
+                    <p><em>Loading...</em></p>
+                }
+                else
+                {
+                    <label>移動元</label>
+                    <MudDataGrid Items="_bookingContainerBeforeList" SelectedItems="_selectedContainers" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedContainerRowStyle" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="Item => Item.ContainerNo" Title="コンテナNO"></PropertyColumn>
+                            <PropertyColumn Property="Item => Item.ContainerSize" Title="SZ" CellStyle="@ListStyle.Cell.TextRight"></PropertyColumn>
+                            <PropertyColumn Property="Item => Item.ContainerType" Title="TP"></PropertyColumn>
+                        </Columns>
+                    </MudDataGrid>
+                }
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_VesselVoyageBefore" class="msw-sz-4">本船</label>
+                        <select id="MS024_VesselVoyageBefore" class="form-select select-item msw-combo msw-sz-7" style=@($"color: {_beforeBooking.VesselTextColor}; background-color: {_beforeBooking.VesselBackColor};")
+                                disabled>
+                            <option hidden>@(!string.IsNullOrWhiteSpace(_beforeBooking.VesselCd) ? _beforeBooking.VesselCd + " / " + _beforeBooking.VoyageNo : "")</option>
+                            @foreach (var mstPortSchedule in _portScheduleBeforeList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(mstPortSchedule.VesselCd))
+                                {
+                                    <option style=@($"color: {mstPortSchedule.TextColorExp}; background-color: {mstPortSchedule.BackColorExp};") value="@mstPortSchedule.PortScheduleId">@mstPortSchedule.VesselCd /  @mstPortSchedule.ExpVoyageNo</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS024_VesselVoyageBefore_SelCnts" class="form-control msw-sz-7" type="text" value="@_beforeBooking.VesselNmJpn" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_VoyageNoBefore" class="msw-sz-4">輸出VOY</label>
+                        <input id="MS024_VoyageNoBefore" style=@($"color: {_beforeBooking.VoyageTextColor}; background-color: {_beforeBooking.VoyageBackColor};") class="form-control msw-sz-7" type="text" readonly maxlength="11" value="@_beforeBooking.VoyageNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_BookingNoBefore" class="msw-sz-4">Booking</label>
+                        <input id="MS024_BookingNoBefore" class="form-control msw-sz-7" type="text" readonly maxlength="35" value="@_beforeBooking.BookingNo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-multi-columns">
+        <div class="msw-area card">
+            <div class="container-list card-body">
+                @if (_bookingContainerAfterList == null)
+                {
+                    <p><em>Loading...</em></p>
+                }
+                else
+                {
+                    <label>移動先</label>
+                    <MudDataGrid Items="_bookingContainerAfterList" SelectOnRowClick="false" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="Item => Item.ContainerNo" Title="コンテナNO"></PropertyColumn>
+                            <PropertyColumn Property="Item => Item.ContainerSize" Title="SZ" CellStyle="@ListStyle.Cell.TextRight"></PropertyColumn>
+                            <PropertyColumn Property="Item => Item.ContainerType" Title="TP"></PropertyColumn>
+                        </Columns>
+                    </MudDataGrid>
+                }
+            </div>
+        </div>
+        <div class="msw-area card">
+            <div class="card-body">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_VesselVoyageAfter" class="msw-sz-4">本船</label>
+                        <select id="MS024_VesselVoyageAfter" class="form-select select-item msw-combo msw-sz-7" style=@($"color: {_afterBooking.VesselTextColor}; background-color: {_afterBooking.VesselBackColor};")
+                                @onchange="async (e) => await AfterVesselSelectBox_OnChangeAsync(e)">
+                            <option hidden>@(!string.IsNullOrWhiteSpace(_afterBooking.VesselCd) ? _afterBooking.VesselCd + "/" + _afterBooking.VoyageNo : "選択してください")</option>
+                            @foreach (var mstPortschedule in _portScheduleAfterList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(mstPortschedule.VesselCd))
+                                {
+                                    <option style="@(_msmVesselList.GetSelectedVesselColor(mstPortschedule.VesselCd))" value="@mstPortschedule.PortScheduleId">@mstPortschedule.VesselCd  /  @mstPortschedule.ExpVoyageNo</option>
+                                }
+                            }
+                        </select>
+                        <input id="MS024_VesselVoyageAfter_SelCnts" class="form-control msw-sz-7" type="text" value="@_afterBooking.VesselNmJpn" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_VoyageNoAfter" class="msw-sz-4">輸出VOY</label>
+                        <input id="MS024_VoyageNoAfter" style=@($"color: {_afterBooking.VoyageTextColor}; background-color: {_afterBooking.VoyageBackColor};") class="form-control msw-sz-7" type="text" readonly value="@_afterBooking.VoyageNo" />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS024_BookingNoAfter" class="msw-sz-4">Booking</label>
+                        <select id="MS024_BookingNoAfter" class="form-select select-item msw-combo msw-sz-7" style=@($"background-color: {_afterBooking.BookingNoBackColor};")
+                                @onchange="async (e) => await AfterBookingSelectBox_OnChangeAsync(e)">
+                            <option hidden>@(_afterBooking.BookingNo != null ? _afterBooking.BookingNo : "選択してください")</option>
+                            @foreach (var bookingNo in _msBookingList)
+                            {
+                                if (!string.IsNullOrWhiteSpace(bookingNo.BookingNo))
+                                {
+                                    <option style=@($"background-color: {DefaultColor.BackColor};") value="@bookingNo.BookingId">@bookingNo.BookingNo</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <MudRadioGroup @bind-Value=@_createCyoAndCya>
+                        <MudRadio Color="Color.Primary" Value="1">NACCS送信しない</MudRadio>
+                        <MudRadio Color="Color.Primary" Value="2">CYO/CYA送信する</MudRadio>
+                    </MudRadioGroup>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp-block">
+        <div class="msw-area msw-area-actbtn">
+            <button id="MS024_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@SaveButton_OnClickAsync">保存</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseSavedModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

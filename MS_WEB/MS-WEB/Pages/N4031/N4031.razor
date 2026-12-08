@@ -1,0 +1,100 @@
+﻿<div class="msw-area">
+    <div class="msw-display">
+        <div class="msw-grp-item">
+            <label for="N4031_SentDateTime" class="msw-sz-1mm">送信日時</label>
+            <input id="N4031_SentDateTime" type="text" class="form-control msw-sz-3" maxlength="14" value="@_exportDateTime" readonly />
+        </div>
+    </div>
+</div>
+<div class="msw-area">
+    <div class="d-flex">
+        <div class="card">
+            <div class="card-body w-900">
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4031_DischargeContainerListNo" class="msw-sz-3">卸コンテナリスト提出番号＊</label>
+                        <input id="N4031_DischargeContainerListNo" class="form-control msw-sz-2" maxlength="9" style="background-color:@_dslistnoBackColor" type="text" @bind="@_n4031DataGridView.DsListNo" readonly />
+                    </div>
+                </div>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="N4031_StartUpType" class="msw-sz-3">起   動   種   別＊</label>
+                        <select id="N4031_StartUpType" class="form-select msw-sz-1" style="background-color:@_kndBackColor" @bind="@_n4031DataGridView.Knd" disabled="@_isDisabled">
+                            <option value="">@("選択してください")</option>
+                            <option value="U">U</option>
+                            <option value="T">T</option>
+                            <option value="L">L</option>
+                        </select>
+                        <label for="N4031_StartUpType" class="ms-5 mt-5">
+                            (U:到着時起動<br>
+                            T:到着即時における手動起動<br>
+                            L: リスト通関における手動起動)
+                        </label>
+                    </div>
+                </div>
+                <div class="msw-grp mt-2">
+                    <div class="msw-grp-item">
+                        <label for="N4031_OvertimeWorkRequestIdentification" class="msw-sz-3">時間外執務要請識別</label>
+                        <select id="N4031_OvertimeWorkRequestIdentification" class="form-select msw-sz-1" @bind="@_n4031DataGridView.Ovr" disabled="@_isDisabled">
+                            <option value="">@("選択してください")</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                        </select>
+                        <label for="N4031_OvertimeWorkRequestIdentification" class="ms-5">
+                            (A:時間外執務要請届出済<br>
+                            B:併せ時間外執務要請届)
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp-item msw-area-actbtn mt-4">
+        <button id="N4031_BtnSend" class="btn btn-primary send-btn" @onclick="SendButton_OnClickAsync" disabled="@_isDisabled">送信</button>
+        <button id="N4031_BtnClose" class="btn btn-secondary close-btn" @onclick="CloseModalButton_OnClickAsync">終了</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClickAsync">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

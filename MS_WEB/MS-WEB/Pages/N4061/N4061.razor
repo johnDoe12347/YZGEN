@@ -1,0 +1,208 @@
+﻿<div>
+    <div class="d-flex justify-content-between pe-1">
+        <div class="col"></div>
+        <div class="col text-end">
+            <label for="N4061_SendDate" class="w-auto w-70px me-5">送信日時</label>
+            <input id="N4061_SendDate" type="datetime" class="form-control w-200px d-inline" readonly value="@_sendDate" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col grp-item">
+            <label for="N4061_ProcessType" class="w-100px">処理識別 ＊</label>
+            <input id="N4061_ProcessType" type="text" class="form-control w-40px text-center" style="background-color: lightcyan !important;" maxlength="1" readonly value="@ProcessType" />
+            <label for="N4061_ProcessType">　(S：保税地域、船舶、航海番号単位　C：コンテナ番号単位（初期値／固定）　B：Ｂ／Ｌ番号単位)</label>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col grp-item">
+            <label for="N4061_BondedAreaCd" class="w-100px">保税地域</label>
+            <input id="N4061_BondedAreaCd" type="text" class="form-control w-70px" disabled value="" />
+        </div>
+        <div class="col grp-item">
+            <label for="N4061_Vessel" class="w-90px">船舶</label>
+            <input id="N4061_Vessel" type="text" class="form-control w-100px" disabled value="" />
+        </div>
+        <div class="col grp-item">
+            <label for="N4061_VoyNo" class="me-5">航海番号</label>
+            <input id="N4061_VoyNo" type="text" class="form-control w-100px" disabled value="" />
+        </div>
+        <div class="col grp-item">
+            <label for="N4061_ShippingCo" class="me-5">船会社</label>
+            <input id="N4061_ShippingCo" type="text" class="form-control w-70px" disabled value="" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="col grp-item">
+            <label for="N4061_ArrivalDate" class="w-100px">入港日</label>
+            <input id="N4061_ArrivalDate" type="text" class="form-control w-120px" disabled maxlength="10" placeholder="yyyy/MM/dd" value="" />
+        </div>
+        <div class="col grp-item">
+            <label for="N4061_BulkClearanceDate" class="me-5">一括搬入日</label>
+            <input id="N4061_BulkClearanceDate" type="text" class="form-control w-120px" disabled maxlength="10" placeholder="yyyy/MM/dd" value="" />
+        </div>
+        <div class="col grp-item">
+        </div>
+        <div class="col grp-item">
+        </div>
+    </div>
+
+    <div class="row align-items-end mb-1">
+        <div class="col col-10">
+        </div>
+        <div class="col col-2 text-end">
+            <button id="N4061_BtnShowContainerList" class="btn btn-primary nowrap w-120px" @onclick="ShowContainerList_OnClick">
+                @_isDisplayName
+            </button>
+        </div>
+    </div>
+
+    @if (_isContainerListShown)
+    {
+        <div class="card container-list pb-2">
+            <div class="row">
+                <div class="col con-item">
+                    <label for="N4061_SrNo1" class="me-1 srno"></label>
+                    <label for="N4061_ContainerNo1" class="me-1 w-140px">コンテナ番号</label>
+                    <label for="N4061_FreeTimeTo1" class="w-70px">日付</label>
+                </div>
+                <div class="col con-item">
+                    <label for="N4061_SrNo2" class="me-1 srno"></label>
+                    <label for="N4061_ContainerNo2" class="me-1 w-140px">コンテナ番号</label>
+                    <label for="N4061_FreeTimeTo2" class="w-70px">日付</label>
+                </div>
+                <div class="col con-item">
+                    <label for="N4061_SrNo3" class="me-1 srno"></label>
+                    <label for="N4061_ContainerNo3" class="me-1 w-140px">コンテナ番号</label>
+                    <label for="N4061_FreeTimeTo3" class="w-70px">日付</label>
+                </div>
+                <div class="col con-item">
+                    <label for="N4061_SrNo4" class="me-1 srno"></label>
+                    <label for="N4061_ContainerNo4" class="me-1 w-140px">コンテナ番号</label>
+                    <label for="N4061_FreeTimeTo4" class="w-70px">日付</label>
+                </div>
+            </div>
+
+            @if (FtrDataList.Count > 0)
+            {
+                SetInitSrno();
+
+                @for (int i = 0; i < (_pageSize / 4); i++)
+                {
+                    <div class="row">
+                        <div class="col con-item">
+                            <label id="N4061_SrNo1" class="me-1 srno">@_lblsrno</label>
+                            <input id="N4061_ContainerNo1" type="text" class="me-1 form-control w-140px req-col" readonly value="@FtrDataList[_srno].ContainerNo" />
+                            <input id="N4061_FreeTimeTo1" type="text" class="form-control w-70px text-center req-col" placeholder="MM/dd" readonly value="@FtrDataList[_srno].FreetimeTo" />
+                            @{
+                                _srno++;
+                            }
+                        </div>
+                        <div class="col con-item">
+                            <label id="N4061_SrNo2" class="me-1 srno">@_lblsrno</label>
+                            <input id="N4061_ContainerNo2" type="text" class="me-1 form-control w-140px req-col" readonly value="@FtrDataList[_srno].ContainerNo" />
+                            <input id="N4061_FreeTimeTo2" type="text" class="form-control w-70px text-center req-col" placeholder="MM/dd" readonly value="@FtrDataList[_srno].FreetimeTo" />
+                            @{
+                                _srno++;
+                            }
+                        </div>
+                        <div class="col con-item">
+                            <label id="N4061_SrNo3" class="me-1 srno">@_lblsrno</label>
+                            <input id="N4061_ContainerNo3" type="text" class="me-1 form-control w-140px req-col" readonly value="@FtrDataList[_srno].ContainerNo" />
+                            <input id="N4061_FreeTimeTo3" type="text" class="form-control w-70px text-center req-col" placeholder="MM/dd" readonly value="@FtrDataList[_srno].FreetimeTo" />
+                            @{
+                                _srno++;
+                            }
+                        </div>
+                        <div class="col con-item">
+                            <label id="N4061_SrNo4" class="me-1 srno">@_lblsrno</label>
+                            <input id="N4061_ContainerNo4" type="text" class="me-1 form-control w-140px req-col" readonly value="@FtrDataList[_srno].ContainerNo" />
+                            <input id="N4061_FreeTimeTo4" type="text" class="form-control w-70px text-center req-col" placeholder="MM/dd" readonly value="@FtrDataList[_srno].FreetimeTo" />
+                            @{
+                                _srno++;
+                            }
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+
+    <div class="d-flex mt-1 justify-content-between">
+        <div class="col">
+            @if (_isContainerListShown)
+            {
+                <button id="N4061_BtnMoveToFirst" class="btn btn-primary w-auto d-inline w-60px nowrap @(!_showFirst? "disabled":"")" @onclick="MoveToFirst_OnClick">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipPrevious"></MudIcon>
+                </button>
+                <button id="N4061_BtnMoveToPrevious" class="btn btn-primary d-inline previous-btn nowrap @(!_showPrevious? "disabled":"")" @onclick="MoveToPrevious_OnClick">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowLeft" Style="font-size:30px;"></MudIcon>
+                </button>
+                <input id="N4061_CurrentPgNo" type="text" class="form-control d-inline align-middle w-60px text-center" @bind-value="@_currentPgNo" readonly />
+                <label id="N4061_Slash" class="d-inline align-middle fs-xl">/</label>
+                <input id="N4061_TotalPgCnt" type="text" class="form-control d-inline align-middle w-60px text-center" value="@_totalPgCnt" readonly />
+                <button id="N4061_BtnMoveToNext" class="btn btn-primary d-inline next-btn nowrap @(!_showNext? "disabled":"")" @onclick="MoveToNext_OnClick">
+                    <MudIcon Icon="@Icons.Material.Outlined.ArrowRight" Style="font-size:30px;"></MudIcon>
+                </button>
+                <button id="N4061_BtnMoveToLast" class="btn btn-primary w-auto d-inline w-60px nowrap @(!_showLast? "disabled":"")" @onclick="MoveToLast_OnClick">
+                    <MudIcon Icon="@Icons.Material.Filled.SkipNext"></MudIcon>
+                </button>
+            }
+        </div>
+        <div class="col text-end">
+            <button id="N4061_BtnSend" class="btn btn-primary w-120px d-inline nowrap" disabled="@_isSendBtnDisable" @onclick="SendButton_OnClickAsync">送信</button>
+            <button id="N4061_BtnClose" class="btn btn-secondary w-120px d-inline nowrap ml-5px" @onclick="CloseButton_OnClick">終了</button>
+        </div>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmMessageModal" OnClose="CloseConfirmMessageModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">フリータイム情報を登録しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button id="N4061_BtnYes" class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+        <button id="N4061_BtnNo" class="btn btn-secondary" @onclick="CloseConfirmMessageModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSentMessageModal" OnClose="CloseSentMessageModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">送信しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button id="N4061_BtnSendOK" class="btn btn-primary" @onclick="CloseSentMessageModalButton_OnClick">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button id="N4061_BtnConfirmOK" class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

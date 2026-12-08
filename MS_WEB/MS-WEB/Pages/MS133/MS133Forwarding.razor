@@ -1,0 +1,226 @@
+﻿@page "/133Forwarding"
+
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <label for="MS133_Forwarding_ForwardingNoSearch" class="msw-sz-4">回送番号</label>
+                <input id="MS133_Forwarding_ForwardingNoSearch" class="form-control msw-sz-7" type="text" maxlength="35" style="background-color:@_inputForwardingNoBackColor" @bind="_inputForwardingNo" />
+                <button id="MS133_Forwarding_BtnClearForwarding" class="btn btn-primary" @onclick="ClearForwardingButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                <button id="MS133_Forwarding_BtnInquireForwarding" class="btn btn-primary msw-actbtn" @onclick="InquireContainerButton_OnClickAsync">照会</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_OperatorCd" class="msw-sz-44m">港運</label>
+                    <input id="MS133_Forwarding_OperatorCd" class="form-control msw-sz-8" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OperatorCd" />
+                    <input id="MS133_Forwarding_OperatorNmJpn" class="form-control msw-sz-7" type="text" maxlength="50" readonly @bind="@_forwardingContainer.OperatorNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ShippingCd" class="msw-sz-44m">船社</label>
+                    <input id="MS133_Forwarding_ShippingCd" class="form-control msw-sz-8" type="text" maxlength="5" style=@($"color: {_forwardingContainer.TextColorShip}; background-color: {_forwardingContainer.BackColorShip};") readonly @bind="@_forwardingContainer.ShippingCd" />
+                    <input id="MS133_Forwarding_ShippingNmJpn" class="form-control msw-sz-7" type="text" maxlength="50" readonly @bind="@_forwardingContainer.ShippingNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_VesselCd" class="msw-sz-44m">本船</label>
+                    <input id="MS133_Forwarding_VesselCd" class="form-control msw-sz-8" type="text" maxlength="10" style=@($"color: {_forwardingContainer.TextColor}; background-color: {_forwardingContainer.BackColor};") readonly @bind="@_forwardingContainer.VesselCd" />
+                    <input id="MS133_Forwarding_VesselNmJpn" class="form-control msw-sz-7" type="text" maxlength="50" readonly @bind="@_forwardingContainer.VesselNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_VoyageNo" class="msw-sz-44m">VOY</label>
+                    <input id="MS133_Forwarding_VoyageNo" class="form-control msw-sz-8" type="text" maxlength="11" readonly @bind="@_forwardingContainer.VoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ForwardingTo" class="msw-sz-44m">回送場所(To)</label>
+                    <input id="MS133_Forwarding_ForwardingTo" class="form-control msw-sz-47" type="text" maxlength="50" readonly @bind="@_forwardingContainer.ForwardingTo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item ">
+                    <label for="MS133_Forwarding_ForwardingDate" class="msw-sz-44m">回送予定日</label>
+                    <input id="MS133_Forwarding_ForwardingDate " class="form-control msw-sz-8 select-date-time" type="date" min="1900-01-01" max="2999-12-31" readonly @bind="@_forwardingContainer.ForwardingDate" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ForwardingRemarks" class="msw-sz-5">REMARKS</label>
+                    <textarea id="MS133_Forwarding_ForwardingRemarks" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="@_forwardingContainer.FowardingRemarks"></textarea>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_RemarksAdd" class="msw-sz-5">REMARKS(追加情報)</label>
+                    <textarea id="MS133_Forwarding_RemarksAdd" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="@_forwardingContainer.ForwardingRemarksAdd"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <MudDataGrid T="ForwardingContainerInfo" Items="_forwardingContainerInfoList" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="ContainerInfo_RowClick">
+                    <Columns>
+                        <PropertyColumn Property="context => context.ForwardingNo" Title="回送番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.ContainerNo" Title="コンテナ番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.ContainerSize" Title="サイズ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.ContainerType" Title="タイプ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.ContainerHeight" Title="高さ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.YardLocation" Title="Y.LOC" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+            <div class="msw-grp-item">
+                <button id="MS133_Forwarding_BtnSelectContainer" class="btn btn-primary msw-actbtn" @onclick="SelectContainerButton_OnClickAsync">選択</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="msw-area card-group card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ContainerNo" class="msw-sz-44m">コンテナ番号</label>
+                    <input id="MS133_Forwarding_ContainerNo" class="form-control msw-sz-9" type="text" maxlength="14" readonly @bind="@_forwardingContainer.ContainerNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ContainerSize" class="msw-sz-3">サイズ</label>
+                    <input id="MS133_Forwarding_ContainerSize" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="@_forwardingContainer.ContainerSize" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ContainerType" class="msw-sz-3">タイプ</label>
+                    <input id="MS133_Forwarding_ContainerType" class="form-control msw-sz-4" type="text" maxlength="4" readonly @bind="@_forwardingContainer.ContainerType" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_ContainerHeight" class="msw-sz-3">高さ</label>
+                    <input id="MS133_Forwarding_ContainerHeight" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="@_forwardingContainer.ContainerHeight" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <input id="MS133_Forwarding_GateOutWhetherFlg" type="checkbox" disabled @bind="@_forwardingContainer.GateOutWhetherFlg" />
+                    <label for="MS133_Forwarding_GateOutWhetherFlg" class="msw-sz-5">搬出許可/未許可</label>
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_Remarks" class="msw-sz-4">REMARKS</label>
+                    <input id="MS133_Forwarding_Remarks" class="form-control msw-sz-444m" type="text" maxlength="100" @bind="@_forwardingContainer.ContainerRemarks" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_CarrierJp" class="msw-sz-4">運送業者</label>
+                    <input id="MS133_Forwarding_CarrierJp" class="form-control msw-sz-444m" type="text" maxlength="50" style="background-color:@_carrierJpBackColor" @bind="@_forwardingContainer.CarrierJp" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_OverTop" class="msw-sz-4">O/H(cm)</label>
+                    <input id="MS133_Forwarding_OverTop" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OverTop" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_OverWideLeft" class="msw-sz-8">O/W(L,R) (cm)</label>
+                    <input id="MS133_Forwarding_OverWideLeft" class="form-control msw-sz-8" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OverWideLeft" />
+                    <input id="MS133_Forwarding_OverWideRight" class="form-control msw-sz-8" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OverWideRight" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_OverLengthFront" class="msw-sz-8">O/L(F,R) (cm)</label>
+                    <input id="MS133_Forwarding_OverLengthFront" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OverLengthFront" />
+                    <input id="MS133_Forwarding_OverLengthAfter" class="form-control msw-sz-4" type="text" maxlength="5" readonly @bind="@_forwardingContainer.OverLengthAfter" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS133_Forwarding_UserNm" class="msw-sz-4">担当者</label>
+                    <input id="MS133_Forwarding_UserNm" class="form-control msw-sz-6" type="text" maxlength="30" style="background-color:@_userNmBackColor" @bind="@_forwardingContainer.LastUpdatedByCd" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area msw-area-actbtn">
+    <label class="msw-sz-5">プラカード印刷</label>
+    <RadzenRadioButtonList TValue="int" @bind-Value=@_forwardingContainer.NumberOfPlacard Style="display: inline; justify-content: center; vertical-align:middle ; height: 38px;">
+        <Items>
+            <RadzenRadioButtonListItem Text="0枚" Value="1" />
+            <RadzenRadioButtonListItem Text="1枚" Value="2" />
+        </Items>
+    </RadzenRadioButtonList>
+    <button id="MS133_Forwarding_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync">保存</button>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

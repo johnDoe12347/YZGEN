@@ -1,0 +1,75 @@
+﻿@page "/test-menu-bar"
+
+<MudStack Row="true" Spacing="0">
+    <LayeredMenu Name="@("Vessel")" SubMenus="_vesselSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Import")" SubMenus="_importSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Export")" SubMenus="_exportSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Container")" SubMenus="_containerSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Report")" SubMenus="_reportSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Gate")" SubMenus="_gateSubMenuList"></LayeredMenu>
+    <LayeredMenu Name="@("Master")" SubMenus="_masterSubMenuList"></LayeredMenu>
+</MudStack>
+
+@code {
+    private List<SubMenu> _vesselSubMenuList = new()
+    {
+        new(){Name="本船管理画面", Url="/"},
+        new(){Name="バーススケジュール画面", Url="/028"},
+    };
+
+    private List<SubMenu> _importSubMenuList = new()
+    {
+        new(){Name="B/Lリスト画面", Url="/001"},
+        new(){Name="B/L進捗画面", Url="/005"},
+        new(){Name="輸入許可設定画面", Url="/008"},
+        new(){Name="卸リスト登録画面", Url="/180"},
+    };
+
+    private List<SubMenu> _exportSubMenuList = new()
+    {
+        new(){Name="Bookingリスト画面", Url="/015"},
+        new(){Name="Booking進捗画面", Url="/018"},
+        new(){Name="積リスト登録画面", Url="/181"},
+    };
+
+    private List<SubMenu> _containerSubMenuList = new()
+    {
+        new(){Name="コンテナ情報画面(属性)", Url="/030"},
+        new(){Name="検査コンテナ管理画面", Url="/042"},
+    };
+
+    private List<SubMenu> _reportSubMenuList = new()
+    {
+        new(){Name="作業実績リスト出力画面", Url="/196"},
+        new(){Name="EDIモニタ", Url="/173"},
+        new(){Name="RFモニタリングシート出力画面", Url="/046"},
+    };
+
+    private List<SubMenu> _gateSubMenuList = new()
+    {
+        new(){Name="搬出受付画面", Url="/GT01"},
+        new(){Name="搬出確認画面", Url="/GT02"},
+        new(){Name="搬入受付画面", Url="/GT03"},
+    };
+
+    private List<SubMenu> _masterSubMenuList = new()
+    {
+        new(){Name="本船マスタ保守画面", Url="/070"},
+        new(){Name="船社マスタ保守画面", Url="/071"},
+        new(){Name="PORTマスタ保守画面", Url="/072"},
+        new(){Name="コンテナマスタ保守画面", Url="/073"},
+        new(){Name="危険品マスタ保守画面(UN)", Url="/078Un"},
+        new(){Name="危険品マスタ保守画面(IMDG)", Url="/078Imdg"},
+        new(){Name="品目マスタ保守画面", Url="/080"},
+        new(){Name="拠点マスタ保守画面", Url="/081"},
+        new(){Name="航路マスタ保守画面", Url="/089"},
+        new(){Name="ユーザーマスタ保守画面", Url="/090"},
+        new(){Name="メニュー権限マスタ保守画面", Url="/092"},
+        new(){Name="港湾業者マスタ保守画面", Url="/093"},
+        new(){Name="船社グループマスタ保守画面", Url="/187"},
+    };
+
+    private List<SubMenu> _naccsSubMenuList = new()
+    {
+    };
+}

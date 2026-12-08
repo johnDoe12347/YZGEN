@@ -1,0 +1,28 @@
+﻿form {
+    margin-left: auto;
+    height: fit-content;
+}
+
+a {
+    text-decoration: none;
+    color: whitesmoke;
+    align-self: center;
+}
+
+
+button {
+    background-color: transparent;
+    color: whitesmoke;
+    border: 1px solid whitesmoke;
+    border-radius: 16px;
+    height: 100%;
+    min-width: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    button:hover {
+        background-color: whitesmoke;
+        color: #404040;
+    }

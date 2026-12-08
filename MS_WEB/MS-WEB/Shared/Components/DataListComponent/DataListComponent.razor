@@ -1,0 +1,15 @@
+﻿@typeparam TItem
+
+<input type="text" id="@(Id)" value="@(SelectValue)" list="@(Id)_List"
+       @oninput="(async (e) => await SelectBox_OnInputAsync(e))" @onchange="(async (e) => await SelectBox_OnChangeAsync(e))"
+       style="@(Style)" class="@(Class)" maxlength="@(MaxLength)" />
+
+<datalist id="@(Id)_List">
+    <option value=" ">指定なし</option>
+    @foreach (var item in GetList(SelectValue))
+    {
+        <option value="@(Value.Compile().Invoke(item))">
+            @(Text.Compile().Invoke(item))
+        </option>
+    }
+</datalist>

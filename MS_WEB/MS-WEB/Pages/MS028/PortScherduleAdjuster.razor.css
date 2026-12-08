@@ -1,0 +1,44 @@
+﻿.port-schedule-adjuster {
+    position: absolute;
+    top: -1px;
+    margin-left: 1292px;
+    height: 190px;
+    width: 212px;
+    border-right: 1px solid black;
+    border-top: 1px solid black;
+}
+
+button {
+    width: fit-content;
+    border: solid 1px gray;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+}
+
+    .buttons button {
+        width: 42px;
+        height: 35px;
+        border: solid 1px gray;
+        border-radius: 4px;
+        color: gray;
+        text-align: center;
+        display: inline-block;
+    }
+
+.error-modal-title,
+.error-modal-message {
+    font-size: 1rem;
+}
+
+@media print {
+    .port-schedule-adjuster {
+        display: none;
+    }
+}
+
+.port-schedule-label {
+    margin: 10px 0px 0px 10px;
+}

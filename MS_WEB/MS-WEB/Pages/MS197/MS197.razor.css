@@ -1,0 +1,99 @@
+﻿label {
+    font-weight: bolder;
+}
+
+.msw-font-2 {
+    font-size: 25px;
+}
+
+.label-align {
+    text-align: right;
+    margin-right: 10px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > select {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.msw-display-flex {
+    display: flex;
+}
+
+.form-control {
+    opacity: 1;
+}
+
+.msw-sz-4 {
+    width: 89px;
+}
+
+.msw-sz-6s {
+    width: 137px;
+    margin-left: 2px;
+}
+
+.msw-sz-6 {
+    width: 150px;
+}
+
+.msw-sz-6m {
+    width: 155px;
+}
+
+.msw-sz-7 {
+    width: 200px;
+}
+
+.msw-sz-8 {
+    width: 250px;
+}
+
+.msw-ml-4 {
+    margin-left: 90px;
+}
+
+.msw-ml-5 {
+    margin-left: 197px;
+}
+
+.btn-display-setting {
+    padding-top: 10px;
+    padding-left: 746px;
+}
+
+.msw-mt-1 {
+    margin-top: 10px;
+}
+
+.print_btn,
+.search-btn {
+    min-width: 90px;
+}

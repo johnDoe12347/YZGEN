@@ -1,0 +1,156 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<div class="ms031">
+    <div class="msw-area card">
+        <div class="card-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS031_ContainerNo" class="msw-sz-4">コンテナNo.</label>
+                    <input type="text" list="MS031_ContainerNo" class="form-control msw-sz-7 uppercase" maxlength="12" style="background-color:@(_containerNoBackColor);" @onblur="ContainerNo_OnblurAsync" @bind=@RequestContainerNo @oninput="@ContainerNo_OnInputAsync" />
+                    <datalist id="MS031_ContainerNo">
+                        @foreach (var container in _msmContainerList)
+                        {
+                            <option value="@container.ContainerNo">@container.ContainerNo</option>
+                        }
+                    </datalist>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS031_YardLocation" class="msw-sz-4">ロケーション</label>
+                    <input id="MS031_YardLocation" class="form-control msw-sz-7" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@_containerInfoForSearch.YardLocation" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS031_ContainerSize" class="msw-sz-4">サイズ</label>
+                    <input id="MS031_ContainerSize" class="form-control msw-sz-6-dv2 text-right-alignment" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@_containerInfoForSearch.ContainerSize" />
+                    <input id="MS031_ContainerHeight" class="form-control msw-sz-6-dv2 text-right-alignment" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@_containerInfoForSearch.ContainerHeight" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS031_ContainerType" class="msw-sz-4">タイプ</label>
+                    <input id="MS031_ContainerType" class="form-control msw-sz-4" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@_containerInfoForSearch.ContainerType" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">ステータス</label>
+                    <div class="status-type">
+                        <RadzenRadioButtonList @bind-Value=@_containerInfoForSearch.StatusValue TValue="int" Disabled>
+                            <Items>
+                                <RadzenRadioButtonListItem Text="輸入" Value="1" />
+                                <RadzenRadioButtonListItem Text="輸出" Value="2" />
+                                <RadzenRadioButtonListItem Text="VAN" Value="3" />
+                            </Items>
+                        </RadzenRadioButtonList>
+                    </div>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS031_TareWeight" class="msw-sz-4">T/W</label>
+                    <input id="MS031_TareWeight" class="form-control msw-sz-6 text-right-alignment" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@_containerInfoForSearch.TareWeight" />
+                    <label for="MS031_TareWeight" class="msw-sz-1 msw-lbl-2">KG</label>
+                </div>
+                <div class="msw-grp-item">
+                    <input id="MS031_MarukanFlg" type="checkbox" class="input-field-checkbox" checked="@_containerInfoForSearch.MarukanFlg" inert />
+                    <label for="MS031_MarukanFlg" class="msw-sz-4">マル関</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS031_VesselCd" class="msw-sz-4">本船</label>
+                    <input id="MS031_VesselCd" class="form-control msw-sz-6" type="text" disabled style="color: @_containerInfoForSearch.TextColor; background-color: @_containerInfoForSearch.BackColor;" value="@_containerInfoForSearch.VesselCd" />
+                    <input id="MS031_VesselNmJpn" class="form-control msw-sz-7" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_containerInfoForSearch.VesselNmJpn" />
+                    <input id="MS031_VoyageNo" class="form-control msw-sz-7" type="text" disabled style="color: @_containerInfoForSearch.TextColorVoy; background-color: @_containerInfoForSearch.BackColorVoy;" value="@_containerInfoForSearch.VoyageNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS031_ShippingCd" class="msw-sz-4">船社</label>
+                    <input id="MS031_ShippingCd" class="form-control msw-sz-6" type="text" disabled style="color: @_containerInfoForSearch.TextColorShippingLine; background-color: @_containerInfoForSearch.BackColorShippingLine;" value="@_containerInfoForSearch.ShippingCd" />
+                    <input id="MS031_ShippingNmJpn" class="form-control msw-sz-7" type="text" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_containerInfoForSearch.ShippingNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp-block">
+                <div class="msw-grp-item">
+                    <label for="MS031_OperatorNmJpn" class="msw-sz-4">港運業者</label>
+                    <input id="MS031_OperatorNmJpn" class="form-control msw-sz-6" type="text" maxlength="999" disabled style="background-color:@(DefaultColor.DisabledColor);" value="@_containerInfoForSearch.OperatorNmJpn" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="msw-grp-block">
+        <div class="msw-area msw-area-actbtn">
+            <button class="btn btn-primary msw-reprint_btn me-1" @onclick="@EirRePrintBtn_OnClickAsync" disabled="@_isSearchBtnDisabled">EIR再印刷</button>
+            <button id="MS031_BtnSearch" class="btn btn-primary msw-actbtn" @onclick="@ContainerInfoForGridViewButton_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+                検索
+            </button>
+        </div>
+    </div>
+    <div class="msw-area card">
+        <div class="card-body">
+            @if (_containerInfoList == null)
+            {
+                <p><em>Loading...</em></p>
+            }
+            else
+            {
+                <MudDataGrid T="ContainerInfoForGridView" Items="_containerInfoList" Height="330px" SelectOnRowClick="true" RowClick="ContainerInfoForGridView_RowClick" MultiSelection="false" RowStyleFunc="GetSelectedContainerInfoForGridViewRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <Columns>
+                        <PropertyColumn Property="context => context.OperationLabel" Title="区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.OperationCd" Title="作業内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.WorkFinishDate" Title="作業完了日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.FreightformCd" Title="F/E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.YardLocationFrom" Title="LOC From" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.YardLocationTo" Title="LOC To" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.OperatorNmJpn" Title="港運業者" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.VesselCd" Title="本船" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_vesselCdColorCellStyleFunc" />
+                        <PropertyColumn Property="context => context.DsVoyageNo" Title="DS VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_dsVoyageNoColorCellStyleFunc" />
+                        <PropertyColumn Property="context => context.LdVoyageNo" Title="LD VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_ldVoyageNoColorCellStyleFunc" />
+                        <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdColorCellStyleFunc" />
+                        <PropertyColumn Property="context => context.BlBookingForwardingNo" Title="BL/Booking/回送" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.CarrierJp" Title="ドレイ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.GateOutFrom" Title="搬出元" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.Movement" Title="搬出先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.GateInFrom" Title="搬入元" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.LdCy" Title="搬入先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.InnerVesselCd" Title="内航本船" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                        <PropertyColumn Property="context => context.InnerVoyageNo" Title="内航船VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            }
+        </div>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsReprintModal" Size="ModalSize.ExLarge" IsScrollable="false">
+    <Header>
+        <div class="message-header">
+            <h4>EIR再印刷</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS197 ContainerNo="@RequestContainerNo"></MS197>
+    </Body>
+</ModalComponent>

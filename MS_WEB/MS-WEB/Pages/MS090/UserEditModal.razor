@@ -1,0 +1,106 @@
+﻿@using MS_WEB.Shared.DefaultValues;
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="IsDisplayed" OnClose="CloseButton_OnClickAsync">
+    <Header>
+        @if (EditedUser is NewUser)
+        {
+            <h4>ユーザー登録</h4>
+        }
+        else
+        {
+            <h4>ユーザー編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="basic-user-info card">
+            <label class="username-label">ユーザー名</label>
+            <input class="input-username form-control" type="text" @bind="EditedUser.Name"
+                   inert="@(EditedUser is not NewUser)" style="background-color:@(EditedUser is not NewUser ? DefaultColor.DisabledColor : DefaultColor.BackColor);"></input>
+            @if (EditedUser is NewUser newUser)
+            {
+                <label class="password-label">パスワード</label>
+                <input class="input-password form-control" type="password" autocomplete="new-password" @bind="newUser.Password"></input>
+            }
+            <label class="group-label">グループ</label>
+            <select class="input-group form-select" @onchange="GroupSelectBox_OnChange" value="@EditedUser.Group.Value">
+                @foreach (var group in _userGroups)
+                {
+                    <option value="@group.Code">@group.Name</option>
+                }
+            </select>
+            <label class="operator-label">港運業者コード</label>
+            <select class="input-operator form-select" @onchange="OperatorSelectBox_OnChange" value="@EditedUser.OperatorCode.Value">
+                @foreach (var msmOperator in _operators)
+                {
+                    <option value="@msmOperator.OperatorCd">@msmOperator.OperatorCd</option>
+                }
+            </select>
+        </div>
+        <div class="usable-function-settings card">
+            <div class="usable-function-setting-selections">
+                <label class="functaion-name-label">機能名</label>
+                <select class="input-function form-select" @onchange="MenuFunctionSelectBox_OnChange">
+                    @foreach (var menuFunction in _menuFunctions)
+                    {
+                        <option value="@menuFunction.Code">@menuFunction.Name</option>
+                    }
+                </select>
+                <label class="functaion-authority-name-label">使用権限</label>
+                <select class="input-function-authority form-select" @onchange="MenuFunctionAuthorityKindSelectBox_OnChange">
+                    @foreach (var menuFunctionAuthorityKind in _menuFunctionAuthorityKinds)
+                    {
+                        <option value="@menuFunctionAuthorityKind.Code">@menuFunctionAuthorityKind.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="usable-function-setting-buttons">
+                <button class="btn btn-primary" @onclick="FunctionAuthorityAddingButton_OnClick"><MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon></button>
+                <button class="btn btn-primary" @onclick="FunctionAuthorityRemovingButton_OnClick"><MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon></button>
+            </div>
+            <div class="user-function-authority-list card">
+                <MudDataGrid Items="EditedUser.FunctionAuthorities.Items.ToList()" RowStyleFunc="GetSelectedUserFunctionRowStyle" @bind-SelectedItems="_removedUserFunctionAuthorities" Height="350px" SelectOnRowClick="true" MultiSelection="true" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                    <ToolBarContent>
+                        <MudText>@CurrentSelectedUserDataCountLabel</MudText>
+                    </ToolBarContent>
+                    <Columns>
+                        <SelectColumn />
+                        <PropertyColumn Property="context => context.FunctionName" Title="機能名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        <PropertyColumn Property="context => context.AuthorityName" Title="使用権限" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    </Columns>
+                </MudDataGrid>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="button-area">
+            <button class="btn btn-primary" @onclick="UserSaveButton_OnClick" disabled="@_deactivatesSaveButton">保存</button>
+            <button class="btn btn-secondary" @onclick="CloseButton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_showsSaveSuccessModal">
+    <Header>保存</Header>
+    <Body>
+        <div>保存しました。</div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="SaveSuccessModalCloseButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+
+<ModalComponent IsDisplayed="ShowsErrorModal()" OnClose="ErrorModalCloseButton_OnClick">
+    <Header>エラー</Header>
+    <Body>
+        <div class="error-messages">
+            @foreach (var message in _errorMessages)
+            {
+                <div>@message</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="ErrorModalCloseButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

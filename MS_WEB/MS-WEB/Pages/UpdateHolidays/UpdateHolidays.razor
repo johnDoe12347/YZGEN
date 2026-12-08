@@ -1,0 +1,17 @@
+﻿@page "/update-holidays"
+
+<div class="card main-card">
+    <div class="select-file-card">
+        <InputFile OnChange="OnChange" accept=".csv"></InputFile>
+        <button class="btn btn-primary" style="width:150px;" @onclick="OnClick" disabled="@FileIsNotSelected()">更新</button>
+    </div>
+    @if (_messages.Any())
+    {
+        <div class="card message-card">
+            @foreach (var message in _messages)
+            {
+                <div>@message</div>
+            }
+        </div>
+    }
+</div>

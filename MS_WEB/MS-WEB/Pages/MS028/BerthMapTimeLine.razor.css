@@ -1,0 +1,67 @@
+﻿.berth-map-time-line {
+    width: fit-content;
+    display: flex;
+    flex-flow: column;
+    border-right: 1px solid black;
+}
+
+.time-line-1day {
+    display: flex;
+    flex-flow: row;
+    border-bottom: 1px solid black;
+}
+
+    .time-line-1day:last-of-type {
+        border-bottom: 0;
+    }
+
+.time-line-date {
+    display: flex;
+    flex-flow: column;
+    width: 3rem;
+    justify-content: center
+}
+
+.time-line-stack {
+    display: flex;
+    flex-flow: column;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+}
+
+.time-line {
+    display: flex;
+    height: 1rem;
+    border-bottom: 1px dotted black;
+}
+
+    .time-line:last-of-type {
+        border-bottom: 0px;
+    }
+
+.time-line-date {
+    text-align: center;
+}
+
+.time-line-hour {
+    width: 2rem;
+    border-right: 1px solid black;
+    padding-left: 0.4rem;
+    padding-top: 0.4rem;
+}
+
+    .time-line-hour:last-of-type {
+        border-bottom: 0px;
+    }
+
+.time-line-hour-text {
+    background-color: white;
+}
+
+.time-line-bit-distance {
+    border-right: 1px dotted black;
+}
+
+.not-assigned-vessels {
+    width: 200px;
+}

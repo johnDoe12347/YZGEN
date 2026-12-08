@@ -1,0 +1,105 @@
+﻿<ModalComponent IsDisplayed="ShowsContainerCheckDigitErrorModal" Size=ModalSize.Medium　OnClose ="CloseModalButton_OnClick">
+    <Header>
+        <span>チェックディジットエラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <p>
+                @if (ContainerNumbers.Any())
+                {
+                    <div class="modal-contents-message">
+                        「コンテナNo.」が正しくありません。<br>
+                        ファイルの読み込みを続行しますか？<br><br>
+                        該当コンテナ：
+                    </div>
+
+                    @foreach (var containerNo in ContainerNumbers)
+                    {
+                        @($"{containerNo}")
+                        <br>
+                    }
+                }
+                else
+                {
+                    <div class="modal-contents-message">
+                        入力されたコンテナ番号 [@ContainerNumber] のチェックディジットが一致しません。処理を継続しますか。
+                    </div>
+                }
+            </p>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button @ref="@_focusContainerRegisterButton" class="btn btn-primary" @onclick="ContinueRegistrationButton_OnClickAsync" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusModalButtonGroup, 0)">YES</button>
+            <button @ref="@_focusCloseModalButton" class="btn btn-secondary" @onclick="CloseModalButton_OnClick" @onkeydown="e => ElementFocusControl.ArrowKeyHandle(e, _focusModalButtonGroup, 1)">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+@code {
+    [Parameter]
+    public bool ShowsContainerCheckDigitErrorModal
+    {
+        get => _showsContainerCheckDigitErrorModal;
+        set
+        {
+            if (_showsContainerCheckDigitErrorModal == value) return;
+            _showsContainerCheckDigitErrorModal = value;
+            ShowsContainerCheckDigitErrorModalChanged.InvokeAsync(value);
+        }
+    }
+    [Parameter]
+    public EventCallback<bool> ShowsContainerCheckDigitErrorModalChanged { get; set; }
+    [Parameter]
+    public EventCallback OnAfterClosed { get; set; }
+    [Parameter]
+    public EventCallback NoBtnClick { get; set; }
+    [Parameter]
+    public List<string> ContainerNumbers { get; set; } = new List<string> { };
+    [Parameter]
+    public string ContainerNumber { get; set; }
+
+    private bool _showsContainerCheckDigitErrorModal = false;
+    private bool _focusContainerRegisterButtonTriggerd = false;
+
+    private ElementReference _focusContainerRegisterButton;
+    private ElementReference _focusCloseModalButton;
+
+    private List<ElementReference> _focusModalButtonGroup;
+
+    private async Task ContinueRegistrationButton_OnClickAsync()
+    {
+        CloseContainerCheckDigitErrorModal();
+        //YESボタン選択の場合は親画面で登録続行
+        await OnAfterClosed.InvokeAsync();
+    }
+
+    private async Task CloseModalButton_OnClick()
+    {
+        CloseContainerCheckDigitErrorModal();
+        //NO Or Crossボタン選択の場合は
+        await NoBtnClick.InvokeAsync();
+    }
+
+    private void CloseContainerCheckDigitErrorModal()
+    {
+        ShowsContainerCheckDigitErrorModal = false;
+        _focusContainerRegisterButtonTriggerd = false;
+        ContainerNumbers = new List<string> { };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_showsContainerCheckDigitErrorModal && !_focusContainerRegisterButtonTriggerd)
+        {
+            await FocusContainerRegisterButtonAsync();
+        }
+    }
+
+    private async Task FocusContainerRegisterButtonAsync()
+    {
+        _focusContainerRegisterButtonTriggerd = true;
+        _focusModalButtonGroup = new() { _focusContainerRegisterButton, _focusCloseModalButton };
+        await _focusContainerRegisterButton.FocusAsync();
+    }
+}

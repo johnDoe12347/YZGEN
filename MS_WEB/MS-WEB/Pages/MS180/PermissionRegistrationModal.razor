@@ -1,0 +1,66 @@
+﻿<ModalComponent IsDisplayed="_showssPermissionRegistrationModal" Size=ModalSize.Medium OnClose="CloseRegistrationModalButton_OnClick">
+    <Header>
+        <div>卸コンテナ許可番号登録</div>
+    </Header>
+    <Body>
+        <div class="card">
+            <div class="card-body">
+                <div class="permission-register-grp">
+                    <label class="permission-no-label">卸コンテナ許可番号</label>
+                    <input class="form-control permission-no-text-field" type="text" maxlength="11"
+                           style="background-color:@_dischargeListNoBackColor;" @bind="_inputPermission.DsListNo" />
+                </div>
+                <div class="permission-register-grp">
+                    <label class="permission-date-label">卸コンテナ許可日</label>
+                    <input class="form-control permission-date-item" type="date" min="1900-01-01" max="2999-12-31" value="@_inputPermission?.DsListDate?.ToString("yyyy-MM-dd")" @onchange="DsListDate_OnChangeAsync" style="color:@_dsListDateTextColor;background-color:@_dischargeListPermissionDateBackColor;" />
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary save-btn" @onclick="OpenConfirmationModalButton_OnClick">保存</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="btn-area">
+            <button class="btn btn-primary" @onclick="RegisterPermissionNoAndDateButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

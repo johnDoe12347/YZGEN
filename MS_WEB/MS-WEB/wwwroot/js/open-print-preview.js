@@ -1,0 +1,3 @@
+﻿function openPrintPreview() {
+    window.print();
+}

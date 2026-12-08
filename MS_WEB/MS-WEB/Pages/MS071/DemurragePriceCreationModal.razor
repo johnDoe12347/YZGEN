@@ -1,0 +1,118 @@
+﻿<ModalComponent Size="ModalSize.Large" IsDisplayed="ShowsDemurragePriceCreationModal" OnClose="CloseDemurragePriceCreationModalButton_OnClick">
+    <Header>
+        <h4>単価登録</h4>
+    </Header>
+    <Body>
+        <div class="ms071-demurrage-price">
+            <div class="demurrage-price-setting-area card">
+                <div class="card-body">
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage_Price_ShippingCd" class="shipping-code-label">船社コード</label>
+                            <input id="MS071_Demurrage_Price_ShippingCd" class="form-control shipping-code" type="text" readonly
+                                   @bind="@ShippingLine.ShippingCd" />
+                            <input id="MS071_Demurrage_Price_ShippingCd" class="form-control shipping-code-name" type="text" readonly
+                                   @bind="@ShippingLine.ShippingNmEng" />
+                        </div>
+                    </div>
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage_Price_PresetName" class="preset-name-label">プリセット名</label>
+                            <input id="MS071_Demurrage_Price_PresetName" class="form-control preset-name-input" type="text" maxlength="10"
+                                   @bind="@_inputDemurragePrice.PresetName" />
+                        </div>
+                    </div>
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage_Price_ContainerSize" class="container-size-label">サイズ</label>
+                            <select id="MS071_Demurrage_Price_ContainerSize" class="form-select select-container-size-item"
+                                    style="background-color:@_containerSizeBackColor;" @bind="@_inputDemurragePrice.ContainerSize">
+                                <option hidden>  </option>
+                                @foreach (var containerSize in _msmCommonContainerSizes)
+                                {
+                                    <option value="@containerSize.CommonCd">@containerSize.CommonCd</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage_Price_ContainerType" class="container-type-label">タイプ</label>
+                            <select id="MS071_Demurrage_Price_ContainerType" class="form-select select-container-type-item"
+                                    style="background-color:@_containerTypeBackColor;" @bind="@_inputDemurragePrice.ContainerType">
+                                <option hidden>  </option>
+                                @foreach (var containerType in _msmCommonContainerTypes)
+                                {
+                                    <option value="@containerType.CommonCd">@containerType.CommonCd</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage-price_Applicable_Limit_Days" class="applicable-limit-days-label">適用上限本日数</label>
+                            <input id="MS071_Demurrage_price_Applicable_Limit_Days" class="form-control applicable-limit-days-input" type="text"
+                                   style="background-color:@_applicableLimitDaysBackColor;" @bind="@_inputDemurragePrice.ApplicableLimitDays" />
+                        </div>
+                    </div>
+                    <div class="demurrage-price-setting-grp">
+                        <div class="demurrage-price-setting-item">
+                            <label for="MS071_Demurrage_Price_UnitPrice" class="unit-price-label">単価</label>
+                            <input id="MS071_Demurrage_Price_UnitPrice" class="form-control unit-price-input" type="text"
+                                   style="background-color:@_unitPriceBackColor;" @bind="@_inputDemurragePrice.UnitPrice" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary registration-btn" @onclick="OpenConfirmationModalButton_OnClickAsync">保存</button>
+        <button class="btn btn-secondary cancel-btn" @onclick="CloseDemurragePriceCreationModalButton_OnClick">キャンセル</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseConfirmationModalButton_OnClick">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CreateDemurragePriceButton_OnClickAsync">YES</button>
+        <button class="btn btn-secondary" @onclick="CloseConfirmationModalButton_OnClick">NO</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseSavedMessageModalButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseSavedMessageModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseErrorMessageModalButton_OnClick">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseErrorMessageModalButton_OnClick">OK</button>
+    </Footer>
+</ModalComponent>

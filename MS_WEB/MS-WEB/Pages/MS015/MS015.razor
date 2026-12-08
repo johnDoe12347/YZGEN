@@ -1,0 +1,1031 @@
+﻿@page "/015/{PortScheduleId:int?}"
+@using MS_WEB.Shared.DefaultValues;
+@using Microsoft.EntityFrameworkCore
+@using MS_WEB.Shared.Components.MsInputFile
+
+<h1 class="display-title">EXPORT - Bookingリスト画面</h1>
+<div class="MS015">
+    <div class="menu-btn-body">
+        <div class="menu-btn-area">
+            <button id="MS015_BtnShowExportLicenseSettingScreen" class="btn btn-primary menu-btn" @onclick="BtnShowExportPermitSettingScreen_OnClickAsync">
+                輸出許可
+            </button>
+            <button id="MS015_BtnShowExportGateOutPermitSettingScreen" class="btn btn-primary menu-btn" @onclick="BtnShowExportGateOutPermitSettingScreen">
+                輸出搬出
+            </button>
+            <button id="MS015_BtnShowBookingVesselChangeScreen" class="btn btn-primary menu-btn" @onclick="BtnShowBookingVesselChangeScreen_OnClickAsync">
+                本船変更
+            </button>
+            <button id="MS015_BtnShowContainerChangeScreen" class="btn btn-primary menu-btn" @onclick="BtnShowBookingContainerChangeScreen_OnClickAsync">
+                BK変更
+            </button>
+            <button id="MS015_BtnShowContainerInfoAttrRegistScreen" class="btn btn-primary menu-btn" @onclick="BtnShowContainerInfoAttrRegistScreen_OnClickAsync">
+                コンテナ属性
+            </button>
+            <button id="MS015_BtnShowContainerInfoAttrUpdateScreen" class="btn btn-primary menu-btn" @onclick="BtnShowContainerInfoHistoryScreen_OnClickAsync">
+                コンテナ履歴
+            </button>
+            <button id="MS015_BtnShowNavigateInspectionRegisterScreen" class="btn btn-primary menu-btn" @onclick="NavigateInspectionRegisterScreen_OnClickAsync">
+                検査登録
+            </button>
+            <button id="MS015_BtnSpecialContainerList" class="btn btn-primary menu-btn" @onclick="BtnSpecialContainerList_OnClickAsync">
+                スペコン
+            </button>
+            <button id="MS015_BtnDownloadBookingList" class="btn btn-primary menu-btn" @onclick="BtnDownloadBookingList_OnClickAsync">
+                BKリスト
+            </button>
+            <button id="MS015_BtnVgmOutputList" class="btn btn-primary menu-btn" @onclick="BtnVgmOutput_OnClickAsync">
+                VGM出力
+            </button>
+            <button id="MS015_BtnBondedLedgerList" class="btn btn-primary menu-btn" @onclick="BtnDownloadBondedLedgerList_OnClickAsync">
+                保税台帳
+            </button>
+            <button id="MS015_BtnBookingContainerOutputList" class="btn btn-primary menu-btn" @onclick="BtnBookingContainerOutput_OnClickAsync">
+                Bookingコンテナリスト
+            </button>
+        </div>
+        <div class="menu-btn-area">
+            <label for="MS015_Naccs" class="naccs-label">NACCS</label>
+            <select id="MS015_Naccs_SelVal" class="form-select naccs-code-select-item" @bind="_naccsCodeValue">
+                <option value="">@(string.IsNullOrWhiteSpace(_naccsCodeValue) ? "指定無し" : "")</option>
+                <option value="CCL">CCL</option>
+                <option value="CLR">CLR</option>
+                <option value="CYA">CYA</option>
+                <option value="CYC">CYC</option>
+                <option value="CYO">CYO</option>
+                <option value="DCC">DCC</option>
+            </select>
+            <button id="MS015_BtnOpen" class="btn btn-primary naccs-btn" @onclick="NaccsCodeSelectBox_OnClickAsync">
+                開く
+            </button>
+        </div>
+    </div>
+
+    <div class="card search-card">
+        <div class="card-body search-card-body">
+            <div class="search-area">
+                <div class="search-grp">
+                    <div class="search-items">
+                        <label for="MS015_VesselCd" class="vessel-cd-label">本船</label>
+                        <input id="MS015_VesselCd" list="MS015_VesselCd_SelVal" class="form-control vessel-cd-select-item" type="text" value="@_selectPortSchedule.VesselCd"
+                               style="@SetVesselCodeColor()" @oninput="VesselSelectBox_OnInputAsync" @onchange="VesselSelectBox_OnChangeAsync" placeholder="選択してください" />
+                        <datalist id="MS015_VesselCd_SelVal">
+                            @foreach (var item in _mstPortSchedules.DistinctBy(x => x.VesselCd))
+                            {
+                                <option style="@(_vessels.GetSelectedVesselColor(item.VesselCd))" value="@item.VesselCd">@(ShowVesselVoyage(item))</option>
+                            }
+                        </datalist>
+                        <input id="MS015_VesselCd_SelCnts" class="form-control vessel-cd-name-jpn" disabled style="background-color:@(DefaultColor.DisabledColor);"
+                               type="text" value="@_vesselName" />
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_RouteCd" class="route-label">航路</label>
+                        <input id="MS015_RouteCd" class="form-control route-cd-item" readonly value="@_route?.RoutesCd" />
+                        <input id="MS015_RouteNm" class="form-control route-nm-item" readonly value="@_route?.RoutesNm" />
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_OperatorCd" class="operator-cd-label">港運業者</label>
+                        <input id="MS015_OperatorCd" class="form-control operator-cd-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" readonly value="@(_operatorNmJpn)" />
+                    </div>
+                </div>
+                <div class="search-grp">
+                    <div class="search-items">
+                        <label for="MS015_ImpVoyageNo" class="voyage-no-label">輸入VOY</label>
+                        <input id="MS015_ImpVoyageNo" list="MS015_ImpVoyageNo_SelVal" class="form-control voyage-select-item" type="text" value="@_selectedImpVoyageNo"
+                               style="@SetImpVoyageNoColor()"
+                               @onchange="ImpVoyageSelectBox_OnChangeAsync" placeholder="選択してください" />
+                        <datalist id="MS015_ImpVoyageNo_SelVal">
+                            @foreach (var item in _impVoyages)
+                            {
+                                <option value="@item.ImpVoyageNo">@item.ImpVoyageNo</option>
+                            }
+                        </datalist>
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_ETA" class="eta-label">ETA</label>
+                        <input id="MS015_ETA" class="form-control eta-item" type="text" readonly value=" @_selectVesselVoyageListItem?.Eta?.ToString("yyyy/MM/dd HH:mm")" />
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_Remarks" class="remark-label">Remarks</label>
+                        <input id="MS015_Remarks" class="form-control remark-item" type="text" readonly value="@_selectVesselVoyageListItem?.Remarks" />
+                    </div>
+                </div>
+                <div class="search-grp">
+                    <div class="search-items">
+                        <label for="MS015_ExpVoyageNo" class="voyage-no-label">輸出VOY</label>
+                        <input id="MS015_ExpVoyageNo" list="MS015_ExpVoyageNo_SelVal" class="form-control voyage-select-item" type="text" value="@_selectedExpVoyageNo"
+                               style="@SetExpVoyageNoColor()"
+                               @onchange="ExpVoyageSelectBox_OnChangeAsync" placeholder="選択してください" />
+                        <datalist id="MS015_ExpVoyageNo_SelVal">
+                            @foreach (var item in _expVoyages)
+                            {
+                                <option value="@item.ExpVoyageNo">@(ShowExportVoyage(item))</option>
+                            }
+                        </datalist>
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_ETD" class="eta-label">ETD</label>
+                        <input id="MS015_ETD" class="form-control etd-item" type="text" readonly value="@_selectVesselVoyageListItem?.Etd?.ToString("yyyy/MM/dd HH:mm")" />
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_CyOpenDate" class="cy-open-date-label">CYオープン</label>
+                        <input id="MS015_CyOpenDate" class="form-control cy-open-date-item" type="text" min="1900-01-01" max="2999-12-31" readonly value="@_selectVesselVoyageListItem?.CyOpenDate?.ToString("yyyy/MM/dd")" />
+                    </div>
+                    <div class="search-items">
+                        <label for="MS015_CyCutDate" class="cy-cut-date-label">CYカット</label>
+                        <input id="MS015_CyCutDate" class="form-control cy-cut-date-item" type="text" min="1900-01-01" max="2999-12-31" readonly value="@_selectVesselVoyageListItem?.CyCutDate.ToString("yyyy/MM/dd")" />
+                    </div>
+                    <div class="search-items">
+                        <input id="MS015_Completion_Flag" class="completion_flag_checkbox" type="checkbox" checked="@(_selectVesselVoyageListItem?.FinishedFlg)" disabled />
+                        <label for="MS015_Completion_Flag" class="completion_label">完了</label>
+                    </div>
+                </div>
+            </div>
+            <div class="total-number-of-containers-area">
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items margin-left-container-count">
+                        <label for="MS015_Full20" class="full20-label">20</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full20" class="full20-label"></label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full20" class="full-label">F</label>
+                        <input id="MS015_Full20" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectVesselVoyageListItem.Full20)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Empty20" class="empty20-label">E</label>
+                        <input id="MS015_Empty20" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectVesselVoyageListItem.Empty20)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_FullTTL" class="full-ttl-label ttl-margin-left">TTL</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_FullTTL" class="full-label">F</label>
+                        <input id="MS015_FullTTL" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@(_selectVesselVoyageListItem.FullTotal)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_EmptyTTL" class="empty-ttl-label">E</label>
+                        <input id="MS015_EmptyTTL" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@(_selectVesselVoyageListItem.EmptyTotal)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_GTTL" class="g-ttl-label">G TTL</label>
+                        <input id="MS015_GTTL" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@(_selectVesselVoyageListItem.GTotal)" />
+                    </div>
+                </div>
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40_" class="full40-label">40</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40" class="full40-label">(86)</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40" class="full-label">F</label>
+                        <input id="MS015_Full40" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@(_selectVesselVoyageListItem.Full40Height86)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Empty40" class="empty40-label">E</label>
+                        <input id="MS015_Empty40" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" maxlength="999" value="@(_selectVesselVoyageListItem.Empty40Height86)" />
+                    </div>
+                </div>
+                <div class="total-number-of-containers-grp">
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40" class="full40-label">40</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40" class="full40-label">(96)</label>
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Full40" class="full-label">F</label>
+                        <input id="MS015_Full40" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectVesselVoyageListItem.Full40Height96)" />
+                    </div>
+                    <div class="total-number-of-containers-items">
+                        <label for="MS015_Empty40" class="empty40-label">E</label>
+                        <input id="MS015_Empty40" class="form-control container-item" disabled style="background-color:@(DefaultColor.DisabledColor);" type="text" value="@(_selectVesselVoyageListItem.Empty40Height96)" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="booking-list-area">
+        <button id="MS015_BtnSearch" class="btn btn-primary search-btn" @onclick="BtnSearch_OnClickAsync" disabled="@_isSearchBtnDisabled">
+            <LoadingIcon @bind-ShowsLoadingIcon="@_showsLoadingIcon" />
+            検索
+        </button>
+    </div>
+
+    <div class="card booking-list-card">
+        <div class="card-body">
+            <MudPaper Class="overflow-auto" Style="box-shadow: none;">
+                <MudTabs Rounded="true" MinimumTabWidth="50px" Elevation="0" Border="true">
+                    <Header>
+                        <div class="booking-container-no-search">
+                            <div class="search-items">
+                                <label for="MS015_BookingNo" class="booking-no-label">Booking NO.</label>
+                                <input id="MS015_BookingNo" class="form-control booking-no" type="text" maxlength="35" @bind="@_inputBookingNo" style="background-color:@_inputBookingNoBackColor" @onkeyup="@BookingNoEnterKey_OnKeyUpAsync" />
+                                <button class="btn btn-primary" type="button" @onclick="BtnBookingNoSearch_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                                    @if (_showsBookingNoLoadingIcon)
+                                    {
+                                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsBookingNoLoadingIcon" />
+                                    }
+                                    else
+                                    {
+                                        <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                                    }
+                                </button>
+                            </div>
+
+                            <div class="search-items">
+                                <label for="MS015_ContainerNo" class="container-no-label">コンテナ NO.</label>
+                                <input id="MS015_ContainerNo" class="form-control container-no" type="text" maxlength="35" @bind="@_inputContainerNo" style="background-color:@_inputContainerNoBackColor" @onkeyup="@ContainerNoEnterKey_OnKeyUpAsync" />
+                                <button class="btn btn-primary" type="button" @onclick="BtnContainerNoSearch_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                                    @if (_showsContainerNoLoadingIcon)
+                                    {
+                                        <LoadingIcon @bind-ShowsLoadingIcon="@_showsContainerNoLoadingIcon" />
+                                    }
+                                    else
+                                    {
+                                        <MudIcon Icon="@Icons.Material.Outlined.Search"></MudIcon>
+                                    }
+                                </button>
+                            </div>
+
+                            <div class="search-items list-no">
+                                @if (_selectedListType == SelectedListType.Container_List)
+                                {
+                                    <label for="MS015_ListNo" class="list-no-label">List NO.</label>
+                                    <input id="MS015_ListNo" class="form-control list-no-item" style="background-color:@_listNoBackColor" @bind="@_inputListNo" type="text" maxlength="3" @onkeyup="@ListNoEnterKey_OnKeyUpAsync" />
+                                    <select id="MS015_ListNo" class="form-control select-list-no-item" @bind="@_selectedListNoItem">
+                                        <option value="">なし</option>
+                                        <option value="1">検索</option>
+                                        <option value="2">登録</option>
+                                        <option value="3">解除</option>
+                                    </select>
+                                    <button class="btn btn-primary" type="button" @onclick="BtnListNoSearch_OnClickAsync" disabled="@_isSearchBtnDisabled">
+                                        実行
+                                    </button>
+                                }
+                            </div>
+
+                            <div class="btn-list">
+                                <div class="msw-icon-btn">
+                                    <label for="MS015_ListNo" class="">CY OPEN</label>
+                                    <button id="MS015_BtnCYOpenSetting_temp" class="btn btn-primary edit-btn center-icon-btn" @onclick="BtnCYOpenSetting_OnClickAsync">
+                                        <MudIcon Icon="@Icons.Material.Outlined.Edit"></MudIcon>
+                                    </button>
+                                </div>
+                                <div class="msw-icon-btn">
+                                    <label for="MS015_ListNo" class="">REMARKS</label>
+                                    <button id="MS015_BtnRemarkReading_temp" class="btn btn-primary upload-btn center-icon-btn" @onclick="BtnRemarkReading_OnClickAsync">
+                                        <MudIcon Icon="@Icons.Material.Outlined.FileUpload"></MudIcon>
+                                    </button>
+                                </div>
+                                <div class="msw-icon-btn">
+                                    <label for="MS015_ListNo" class="">BK集計</label>
+                                    <div class="btn-group">
+                                        <button id="MS015_BtnBookingTally" class="btn btn-primary preview-btn center-icon-btn" disabled="@_isSearchBtnDisabled" @onclick="BtnBookingCountPreview_OnClickAsync">
+                                            <MudIcon Icon="@Icons.Material.Outlined.Monitor"></MudIcon>
+                                        </button>
+                                        <button id="MS015_BtnBookingTally" class="btn btn-primary download-btn center-icon-btn" disabled="@_isSearchBtnDisabled" @onclick="BtnBookingCountReport_OnClickAsync">
+                                            <MudIcon Icon="@Icons.Material.Outlined.FileDownload"></MudIcon>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </Header>
+                    <ChildContent>
+                        <MudTabPanel Text="BOOKINGリスト" Style="border:1px solid #E9ECEF;" OnClick="BookingTab_OnClick">
+                            <MudText>
+                                <div class="table-contents booking-list-by-route">
+                                    <div class="menu-btn-body menu-icon">
+                                        <div class="msw-ds-flex">
+                                            <button class="btn btn-1 border-btn update-btn" type="button" @onclick="BookingPlusButton_OnClickAsync">
+                                                <MudIcon Icon="@Icons.Material.Outlined.Add"></MudIcon>
+                                            </button>
+                                            <button class="btn btn-1 border-btn update-btn" type="button" @onclick="BookingMinusButton_OnClick">
+                                                <MudIcon Icon="@Icons.Material.Outlined.HorizontalRule"></MudIcon>
+                                            </button>
+                                            <button class="btn btn-1 border-btn mr-5 update-btn" type="button" @onclick="BookingTrigleButton_OnClickAsync">
+                                                <MudIcon Icon="@Icons.Material.Filled.ArrowDropUp" Style="font-size:30px;"></MudIcon>
+                                            </button>
+                                            <MudText Style="padding-top: 8px;">@CurrentSelectedBookingCountLabel</MudText>
+                                            </div>
+                                            <div class="msw-ds-flex">
+                                                <button class="btn btn-1 border-btn update-btn" type="button" @onclick="NavigateDownloadBookingListButton_OnClickAsync">
+                                                    <MudIcon Icon="@Icons.Material.Filled.Download"></MudIcon>
+                                                </button>
+                                                <button class="btn btn-1 border-btn update-btn" @onclick="TriggerBookingColoumnsPanelBtn_OnClickAsync">
+                                                    <MudIcon Icon="@Icons.Material.Filled.Settings"></MudIcon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <MudDataGrid @ref="_bookingListItemForReordering" ColumnsPanelReordering="true" DragDropColumnReordering="true" Items="_bookingListItems" Height="263px" SelectOnRowClick="true" MultiSelection="false" RowStyleFunc="GetSelectedBookingListItemRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" RowClick="BookingListItem_RowClickAsync" T="BookingListItem">
+                                            <Columns>
+                                                <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdCellStyleFunc" />
+                                                <PropertyColumn Property="context => context.BookingNo" Title="Booking NO" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.LargeColumnAuto}")" CellStyle="@($"{ListStyle.Column.LargeColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.ShipperNm" Title="荷主" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.SmallColumnAuto}")" CellStyle="@($"{ListStyle.Column.SmallColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.CommodityNmJpn" Title="品名" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.SmallColumnAuto}")" CellStyle="@($"{ListStyle.Column.SmallColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.LdServiceCd" Title="積サービス" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.DsServiceCd" Title="揚サービス" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.ForwarderNm" Title="海貨" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.SmallColumnAuto}")" CellStyle="@($"{ListStyle.Column.SmallColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.Por" Title="POR" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.Pol" Title="POL" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.Pot" Title="T/S" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.Pod" Title="POD" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.FinalDestinationCd" Title="仕向地" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.DisplayQuantity" Title="本数" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                                <PropertyColumn Property="context => context.DeliveredQuantity" Title="搬入済" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                                <PropertyColumn Property="context => context.NotYetDeliveredQuantity" Title="未搬入" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                                <PropertyColumn Property="context => context.UnassignedQuantity" Title="未割当" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                                <PropertyColumn Property="context => context.FreightformCd" Title="F/E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.CyOpenDate" Title="CYオープン" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Remarks" Title="Remarks" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.MediumColumnAuto}")" CellStyle="@($"{ListStyle.Column.MediumColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                @* <PropertyColumn Property="context => context.BookingSelection" Title="Booking選択" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft">
+                                            <CellTemplate>
+                                            <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.BookingSelection" />
+                                            </CellTemplate>
+                                            </PropertyColumn> *@
+                                                <PropertyColumn Property="context => context.PermissionNo" Title="許可番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.PermissionDate" Title="許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                            </Columns>
+                                        </MudDataGrid>
+                                        <button class="btn btn-1 ms-5" @onclick="TriggerBookingContainerColoumnsPanelBtn_OnClickAsync">
+                                            <MudIcon Icon="@Icons.Material.Filled.Settings"></MudIcon>
+                                        </button>
+                                        <MudDataGrid @ref="_bookingContinersListItemForReordering" ColumnsPanelReordering="true" DragDropColumnReordering="true" Items="_bookingContainerListItems" Height="150px" MultiSelection="false" SelectOnRowClick="true" RowStyleFunc="GetSelectedBookingContainerListRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" T="BookingContainerListItem" RowClick="BookingContainerListItem_RowClickAsync">
+                                            <Columns>
+                                                <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdCellStyleFuncForContainer" />
+                                                <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.FreightformCd" Title="F/E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.Seal1" Title="Seal NO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.IsVan" Title="VAN指定" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsVan" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.YardLocation" Title="ロケーション" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.IsDangerous " Title="危険品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.DangerImdgFlg" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.CurrentReeferTemp" Title="冷凍品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.CurrentReeferTempFlg" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.PickDt" Title="ピック日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.PickupPlaceCdName" Title="ピック場所" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.LargeColumnAuto}")" CellStyle="@($"{ListStyle.Column.LargeColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.CarrierJp" Title="運送業者" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.MediumColumnAuto}")" CellStyle="@($"{ListStyle.Column.MediumColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.Movement" Title="VAN詰場所" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.LargeColumnAuto}")" CellStyle="@($"{ListStyle.Column.LargeColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.ReturnPlaceCdName" Title="搬入先CY" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.MediumColumnAuto}")" CellStyle="@($"{ListStyle.Column.MediumColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.GateOutPlanDate" Title="空搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.GateInDate" Title="実搬入日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ReexportPermissionNo" Title="許可番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ReexportPermissionDate" Title="許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.DisplayGrossWeight" Title="G/W" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                                <PropertyColumn Property="context => context.ForwarderCd" Title="乙仲" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.NaccsCd" Title="NACCS" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_naccsCdCellStyleFunc" />
+                                                <PropertyColumn Property="context => context.HasManagementRights " Title="管理" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.HasManagementRights " />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                            </Columns>
+                                        </MudDataGrid>
+                                    </div>
+                                </MudText>
+                            </MudTabPanel>
+                            <MudTabPanel Text="コンテナリスト" Style="border:1px solid #E9ECEF;" OnClick="ContainerTab_OnClick">
+                                <MudText>
+                                    <div class="table-contents container-list-by-route">
+                                        <div class="menu-btn-body menu-icon">
+                                            <MudText Style="padding-top: 8px;">@CurrentSelectedContainerDataCountLabel</MudText>
+                                            <div class="msw-ds-flex">
+                                                <button class="btn btn-1 border-btn update-btn" @onclick="NavigateDownloadContainerListButton_OnClickAsync">
+                                                    <MudIcon Icon="@Icons.Material.Filled.Download"></MudIcon>
+                                                </button>
+                                                <button class="btn btn-1 border-btn update-btn" @onclick="TriggerContainerColoumnsPanelBtn_OnClickAsync">
+                                                    <MudIcon Icon="@Icons.Material.Filled.Settings"></MudIcon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <MudDataGrid @ref="_containersListItemForReordering" ColumnsPanelReordering="true" DragDropColumnReordering="true" Items="_containerList" @bind-SelectedItems="_selectContainerListItem" Height="460px" MultiSelection="true" SelectOnRowClick="true" RowStyleFunc="GetSelectedContainerListRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" T="BookingContainerListItem">
+                                            <Columns>
+                                                <SelectColumn />
+                                                <PropertyColumn Property="context => context.BookingNo" Title="Booking NO" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.LargeColumnAuto}")" CellStyle="@($"{ListStyle.Column.LargeColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ForwarderCd" Title="乙仲" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.ConsigneeNm" Title="荷主" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.SmallColumnAuto}")" CellStyle="@($"{ListStyle.Column.SmallColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.CommodityNmJpn" Title="品名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ContainerSize" Title="SZ" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.ContainerType" Title="TP" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.Pol" Title="POL" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Pod" Title="POD" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdCellStyleFuncForContainer" />
+                                                <PropertyColumn Property="context => context.FinalDestinationCd" Title="F.DEST" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.YardLocation" Title="ロケーション" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.HasManagementRights " Title="管理切" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.HasManagementRights " />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.GateOutReceptDate" Title="EO実績" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.EpPermitFlg " Title="輸出許可" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.HasManagementRights " />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.GateInReceptDate" Title="FI実績" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.LdListDate" Title="積リスト許可" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.LdListNo" Title="積リスト" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.NaccsCd" Title="NACCS" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" CellStyleFunc="@_naccsCdCellStyleFunc" />
+                                                <PropertyColumn Property="context => context.NaccsErrorCd" Title="NACCSエラー" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.InspectionNm" Title="検査" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Quantity" Title="数量" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.PackageCd" Title="単位" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ImpVoyageNo" Title="輸入VOY" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Remarks" Title="REMARKS" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.FreightformCd" Title="F/E" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                                                <PropertyColumn Property="context => context.ListNo" Title="List NO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Seal1" Title="Seal NO" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.IsVan" Title="VAN指定" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.IsVan" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.IsDangerous " Title="危険品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.DangerImdgFlg" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.CurrentReeferTemp" Title="冷凍品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter">
+                                                    <CellTemplate>
+                                                        <MudCheckBox Style="@ListStyle.Cell.CheckBox" ReadOnly="true" Checked="context.Item.CurrentReeferTempFlg" />
+                                                    </CellTemplate>
+                                                </PropertyColumn>
+                                                <PropertyColumn Property="context => context.PickDt" Title="ピック日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.PickupPlaceCdName" Title="ピック場所" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.LargeColumnAuto}")" CellStyle="@($"{ListStyle.Column.LargeColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.CarrierJp" Title="運送業者" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.Movement" Title="VAN詰場所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ReturnPlaceCdName" Title="搬入先CY" HeaderStyle="@($"{ListStyle.Column.Minimum} {ListStyle.Column.MediumColumnAuto}")" CellStyle="@($"{ListStyle.Column.MediumColumn} {ListStyle.Cell.TextNoWrap} {ListStyle.Cell.TextLeft}")" />
+                                                <PropertyColumn Property="context => context.GateOutPlanDate" Title="空搬出日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.GateInDate" Title="実搬入日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ReexportPermissionNo" Title="許可番号" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.ReexportPermissionDate" Title="許可日" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                                                <PropertyColumn Property="context => context.DisplayGrossWeight" Title="G/W" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextRight" />
+                                            </Columns>
+                                        </MudDataGrid>
+                                    </div>
+                                </MudText>
+                            </MudTabPanel>
+                        </ChildContent>
+                    </MudTabs>
+                </MudPaper>
+            </div>
+        </div>
+    </div>
+
+    <ModalComponent @bind-IsDisplayed="_showsClrScreenModal" Size="ModalSize.ExLarge" IsScrollable="true" IsCentered="false">
+        <Header>
+            <div class="message-header">
+                <h4>CLR 船積情報登録</h4>
+            </div>
+        </Header>
+        <Body>
+            <N2027 PortScheduleId="@PortScheduleId" ContainerInfoIdList="@_containerInfoIdList"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()"></N2027>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCyaScreenModal" Size="ModalSize.Large" IsScrollable="true">
+        <Header>
+            <h4>CYA CY搬入確認登録</h4>
+        </Header>
+        <Body>
+            <N2024 ContainerInfoId="@_selectContainerListItem.First().ContainerInfoId"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()"></N2024>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCycModel" IsCentered="false" Size="ModalSize.ExLarge" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>CYC CY搬入情報訂正</h4>
+            </div>
+        </Header>
+        <Body>
+            <N2025 PortScheduleId="@PortScheduleId" ContainerInfoIdList="@_containerInfoIdList"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()"></N2025>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCyoScreenModal" Size="ModalSize.Large" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>CYO CY搬出確認登録</h4>
+            </div>
+        </Header>
+        <Body>
+            <N4042 ContainerInfoId="@_selectContainerListItem.First().ContainerInfoId"
+                   CloseModalButtonCallBack="async () => CancelButtonCallBack()"></N4042>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsDccScreenModal" IsCentered="false" Size="ModalSize.ExLarge" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>DCC 内国貨物運送申告</h4>
+            </div>
+        </Header>
+        <Body>
+            <N4906 PortScheduleId="@PortScheduleId"
+                   BookingList="@_bookingIdList"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()">
+            </N4906>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsExportPermitSettingModal" IsFullScreen="true" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>輸出許可設定画面</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS014 PortScheduleId="_selectVesselVoyageListItem.PortScheduleId"
+                   OnAfterSaved="async () => await ReloadDisplayDataAsync()">
+            </MS014>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCclScreenModal" Size="ModalSize.ExLarge" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>CCL 船積確認登録</h4>
+            </div>
+        </Header>
+        <Body>
+            <N2030 PortScheduleId="@PortScheduleId"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()"></N2030>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsExportGateOutPermitSettingModal" IsFullScreen="true" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>輸出搬出許可設定画面</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS048></MS048>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsBookingVesselChangeModal" Size="ModalSize.Large" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>BOOKING本船変更画面</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS020 PortScheduleId="_selectVesselVoyageListItem.PortScheduleId"
+                   BookingId="_selectBookingListItem.FirstOrDefault().BookingId"
+                   OnAfterSaved="async () => await ReloadDisplayDataAsync()"
+                   CancelButtonCallBack="async () => CancelButtonCallBack()">
+            </MS020>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsBookingContainerChangeModal" Size="ModalSize.Ex2Large" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>BOOKINGコンテナ変更画面</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS024 RequestBookingId="@_selectBookingListItem.FirstOrDefault().BookingId"
+                   RequestContainerInfoId="@string.Join(',', _bookingContainerListItems.Select(c=>c.ContainerInfoId))"
+                   OnAfterSaved="async () => await ReloadDisplayDataAsync()">
+            </MS024>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed=" _showsContainerInfoUpdateModal" IsFullScreen="true" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>コンテナ情報画面（属性）</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS030 RequestContainerInfoId="@_containerInfoId" IsBookingScreen="@_isBookingSelect" OnSaved="async () => await ReloadForChangedContainerAsync()"></MS030>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsContainerHistoryUpdateModal" Size="ModalSize.ExLarge" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>コンテナ情報（履歴）</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS031 RequestContainerNo="@_containerNo"></MS031>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCreateModal" IsFullScreen="true" IsScrollable="true">
+        <Header>
+            <div class="message-header">
+                <h4>Booking情報(新規)</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS017 PortscheduleId="_selectVesselVoyageListItem.PortScheduleId"
+                   OnAfterSaved="async () => await ReloadDisplayDataAsync()">
+            </MS017>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsEditModal" IsFullScreen="true" IsScrollable="true" OnClose="async () => await ReloadDisplayDataAsync()">
+        <Header>
+            <div class="message-header">
+                <h4>Booking情報(編集)</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS017 PortscheduleId="_selectVesselVoyageListItem.PortScheduleId"
+                   BookingId="_selectBookingListItem?.FirstOrDefault()?.BookingId"
+                   OnAfterSaved="async () => await ReloadDisplayDataAsync()">
+            </MS017>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsNavigateInspectionRegisterModal" Size="ModalSize.ExLarge" IsScrollable="false" OnClose="CloseInspectionRegisterModalButton_OnClickAsync">
+        <Header>
+            <div class="message-header">
+                <h4>検査コンテナ登録</h4>
+            </div>
+        </Header>
+        <Body>
+            <MS043 ContainerInfoId="@_containerInfoId"
+                   CancelButtonCallBack="async () => CloseInspectionRegisterModalButton_OnClickAsync()"></MS043>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsCyOpenSettingModal" Size="ModalSize.Medium" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+            <span>CYオープン設定</span>
+        </Header>
+        <Body>
+            <div class="card-body cy_open_booking_temp">
+                <div>
+                    <input type="radio" id="MS015_SelectedBooking" class="selected_booking_temp" name="radioGroup" checked="@(_isBookingSelect)">
+                    <label for="selected_booking_temp">選択されたBOOKING</label>
+                    <br>
+                    <input type="radio" id="MS015_AllBooking_temp" class="all_booking_temp" name="radioGroup" value="option2" checked="@(!_isBookingSelect)">
+                    <label for="all_booking_temp">本船全てのBOOKING</label>
+                </div>
+            </div>
+            <div class="cy_select_box">
+                <label for="MS015_CyOpenDate" class="cy-open-label">CYオープン</label>
+                <input id="MS015_CyOpenDate" class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" style="color:@_inputCyOpenDateTextColor" value=@(_inputCyOpenDate?.ToString("yyyy-MM-dd")) @onchange="CyOpenDate_OnChangeAsync" />
+            </div>
+            <div class="cy-open-save-btn-area">
+                <button id="MS015_OKBtn" class="btn btn-primary custom-btn" @onclick="BtnSaveCyOpenDate_OnClickAsync">OK</button>
+                <button id="MS015_CancelBtn" class="btn btn-secondary custom-btn" @onclick="CloseModalButton_OnClickAsync">取消</button>
+            </div>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            </div>
+        </Body>
+        <Footer>
+            <button class="btn btn-primary" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-secondary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">保存しました。</div>
+            </div>
+        </Body>
+        <Footer>
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsRemarkReadingModal" Size="ModalSize.Large" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+            <span>リマーク読込</span>
+        </Header>
+        <Body>
+            <div class="card-body">
+                <div class="remark-area">
+                    <label for="MS015_File_temp">ファイル</label>
+                    <input id="MS015_FileLoading_temp" class="form-control file-loading" type="text" maxlength="35" @bind="@_fileName" @onkeyup="@EnterKey_OnKeyUpAsync" />
+                    <MsInputFile DisplayName="ファイル読込" OnChange="async (e) => await ReadExcel_OnChangeAsync(e)" />
+                </div>
+                <div class="card container-list-card">
+                    <MudDataGrid Items="_containerInformationList" Height="280px" MultiSelection="false" SelectOnRowClick="true" RowStyleFunc="GetSelectedContainerInfoListRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true" T="ContainerInformation" RowClick="ContainerListItem_RowClickAsync">
+                        <Columns>
+                            <PropertyColumn Property="context => context.ContainerNo" Title="コンテナNO" HeaderStyle="@($"{ListStyle.Column.Minimum}; width: 192px;")" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="context => context.Remarks" Title="Remarks" HeaderStyle="@ListStyle.Column.Wide" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+                <div class="remark-reading-save-btn-area">
+                    <button id="MS015_RegisterModalBtnSave_temp" class="btn btn-primary custom-btn" @onclick="BtnSaveRemarks_OnClickAsync">保存</button>
+                </div>
+            </div>
+        </Body>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsDeleteConfirmationModal" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+            <div class="message-header">
+            </div>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            </div>
+        </Body>
+        <Footer>
+            <div class="message-footer">
+                <button class="btn btn-secondary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+                <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">NO</button>
+            </div>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsDeletedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">削除しました。</div>
+            </div>
+        </Body>
+        <Footer>
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsRemovedListNoMessageModal" OnClose="CloseRemovedListNoMessageModalButton_OnClick">
+        <Header>
+            <div class="message-header">
+            </div>
+        </Header>
+        <Body>
+            <div class="modal-contents">
+                <div class="modal-contents-message">
+                    コンテナリストからリスト番号を削除しました。
+                </div>
+            </div>
+        </Body>
+        <Footer>
+            <div class="message-footer">
+                <button class="btn btn-primary" @onclick="CloseRemovedListNoMessageModalButton_OnClick">OK</button>
+            </div>
+        </Footer>
+    </ModalComponent>
+
+    <ModalComponent @bind-IsDisplayed="_showsPreviewModal" Size="ModalSize.ExLarge" OnClose="CloseModalButton_OnClickAsync">
+        <Header>
+            <span style="font-size:20px;">船積サマリー</span>
+        </Header>
+        <Body>
+            <MudPaper>
+                <MudTabs Rounded="true" MinimumTabWidth="50px" Elevation="0" Border="true">
+                    <MudTabPanel Text="船積サマリー_1" Style="border:1px solid #E9ECEF;" OnClick="ShippingSummaryOneTab_OnClick">
+                        <div class="row-header mt-2">
+                            <h5>本船名 : @(_vesselCd + " " + _vesselName)</h5>
+                            <h5>輸出ＶＯＹ : @(_selectedExpVoyageNo)</h5>
+                        </div>
+                        <div style="height: 610px; overflow-y: auto;">
+                            <table class="table table-bordered table-sm">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" class="msw-align-items">POD</th>
+                                        <th rowspan="2" class="msw-align-items">船社</th>
+                                        <th colspan="1" class="msw-align-items">SPL</th>
+                                        <th colspan="11" class="msw-align-items">20FT</th>
+                                        <th colspan="13" class="msw-align-items">40FT</th>
+                                        <th rowspan="2" class="msw-align-items">W/T</th>
+                                    </tr>
+                                    <tr>
+                                        @foreach (var type in ContainerTypes20FT)
+                                    {
+                                        <th class="msw-align-items">@type</th>
+                                    }
+                                    @foreach (var type in ContainerTypes40FT)
+                                    {
+                                        <th class="msw-align-items">@type</th>
+                                    }
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var podGroup in _bookingCountReportList)
+                                {
+                                    int podRowSpan = podGroup.BookingCountReportForShippingCdList.Count * 2;
+                                    bool isFirstPodRow = true;
+
+                                    foreach (var shippingLine in podGroup.BookingCountReportForShippingCdList)
+                                    {
+                                        // Full row
+                                        <tr>
+                                            @if (isFirstPodRow)
+                                            {
+                                                <td class="msw-align-items" rowspan="@podRowSpan">@podGroup.POD</td>
+                                                isFirstPodRow = false;
+                                            }
+
+                                            <td class="msw-align-items" rowspan="2">@shippingLine.ShippingCd</td>
+                                            <td class="msw-align-items">F</td>
+
+                                            @foreach (var val in shippingLine.BookingCountReportForFullList)
+                                            {
+                                                <td class="msw-text-align">@(val.FR_20 == 0 ? "" : val.FR_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.GP_20 == 0 ? "" : val.GP_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HG_20 == 0 ? "" : val.HG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OQ_20 == 0 ? "" : val.OQ_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OT_20 == 0 ? "" : val.OT_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.REF_20 == 0 ? "" : val.REF_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.TK_20 == 0 ? "" : val.TK_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.XX_20 == 0 ? "" : val.XX_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.DG_20 == 0 ? "" : val.DG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OOG_20 == 0 ? "" : val.OOG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.Total_20 == 0 ? "" : val.Total_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.FR_40 == 0 ? "" : val.FR_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.GP_40 == 0 ? "" : val.GP_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HC_40 == 0 ? "" : val.HC_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HG_40 == 0 ? "" : val.HG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OQ_40 == 0 ? "" : val.OQ_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OT_40 == 0 ? "" : val.OT_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.REF_40 == 0 ? "" : val.REF_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.RQ_40 == 0 ? "" : val.RQ_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.TK_40 == 0 ? "" : val.TK_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.XX_40 == 0 ? "" : val.XX_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.DG_40 == 0 ? "" : val.DG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OOG_40 == 0 ? "" : val.OOG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.Total_40 == 0 ? "" : val.Total_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(string.IsNullOrWhiteSpace(val.GrossWeight) || val.GrossWeight == "0" ? "" : val.GrossWeight)</td>
+                                            }
+                                        </tr>
+
+                                        // Empty row
+                                        <tr>
+                                            <td class="msw-align-items">E</td>
+
+                                            @foreach (var val in shippingLine.BookingCountReportForEmptyList)
+                                            {
+                                                <td class="msw-text-align">@(val.FR_20 == 0 ? "" : val.FR_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.GP_20 == 0 ? "" : val.GP_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HG_20 == 0 ? "" : val.HG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OQ_20 == 0 ? "" : val.OQ_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OT_20 == 0 ? "" : val.OT_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.REF_20 == 0 ? "" : val.REF_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.TK_20 == 0 ? "" : val.TK_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.XX_20 == 0 ? "" : val.XX_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.DG_20 == 0 ? "" : val.DG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OOG_20 == 0 ? "" : val.OOG_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.Total_20 == 0 ? "" : val.Total_20.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.FR_40 == 0 ? "" : val.FR_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.GP_40 == 0 ? "" : val.GP_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HC_40 == 0 ? "" : val.HC_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.HG_40 == 0 ? "" : val.HG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OQ_40 == 0 ? "" : val.OQ_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OT_40 == 0 ? "" : val.OT_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.REF_40 == 0 ? "" : val.REF_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.RQ_40 == 0 ? "" : val.RQ_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.TK_40 == 0 ? "" : val.TK_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.XX_40 == 0 ? "" : val.XX_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.DG_40 == 0 ? "" : val.DG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.OOG_40 == 0 ? "" : val.OOG_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(val.Total_40 == 0 ? "" : val.Total_40.ToString("#,##0"))</td>
+                                                <td class="msw-text-align">@(string.IsNullOrWhiteSpace(val.GrossWeight) || val.GrossWeight == "0" ? "" : val.GrossWeight)</td>
+                                            }
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </MudTabPanel>
+
+                @foreach (var (specialContainerDataList, i) in GetPagedData().Select((data, index) => (data, index + 1)))
+                {
+                    <MudTabPanel Text="@($"船積サマリー_{i + 1}")" Style="border:1px solid #E9ECEF;" OnClick="ShippingSummaryTwoTab_OnClick">
+                        <div class="row-header mt-2">
+                            <h5>本船名 : @(_vesselCd + " " + _vesselName)</h5>
+                            <h5>輸出ＶＯＹ : @(_selectedExpVoyageNo)</h5>
+                        </div>
+                        <div class="row-header mt-2">
+                            <h5>★ SPECIAL CONTAINERS ( DG / REF / OOG / OD / UD )</h5>
+                        </div>
+                        <div style="height: 565px; overflow-y: auto;">
+                            <table class="table table-bordered table-sm mt-2">
+                                <thead>
+                                    <tr>
+                                        <th class="msw-spl-width">SPL</th>
+                                        <th class="msw-container-width">コンテナ番号</th>
+                                        <th class="msw-remark-width">REMARKS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var specialContainer in specialContainerDataList)
+                                    {
+                                        <tr>
+                                            <td>@(specialContainer.SPL)</td>
+                                            <td>@(specialContainer.ContainerNo)</td>
+                                            <td>@(specialContainer.DangerImdg1)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerUn1)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerImdg2)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerUn2)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerImdg3)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerUn3)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerImdg4)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerUn4)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerImdg5)</td>
+                                            <td class="msw-remark-width">@(specialContainer.DangerUn5)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </MudTabPanel>
+                }
+            </MudTabs>
+        </MudPaper>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsBookingContainerModal" Size="ModalSize.Medium" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            <h4> Bookingコンテナリスト</h4>
+        </div>
+    </Header>
+    <Body>
+        <div class="card">
+            <div class="msw-area total-btn-area">
+                <RadzenRadioButtonList TValue="int" Style="display: flex; margin-left:25px; height: 55px;font-size: 1rem;" @bind-Value="_selectedOption">
+                    <Items>
+                        <RadzenRadioButtonListItem Text="指定した船社" Value="0" />
+                        <RadzenRadioButtonListItem Text="本船一括" Value="1" Style="margin-left:20px;" />
+                    </Items>
+                </RadzenRadioButtonList>
+                <div class="msw-grp">
+                    <div class="msw-grp-item">
+                        <label for="MS015_ShippingCd" class="shipping-cd-label">船社</label>
+                        <input id="MS015_ShippingCd" list="MS015_ShippingCd_SelVal" class="form-control shipping-cd-select-item" type="text" @bind=@_shippingCd />
+                        <datalist id="MS015_ShippingCd_SelVal">
+                            @foreach (var item in _bookingListItems.DistinctBy(x => x.ShippingCd))
+                            {
+                                <option value="@item.ShippingCd">@item.ShippingCd</option>
+                            }
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="total-btn-area">
+            <button id="MS001_BookingContainerModalBtnSave" class="btn btn-primary msw-total-btn" @onclick="@TotalButton_OnClickAsync">集計</button>
+        </div>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsErrorMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>エラー</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessages)
+            {
+                <p>@((MarkupString)errerMessage)</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

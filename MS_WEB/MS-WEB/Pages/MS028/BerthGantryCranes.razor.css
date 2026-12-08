@@ -1,0 +1,70 @@
+﻿.berth-gantry-cranes {
+    display: flex;
+    width: fit-content;
+}
+
+.gantry-cranes-label {
+    width: 48px;
+    text-align: center;
+    align-self: center;
+}
+
+.berth-bit-numbers {
+    display: flex;
+    width: fit-content;
+}
+
+.berth-bit-number-contents {
+    display: flex;
+    height: 100%;
+}
+
+.bit-distance {
+    border-right: 1px dotted black;
+}
+
+.gantry-cranes {
+    border-left: 1px solid black;
+}
+
+.gantry-crane {
+    display: flex;
+    border-bottom: solid 1px black;
+}
+
+    .gantry-crane:last-of-type {
+        border-bottom: 0px;
+    }
+
+.gantry-crane-name {
+    text-align: center;
+    width: 32px;
+    border-right: 1px solid black;
+}
+
+.berth-areas {
+    display: flex;
+    position: absolute;
+    top: 0px;
+    height: 100%;
+}
+
+.berth-area {
+    border-right: 1px solid black;
+}
+
+    .berth-area:last-of-type {
+        border-right: 0;
+    }
+
+
+.gantry-crane-range {
+    position: relative;
+}
+
+.gantry-crane-range-bar {
+    position: absolute;
+    height: 5px;
+    top: 7px;
+    background-color: black;
+}

@@ -1,0 +1,192 @@
+﻿@page "/089"
+@using MS_WEB.Shared;
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - 航路マスタ保守画面</h1>
+<div class="ms089 card">
+    <div class="route-change-list card-body">
+        @if (_routeGirdViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <MudDataGrid Items="_routeGirdViewDataList" @bind-SelectedItems="_selectedRouteList" Height="350px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRouteDataRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedContainerDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="context => context.RoutesCd" Title="航路コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.RoutesNm" Title="航路名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="context => context.Text" Title="色設定" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_textCellStyleFunc" />
+                    <PropertyColumn Property="context => context.ShippingCd" Title="船社" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_shippingCdColorCellStyleFunc" />
+                    <PropertyColumn Property="context => context.OperatorCd" Title="港運業者" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                </Columns>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-actbtn card-footer">
+        <button id="MS089_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="@RedisplayButton_OnClickAsync" @onclick:preventDefault>再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS089_BtnSave" class="btn btn-primary save-btn" @onclick="@ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS089_BtnEdit" class="btn btn-primary edit-btn" @onclick="@ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingRoutes())">編集</button>
+            <button id="MS089_BtnDelete" class="btn btn-primary delete-btn" @onclick="@ShowDeletePopupDialogButton_OnClickAsync" disabled="@(!IsSelectingRoutes())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="CloseDialog">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">航路マスタ登録</h4>
+        }
+        else
+        {
+            <h4 class="tital">航路マスタ編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS089_Detail_RouteCd" class="label-name">航路コード</label>
+                    <input id="MS089_Detail_PortCd" class="form-control input-field"
+                           inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _routeCdBackColor);"
+                           type="text" maxlength="10" @bind="_editedRouteData.RoutesCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS089_Detail_RouteNm" class="label-name">航路名</label>
+                    <input id="MS089_Detail_RouteNm" style="background-color:@_routeNmBackColor" class="form-control input-field" type="text" maxlength="20" @bind="_editedRouteData.RoutesNm" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS089_Detail_Color" class="label-name">色設定</label>
+                    <input inert disabled id="MS089_Detail_Color" class="form-control input-field-text" type="text" maxlength="7"
+                           style="@(_editedRouteData.TextColor == null ? "" : $"color : {_editedRouteData.TextColor}; background-color : {_editedRouteData.BackColor};")" value="Text" />
+                    <input id="MS089_Detail_TextColor" class="form-control-color" type="color" @bind="_editedRouteData.TextColor" />
+                    <button id="MS089_Detail_BtnTextColor" class="btn btn-primary text-color-btn" type="button" onclick="document.getElementById('MS089_Detail_TextColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorText" /></button>
+                    <input id="MS089_Detail_BackColor" class="form-control-color" type="color" @bind="_editedRouteData.BackColor" />
+                    <button id="MS089_Detail_BtnBackColor" class="btn btn-primary back-color-btn" type="button" onclick="document.getElementById('MS089_Detail_BackColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorFill" /></button>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS089_Detail_ShippingCd" class="label-name">船社</label>
+                    <select id="MS089_Detail_ShippingCd_SelVal" class="form-select select-item" style="@(_editedRouteData.ShippingCd == null ? "" : _msmShippingLineList.CreateBackColorAndTextColorForHtmlStyle(_editedRouteData.ShippingCd))"
+                            @bind=_editedRouteData.ShippingCd>
+                        <option hidden>@(_editedRouteData.ShippingCd != null ? _editedRouteData.ShippingCd : "選択してください")</option>
+                        @foreach (var msmShippingLine in _msmShippingLineList)
+                        {
+                            if (!String.IsNullOrWhiteSpace(msmShippingLine.ShippingCd))
+                            {
+                                <option style=@($"color: {msmShippingLine.TextColor}; background-color: {msmShippingLine.BackColor};") value="@msmShippingLine.ShippingCd">@msmShippingLine.ShippingCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS089_Detail_OperatorCD" class="label-name">港運業者</label>
+                    <select id="MS089_Detail_OperatorCD_SelVal" class="form-select select-item" @onchange="SelectBoxOperatorCd_OnChange">
+                        <option hidden>@(_editedRouteData.OperatorCd != null ? _editedRouteData.OperatorCd : "選択してください")</option>
+                        @foreach (var msmOperatorCd in _msmOperatorList)
+                        {
+                            if (!String.IsNullOrWhiteSpace(msmOperatorCd.OperatorCd))
+                            {
+                                <option value="@msmOperatorCd.OperatorCd">@msmOperatorCd.OperatorCd</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS089_BtnSave" class="btn btn-primary save-btn" @onclick="@SaveButton_OnClickAsync">保存</button>
+            <button id="MS089_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="CloseDialog">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-primary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-secondary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@String.Concat(_selectedRouteList.Count, "件、削除しました。")</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

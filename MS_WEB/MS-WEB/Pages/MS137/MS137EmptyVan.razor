@@ -1,0 +1,379 @@
+﻿@page "/137EmptyVan"
+
+<div class="msw-area msw-area-menubtn">
+    <button id="MS137_EmptyVan_BtnShowContainerDamageRegistScreen" class="btn btn-primary msw-menubtn" @onclick="ShowContainerDamageRegisterScreenButton_OnClickAsync">コンテナダメージ登録</button>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-grp">
+            <div class="msw-grp-item">
+                <RadzenRadioButtonList TValue="int" Style="display: flex; justify-content: center; height: 38px;" Change=@((args) => NewOrReprint_OnChangeAsync(args))>
+                    <Items>
+                        <RadzenRadioButtonListItem Text="新規" Value="0" />
+                        <RadzenRadioButtonListItem Text="再印刷" Value="1" />
+                    </Items>
+                </RadzenRadioButtonList>
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS137_EmptyVan_ContainerNoSearch" class="msw-sz-4">コンテナ番号</label>
+                <input id="MS137_EmptyVan_ContainerNoSearch" class="form-control msw-sz-7" style="background-color:@_inputContainerNoBackColor" type="text" maxlength="14" @bind="_inputContainerNo" />
+                <button id="MS137_EmptyVan_BtnClearContainer" class="btn btn-primary" @onclick="ClearContainerButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                <button id="MS137_EmptyVan_BtnInquireContainer" class="btn btn-primary msw-actbtn" @onclick="InquireContainerButton_OnClickAsync">照会</button>
+            </div>
+            <div class="msw-grp-item">
+                <label for="MS137_EmptyVan_PlacardNoSearch" class="msw-sz-5">プラカード番号</label>
+                <input id="MS137_EmptyVan_PlacardNoSearch" class="form-control msw-sz-7" style="background-color:@_inputPlacardNoBackColor" type="text" maxlength="4" @bind="_inputPlacardNo" />
+                <button id="MS137_EmptyVan_BtnClearPlacard" class="btn btn-primary" @onclick="ClearPlacardButton_OnClickAsync"><MudIcon Icon="@Icons.Material.Outlined.Backspace"></MudIcon></button>
+                <button id="MS137_EmptyVan_BtnInquirePlacard" class="btn btn-primary msw-actbtn" @onclick="InquirePlacardButton_OnClickAsync">照会</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_OperatorCd" class="msw-sz-44">港運</label>
+                    <input id="MS137_EmptyVan_OperatorCd" class="form-control msw-sz-4" type="text" readonly maxlength="5" @bind="_fgEmptyVanContainer.OperatorCd" />
+                    <input id="MS137_EmptyVan_OperatorNmJpn" class="form-control msw-sz-44m" type="text" readonly maxlength="50" @bind="_fgEmptyVanContainer.OperatorNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ShippingCd" class="msw-sz-44">船社</label>
+                    <input id="MS137_EmptyVan_ShippingCd" class="form-control msw-sz-4" style=@($"color: {_fgEmptyVanContainer.TextColorShip}; background-color: {_fgEmptyVanContainer.BackColorShip};") type="text" readonly maxlength="5" @bind="_fgEmptyVanContainer.ShippingCd" />
+                    <input id="MS137_EmptyVan_ShippingNmJpn" class="form-control msw-sz-44m" type="text" readonly maxlength="50" @bind="_fgEmptyVanContainer.ShippingNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_VesselCd" class="msw-sz-44">本船</label>
+                    <input id="MS137_EmptyVan_VesselCd" class="form-control msw-sz-4" style=@($"color: {_fgEmptyVanContainer.TextColor}; background-color: {_fgEmptyVanContainer.BackColor};") type="text" maxlength="10" readonly @bind="_fgEmptyVanContainer.VesselCd" />
+                    <input id="MS137_EmptyVan_VesselNmJpn" class="form-control msw-sz-44m" type="text" maxlength="50" readonly @bind="_fgEmptyVanContainer.VesselNmJpn" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ConsigneeNm" class="msw-sz-44">SHIPPER/CONSIGNEE</label>
+                    <input id="MS137_EmptyVan_ConsigneeNm" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="_fgEmptyVanContainer.ConsigneeNm" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_BookingNo" class="msw-sz-44">Booking No.</label>
+                    <input id="MS137_EmptyVan_BookingNo" class="form-control msw-sz-444m" type="text" maxlength="10" readonly @bind="_fgEmptyVanContainer.BookingNo" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_Movement" class="msw-sz-44">運送先</label>
+                    <input id="MS137_EmptyVan_Movement" class="form-control msw-sz-444m" type="text" maxlength="50" readonly @bind="_fgEmptyVanContainer.Movement" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_CommodityNmJpn" class="msw-sz-44">品名</label>
+                    <input id="MS137_EmptyVan_CommodityNmJpn" class="form-control msw-sz-444m" type="text" maxlength="100" readonly @bind="_fgEmptyVanContainer.CommodityNmJpn" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_PackageCd" class="msw-sz-4">荷姿</label>
+                    <input id="MS137_EmptyVan_PackageCd" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgEmptyVanContainer.PackageCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_FreightformCd" class="msw-sz-44">実/空</label>
+                    <input id="MS137_EmptyVan_FreightformCd" class="form-control msw-sz-4" type="text" maxlength="3" readonly @bind="_fgEmptyVanContainer.FreightformCd" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ContainerSize" class="msw-sz-4">サイズ</label>
+                    <input id="MS137_EmptyVan_ContainerSize" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgEmptyVanContainer.ContainerSize" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ContainerType" class="msw-sz-4">タイプ</label>
+                    <input id="MS137_EmptyVan_ContainerType" class="form-control msw-sz-4" type="text" maxlength="4" readonly @bind="_fgEmptyVanContainer.ContainerType" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ContainerHeight" class="msw-sz-4">高さ</label>
+                    <input id="MS137_EmptyVan_ContainerHeight" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgEmptyVanContainer.ContainerHeight" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_SetReeferTemp" class="msw-sz-44">REEF温度</label>
+                    <input id="MS137_EmptyVan_SetReeferTemp" class="form-control msw-sz-4" type="text" maxlength="2" readonly @bind="_fgEmptyVanContainer.SetReeferTemp" />
+                </div>
+                <div class="vertical-align-radiobtn" style="margin-left: 5px;">
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; height: 38px;">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="℃" Value="0" Style="width: 100px;" Disabled />
+                            <RadzenRadioButtonListItem Text="F" Value="1" Style="width: 100px;" Disabled />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item vertical-align-radiobtn">
+                    <RadzenRadioButtonList TValue="int" Style="display:flex; justify-content:center; margin-left: 5px;">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="ベンチレータ" Value="0" Style="width: 150px;" Disabled />
+                            <RadzenRadioButtonListItem Text="開度" Value="1" Style="width: 100px;" Disabled />
+                        </Items>
+                    </RadzenRadioButtonList>
+                    <input id="MS137_EmptyVan_AmountOfVentilation" class="form-control msw-sz-4" type="text" maxlength="1" readonly @bind="_fgEmptyVanContainer.AmountOfVentilation" />
+                    <label for="MS137_EmptyVan_VentilatorOpeningDiv2" class="msw-sz-4 mx-2">換気量</label>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_Remarks" class="msw-sz-44">REMARKS</label>
+                    <textarea id="MS137_EmptyVan_Remarks" class="form-control msw-sz-444m" maxlength="100" rows="3" readonly>@_fgEmptyVanContainer.Remarks</textarea>
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns msw-multi-columns-margin">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ReceptionDt" class="msw-sz-5">引取受付時間</label>
+                    <input id="MS137_EmptyVan_ReceptionDt" class="form-control msw-sz-5" type="text" maxlength="11" readonly @bind="_fgEmptyVanContainer.ReceptionDt" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_VoyageNo" class="msw-sz-5">VOY</label>
+                    <input id="MS137_EmptyVan_VoyageNo" class="form-control msw-sz-5" style=@($"color: {_fgEmptyVanContainer.TextColorVoy}; background-color: {_fgEmptyVanContainer.BackColorVoy};") type="text" maxlength="11" readonly @bind="_fgEmptyVanContainer.VoyageNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_RoutesCd" class="msw-sz-2">LINE</label>
+                    <input id="MS137_EmptyVan_RoutesCd" class="form-control msw-sz-5" type="text" maxlength="5" readonly @bind="_fgEmptyVanContainer.RoutesCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_LdCy" class="msw-sz-5">搬入CY</label>
+                    <input id="MS137_EmptyVan_LdCy" class="form-control msw-sz-9" type="text" maxlength="50" readonly @bind="_fgEmptyVanContainer.LdCy" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <RadzenCheckBox Value=1 Name="_fgEmptyVanContainer.AsDryFlg" Disabled />
+                    <RadzenLabel Text="AS DRY" Component="_fgEmptyVanContainer.AsDryFlg" Style="width: 80px;" />
+                </div>
+                <div class="msw-grp-item">
+                    <RadzenCheckBox Value=1 Name="_fgEmptyVanContainer.Precool" Disabled />
+                    <RadzenLabel Text="プレクーリング" Component="_fgEmptyVanContainer.Precool" Style="width: 150px;" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_RemarksAdd" class="msw-sz-5">REMARKS(追加情報)</label>
+                    <textarea id="MS137_EmptyVan_RemarksAdd" class="form-control msw-sz-9" maxlength="100" rows="3" readonly @bind="_fgEmptyVanContainer.RemarksAdd" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area card">
+    <div class="card-body">
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_ContainerNo" class="msw-sz-4">コンテナ番号</label>
+                    <input id="MS137_EmptyVan_ContainerNo" class="form-control msw-sz-9" type="text" maxlength="14" readonly @bind="_fgEmptyVanContainer.ContainerNo" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_RankCd" class="msw-sz-4">ランク</label>
+                    <input id="MS137_EmptyVan_RankCd" class="form-control msw-sz-4" type="text" readonly @bind="_fgEmptyVanContainer.RankCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_DamageCleanDiv" class="msw-sz-4">クリーニング</label>
+                    <input id="MS137_EmptyVan_DamageCleanDiv" class="form-control msw-sz-4 msw-center" type="text" readonly @bind="_fgEmptyVanContainer.DamageCleanDiv" />
+                </div>
+                <div class="msw-grp-item damage-info-list">
+                    <MudDataGrid Items="_fgImportContainerDamageList" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                        <Columns>
+                            <PropertyColumn Property="container => container.DamagePointDtlCd" Title="ダメージ場所" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.DamageSplitCd" Title="コンテナ分割コード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.DamagePartsCd" Title="ダメージ部品" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.DamageContentsCd" Title="ダメージ内容" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                            <PropertyColumn Property="container => container.DamageRemark" Title="Remark" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.DamageRepairName" Title="仮修理区分" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                            <PropertyColumn Property="container => container.DamageRepairCostName" Title="修理費用負担先" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                        </Columns>
+                    </MudDataGrid>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_GateRemark" class="msw-sz-4">REMARKS(ゲートアウト)</label>
+                    <input id="MS137_EmptyVan_GateRemark" class="form-control msw-sz-9" style="background-color:@_gateRemarkBackColor" type="text" maxlength="80" @bind="_fgEmptyVanContainer.GateRemark" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+        </div>
+        <div class="msw-multi-columns">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_CarrierJp" class="msw-sz-4">運送業者</label>
+                    <input id="MS137_EmptyVan_CarrierJp" class="form-control msw-sz-666" style="background-color:@_carrierJpBackColor" type="text" maxlength="50" @bind="_fgEmptyVanContainer.CarrierJp" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_Seal" class="msw-sz-4">SEAL</label>
+                    <input id="MS137_EmptyVan_Seal1" class="form-control msw-sz-6" style="background-color:@_seal1BackColor" type="text" maxlength="15" @bind="_fgEmptyVanContainer.Seal1" disabled="@_hidesNewButton" />
+                    <input id="MS137_EmptyVan_Seal2" class="form-control msw-sz-6" style="background-color:@_seal2BackColor" type="text" maxlength="15" @bind="_fgEmptyVanContainer.Seal2" disabled="@_hidesNewButton" />
+                    <input id="MS137_EmptyVan_Seal3" class="form-control msw-sz-6" style="background-color:@_seal3BackColor" type="text" maxlength="15" @bind="_fgEmptyVanContainer.Seal3" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_OverTop" class="msw-sz-4">O/H(cm)</label>
+                    <input id="MS137_EmptyVan_OverTop" class="form-control msw-sz-4" style="background-color:@_overTopBackColor" type="text" maxlength="5" @bind="_fgEmptyVanContainer.OverTop" disabled="@_hidesNewButton" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_OverWideLeft" class="msw-sz-4">O/W(L,R) (cm)</label>
+                    <input id="MS137_EmptyVan_OverWideLeft" class="form-control msw-sz-4" style="background-color:@_overWideLeftBackColor" type="text" maxlength="5" @bind="_fgEmptyVanContainer.OverWideLeft" disabled="@_hidesNewButton" />
+                    <input id="MS137_EmptyVan_OverWideRight" class="form-control msw-sz-4" style="background-color:@_overWideRightBackColor" type="text" maxlength="5" @bind="_fgEmptyVanContainer.OverWideRight" disabled="@_hidesNewButton" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_OverLengthFront" class="msw-sz-4">O/L(F,R) (cm)</label>
+                    <input id="MS137_EmptyVan_OverLengthFront" class="form-control msw-sz-4" style="background-color:@_overLengthFrontBackColor" type="text" maxlength="5" @bind="_fgEmptyVanContainer.OverLengthFront" disabled="@_hidesNewButton" />
+                    <input id="MS137_EmptyVan_OverLengthAfter" class="form-control msw-sz-4" style="background-color:@_overLengthAfterBackColor" type="text" maxlength="5" @bind="_fgEmptyVanContainer.OverLengthAfter" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS137_EmptyVan_UserNm" class="msw-sz-4">担当者</label>
+                    <input id="MS137_EmptyVan_UserNm" class="form-control msw-sz-6" style="background-color:@_inputUserNameBackColor" type="text" maxlength="30" @bind="_fgEmptyVanContainer.UserNm" disabled="@_hidesNewButton" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="msw-area msw-area-actbtn">
+    <button id="MS137_EmptyVan_BtnChangeContainer" class="btn btn-primary msw-actbtn" @onclick="ChangeEmptyVanButton_OnClickAsync" hidden="@_hidesNewButton">引取実績削除</button>
+    <button id="MS137_EmptyVan_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveButton_OnClickAsync" hidden="@_hidesNewButton">保存</button>
+    <button id="MS137_Import_BtnReprint" class="btn btn-primary msw-actbtn" @onclick="ReprintEirButton_OnClickAsync" hidden="@_hidesReprintButton">EIR再印刷</button>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <h4 class="tital">引取実績削除</h4>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="ms137-emptyvan-detail">
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS137_EmptyVan_Detail_ContainerNo" class="msw-sz-5">コンテナ番号</label>
+                            <input id="MS137_EmptyVan_Detail_ContainerNo" class="form-control msw-sz-8" type="text" readonly maxlength="14" value="@_fgChangeEmptyVanContainer.ContainerNo" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS137_EmptyVan_Detail_PlacardNo" class="msw-sz-5">プラカード番号</label>
+                            <input id="MS137_EmptyVan_Detail_PlacardNo" class="form-control msw-sz-8" type="text" readonly maxlength="4" value="@_fgChangeEmptyVanContainer.PlacardNo" />
+                        </div>
+                    </div>
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS137_EmptyVan_Detail_UserNm" class="msw-sz-5">担当者</label>
+                            <input id="MS137_EmptyVan_Detail_UserNm" class="form-control msw-sz-8" type="text" readonly maxlength="30" value="@_fgChangeEmptyVanContainer.UserNm" />
+                        </div>
+                    </div>
+                </div>
+                <div class="card-heading">戻し場所指定</div>
+                <div class="card-body">
+                    <div class="msw-grp">
+                        <div class="msw-grp-item">
+                            <label for="MS137_EmptyVan_Detail_LocationTo" class="msw-sz-5">Y.LOC</label>
+                            <input id="MS137_EmptyVan_Detail_LocationTo" class="form-control msw-sz-8" type="text" maxlength="12" @bind="@_fgChangeEmptyVanContainer.LocationTo" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <label for="MS137_EmptyVan_Detail_NumberOfPlacard" id="MS137_EmptyVan_Detail_NumberOfPlacardLbl" class="msw-sz-5">プラカード印刷</label>
+            <RadzenRadioButtonList TValue="int" @bind-Value=@_noOfplacardPrint Style="display: flex; justify-content: center; height: 38px; margin-right:170px;">
+                <Items>
+                    <RadzenRadioButtonListItem Text="0枚" Value="0" />
+                    <RadzenRadioButtonListItem Text="1枚" Value="1" />
+                </Items>
+            </RadzenRadioButtonList>
+            <button id="MS137_EmptyVan_Detail_BtnSave" class="btn btn-primary msw-actbtn" @onclick="SaveChangeEmptyVanAsync">保存</button>
+            <button id="MS137_EmptyVan_Detail_BtnClear" class="btn btn-secondary msw-actbtn" @onclick="CloseModalButton_OnClickAsync">クリア</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsContainerDamageRegistModal" Size="ModalSize.ExLarge" IsScrollable="true">
+    <Header>
+        <div class="message-header">
+            <h4>コンテナダメージ登録</h4>
+        </div>
+    </Header>
+    <Body>
+        <MS032 RequestContainerInfoId="@Convert.ToInt32(_fgEmptyVanContainer.ContainerInfoId)"></MS032>
+    </Body>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <span>@_errorTitle</span>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+    </Footer>
+</ModalComponent>

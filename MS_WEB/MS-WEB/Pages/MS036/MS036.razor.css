@@ -1,0 +1,156 @@
+﻿.msw-margin {
+    margin-right: 4px!important;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex
+}
+
+    .msw-grp-item label {
+        margin-top: 9px !important;
+    }
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.select-date-time {    
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.table-heading {
+    padding: 10px 15px;
+    border-bottom: 1px solid transparent;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    background-color: #f5f5f5;
+}
+
+.msw-sz-3 {
+    width: 80px;
+}
+
+.msw-sz-5 {
+    width: 150px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.msw-sz-2 {
+    width: 50px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.checkbox-inline-div {
+    display: inline-block;
+    vertical-align: central;
+}
+
+.msw-sz-57 {
+    width: 404px;
+}
+
+.msw-area-actbtn {
+    display: flex;
+    justify-content: flex-end;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.msw-actbtn {
+    width: 120px;
+    margin-left: 2px;
+    padding: 5px;
+}
+
+label {
+    font-weight: bolder;
+}
+
+@media only screen and (max-width: 1336px) {
+    .inner-scroll-container-specification {
+        max-width: 700px;
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+    .inner-scroll-container-specification {
+        max-width: 900px;
+    }
+}
+
+@media only screen and (min-width: 1700px) {
+    .inner-scroll-container-specification {
+        max-width: 800px;
+    }
+}
+
+@media only screen and (max-width: 1300px) {
+    .inner-scroll-container-information {
+        max-width: 800px;
+    }
+}
+
+@media only screen and (min-width: 1650px) {
+    .inner-scroll-container-information {
+        max-width: 910px;
+    }
+}
+
+@media only screen and (min-width: 1850px) {
+    .inner-scroll-container-information {
+        max-width: 940px;
+    }
+}
+
+.msw-area.card-size {
+    min-height: 400px;
+    max-width: 1010px;
+}

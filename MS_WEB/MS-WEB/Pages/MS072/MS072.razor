@@ -1,0 +1,187 @@
+﻿@page "/072"
+@using MS_WEB.Shared;
+@using MS_WEB.Shared.DefaultValues;
+
+<h1 class="display-title">MASTER - PORTマスタ保守画面</h1>
+<div class="ms072 card">
+    <div class="card-body">
+        @if (_portGridViewDataList == null)
+        {
+            <p><em>Loading...</em></p>
+        }
+        else
+        {
+            <div class="port-filter-area">
+                @foreach (var initial in _initials)
+                {
+                    <button class="btn btn-primary filter-btn" @onclick="async () => await FilterPortsButton_OnClickAsync(initial)">@initial</button>
+                }
+                <button class="btn btn-primary other-btn" @onclick="async () => await FilterPortsButton_OnClickAsync(null)">その他</button>
+            </div>
+            <MudDataGrid Items="_portGridViewDataList" @bind-SelectedItems="_selectedPortList" Height="600px" SelectOnRowClick="true" MultiSelection="true" RowStyleFunc="GetSelectedRowStyle" Filterable="true" ColumnResizeMode="ResizeMode.Container" FixedHeader="true" Hover="true" Striped="true" Bordered="true" Dense="true" Outlined="true" Square="true">
+                <ToolBarContent>
+                    <MudText>@CurrentSelectedPortDataCountLabel</MudText>
+                </ToolBarContent>
+                <Columns>
+                    <SelectColumn />
+                    <PropertyColumn Property="portData => portData.PortCd" Title="PORTコード" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="portData => portData.PortNm" Title="PORT名" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextLeft" />
+                    <PropertyColumn Property="portData => portData.UnLocode" Title="UN/LOCODE" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" />
+                    <PropertyColumn Property="portData => portData.TextWithBackgroundColor" Title="色設定" HeaderStyle="@ListStyle.Column.Minimum" CellStyle="@ListStyle.Cell.TextCenter" CellStyleFunc="@_portDataCellStyleFunc" />
+                    <PropertyColumn Property="portData => portData.IsSetAsPortOfCall" Title="寄港地に設定する" HeaderStyle="@ListStyle.Column.Minimum">
+                        <CellTemplate>
+                            <MudCheckBox Style="@ListStyle.Cell.CheckBox" Disabled="true" Checked="context.Item.IsSetAsPortOfCall" />
+                        </CellTemplate>
+                    </PropertyColumn>
+                </Columns>
+                <PagerContent>
+                    <MudDataGridPager T="PortDataForGridView" />
+                </PagerContent>
+            </MudDataGrid>
+        }
+    </div>
+    <div class="msw-area-actbtn card-footer">
+        <button id="MS072_BtnRedisplay" class="btn btn-primary redisplay-btn" @onclick="RedisplayButton_OnClickAsync">再表示</button>
+        @if (_user.IsAdministrator(this))
+        {
+            <button id="MS072_BtnSave" class="btn btn-primary save-btn" @onclick="ShowRegisterModalButton_OnClickAsync">新規</button>
+            <button id="MS072_BtnEdit" class="btn btn-primary edit-btn" @onclick="ShowEditModalButton_OnClickAsync" disabled="@(!IsSelectingPorts())">編集</button>
+            <button id="MS072_BtnDelete" class="btn btn-primary delete-btn" @onclick="ShowDeletePopupDialogButton_OnClickAsync" disabled="@(!IsSelectingPorts())">削除</button>
+        }
+    </div>
+</div>
+
+<ModalComponent Size="ModalSize.Large" @bind-IsDisplayed="_showsModal" OnClose="EditCancelbutton_OnClickAsync">
+    <Header>
+        @if (_crudMode == CrudMode.Create)
+        {
+            <h4 class="tital">PORTマスタ登録</h4>
+        }
+        else
+        {
+            <h4 class="tital">PORTマスタ編集</h4>
+        }
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS072_Detail_PortCd" class="label-name">PORTコード</label>
+                    <input id="MS072_Detail_PortCd" class="form-control input-field"
+                           inert="@(_crudMode == CrudMode.Update)" style="background-color:@(_crudMode == CrudMode.Update ? DefaultColor.DisabledColor : _portCdBackColor);"
+                           type="text" maxlength="5" @bind="_editedPortData.PortCd" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS072_Detail_PortNm" class="label-name">PORT名</label>
+                    <input id="MS072_Detail_PortNm" style="background-color:@_portNmBackColor" class="form-control input-field" type="text" maxlength="20" @bind="_editedPortData.PortNm" />
+                </div>
+                <div class="msw-grp-item">
+                    <label for="MS072_Detail_UN_LOCODE" class="label-name">UN/LOCODE</label>
+                    <input id="MS072_Detail_UN_LOCODE" style="background-color:@_unLocodeBackColor" class="form-control input-field" type="text" maxlength="5" @bind="_editedPortData.UnLocode" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS072_Detail_Color" class="label-name">色設定</label>
+                    <input inert disabled id="MS072_Detail_Color" class="form-control input-field-text" type="text" maxlength="7" value="Text"
+                           style="@(_editedPortData.TextColor == null ? "" : $"color : {_editedPortData.TextColor}; background-color : {_editedPortData.BackColor};")" />
+                    <input id="MS072_Detail_TextColor" class="form-control-color" type="color" @bind="_editedPortData.TextColor" />
+                    <button id="MS072_Detail_BtnTextColor" class="btn btn-primary text-color-btn" type="button" onclick="document.getElementById('MS072_Detail_TextColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorText" /></button>
+                    <input id="MS072_Detail_BackColor" class="form-control-color" type="color" @bind="_editedPortData.BackColor" />
+                    <button id="MS072_Detail_BtnBackColor" class="btn btn-primary back-color-btn" type="button" onclick="document.getElementById('MS072_Detail_BackColor').click()"><MudIcon Icon="@Icons.Material.Outlined.FormatColorFill" /></button>
+                </div>
+                <div class="msw-grp-item">
+                    <input id="MS072_Detail_PortOfCallFlg" type="checkbox" class="input-field-checkbox" @bind="_editedPortData.IsSetAsPortOfCall" />
+                    <label for="MS072_Detail_PortOfCallFlg" class="checkbox-label">寄港地に設定する</label>
+                </div>
+            </div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="modal-footer-contents">
+            <button id="MS072_Detail_BtnSave" class="btn btn-primary save-btn" @onclick="SaveButton_OnClickAsync">保存</button>
+            <button id="MS072_Detail_BtnCancel" class="btn btn-secondary cancel-btn" @onclick="EditCancelbutton_OnClickAsync">キャンセル</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">
+                    選択した行を削除します。<br />よろしいですか？
+                </div>
+            }
+            else
+            {
+                <div class="modal-contents-message">入力した内容で保存しますか？</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesForDeleteButton_OnClickAsync">YES</button>
+            }
+            else
+            {
+                <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            }
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            @if (_crudMode == CrudMode.Delete)
+            {
+                <div class="modal-contents-message">@(_selectedPortList.Count)件、削除しました。</div>
+            }
+            else
+            {
+                <div class="modal-contents-message">保存しました。</div>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

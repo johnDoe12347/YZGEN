@@ -1,0 +1,12 @@
+﻿<AuthorizeView>
+    <Authorized>
+        <form method="post" action="Identity/Account/LogOut">
+            <button type="submit">ログアウト</button>
+        </form>
+    </Authorized>
+    <NotAuthorized>
+        <a href="Identity/Account/Login">
+            <button>ログイン</button>
+        </a>
+    </NotAuthorized>
+</AuthorizeView>

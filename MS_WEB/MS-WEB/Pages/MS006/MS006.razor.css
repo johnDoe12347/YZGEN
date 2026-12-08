@@ -1,0 +1,161 @@
+﻿.main {
+    display: flex;
+    justify-content: start;
+    height: 85vh;
+    width: 100%;
+}
+
+.msw-area {
+    margin: 3px;
+}
+
+.card-header {
+    display: flex;
+}
+
+.original-bl-panel {
+    min-width: 580px;
+}
+
+.bl-split-panel {
+    min-width: 1270px;
+    overflow-y: scroll;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.split-panel-area {
+    margin: 5px;
+    margin-left: 3px;
+}
+
+.split-panel-body {
+    margin: 5px;
+    border-radius: 4px;
+    display: flex;
+}
+
+.panel-center-item {
+    display: flex;
+    justify-content: start;
+}
+
+.msw-grp {
+    display: block;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: flex;
+    padding: 2px 2px 2px 2px;
+    text-align: center;
+}
+
+label {
+    font-weight: bolder;
+    height: 50px;
+    line-height: 50px;
+    margin-right: 3px;
+}
+
+.label-cargo-weight,
+.label-measurement,
+.label-unit,
+.label-quantity {
+    margin-left: 30px;
+}
+
+.label-split-panel-cargo-weight,
+.label-split-panel-measurement,
+.label-split-panel-unit,
+.label-split-panel-quantity {
+    margin-left: 40px;
+}
+
+.label-split-panel-no {
+    margin-right: 40px;
+}
+
+.label-bl-no,
+.label-split-panel-bl-no {
+    margin-left: 5px;
+}
+
+.label-split-container-list {
+    height: 0;
+    line-height: 0;
+}
+
+input {
+    width: 120px;
+    margin: 3px;
+}
+
+.input-unit,
+.select-unit {
+    width: 85px;
+}
+
+.input-unit-name {
+    width: 190px;
+}
+
+.input-bl-no {
+    width: 400px;
+}
+
+.input-cargo-weight,
+.input-measurement,
+.input-quantity {
+    text-align: right;
+}
+
+.list-area {
+    display: flex;
+    width: 45%;
+    margin-left: 3px;
+    margin-top: -20px;
+}
+
+.column-container-no {
+    width: 230px;
+}
+
+.column-container-size,
+.column-container-type {
+    width: 150px;
+}
+
+.list {
+    width: 100%;
+}
+
+.btn {
+    width: 80px;
+}
+
+.btn-area {
+    text-align: center;
+}
+
+.add-btn,
+.delete-btn {
+    height: 80px;
+}
+
+.bl-delete-btn {
+    margin-left: auto;
+}
+
+.yes-btn {
+    margin-right: 80px;
+}
+
+.modal-footer-contents {
+    display: block;
+    text-align: center;
+}

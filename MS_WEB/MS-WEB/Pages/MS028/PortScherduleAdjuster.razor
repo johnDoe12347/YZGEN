@@ -1,0 +1,53 @@
+﻿@using Variant = MudBlazor.Variant;
+
+<div class="port-schedule-adjuster">
+    <div class="port-schedule-label">
+        <MudText Style="font-size:15px;font-weight:bold;">付位置</MudText>
+    </div>
+    <div class="buttons">
+        <button @onclick="MoveBridgeBit10metersToLeftButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardDoubleArrowLeft"></MudIcon>
+        </button>
+        <button @onclick="MoveBridgeBit1metersToLeftButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardArrowLeft"></MudIcon>
+        </button>
+        <button @onclick="MoveBridgeBit1metersToRightButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardArrowRight"></MudIcon>
+        </button>
+        <button @onclick="MoveBridgeBit10metersToRightButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardDoubleArrowRight"></MudIcon>
+        </button>
+    </div>
+    <div class="port-schedule-label">
+        <MudText Style="font-size:15px;font-weight:bold;">時刻</MudText>
+    </div>
+    <div class="buttons">
+        <button @onclick="MoveEtb60minuteEarlierButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardDoubleArrowUp"></MudIcon>
+        </button>
+        <button @onclick="MoveEtb10minuteEarlierButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardArrowUp"></MudIcon>
+        </button>
+        <button @onclick="MoveEtb10minuteLaterButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardArrowDown"></MudIcon>
+        </button>
+        <button @onclick="MoveEtb60minuteLaterButton_OnClickAsync" @onclick:stopPropagation="true">
+            <MudIcon Style="font-size: 23px!important;" Icon="@Icons.Material.Outlined.KeyboardDoubleArrowDown"></MudIcon>
+        </button>
+    </div>
+</div>
+
+<ModalComponent IsDisplayed="_errorMessages.Any()" OnClose="HideErrorMessagesAsync">
+    <Header>
+        <div class="error-modal-title">エラー</div>
+    </Header>
+    <Body>
+        @foreach (var message in _errorMessages)
+        {
+            <div class="error-modal-message">@message</div>
+        }
+    </Body>
+    <Footer>
+        <button class="form-control" @onclick="HideErrorMessagesAsync">OK</button>
+    </Footer>
+</ModalComponent>

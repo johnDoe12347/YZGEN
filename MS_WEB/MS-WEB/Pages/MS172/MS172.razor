@@ -1,0 +1,101 @@
+﻿<div class="ms172">
+    <div class="msw-area panel-group panel panel-default">
+        <div class="panel-body">
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label class="msw-sz-4">登録対象指定</label>
+                    <RadzenRadioButtonList @bind-Value=@_gateOutPlanType TValue="int">
+                        <Items>
+                            <RadzenRadioButtonListItem Text="指定したコンテナ" Value="1" />
+                            <RadzenRadioButtonListItem Text="指定したB/L NO" Value="2" />
+                            <RadzenRadioButtonListItem Text="本船一括" Value="3" />
+                        </Items>
+                    </RadzenRadioButtonList>
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS172_GateOutPlanDate" class="msw-sz-4">搬出予定日</label>
+                    <input class="form-control select-date-time" type="date" min="1900-01-01" max="2999-12-31" value="@_gateOutPlanDate?.ToString("yyyy-MM-dd")" style="color:@_gateOutPlanDateTextColor" @onchange="GateOutPlanDate_OnChangeAsync" />
+                </div>
+            </div>
+            <div class="msw-grp">
+                <div class="msw-grp-item">
+                    <label for="MS172_ReturnPlaceCd" class="msw-sz-4">返却先</label>
+                    <select id="MS172_ReturnPlaceCd_SelVal" style="background-color:@_terminalCdBackColor" class="form-select select-item-return-placecd msw-sz-7" @onchange="SelectTerminal_OnChange">
+                        <option hidden>@(string.IsNullOrWhiteSpace(_terminalCd) ? "選択してください" : _terminalCd)</option>
+                        @foreach (var terminal in _msmTerminalList)
+                        {
+                            if (!string.IsNullOrWhiteSpace(terminal.TerminalCd))
+                            {
+                                <option value="@terminal.TerminalCd">@terminal.TerminalCd</option>
+                            }
+                        }
+                    </select>
+                    <input id="MS172_ReturnPlaceCd_SelCnts" class="form-control msw-sz-7" type="text" readonly value="@_terminalNmJpn" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-footer-contents">
+    <div class="msw-area msw-area-actbtn">
+        <button id="MS172_BtnSave" class="btn btn-primary msw-actbtn" @onclick="@ShowConfirmationDialog_OnClickAsync">保存</button>
+    </div>
+</div>
+
+<ModalComponent @bind-IsDisplayed="_showsConfirmationModal" OnClose="NoButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">入力した内容で保存しますか？</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-secondary yes-btn" @onclick="YesButton_OnClickAsync">YES</button>
+            <button class="btn btn-primary" @onclick="NoButton_OnClickAsync">NO</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent @bind-IsDisplayed="_showsSavedMessageModal" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+        </div>
+    </Header>
+    <Body>
+        <div class="modal-contents">
+            <div class="modal-contents-message">保存しました。</div>
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>
+
+<ModalComponent IsDisplayed="@_errorMessageList.Any()" OnClose="CloseModalButton_OnClickAsync">
+    <Header>
+        <div class="message-header">
+            エラー
+        </div>
+    </Header>
+    <Body>
+        <div class="message-contents">
+            @foreach (var errerMessage in _errorMessageList)
+            {
+                <p>@errerMessage</p>
+            }
+        </div>
+    </Body>
+    <Footer>
+        <div class="message-footer">
+            <button class="btn btn-primary" @onclick="CloseModalButton_OnClickAsync">OK</button>
+        </div>
+    </Footer>
+</ModalComponent>

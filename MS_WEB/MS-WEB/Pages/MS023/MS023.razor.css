@@ -1,0 +1,94 @@
+﻿.msw-grp {
+    display: block;
+    clear: both;
+    display: flex;
+    height: 34px;
+    margin-bottom: 10px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+    display: flex;
+    height: 34px;
+    margin-bottom: 10px;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    clear: both;
+    display: flex;
+    height: 34px;
+    align-items: center;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+        float: left;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline-flex;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-area-actbtn {
+    margin-top: 10px;
+    display: inline-flex;
+    float: right;
+}
+
+.select-item {
+    width: 250px;
+    margin-right: 5px;
+}
+
+.btn-primary {
+    margin-right: 0px;
+}
+
+.btn btn-primary msw-actbtn {
+    min-width: 120px;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.msw-sz-4 {
+    width: 100px;
+    height: 20px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.card {
+    margin-bottom: 4px;
+}
+
+.msw-actbtn {
+    width: 120px;
+}
+
+.msw-grp-item-radio {
+    position: absolute;
+    top: 5px;
+}
+
+.card-body-radio {
+    height: 100px
+}
+
+.msw-grp-item-select {
+    position: absolute;
+    left: 210px;
+}
+
+label {
+    font-weight: bolder;
+}

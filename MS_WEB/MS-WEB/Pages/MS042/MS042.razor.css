@@ -1,0 +1,128 @@
+﻿label {
+    display: inline-block;
+    max-width: 100%;
+    font-weight: bolder;
+    font-size: 14px;
+}
+
+.msw-area {
+    margin: 4px;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    display: flex;
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item {
+        display: inline;
+    }
+
+    .msw-grp-item input, label {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+.form-control {
+    opacity: 1;
+}
+
+.yes-btn {
+    margin-right: 5px;
+}
+
+.select-item {
+    width: 250px;
+    margin-left: 2px;
+}
+
+.msw-actbtn {
+    min-width: 120px;
+}
+
+.msw-combo {
+    display: inline-block;
+}
+
+.msw-sz-4 {
+    width: 100px;
+}
+
+.msw-sz-7 {
+    width: 250px;
+}
+
+.select-date {
+    display: inline-block;
+    height: 35px;
+    width: 250px !important;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.checkbox-inline-div {
+    display: inline-block;
+}
+
+.table-contents {
+    width: inherit;
+    overflow: scroll;
+    white-space: nowrap;
+}
+
+.select-date-time {
+    height: 38px;
+    width: 230px;
+    padding-left: 1rem;
+    margin-left: 2px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+}
+
+.msw-btn-excel {
+    float: right;
+    margin-right: 18px;
+}
+
+.search-btn {
+    margin-left: 15px;
+}
+
+.border-btn {
+    border: 1px solid #ccc;
+    margin: 0px 5px 5px 0px;
+}
+
+.btn-1 {
+    padding: 5px 5px;
+}
+
+.update-btn {
+    padding: 0px;
+    height: 37px;
+    width: 36px;
+}
+
+.menu-icon {
+    padding: 0px;
+    height: 43px;
+}
+
+.msw-ds-flex {
+    display: flex;
+}
+
+.menu-btn-body {
+    display: flex;
+    justify-content: space-between;
+}

@@ -1,0 +1,316 @@
+﻿.msw-area {
+    margin: 4px;
+}
+
+.msw-multi-columns {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.msw-grp {
+    display: block;
+    clear: both;
+}
+
+.card-body {
+    padding: 0.5rem 0.5rem;
+}
+
+@media only screen and (max-width: 1536px) {
+    .msw-grp.inner-scroll {
+        max-width: 100%;
+    }
+}
+
+@media only screen and (min-width: 1700px) {
+    .msw-grp.inner-scroll {
+        max-width: 100%;
+    }
+}
+
+@media only screen and (min-width: 1900px) {
+    .msw-grp.inner-scroll {
+        max-width: 100%;
+    }
+}
+
+.msw-grp-item {
+    margin: 2px 2px 2px 2px;
+    float: left;
+    display: flex
+}
+
+    .msw-grp-item > input {
+        display: inline;
+    }
+
+    .msw-grp-item > textarea {
+        display: inline;
+    }
+
+    .msw-grp-item input, label, textarea {
+        margin-bottom: 0px;
+        vertical-align: middle;
+    }
+
+    .msw-grp-item ~ .msw-grp-item {
+        margin-left: 40px;
+    }
+
+.msw-area-actbtn {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.service-label,
+.ld-service-label,
+.ds-service-label,
+.coastal-transport-label {
+    font-weight: bolder;
+    margin-top: 5px;
+}
+
+.freight-form-label {
+    font-weight: bolder;
+    margin-top: 15px;
+    margin-right: -20px;
+}
+
+label {
+    font-weight: bolder;
+    margin-top: 9px;
+}
+
+.ds-service-label,
+.ld-service-label {
+    width: 25px;
+    text-align: center;
+}
+
+.container-size-label,
+.container-type-label,
+.period-label {
+    width: 55px;
+}
+
+.select-cargoweightunit,
+.select-grossweightunit,
+.select-measurement,
+.package-input-label,
+.period-item {
+    width: 70px;
+}
+
+.select-service,
+.select-service-margin {
+    width: 80px;
+}
+
+.vessel-label,
+.shipping-label,
+.voyage-no-label,
+.bl-no-label,
+.freight-form-label,
+.service-label,
+.coastal-transport-label,
+.por-label,
+.pol-label,
+.pot-label,
+.shipper-label,
+.shipper-addr-label,
+.consignee-label,
+.consignee-addr-label,
+.notify-party-label,
+.notify-party-addr-label,
+.forwarder-label,
+.forwarder-addr-label,
+.hs-label,
+.quantity-label,
+.cargo-weight-label,
+.mark-label {
+    width: 85px;
+}
+
+.pod-label,
+.final-destination-label {
+    text-align: center;
+    width: 97px;
+}
+
+.container-no-label,
+.seal-label,
+.article-label,
+.remarks-label {
+    width: 100px;
+}
+
+.package-item,
+.select-container-size,
+.select-container-type,
+.provisional-landing-label,
+.carrier-code-label,
+.destination-code-label,
+.other-law-code-label {
+    width: 120px;
+}
+
+.select-other-law-code {
+    width: 127px;
+}
+
+.gross-weight-item,
+.measurement-item,
+.quantity-item,
+.cargo-weight-item,
+.por-input-item,
+.pol-input-item,
+.pot-input-item,
+.pod-input-item,
+.final-destination-input-item,
+.vessel-input-item,
+.shipping-input-item,
+.voyage-no-item,
+.hs-input-label {
+    width: 130px;
+}
+
+.select-period {
+    width: 135px;
+}
+
+.arrival-place-name-item,
+.select-vessel,
+.select-shipping,
+.select-hs {
+    width: 291px;
+}
+
+.container-no-item,
+.seal-item,
+.select-destination-code,
+.select-carrier-code,
+.select-provisional-landing {
+    width: 260px;
+}
+
+.vessel-nm-item,
+.shipping-nm-item,
+.por-item,
+.pol-item,
+.commodity-item {
+    width: 458px;
+}
+
+.msw-card-one-width {
+    width: 700px;
+}
+
+.select-cargoweightunit,
+.select-grossweightunit,
+.por-input-item,
+.pol-input-item,
+.pot-input-item,
+.pod-input-item,
+.final-destination-input-item,
+.vessel-input-item,
+.shipping-input-item,
+.voyage-no-item,
+.measurement-item,
+.hs-input-label,
+.package-input-label,
+.container-no-item,
+.seal-item,
+.select-destination-code,
+.select-carrier-code,
+.select-other-law-code,
+.select-provisional-landing,
+.select-measurement,
+.select-container-size,
+.select-container-type,
+.select-service,
+.select-service-margin {
+    margin-right: 5px;
+    height: 37px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 10px;
+    height: 38px !important;
+}
+
+.article-text-area,
+.remarks-text-area {
+    width: 91%;
+    resize: both;
+}
+
+.text-field {
+    width: 593px;
+}
+
+.bl-text-field {
+    width: 420px;
+    font-size: 20px;
+}
+
+.freight-form-radio,
+.coastal-transport-checkbox {
+    margin: 4px;
+}
+
+.select-container-size,
+.select-container-type {
+    text-align: left;
+}
+
+.save-btn,
+.delete-btn,
+.excel-output-btn,
+.csv-output-btn {
+    min-width: 120px;
+}
+
+.plus-btn {
+    margin-right: 2px
+}
+
+.msw-output-margin {
+    float: right;
+    margin-right: 1px;
+}
+
+.msw-card-two-width {
+    width: 1200px;
+}
+
+.text-align {
+    text-align: right;
+}
+
+.plus-botton {
+    width: 50px;
+    border: 1px solid #ced4da;
+    margin-right: 2px;
+}
+
+.period-setting {
+    margin-top: 7px;
+}
+
+.msw-article-width {
+    width: 100%;
+}
+
+.msw-ml {
+    margin-left: 5px;
+}
+
+.measurement-label {
+    width: 57px;
+    padding-right: 10px;
+    text-align: right;
+}
+
+.gross-weight-label {
+    padding-left: 88px;
+    margin-right: 9px;
+}
